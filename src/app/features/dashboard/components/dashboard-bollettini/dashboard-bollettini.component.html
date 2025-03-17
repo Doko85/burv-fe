@@ -1,0 +1,23 @@
+<div class="header-separator">
+    <div><i class="pi pi-folder-open"></i></div>
+    <div class="bold">GESTIONE BOLLETTINI</div>
+</div>
+
+<!-- TODO: display grid -->
+<div class="row">
+    @for (card of cards; track card) {
+        <div class="col-3 p-t-10">
+            <app-action-card 
+                [card]="card"
+                (clicked)="clicked.emit($index)"
+            />
+        </div>
+    }
+</div>
+
+<ng-template #searchTpl>
+    <i class="pi pi-search"></i>
+</ng-template>
+<ng-template #addTpl>
+    <i class="pi pi-add"></i>
+</ng-template>

@@ -1,0 +1,11 @@
+<div class="fixed-top m-3" *ngIf="notificationService.notifications$ | async as notifications">
+    <div *ngFor="let notification of notifications" class="toast show bi-toast" [ngClass]="'bi-toast-' + notification.type">
+      <div class="toast-header">
+        <strong class="me-auto">{{ notification.type | titlecase }}</strong>
+        <button type="button" class="btn-close" (click)="removeNotification(notification.id)"></button>
+      </div>
+      <div class="toast-body">
+        {{ notification.message }}
+      </div>
+    </div>
+  </div>

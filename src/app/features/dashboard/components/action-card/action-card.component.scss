@@ -1,0 +1,66 @@
+.custom-card{
+    border-radius: 5px;
+    color: white;
+    text-align: center;
+    transition: transform 0.3s ease; /* Aggiungi una transizione fluida */
+    &:hover {
+      transform: scale(1.05); /* Ingrandisce la card del 5% */
+    }
+    .custom-card-header{
+        font-weight: bold;
+        padding-top: 20px;
+    }
+    .custom-card-action{ 
+      display: flex;
+      justify-content: center; 
+      align-items: center;
+      height: 100%;
+      .custom-card-action-circle{
+        width: 80px;
+        height: 80px;
+        background-color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: black;
+        font-size: 30px; 
+        margin: 20px;
+        &.button{
+            cursor: pointer;
+        }
+      }
+    }
+  }
+  
+  .bg-blue{
+    background-color: #0a58ca;
+  }
+  
+  .bg-green{
+    background-color: #198754;
+  }
+  
+  .bg-red{
+    background-color: #b02a37;
+  }
+  
+  .bg-light-green{
+    background-color: #1aa179;
+  }
+  
+  .bg-yellow{
+    background-color: #cc9a06;
+  }
+  
+  .bg-light-blue{
+    background-color: #087990;
+  }
+  
+  .bg-grey{
+    background-color: #6c757d
+  }
+  
+  .bg-orange{
+    background-color: orange
+  }

@@ -1,0 +1,11 @@
+<div  (click)="clicked.emit()" [class]="'custom-card' + card.classes">
+  <div class="custom-card-header">
+    {{card.title | uppercase}}
+  </div>
+  <div class="custom-card-action">
+    <div class="custom-card-action-circle button">
+      <ng-container *ngTemplateOutlet="card.content || defaultTpl"></ng-container>
+      <ng-template #defaultTpl>{{card.count}}</ng-template>
+    </div>
+  </div>
+</div>
