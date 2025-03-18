@@ -1,8 +1,6 @@
-@use 'src/assets/scss/variables';
-
 .header-separator{
-    background: variables.$main-color;
-    border-radius: variables.$main-radius;
+    background: hsl(210, 53%, 19%);;
+    border-radius: 5px;
     color: white;
     display: flex ;
     justify-content: space-between;

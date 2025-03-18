@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
-import { GestioneInserzioniComponent } from './gestione-inserzioni.component';
+import GestioneInserzioniComponent from './gestione-inserzioni.component';
 
 describe('GestioneInserzioniComponent', () => {
   let component: GestioneInserzioniComponent;

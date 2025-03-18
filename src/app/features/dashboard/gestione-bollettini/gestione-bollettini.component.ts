@@ -1,17 +1,13 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { DashboardData } from '@models/types/dashboard-data.type';
+import { DashboardBollettiniComponent } from '../components/dashboard-bollettini/dashboard-bollettini.component';
 
 @Component({
   selector: 'app-gestione-bollettini',
-  imports: [],
+  imports: [DashboardBollettiniComponent],
   templateUrl: './gestione-bollettini.component.html',
   styleUrl: './gestione-bollettini.component.scss'
 })
-export default class GestioneBollettiniComponent implements OnInit {
+export default class GestioneBollettiniComponent {
   @Input() data!: DashboardData;
-  
-  ngOnInit(): void {
-    console.log(this.data);
-  }
-
 }

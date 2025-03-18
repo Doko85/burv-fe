@@ -3,15 +3,14 @@
     <div class="bold">GESTIONE INSERZIONI</div>
 </div>
 
-<!-- TODO: display grid -->
-<div class="row">
-    @for (card of cards; track card) {
-        <div class="col-3 p-t-10">
-            <app-action-card 
-                [card]="card"
-                (clicked)="clicked.emit($index)"
-            />
-        </div>
+<div class="cards">
+    @if (cards) {
+        @for (card of cards; track card) {
+        <app-action-card [card]="card" (clicked)="clicked.emit($index)" />
+        }
+        @empty {
+        <div class="empty">Nessuna inserzione presente</div>
+        }
     }
 </div>
 
@@ -19,5 +18,5 @@
     <i class="pi pi-search"></i>
 </ng-template>
 <ng-template #addTpl>
-    <i class="pi pi-add"></i>
+    <i class="pi pi-plus"></i>
 </ng-template>

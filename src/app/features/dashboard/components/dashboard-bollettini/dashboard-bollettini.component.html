@@ -3,15 +3,9 @@
     <div class="bold">GESTIONE BOLLETTINI</div>
 </div>
 
-<!-- TODO: display grid -->
-<div class="row">
+<div class="cards">
     @for (card of cards; track card) {
-        <div class="col-3 p-t-10">
-            <app-action-card 
-                [card]="card"
-                (clicked)="clicked.emit($index)"
-            />
-        </div>
+    <app-action-card [card]="card" (clicked)="clicked.emit($index)" />
     }
 </div>
 
@@ -19,5 +13,5 @@
     <i class="pi pi-search"></i>
 </ng-template>
 <ng-template #addTpl>
-    <i class="pi pi-add"></i>
+    <i class="pi pi-plus"></i>
 </ng-template>

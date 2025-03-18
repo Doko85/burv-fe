@@ -1,4 +1,25 @@
 // /* You can add global styles to this file, and also import other style files */
 // @use 'src/assets/scss/variables';
+@use 'primeicons/primeicons.css';
+
 $main-color: hsl(210, 53%, 19%);
 $main-radius: 5px;
+
+.dashboard {
+    .header-separator{
+        background: $main-color;
+        border-radius: $main-radius;
+        color: white;
+        display: flex ;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 16px;
+    }
+
+    .cards {
+        padding: 1rem 0;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+    }
+}
