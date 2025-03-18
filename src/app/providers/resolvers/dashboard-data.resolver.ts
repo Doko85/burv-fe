@@ -3,15 +3,8 @@ import { ActivatedRouteSnapshot, ResolveFn, RouterStateSnapshot } from "@angular
 import { DashboardData } from "@models/types/dashboard-data.type";
 import { DashboardHttpService } from "@providers/services/http/dashboard-http.service";
 
-export const dashboardDataReolver: ResolveFn<DashboardData> = (route: ActivatedRouteSnapshot, state: RouterStateSnapshot, mode: number) => {
+export const dashboardDataReolver: ResolveFn<DashboardData> = (route: ActivatedRouteSnapshot) => {
     const httpService = inject(DashboardHttpService);
+    const mode = route.data['mode'] as number;
     return httpService.data(mode);
 }
-
-/*
-
-export const dashboardDataReolver: ResolveFn<DashboardData> = (route: ActivatedRouteSnapshot, state: RouterStateSnapshot, mode: number) => {
-    const httpService = inject(DashboardHttpService);
-    return httpService.data(mode);
-}
-*/

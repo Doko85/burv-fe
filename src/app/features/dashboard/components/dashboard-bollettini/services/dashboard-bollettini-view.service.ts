@@ -6,26 +6,31 @@ export class DashboardBollettiniViewService {
     getCards(searchTpl: TemplateRef<unknown>, addTpl: TemplateRef<unknown>): Array<ActionCardConfig> {
         const cards: Array<ActionCardConfig> = [
             {
+                key: 'BOZZA',
                 title: 'bollettino in bozza',
                 count: 5,
                 classes: 'bg-yellow'
             },
             {
+                key: 'DA_CONFERMARE',
                 title: 'bollettini da confermare',
                 count: 3,
                 classes: 'bg-blue'
             },
             {
-                title: 'bollettini  da firmare',
+                key: 'DA_FIRMARE',
+                title: 'bollettini da firmare',
                 count: 2,
                 classes: 'bg-light-blue'
             },
             {
+                key: 'FIRMATI',
                 title: 'bollettini firmati',
                 count: 45,
                 classes: 'bg-green'
             },
             {
+                key: 'PUBBLICATI',
                 title: 'bollettini pubblicati',
                 count: 40,
                 classes: 'bg-grey'

@@ -3,5 +3,5 @@ export type DashboardData = {
     bollettini?: Record<BollettiniType,number>; 
 };
 
-type InserzioniType = 'NON_VALIDATI' | 'VALIDATI' | 'BOZZA' | 'INVIATI' | 'RIFIUTATI';
-type BollettiniType = 'BOZZA' | 'DA_CONFERMARE' | 'DA_FIRMARE' | 'FIRMATI' | 'PUBBLICATI';
+export type InserzioniType = 'NON_VALIDATI' | 'VALIDATI' | 'BOZZA' | 'INVIATI' | 'RIFIUTATI';
+export type BollettiniType = 'BOZZA' | 'DA_CONFERMARE' | 'DA_FIRMARE' | 'FIRMATI' | 'PUBBLICATI';
