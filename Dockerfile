@@ -27,8 +27,9 @@ FROM nginx:alpine
 # Remove default Nginx website
 RUN rm -rf /usr/share/nginx/html/*
 
+ARG PROJECT_NAME=eos-880-burv-fe
 # Copy the build output to replace the default nginx contents.
-COPY --from=0 /app/dist/eos-880-burv-fe/browser /usr/share/nginx/html
+COPY --from=0 /app/dist/${PROJECT_NAME}/browser /usr/share/nginx/html
 
 # Copy the nginx file to fix fallback issue on refreshing.
 COPY /nginx.conf /etc/nginx/conf.d/default.conf
