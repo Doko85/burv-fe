@@ -57,3 +57,26 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## Docker
+
+You can build and run the application on a Docker container by following the next steps.
+
+In order to build the docker image use run:
+
+```docker
+docker build -t burv-fe .
+```
+
+If you want to run a build for a different environment you can either set the BURV880FE__CONFIGURATION with the correct value or pass it as build argument to the build command:
+
+```docker
+docker build -t burv-fe --build-arg BURV880FE__CONFIGURATION=development.
+```
+
+To run the container use the following command:
+
+```docker
+docker run -it --rm --env-file .env -p 4200:4200 burv-fe
+```
+
