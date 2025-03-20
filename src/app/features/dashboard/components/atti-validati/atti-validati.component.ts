@@ -1,7 +1,7 @@
 import { Component, inject, Input, OnInit } from '@angular/core';
 import { DashboardAttiValidatiViewService } from './services/atti-validati-view.service';
 import { ActionCardConfig } from '@features/dashboard/shared/action-card/models/action-card-config.type';
-import { DashboardData, DashboardDataItemKey } from '@models/types/dashboard-data.type';
+import { DashboardData, DashboardDataItem, DashboardDataItemKey } from '@models/types/dashboard-data.type';
 import { DashboardInserzioniComponent } from '@features/dashboard/shared/dashboard-inserzioni/dashboard-inserzioni.component';
 
 @Component({
@@ -12,7 +12,7 @@ import { DashboardInserzioniComponent } from '@features/dashboard/shared/dashboa
   providers: [DashboardAttiValidatiViewService]
 })
 export default class AttiValidatiComponent implements OnInit{
-  @Input() data!: DashboardData;
+  @Input() data!: DashboardDataItem;
 
   readonly #viewService = inject(DashboardAttiValidatiViewService);
   cards_inserzioni: Array<ActionCardConfig> | undefined;
@@ -25,11 +25,13 @@ export default class AttiValidatiComponent implements OnInit{
 
   handleClick(key: DashboardDataItemKey): void {
     if (key === 'ATTI_PARTE_I_II') {
-      this.cards_parte_I_II = this.#viewService.getCardsParteI_II(this.data);
+      const inserzioni = this.data.items?.find(i => i.key === 'ATTI_PARTE_I_II');
+      this.cards_parte_I_II = this.#viewService.getCardsParteI_II(inserzioni!);
       this.cards_parte_III_IV = undefined;
     }
-    else {
-      this.cards_parte_III_IV = this.#viewService.getCardsParteIII_IV(this.data);
+    else if (key === 'ATTI_PARTE_III_IV') {
+      const inserzioni = this.data.items?.find(i => i.key === 'ATTI_PARTE_III_IV');
+      this.cards_parte_III_IV = this.#viewService.getCardsParteIII_IV(inserzioni!);
       this.cards_parte_I_II = undefined;
     }
   }
