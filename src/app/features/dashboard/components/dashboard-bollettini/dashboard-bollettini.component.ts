@@ -27,7 +27,7 @@ export class DashboardBollettiniComponent implements AfterViewInit {
       const data = Object.entries(this.bollettini!).find(([key]) => key === c.key);
       return {
         ...c,
-        count: data ? data[1] : 0 
+        count: data ? data[1] : 0
       }
     });
   }

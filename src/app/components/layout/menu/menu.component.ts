@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, DestroyRef, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
+import { menuConfig } from '@configs/menuConfig';
 
 import { ButtonMenuType } from 'app/models/enums/buttonMenuTypeEnum';
 import { BreadcrumbMenu } from 'app/models/interfaces/breadcrumbMenu';
@@ -37,7 +38,27 @@ export class MenuComponent {
     //   this.setMenuByUserRole();
     // });
 
-    // this.setMenuByUserRole();
+    this.setMenuByUserRole();
     // this.routeChange();
+  }
+
+  setMenuByUserRole(){
+    this.menuItems = [];
+    if(menuConfig){
+      menuConfig.forEach(elem => {
+        if(!elem.funcCode || this.profileService.userHasFunctionality(elem.funcCode)){
+          let menuElem = structuredClone(elem);
+          menuElem.childrens = [];
+          if(elem.childrens){
+            elem.childrens.forEach(child => {
+              if(!child.funcCode || this.profileService.userHasFunctionality(child.funcCode)){
+                menuElem.childrens!.push(child);
+              }
+            });
+          }
+          this.menuItems.push(menuElem);
+        }
+      });
+    }
   }
 }

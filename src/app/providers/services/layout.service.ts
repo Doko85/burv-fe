@@ -5,5 +5,5 @@ import { BehaviorSubject } from 'rxjs';
   providedIn: 'root'
 })
 export class LayoutService {
-  public menu$ = new BehaviorSubject<boolean>(false);
+  public menu$ = new BehaviorSubject<boolean>(true);
 }

@@ -18,11 +18,11 @@ export class ProfileComponent{
   readonly sessionService: SessionService = inject(SessionService);
   readonly layoutService: LayoutService = inject(LayoutService);
   readonly routerUtilsService: RouterUtilsService = inject(RouterUtilsService);
-  readonly oidcSecurityService: OidcSecurityService = inject(OidcSecurityService);
+  // readonly oidcSecurityService: OidcSecurityService = inject(OidcSecurityService);
   readonly profileService: ProfileService = inject(ProfileService);
 
   logout(){
-    this.oidcSecurityService.logoffAndRevokeTokens();
+    // this.oidcSecurityService.logoffAndRevokeTokens();
     this.sessionService.clear();
     this.profileService.untoggleProfile();
     this.routerUtilsService.navigate([routingConfig.public.login]);
