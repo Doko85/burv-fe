@@ -1,1 +1,11 @@
-<p>ricerca-atti works!</p>
+<section class="p-3">
+   <app-griglia-atti 
+   [tableData]="tableData"
+   (click)="action($event)"
+   ></app-griglia-atti>
+</section>
+
+<app-paginator
+    [paginator]="paginator"
+    (pageChange)="onPageChanged()"
+></app-paginator>

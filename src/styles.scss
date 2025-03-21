@@ -6,11 +6,11 @@ $main-color: hsl(210, 53%, 19%);
 $main-radius: 5px;
 
 .dashboard {
-    .header-separator{
+    .header-separator {
         background: $main-color;
         border-radius: $main-radius;
         color: white;
-        display: flex ;
+        display: flex;
         justify-content: space-between;
         align-items: center;
         padding: 8px 16px;
@@ -21,5 +21,38 @@ $main-radius: 5px;
         display: grid;
         grid-template-columns: repeat(4, 1fr);
         gap: 1rem;
+    }
+}
+
+.table {
+    border-radius: $main-radius;
+    box-shadow: 0 0 0 1px $main-color;
+
+    thead {
+        tr {
+            th {
+                color: white !important;
+                background-color: $main-color !important;
+
+                &:first-child {
+                    border-top-left-radius: $main-radius;
+                }
+
+                &:last-child {
+                    border-top-right-radius: $main-radius;
+                }
+            }
+        }
+    }
+
+    tbody {
+        tr {
+            td {
+                vertical-align: middle;
+                i.button{
+                    cursor: pointer;
+                }
+            }
+        }
     }
 }

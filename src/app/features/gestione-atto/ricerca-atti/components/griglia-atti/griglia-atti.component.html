@@ -1,0 +1,39 @@
+@if(tableData){
+    <article>
+        <table class="table table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th >Codice Interno</th>
+                    <th >Ente Inserzionista</th>
+                    <th >Tipologia atto</th>
+                    <th >Oggetto</th>
+                    <th >Data Atto</th>
+                    <th >Operazioni</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for(item of tableData; track item){
+                    <tr class="table-active">
+                        <td>{{item.codiceInterno}}</td>
+                        <td>{{item.enteInserzionista}}</td>
+                        <td>{{item.tipologiaAtto}}</td>
+                        <td>{{item.oggetto}}</td>
+                        <td>{{item.dataAtto | date}}</td>
+                        <td>
+                            <div >
+                                <i class="button pi pi-pencil" title="Modifica" (click)="action('MODIFICA',item)"></i>
+                                <i class="button pi pi-file-check" title="Valida" (click)="action('VALIDA',item)"></i>
+                                <i class="button pi pi-times-circle" title="Rifiuta" (click)="action('RIFIUTA',item)"></i>
+                                <i class="button pi pi-trash" title="Elimina" (click)="action('ELIMINA',item)"></i>
+                                <i class="button pi pi-file-pdf" title="Anteprima Pdf" (click)="action('ANTEPRIMA_PRF',item)"></i>
+                                <i class="button pi pi-file" title="Anteprima" (click)="action('ANTEPRIMA_HTML',item)"></i>
+                                <i class="button pi pi-book" title="Storico" (click)="action('STORICO',item)"></i>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <!-- <app-paginator (pageChanged)="paginatorChange($event)" [paginator]="paginator"></app-paginator> -->
+    </article>
+}
