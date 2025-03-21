@@ -21,14 +21,23 @@ export default class DashboardBurvComponent implements AfterViewInit {
   readonly #router = inject(Router);
   readonly #viewService = inject(DashboardBurvViewService);
   cards_inserzioni: Array<ActionCardConfig> | undefined;
+  cards_bollettini: Array<ActionCardConfig> | undefined;
   
   ngAfterViewInit(): void {
-    this.cards_inserzioni = this.#viewService.getCardsInserzioni(this.data, this.searchTpl, this.addTpl);
+    if(this.data?.inserzioni){
+      this.cards_inserzioni = this.#viewService.getCardsInserzioni(this.data, this.searchTpl, this.addTpl);
+    }
+    if(this.data?.bollettini){
+      this.cards_bollettini = this.#viewService.getCardsBollettini(this.data, this.searchTpl, this.addTpl);
+    }
   }
 
   handleClick(key: DashboardDataItemKey) {
     if (key === 'VALIDATI') {
       this.#router.navigateByUrl('/atti-validati');
+    }
+    if (key === 'NON_VALIDATI') {
+      this.#router.navigateByUrl('/atti-non-validati');
     }
   }
 }

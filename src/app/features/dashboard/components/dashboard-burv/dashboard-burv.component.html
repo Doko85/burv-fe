@@ -3,9 +3,9 @@
     <article class="dashboard">
         <app-dashboard-inserzioni [cards]="cards_inserzioni" title="gestione inserzioni" (clicked)="handleClick($event) "/>
     </article>
-    <!-- <article class="dashboard">
-        <app-dashboard-bollettini [bollettini]="data.bollettini" />
-    </article> -->
+    <article class="dashboard">
+        <app-dashboard-bollettini [cards]="cards_bollettini" title="gestione bollettini"  (clicked)="handleClick($event) "/>
+    </article>
 </section>
 
 <ng-template #searchTpl>

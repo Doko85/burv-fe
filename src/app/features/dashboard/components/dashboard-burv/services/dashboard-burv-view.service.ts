@@ -61,4 +61,50 @@ export class DashboardBurvViewService {
         // }
         return cards;
     }
+    
+    getCardsBollettini(data: DashboardData, searchTpl: TemplateRef<unknown>, addTpl: TemplateRef<unknown>): Array<ActionCardConfig> {
+        let cards: Array<ActionCardConfig> = [
+            {
+                key: 'BOZZA',
+                title: 'bollettini in bozza',
+                count: data.bollettini?.find(i => i.key === 'BOZZA')?.count || 0,
+                classes: 'bg-yellow'
+            },
+            {
+                key: 'DA_CONFERMARE',
+                title: 'bollettini da confermare',
+                count: data.bollettini?.find(i => i.key === 'DA_CONFERMARE')?.count || 0,
+                classes: 'bg-blue'
+            },
+            {
+                key: 'DA_FIRMARE',
+                title: 'bollettini da firmare',
+                count: data.bollettini?.find(i => i.key === 'DA_FIRMARE')?.count || 0,
+                classes: 'bg-light-blue'
+            },
+            {
+                key: 'FIRMATI',
+                title: 'bollettini firmati',
+                count: data.bollettini?.find(i => i.key === 'FIRMATI')?.count || 0,
+                classes: 'bg-green'
+            },
+            {
+                key: 'PUBBLICATI',
+                title: 'bollettini pubblicati',
+                count: data.bollettini?.find(i => i.key === 'PUBBLICATI')?.count || 0,
+                classes: 'bg-grey'
+            },
+            {
+                title: 'cerca bollettino',
+                classes: 'bg-red',
+                content: searchTpl
+            },
+            {
+                title: 'creazione e composizione',
+                classes: 'bg-light-green',
+                content: addTpl
+            }
+        ];
+        return cards;
+    }
 }

@@ -2,7 +2,7 @@ import { Component, inject, Input } from '@angular/core';
 import { DashboardInserzioniComponent } from '@features/dashboard/shared/dashboard-inserzioni/dashboard-inserzioni.component';
 import { DashboardAttiNonValidatiViewService } from './services/atti-non-validati-view.service';
 import { ActionCardConfig } from '@features/dashboard/shared/action-card/models/action-card-config.type';
-import { DashboardData, DashboardDataItemKey } from '@models/types/dashboard-data.type';
+import { DashboardDataItem, DashboardDataItemKey } from '@models/types/dashboard-data.type';
 
 @Component({
   selector: 'app-atti-non-validati',
@@ -12,7 +12,7 @@ import { DashboardData, DashboardDataItemKey } from '@models/types/dashboard-dat
   providers: [DashboardAttiNonValidatiViewService]
 })
 export default class AttiNonValidatiComponent {
-  @Input() data!: DashboardData;
+  @Input() data!: DashboardDataItem;
 
   readonly #viewService = inject(DashboardAttiNonValidatiViewService);
   cards_inserzioni: Array<ActionCardConfig> | undefined;
@@ -20,16 +20,18 @@ export default class AttiNonValidatiComponent {
   cards_parte_III_IV: Array<ActionCardConfig> | undefined;
 
   ngOnInit(): void {
-    // this.cards_inserzioni = this.#viewService.getCardsInserzioni(this.data);
+    this.cards_inserzioni = this.#viewService.getCardsInserzioni(this.data);
   }
 
   handleClick(key: DashboardDataItemKey): void {
     if (key === 'ATTI_PARTE_I_II') {
-      this.cards_parte_I_II = this.#viewService.getCardsParteI_II(this.data);
+      const inserzioni = this.data.items?.find(i => i.key === 'ATTI_PARTE_I_II');
+      this.cards_parte_I_II = this.#viewService.getCardsParteI_II(inserzioni!);
       this.cards_parte_III_IV = undefined;
     }
-    else {
-      this.cards_parte_III_IV = this.#viewService.getCardsParteIII_IV(this.data);
+    else if (key === 'ATTI_PARTE_III_IV') {
+      const inserzioni = this.data.items?.find(i => i.key === 'ATTI_PARTE_III_IV');
+      this.cards_parte_III_IV = this.#viewService.getCardsParteIII_IV(inserzioni!);
       this.cards_parte_I_II = undefined;
     }
   }

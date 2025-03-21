@@ -4,6 +4,7 @@ import { Roles } from "@models/roles";
 import { authorizedRolesGuard } from "@providers/guards/authorized-roles.guard";
 import { DASHBOARD_CONFIG } from "./configs/dashboard.config";
 import { DashboardData, DashboardDataItem } from "@models/types/dashboard-data.type";
+import { DashboardBollettiniComponent } from '@features/dashboard/shared/dashboard-bollettini/dashboard-bollettini.component';
 
 export const DASHBOARD_ROUTES: Routes = [
 	{
@@ -20,7 +21,7 @@ export const DASHBOARD_ROUTES: Routes = [
 		path: 'dashboard-inserzionisti',
 		loadComponent: () => import('./components/dashboard-inserzionisti/dashboard-inserzionisti.component'),
 		title: `${environment.app.title} - Gestione Inserzioni per Inserzionisti`,
-		data: { authorizedRoles: [Roles.NEW_INSERZIONISTA] },
+		data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_INSERZIONISTA] },
 		canActivate: [authorizedRolesGuard],
 		resolve: {
 			data: (): DashboardData => DASHBOARD_CONFIG['dashboard_inserzionisti']
@@ -47,24 +48,23 @@ export const DASHBOARD_ROUTES: Routes = [
 		}
 	},
 	{
-		path: 'ricerca-atti',
-		loadComponent: () => import('./components/ricerca-atti/ricerca-atti.component'),
-		title: `${environment.app.title} - Gestione Inserzioni - Ricerca Atti`,
-		data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPER_USER, Roles.NEW_FIRMA, Roles.NEW_INSERZIONISTA] },
-		canActivate: [authorizedRolesGuard]
+		path: 'gestione-inserzioni',
+		loadComponent: () => import('./components/gestione-inserzioni/gestione-inserzioni.component'),
+		title: `${environment.app.title} - Gestione Inserzioni`,
+		data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPER_USER, Roles.NEW_FIRMA] },
+		canActivate: [authorizedRolesGuard],
+		resolve: {
+			data: (): DashboardDataItem[] => DASHBOARD_CONFIG['dashboard_burv'].inserzioni || []
+		}
 	},
 	{
-		path: 'inserimento-atto',
-		loadComponent: () => import('./components/inserimento-atto/inserimento-atto.component'),
-		title: `${environment.app.title} - Gestione Inserzioni - Inserimento Nuovo Atto`,
-		data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPER_USER, Roles.NEW_FIRMA, Roles.NEW_INSERZIONISTA] },
-		canActivate: [authorizedRolesGuard]
-	},
-	{
-		path: 'modifica-atto',
-		loadComponent: () => import('./components/modifica-atto/modifica-atto.component'),
-		title: `${environment.app.title} - Gestione Inserzioni - Modifica Atto`,
-		data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPER_USER, Roles.NEW_FIRMA, Roles.NEW_INSERZIONISTA] },
-		canActivate: [authorizedRolesGuard]
-	},
+		path: 'gestione-bollettini',
+		loadComponent: () => import('./components/gestione-bollettini/gestione-bollettini.component'),
+		title: `${environment.app.title} - Gestione Bollettini`,
+		data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPER_USER, Roles.NEW_FIRMA] },
+		canActivate: [authorizedRolesGuard],
+		resolve: {
+			data: (): DashboardDataItem[] => DASHBOARD_CONFIG['dashboard_burv'].bollettini || []
+		}
+	}
 ];

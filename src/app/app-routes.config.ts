@@ -1,6 +1,7 @@
 import { inject } from '@angular/core';
 import { RedirectCommand, Routes } from '@angular/router';
 import { DASHBOARD_ROUTES } from '@features/dashboard/dashboard-routes.config';
+import { GETSIONE_ATTI_ROUTES } from '@features/gestione-atto/gestione-atti-routes.config';
 import { Store } from '@ngrx/store';
 import { loggedGuard } from '@providers/guards/logged.guard';
 import { selectUser } from '@store/selectors/account.selectors';
@@ -26,6 +27,7 @@ export const ROUTES: Routes = [
         // ] 
     },
     ...DASHBOARD_ROUTES,
+    ...GETSIONE_ATTI_ROUTES,
     { path: 'unauthorized', loadComponent: () => import('@components/core/unauthorized/unauthorized.component') },
     { path: '**', loadComponent: () => import('@components/core/not-found/not-found.component') }
 ];

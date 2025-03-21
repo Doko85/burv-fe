@@ -115,6 +115,33 @@ export const DASHBOARD_CONFIG: Record<string, DashboardData> = {
                 ]
             }
         ],
+        bollettini: [
+            {
+                key: 'BOZZA',
+                count: 5,
+                items: []
+            },
+            {
+                key: 'DA_CONFERMARE',
+                count: 3,
+                items: []
+            },
+            {
+                key: 'DA_FIRMARE',
+                count: 2,
+                items: []
+            },
+            {
+                key: 'FIRMATI',
+                count: 45,
+                items: []
+            },
+            {
+                key: 'PUBBLICATI',
+                count: 1,
+                items: []
+            },
+        ]
     },
     dashboard_inserzionisti: {
         inserzioni: [

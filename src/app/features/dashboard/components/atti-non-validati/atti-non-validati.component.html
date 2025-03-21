@@ -1,1 +1,18 @@
-<p>atti-non-validati works!</p>
+<section class="d-flex flex-column g-3 p-3">
+    <h2>Gestione Inserzioni - UFFICIO BURV</h2>
+    <article class="dashboard">
+        <app-dashboard-inserzioni [cards]="cards_inserzioni" title="atti non validati" (clicked)="handleClick($event)" />
+    </article>
+    
+    @if (cards_parte_I_II) {
+        <article class="dashboard">
+            <app-dashboard-inserzioni [cards]="cards_parte_I_II" title="atti parte I e II" (clicked)="handleClick($event)" />
+        </article>
+    }
+
+    @if (cards_parte_III_IV) {
+        <article class="dashboard">
+            <app-dashboard-inserzioni [cards]="cards_parte_III_IV" title="atti parte III e IV" (clicked)="handleClick($event)" />
+        </article>
+    }
+</section>
