@@ -1,19 +1,56 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { AttoResponse } from '@features/gestione-atto/ricerca-atti/models/atto-response';
-import { DatePipe } from '@angular/common';
-import { GrigliaAttiData, GrigliaAttiDataAction } from '@features/gestione-atto/ricerca-atti/models/gliglia-atti-data.type';
+import { Component, computed, Directive, inject, input, output, TemplateRef, viewChild } from '@angular/core';
+import { TableColumn } from './models/table-column.type';
+import { TableViewService } from './providers/table-view.service';
+
+// interface TableRowTemplateContext<TItem extends object> {
+//   $implicit: TItem;
+// }
+// @Directive({
+//   selector: 'ng-template[appTableHeadings]'
+// })
+// export class TableHeadingsTemplateDirective<TItem extends object> {
+//   data = input.required<TItem[]>({ alias: 'appTableHeadings' });
+// }
+
+// @Directive({
+//   selector: 'ng-template[appTableRows]'
+// })
+// export class TableRowsTemplateDirective<TItem extends object> {
+//   data = input.required<TItem[]>({ alias: 'appTableRows' });
+
+//   static ngTemplateContextGuard<TContextItem extends object>(
+//     dir: TableRowsTemplateDirective<TContextItem>,
+//     ctx: unknown
+//   ): ctx is TableRowTemplateContext<TContextItem> {
+//     return true;
+//   }
+// }
 
 @Component({
   selector: 'app-griglia-atti',
-  imports: [DatePipe],
   templateUrl: './griglia-atti.component.html',
-  styleUrl: './griglia-atti.component.scss'
+  styleUrl: './griglia-atti.component.scss',
+  providers: [TableViewService]
 })
+// <TItem extends object> 
 export class GrigliaAttiComponent {
-  @Input() tableData: AttoResponse[] = [];
-  @Output() click: EventEmitter<GrigliaAttiData> = new  EventEmitter<GrigliaAttiData>();
+  columns = input.required<TableColumn[]>();
+  data = input.required<any[]>();
+  clicked = output<any>();
+  dblClicked = output<any>();
 
-  action(actionType: GrigliaAttiDataAction, item: AttoResponse){
-    this.click.emit({[actionType]: item });
+  headers = viewChild('appTableHeadings',  { read: TemplateRef });
+  headings = computed(() => this.#viewService.getHeadings(this.columns()));
+
+  readonly #viewService = inject(TableViewService);
+
+  handleRowClicked(row: any): void {
+
   }
+  // @Input() tableData: AttoResponse[] = [];
+  // @Output() click: EventEmitter<GrigliaAttiData> = new  EventEmitter<GrigliaAttiData>();
+
+  // action(actionType: GrigliaAttiDataAction, item: AttoResponse){
+  //   this.click.emit({[actionType]: item });
+  // }
 }

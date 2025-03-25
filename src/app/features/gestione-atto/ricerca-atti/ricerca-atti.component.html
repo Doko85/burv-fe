@@ -1,7 +1,11 @@
 <section class="p-3">
+    <app-filtri-atti></app-filtri-atti>
+</section>
+
+<section class="p-3">
    <app-griglia-atti 
-   [tableData]="tableData"
-   (click)="action($event)"
+        [data]="tableData"
+        (click)="action($event)"
    ></app-griglia-atti>
 </section>
 

@@ -1,0 +1,94 @@
+
+<section class="p-3">
+    @if(form){
+        <form [formGroup]="form">
+            <div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <label class="input-title">Codice interno</label> 
+                        <input type="text" class="form-control" formControlName="filter_codiceInterno">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="input-title">Tipologia</label>
+                        <input type="text" class="form-control" formControlName="filter_tipologia">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="input-title">Stato</label>
+                        <input type="text" class="form-control" formControlName="filter_stato">
+                    </div>
+                </div>
+                <!-- <label data-bs-toggle="collapse" href="#collapseFilters" role="button" aria-expanded="false" aria-controls="collapseFilters">
+                    Ricerca Avanzata
+                </label>
+                <div class="collapse" id="collapseFilters">
+                    <div class="card card-body">
+                        <div class="row p-0-5">
+                            <div class="col-md-4">
+                                <label class="input-title">Oggetto</label>
+                                <input type="text" class="form-control" formControlName="filter_oggetto">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="input-title">Data Atto</label>
+                                <input type="text" class="form-control" formControlName="filter_data">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="input-title">Struttura</label>
+                                <input type="text" class="form-control" formControlName="filter_struttura">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="input-title">Ente Inserzionista</label>
+                                <input type="text" class="form-control" formControlName="filter_enteInserzionista">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="input-title">Numero Atto</label>
+                                <input type="text" class="form-control" formControlName="filter_numeroAtto">
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+                <div class="accordion" id="accordionExample1">
+                    <div class="accordion-item">
+                      <h2 class="accordion-header " id="heading1">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="false" aria-controls="collapse1">
+                          Ricerca Avanzata
+                        </button>
+                      </h2>
+                      <div id="collapse1" class="accordion-collapse collapse" data-bs-parent="#accordionExample1" role="region" aria-labelledby="heading1">
+                        <div class="accordion-body">
+                            <div class="row p-0-5">
+                                <div class="col-md-4">
+                                    <label class="input-title">Oggetto</label>
+                                    <input type="text" class="form-control" formControlName="filter_oggetto">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="input-title">Data Atto</label>
+                                    <input type="text" class="form-control" formControlName="filter_data">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="input-title">Struttura</label>
+                                    <input type="text" class="form-control" formControlName="filter_struttura">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="input-title">Ente Inserzionista</label>
+                                    <input type="text" class="form-control" formControlName="filter_enteInserzionista">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="input-title">Numero Atto</label>
+                                    <input type="text" class="form-control" formControlName="filter_numeroAtto">
+                                </div>
+                            </div>
+                        </div>
+                      </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <div class="form-row">
+            <div class="form-group col text-center mb-1">
+                <button type="button" class="btn btn-success btn-search" (click)="cerca()" title="Cerca">Cerca</button>
+                <button type="button" class="btn btn-outline-secondary btn-search" (click)="resetta()" title="Reset">Reset</button>
+            </div>
+        </div>
+    }
+</section>
