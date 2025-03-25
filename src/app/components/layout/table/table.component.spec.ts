@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { GrigliaAttiComponent } from './griglia-atti.component';
+import { TableComponent } from './table.component';
 
-describe('GrigliaAttiComponent', () => {
-  let component: GrigliaAttiComponent;
-  let fixture: ComponentFixture<GrigliaAttiComponent>;
+describe('TableComponent', () => {
+  let component: TableComponent;
+  let fixture: ComponentFixture<TableComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [GrigliaAttiComponent]
+      imports: [TableComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(GrigliaAttiComponent);
+    fixture = TestBed.createComponent(TableComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
