@@ -3,6 +3,10 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, OnInit, ou
 import { TableColumn } from './models/table-column.type';
 import { TableViewService } from './providers/table-view.service';
 
+function fromNumberToArray(value: number): number[] {
+  return [...Array(value).keys()].map((i) => i + 1);
+}
+
 @Component({
   selector: 'app-table',
   imports: [UpperCasePipe, NgTemplateOutlet],
@@ -15,14 +19,26 @@ import { TableViewService } from './providers/table-view.service';
 export class TableComponent implements OnInit {
   columns = input.required<TableColumn[] | undefined>();
   data = input.required<any[]>();
+  actionsTemplate = input<TemplateRef<unknown> | null>(null);
+  clickableRows = input<boolean>(false);
+  dblClickableRows = input<boolean>(false);
   selectable = input<boolean>(false);
   clicked = output<any>();
   dblClicked = output<any>();
 
-  headers = viewChild('appTableHeadings', { read: TemplateRef });
+  // headers = viewChild('appTableHeadings', { read: TemplateRef });
   headings = computed(() => this.#viewService.getHeadings(this.columns()));
 
   readonly #viewService = inject(TableViewService);
+
+  //#region PAGINATION
+  page = input<number>(1);
+  pageSize = input<number>(10);
+  pageSizeOptions = input<number[]>([50, 100, 200, 500]);
+  maxVisiblePages = input<number>(5);
+  pages = computed(() => fromNumberToArray(this.maxVisiblePages()));
+  pageChanged = output<number>();
+  //#endregion
 
   selectedItems: any[] = [];
 
@@ -47,10 +63,8 @@ export class TableComponent implements OnInit {
     }
   }
 
-  // @Input() tableData: AttoResponse[] = [];
-  // @Output() click: EventEmitter<GrigliaAttiData> = new  EventEmitter<GrigliaAttiData>();
-
-  // action(actionType: GrigliaAttiDataAction, item: AttoResponse){
-  //   this.click.emit({[actionType]: item });
-  // }
+  tentativeAction(event: Event, row: any): void {
+    event.stopPropagation();
+    console.log('tentativeAction', row);
+  }
 }

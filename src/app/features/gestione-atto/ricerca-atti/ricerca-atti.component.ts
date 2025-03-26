@@ -38,6 +38,10 @@ export default class RicercaAttiComponent implements AfterViewInit {
     console.log(this.paginator.currentPage);
   }
 
+  edit(row: AttoResponse): void {
+    alert('click edit' + JSON.stringify(row));
+  }
+ 
   clicked(row: AttoResponse): void {
     alert('click' + JSON.stringify(row));
   }

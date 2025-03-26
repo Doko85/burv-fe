@@ -6,23 +6,48 @@
         @for (heading of headings(); track heading) {
         <th>{{ heading | uppercase }}</th>
         }
+        @if (actionsTemplate()){
+        <th>Azioni</th>
+        }
       </tr>
     </thead>
     <tbody>
       @for(row of data(); track row){
-      <tr class="table-active" (dblclick)="dblClicked.emit(row)">
-        @for(column of columns(); track column) {
-        @let propName = column.propName;
-        @let element = row[propName];
-        <td>
-          <ng-container
-            *ngTemplateOutlet="column.template || defaultTemplate; context: { $implicit: row }"></ng-container>
-          <ng-template #defaultTemplate let-row>{{ element }}</ng-template>
-        </td>
-        }
+      <!-- it's not possible to catch both (click) and (dblclick) events on the same element because only the (click) one will fire -->
+      @if (dblClickableRows()) {
+      <tr class="table-active cursor-pointer" (dblclick)="$event.stopPropagation(); dblClicked.emit(row)">
+        <ng-container *ngTemplateOutlet="columnsTemplate; context: { $implicit: row }"></ng-container>
+      </tr>
+      } @else if (clickableRows()) {
+      <tr class="table-active cursor-pointer" (click)="$event.stopPropagation(); clicked.emit(row)">
+        <ng-container *ngTemplateOutlet="columnsTemplate; context: { $implicit: row }"></ng-container>
+      </tr>
+      } @else {
+      <tr class="table-active">
+        <ng-container *ngTemplateOutlet="columnsTemplate; context: { $implicit: row }"></ng-container>
       </tr>
       }
+      }
     </tbody>
+    <tfoot>
+      <!-- paginator -->
+    </tfoot>
   </table>
 </article>
 }
+
+<ng-template #columnsTemplate let-row>
+  @for(column of columns(); track column) {
+  @let propName = column.propName;
+  @let element = row[propName];
+  <td>
+    <ng-container *ngTemplateOutlet="column.template || defaultTemplate; context: { $implicit: row }"></ng-container>
+    <ng-template #defaultTemplate let-row>{{ element }}</ng-template>
+  </td>
+  }
+  @if (actionsTemplate()) {
+  <td class="table-actions">
+    <ng-container *ngTemplateOutlet="actionsTemplate(); context: { $implicit: row }"></ng-container>
+  </td>
+  }
+</ng-template>

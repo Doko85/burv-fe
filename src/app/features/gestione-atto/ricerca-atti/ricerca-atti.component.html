@@ -3,11 +3,17 @@
 </section>
 
 <section class="p-3">
-    <app-table [columns]="columns" [data]="tableData" (clicked)="clicked($event)" (dblClicked)="dblClicked($event)" />
+    <app-table [columns]="columns" [data]="tableData" [actionsTemplate]="actionsTemplate" [clickableRows]="true" (clicked)="clicked($event)" (dblClicked)="dblClicked($event)" />
 </section>
 
 <app-paginator [paginator]="paginator" (pageChange)="onPageChanged()" />
 
 <ng-template #dataAttoTpl let-row>
     {{ row.dataAtto | date }}
+</ng-template>
+
+<ng-template #actionsTemplate let-row>
+    <ul class="list-unstyled">
+       <li><i class="pi pi-pencil" (click)="$event.stopPropagation(); edit(row)"></i></li> 
+    </ul>
 </ng-template>
