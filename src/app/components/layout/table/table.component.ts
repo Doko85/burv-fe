@@ -1,7 +1,8 @@
 import { UpperCasePipe, NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, input, OnInit, output, TemplateRef, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, OnInit, output, TemplateRef } from '@angular/core';
 import { TableColumn } from './models/table-column.type';
 import { TableViewService } from './providers/table-view.service';
+import { SelectPosition } from './models/select-position.type';
 
 function fromNumberToArray(value: number): number[] {
   return [...Array(value).keys()].map((i) => i + 1);
@@ -15,18 +16,15 @@ function fromNumberToArray(value: number): number[] {
   providers: [TableViewService],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-// <TItem extends object> 
 export class TableComponent implements OnInit {
   columns = input.required<TableColumn[] | undefined>();
   data = input.required<any[]>();
   actionsTemplate = input<TemplateRef<unknown> | null>(null);
   clickableRows = input<boolean>(false);
   dblClickableRows = input<boolean>(false);
-  selectable = input<boolean>(false);
-  clicked = output<any>();
-  dblClicked = output<any>();
+  clickedRow = output<any>();
+  dblClickedRow = output<any>();
 
-  // headers = viewChild('appTableHeadings', { read: TemplateRef });
   headings = computed(() => this.#viewService.getHeadings(this.columns()));
 
   readonly #viewService = inject(TableViewService);
@@ -39,32 +37,35 @@ export class TableComponent implements OnInit {
   pages = computed(() => fromNumberToArray(this.maxVisiblePages()));
   pageChanged = output<number>();
   //#endregion
-
+  
+  //#region SELECTION
+  selectable = input<boolean>(false);
+  selectPosition = input<SelectPosition>('end');
+  elementDiscriminator = input<string>('id');
   selectedItems: any[] = [];
+  //#endregion
 
   ngOnInit(): void {
     console.log(this.data());
   }
 
-  handleRowSelection(row: any): void {
+  handleRowSelection({ target }: Event, row: any): void {
     if (this.selectable()) {
-      const index = this.selectedItems.indexOf(row);
-      if (index > -1) {
-        this.selectedItems.splice(index, 1);
-      } else {
+      if ((target as HTMLInputElement).checked) {
         this.selectedItems.push(row);
+      } else {
+        this.selectedItems = this.selectedItems.filter((item) => item[this.elementDiscriminator()] !== row[this.elementDiscriminator()]);
       }
     }
   }
 
-  selectAll(): void {
+  selectAll({ target }: Event): void {
     if (this.selectable()) {
-      
+      if ((target as HTMLInputElement).checked) {
+        this.selectedItems.push(...this.data());
+      } else {
+        this.selectedItems = [];
+      }
     }
-  }
-
-  tentativeAction(event: Event, row: any): void {
-    event.stopPropagation();
-    console.log('tentativeAction', row);
   }
 }

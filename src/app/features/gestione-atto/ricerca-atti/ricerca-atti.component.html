@@ -1,19 +1,24 @@
 <section class="p-3">
-    <app-filtri-atti />
+  <app-filtri-atti />
 </section>
 
 <section class="p-3">
-    <app-table [columns]="columns" [data]="tableData" [actionsTemplate]="actionsTemplate" [clickableRows]="true" (clicked)="clicked($event)" (dblClicked)="dblClicked($event)" />
+  <app-table [columns]="columns" [data]="tableData" [actionsTemplate]="actionsTemplate" [selectable]="true"
+    elementDiscriminator="codiceInterno" [dblClickableRows]="true" (clickedRow)="clicked($event)"
+    (dblClickedRow)="dblClicked($event)" />
 </section>
 
 <app-paginator [paginator]="paginator" (pageChange)="onPageChanged()" />
 
 <ng-template #dataAttoTpl let-row>
-    {{ row.dataAtto | date }}
+  {{ row.dataAtto | date }}
 </ng-template>
 
 <ng-template #actionsTemplate let-row>
-    <ul class="list-unstyled">
-       <li><i class="pi pi-pencil" (click)="$event.stopPropagation(); edit(row)"></i></li> 
-    </ul>
+  <ul class="list-unstyled d-flex justify-content-center align-items-center g-3 mb-0">
+    <li class="p-1"><i class="pi pi-pencil me-2" (click)="$event.stopPropagation(); edit(row)"></i></li>
+    <li class="p-1"><i class="pi pi-pencil me-2" (click)="$event.stopPropagation(); edit(row)"></i></li>
+    <li class="p-1"><i class="pi pi-pencil me-2" (click)="$event.stopPropagation(); edit(row)"></i></li>
+    <li class="p-1"><i class="pi pi-pencil" (click)="$event.stopPropagation(); edit(row)"></i></li>
+  </ul>
 </ng-template>
