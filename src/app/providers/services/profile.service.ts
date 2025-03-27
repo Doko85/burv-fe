@@ -38,15 +38,6 @@ export class ProfileService {
 
   userHasFunctionality(funcCode: string): boolean{
     const userProfile = this.user$.getValue();
-    let result = false;
-    if(userProfile && userProfile.Role){
-      userProfile.Role.Functionalities.forEach(functionality => {
-        if(functionality === funcCode){
-          result = true;
-          return;
-        }
-      })
-    }
-    return result;
+    return userProfile?.Role?.Functionalities.includes(funcCode) ?? false;
   }
 }
