@@ -4,7 +4,7 @@ import { AccountState } from "@store/states/account.state";
 
 const INIT_STATE: AccountState = {
     user: {
-        roles: [Roles.NEW_AMMINISTRATORE],
+        role: Roles.NEW_AMMINISTRATORE,
         username: '',
         email: ''
     }

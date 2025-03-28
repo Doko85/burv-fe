@@ -1,6 +1,6 @@
 export type AccountState = {
 	user: {
-		roles: string[],
+		role: string,
 		username: string,
 		email: string,
 	}
