@@ -1,0 +1,15 @@
+<div class="header-separator">
+    <div><i class="pi pi-folder-open"></i></div>
+    <div class="bold">{{ title() | uppercase }}</div>
+</div>
+
+<div class="cards">
+    @if (cards) {
+        @for (card of cards; track card) {
+            <app-action-card [card]="card" (clicked)="clicked.emit(card.key)" />
+        }
+        @empty {
+        <div class="empty">Nessun bollettino presente</div>
+        }
+    }
+</div>
