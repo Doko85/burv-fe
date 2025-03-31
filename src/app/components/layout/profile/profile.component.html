@@ -1,15 +1,14 @@
 <div class="it-header-slim-wrapper-content">
     <a class="d-lg-block navbar-brand"></a>
-    @if (profileService.user$ | async; as user ) {
+    @if (profile$ | async; as user ) {
       <div class="it-header-slim-right-zone">
         <div class="nav-item dropdown">
-          <!-- <a [href]="urlVecchio">Link vecchio applicativo</a> -->
           <a class="nav-link dropdown-toggle btn-sm profile" href="#" data-bs-toggle="dropdown" aria-expanded="false">
             <span class="rounded-icon">
               <i class="pi pi-user"></i>
             </span>
             <div>
-              <span class="span-signle-bold">{{user.Name}} {{user.Surname}}</span>
+              <span class="span-signle-bold">{{user.name}} {{user.surname}}</span>
             </div>
           </a>
           <div class="dropdown-menu dark">

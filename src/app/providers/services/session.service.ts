@@ -8,7 +8,7 @@ export class SessionService {
   constructor() { }
 
   getUserToken() : string{
-    return '';
+    return 'BRNDGS95A17Z140S';
   }
 
   getUser(): any{
