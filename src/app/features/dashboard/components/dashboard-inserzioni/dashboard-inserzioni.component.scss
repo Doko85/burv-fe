@@ -1,12 +1,11 @@
 @use 'src/assets/scss/variables';
 
-.header-separator{
-    background: variables.$main-color;
-    border-radius: variables.$main-radius;
-    color: white;
-    display: flex ;
-    justify-content: space-between;
-    align-items: center;
-    padding: 8px 16px;
+.header-separator {
+	background: variables.$main-color;
+	border-radius: variables.$main-radius;
+	color: white;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 8px 16px;
 }
-  

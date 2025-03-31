@@ -1,3 +1,3 @@
 export type SystemState = {
-    readonly loading: boolean;
-}
+  readonly loading: boolean;
+};

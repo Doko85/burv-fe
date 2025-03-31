@@ -6,11 +6,11 @@ import { DashboardData } from '@models/types/dashboard-data.type';
   selector: 'app-dashboard-bollettino',
   imports: [ActionCardComponent],
   templateUrl: './dashboard-bollettini.component.html',
-  styleUrl: './dashboard-bollettini.component.scss'
+  styleUrl: './dashboard-bollettini.component.scss',
 })
 export class DashboardBollettinoComponent {
   @Input() data!: DashboardData;
   @Output() clicked: EventEmitter<number> = new EventEmitter<number>();
-  @ViewChild('searchTpl', {read: TemplateRef}) searchTpl!: TemplateRef<unknown>; 
-  @ViewChild('addTpl', {read: TemplateRef}) addTpl!: TemplateRef<unknown>;
+  @ViewChild('searchTpl', { read: TemplateRef }) searchTpl!: TemplateRef<unknown>;
+  @ViewChild('addTpl', { read: TemplateRef }) addTpl!: TemplateRef<unknown>;
 }

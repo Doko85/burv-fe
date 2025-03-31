@@ -8,9 +8,8 @@ describe('GestioneInserzioniComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [GestioneInserzioniComponent]
-    })
-    .compileComponents();
+      imports: [GestioneInserzioniComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(GestioneInserzioniComponent);
     component = fixture.componentInstance;

@@ -8,9 +8,8 @@ describe('NotifComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [NotifComponent]
-    })
-    .compileComponents();
+      declarations: [NotifComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(NotifComponent);
     component = fixture.componentInstance;

@@ -1,6 +1,6 @@
 export type DashboardData = {
-    inserzioni?: Partial<Record<InserzioniType, number>>;
-    bollettini?: Record<BollettiniType,number>; 
+  inserzioni?: Partial<Record<InserzioniType, number>>;
+  bollettini?: Record<BollettiniType, number>;
 };
 
 export type InserzioniType = 'NON_VALIDATI' | 'VALIDATI' | 'BOZZA' | 'INVIATI' | 'RIFIUTATI';

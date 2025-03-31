@@ -5,13 +5,12 @@ import { DashboardData } from '@models/types/dashboard-data.type';
   selector: 'app-gestione-bollettini',
   imports: [],
   templateUrl: './gestione-bollettini.component.html',
-  styleUrl: './gestione-bollettini.component.scss'
+  styleUrl: './gestione-bollettini.component.scss',
 })
 export default class GestioneBollettiniComponent implements OnInit {
   @Input() data!: DashboardData;
-  
+
   ngOnInit(): void {
     console.log(this.data);
   }
-
 }

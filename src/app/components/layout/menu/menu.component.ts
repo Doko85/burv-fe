@@ -14,7 +14,7 @@ import { SessionService } from 'app/providers/services/session.service';
   selector: 'app-menu',
   templateUrl: './menu.component.html',
   styleUrl: './menu.component.scss',
-  imports: [CommonModule]
+  imports: [CommonModule],
 })
 export class MenuComponent {
   readonly router: Router = inject(Router);
@@ -24,6 +24,6 @@ export class MenuComponent {
   readonly profileService: ProfileService = inject(ProfileService);
 
   ButtonMenuType = ButtonMenuType;
-  menuItems : MenuElement[] = [];
-  breadcrumbMenu : BreadcrumbMenu[] = [];
+  menuItems: MenuElement[] = [];
+  breadcrumbMenu: BreadcrumbMenu[] = [];
 }

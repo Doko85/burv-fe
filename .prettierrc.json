@@ -1,17 +1,11 @@
 {
-    "$schema": "https://json.schemastore.org/prettierrc",
-    "useTabs": true,
-    "tabWidth": 2,
-    "singleQuote": true,
-    "bracketSpacing": true,
-    "printWidth": 160,
-    "semi": true,
-    "trailingComma": "all",
-    "bracketSameLine": true,
-    "importOrder": [
-        "^@angular/",
-        "^[a-z]",
-        "^@app/",
-        "^[./]"
-    ]
+	"$schema": "https://json.schemastore.org/prettierrc",
+	"useTabs": false,
+	"singleQuote": true,
+	"bracketSpacing": true,
+	"printWidth": 160,
+	"semi": true,
+	"trailingComma": "all",
+	"bracketSameLine": true,
+	"importOrder": ["^@angular/", "^[a-z]", "^@app/", "^[./]"]
 }

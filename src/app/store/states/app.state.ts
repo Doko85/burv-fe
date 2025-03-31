@@ -1,5 +1,5 @@
-import { SystemState } from "@store/states/system.state";
+import { SystemState } from '@store/states/system.state';
 
 export type AppState = {
-    readonly system: SystemState;
-}
+  readonly system: SystemState;
+};

@@ -3,10 +3,9 @@ import { BehaviorSubject } from 'rxjs';
 import { Notif } from 'app/models/interfaces/notif';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class NotifService {
-
   private notificationsSubject = new BehaviorSubject<Notif[]>([]);
   notifications$ = this.notificationsSubject.asObservable();
 
@@ -14,7 +13,7 @@ export class NotifService {
     const newNotification: Notif = {
       id: Date.now(),
       message,
-      type
+      type,
     };
     this.notificationsSubject.next([...this.notificationsSubject.value, newNotification]);
 
@@ -22,8 +21,6 @@ export class NotifService {
   }
 
   removeNotification(id: number) {
-    this.notificationsSubject.next(
-      this.notificationsSubject.value.filter(notification => notification.id !== id)
-    );
+    this.notificationsSubject.next(this.notificationsSubject.value.filter((notification) => notification.id !== id));
   }
 }

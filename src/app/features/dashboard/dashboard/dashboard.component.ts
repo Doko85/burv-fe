@@ -5,11 +5,11 @@ import { DashboardData } from '@models/types/dashboard-data.type';
   selector: 'app-dashboard',
   imports: [],
   templateUrl: './dashboard.component.html',
-  styleUrl: './dashboard.component.scss'
+  styleUrl: './dashboard.component.scss',
 })
 export default class DashboardComponent implements OnInit {
   @Input() data!: DashboardData;
-  
+
   ngOnInit(): void {
     console.log(this.data);
   }

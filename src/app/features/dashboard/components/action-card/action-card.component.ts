@@ -6,7 +6,7 @@ import { ActionCardConfig } from '@features/dashboard/components/action-card/mod
   selector: 'app-action-card',
   imports: [UpperCasePipe],
   templateUrl: './action-card.component.html',
-  styleUrl: './action-card.component.scss'
+  styleUrl: './action-card.component.scss',
 })
 export class ActionCardComponent {
   @Input() card!: ActionCardConfig;

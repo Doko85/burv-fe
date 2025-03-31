@@ -6,7 +6,7 @@ import { NotifService } from 'app/providers/services/notif.service';
   selector: 'app-notif',
   templateUrl: './notif.component.html',
   styleUrl: './notif.component.scss',
-  imports: [CommonModule]
+  imports: [CommonModule],
 })
 export class NotifComponent {
   readonly notificationService = inject(NotifService);
@@ -14,5 +14,4 @@ export class NotifComponent {
   removeNotification(id: number) {
     this.notificationService.removeNotification(id);
   }
-
 }

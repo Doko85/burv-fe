@@ -7,12 +7,12 @@ import { DashboardInserzioniViewService } from '@features/dashboard/components/d
   selector: 'app-dashboard-insersioni',
   imports: [ActionCardComponent],
   templateUrl: './dashboard-inserzioni.component.html',
-  styleUrl: './dashboard-inserzioni.component.scss'
+  styleUrl: './dashboard-inserzioni.component.scss',
 })
 export class DashboardInsersioniComponent implements AfterViewInit {
   @Output() clicked: EventEmitter<number> = new EventEmitter<number>();
-  @ViewChild('searchTpl', {read: TemplateRef}) searchTpl!: TemplateRef<unknown>; 
-  @ViewChild('addTpl', {read: TemplateRef}) addTpl!: TemplateRef<unknown>;
+  @ViewChild('searchTpl', { read: TemplateRef }) searchTpl!: TemplateRef<unknown>;
+  @ViewChild('addTpl', { read: TemplateRef }) addTpl!: TemplateRef<unknown>;
 
   readonly #viewService = inject(DashboardInserzioniViewService);
 

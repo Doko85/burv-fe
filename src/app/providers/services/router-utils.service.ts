@@ -1,19 +1,30 @@
 import { inject, Injectable } from '@angular/core';
-import { Router, NavigationExtras, ActivatedRoute, RouterEvent, RouteConfigLoadStart, RouteConfigLoadEnd, ChildActivationStart, ChildActivationEnd, ActivationStart, ActivationEnd, Scroll } from '@angular/router';
+import {
+  Router,
+  NavigationExtras,
+  ActivatedRoute,
+  RouterEvent,
+  RouteConfigLoadStart,
+  RouteConfigLoadEnd,
+  ChildActivationStart,
+  ChildActivationEnd,
+  ActivationStart,
+  ActivationEnd,
+  Scroll,
+} from '@angular/router';
 import { Observable } from 'rxjs';
 import { SessionService } from './session.service';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
-export class RouterUtilsService{
-
+export class RouterUtilsService {
   readonly router = inject(Router);
   readonly sessionService = inject(SessionService);
-  
+
   getCurrentUrl(includeFirstSlash = false): string {
-    if(includeFirstSlash) {
-      return  this.router.url;
+    if (includeFirstSlash) {
+      return this.router.url;
     }
     return this.router.url.indexOf('/') == 0 ? this.router.url.substring(1) : this.router.url;
   }
@@ -31,14 +42,11 @@ export class RouterUtilsService{
   }
 
   relativeNavigate(url: string) {
-
-    if(!url.startsWith('/')) {
+    if (!url.startsWith('/')) {
       url = '/' + url;
     }
-    this.router.navigate([url], 
-      { relativeTo: this.getActivatedRoute() }
-    );
-  } 
+    this.router.navigate([url], { relativeTo: this.getActivatedRoute() });
+  }
 
   getActivatedRoute(): ActivatedRoute {
     let route = this.router.routerState.root;
@@ -49,11 +57,12 @@ export class RouterUtilsService{
   }
 
   getRouteRoot(url: string) {
-    return url.split("/:")[0];
-  } 
-  
-  getRouterEvents(): Observable<RouterEvent | RouteConfigLoadStart | RouteConfigLoadEnd | ChildActivationStart | ChildActivationEnd | ActivationStart | ActivationEnd | Scroll> {
-    return this.router.events;
+    return url.split('/:')[0];
   }
 
+  getRouterEvents(): Observable<
+    RouterEvent | RouteConfigLoadStart | RouteConfigLoadEnd | ChildActivationStart | ChildActivationEnd | ActivationStart | ActivationEnd | Scroll
+  > {
+    return this.router.events;
+  }
 }

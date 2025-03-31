@@ -3,16 +3,16 @@ import { UserProfile } from 'app/models/interfaces/user-profile';
 import { BehaviorSubject } from 'rxjs';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class ProfileService {
   user$ = new BehaviorSubject<UserProfile | null>(null);
-  
-  untoggleProfile(){
+
+  untoggleProfile() {
     this.user$.next(null);
   }
 
-  toogleProfile(profile: UserProfile){
+  toogleProfile(profile: UserProfile) {
     this.user$.next(profile);
   }
 }
