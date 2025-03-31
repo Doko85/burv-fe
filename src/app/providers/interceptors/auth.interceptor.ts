@@ -9,7 +9,7 @@ export const authCustomInterceptor: HttpInterceptorFn = (req, next) => {
     return next(req);
   }
 
-  let token = sessionService.getUserToken();
+  const token = sessionService.getUserToken();
   return next(req.clone({
     setHeaders: {
       Authorization: token

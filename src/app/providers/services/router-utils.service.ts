@@ -11,22 +11,22 @@ export class RouterUtilsService{
   readonly router = inject(Router);
   readonly sessionService = inject(SessionService);
   
-  getCurrentUrl(includeFirstSlash: boolean = false): string {
+  getCurrentUrl(includeFirstSlash = false): string {
     if(includeFirstSlash) {
       return  this.router.url;
     }
     return this.router.url.indexOf('/') == 0 ? this.router.url.substring(1) : this.router.url;
   }
 
-  getRouteParam(param: string): any {
+  getRouteParam(param: string): unknown {
     return this.getActivatedRoute().snapshot.params[param];
   }
 
-  createUrl(commands: any[], extras?: NavigationExtras): string {
+  createUrl(commands: unknown[], extras?: NavigationExtras): string {
     return this.router.createUrlTree(commands, extras).toString();
   }
 
-  navigate(commands: any[], extras?: NavigationExtras) {
+  navigate(commands: unknown[], extras?: NavigationExtras) {
     this.router.navigate(commands, extras);
   }
 

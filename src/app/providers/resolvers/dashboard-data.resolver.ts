@@ -1,5 +1,5 @@
 import { inject } from "@angular/core";
-import { ActivatedRouteSnapshot, ResolveFn, RouterStateSnapshot } from "@angular/router";
+import { ActivatedRouteSnapshot, ResolveFn } from "@angular/router";
 import { DashboardData } from "@models/types/dashboard-data.type";
 import { DashboardHttpService } from "@providers/services/http/dashboard-http.service";
 

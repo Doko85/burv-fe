@@ -16,7 +16,7 @@ export class DashboardInsersioniComponent implements AfterViewInit {
 
   readonly #viewService = inject(DashboardInserzioniViewService);
 
-  cards: Array<ActionCardConfig> = [];
+  cards: ActionCardConfig[] = [];
 
   ngAfterViewInit(): void {
     this.cards = this.#viewService.getCards(this.searchTpl, this.addTpl);

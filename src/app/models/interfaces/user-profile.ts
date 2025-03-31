@@ -1,6 +1,6 @@
 import { UserRole } from "app/models/interfaces/user-role";
 
-export interface UserProfile {
+export type UserProfile = {
     FiscalNumber: string;
     Name: string;
     Surname: string;

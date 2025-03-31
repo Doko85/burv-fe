@@ -1,5 +1,4 @@
-import { HttpClient } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { DashboardData } from '@models/types/dashboard-data.type';
 import { Observable, of } from 'rxjs';
 
@@ -7,7 +6,7 @@ import { Observable, of } from 'rxjs';
   providedIn: 'root'
 })
 export class DashboardHttpService {
-  readonly #http: HttpClient = inject(HttpClient);
+  // readonly #http: HttpClient = inject(HttpClient);
 
   data(mode: number): Observable<DashboardData>{
     switch (mode){

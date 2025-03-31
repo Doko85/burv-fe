@@ -11,20 +11,18 @@ export class ModalComponent {
   @Input() title!: string;
   @Input() isVisible!: boolean;
   @Input() size: 'sm' | 'md' | 'lg' | 'xl' = 'md' ;
-  @Input() marginTop: boolean = true;
-  @Input() confirmActionLabel: string = 'Salva';
-  @Input() cancelActionLabel: string = 'Chiudi';
-  @Input() showFooter: boolean = true;
-  @Input() customModal: boolean = false;
-  @Input() confirm?: (...args: any[]) => void;
-  @Output() close: EventEmitter<void>= new EventEmitter();
+  @Input() marginTop = true;
+  @Input() confirmActionLabel = 'Salva';
+  @Input() cancelActionLabel = 'Chiudi';
+  @Input() showFooter = true;
+  @Input() customModal = false;
+  @Input() confirm?: (...args: unknown[]) => void;
+  @Output() closed: EventEmitter<void>= new EventEmitter<void>();
 
-  constructor () {}
-     
   /**
-   * Azione di cliusura e annullamento dell'azione della modale
+   * Azione di chiusura e annullamento dell'azione della modale
    */
   closeModal() {
-    this.close.emit();
+    this.closed.emit();
   }
 }

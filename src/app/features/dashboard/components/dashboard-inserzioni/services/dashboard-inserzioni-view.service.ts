@@ -3,8 +3,8 @@ import { ActionCardConfig } from "@features/dashboard/components/action-card/mod
 
 @Injectable()
 export class DashboardInserzioniViewService {
-    getCards(searchTpl: TemplateRef<unknown>, addTpl: TemplateRef<unknown>): Array<ActionCardConfig> {
-        const cards: Array<ActionCardConfig> = [
+    getCards(searchTpl: TemplateRef<unknown>, addTpl: TemplateRef<unknown>): ActionCardConfig[] {
+        const cards: ActionCardConfig[] = [
             {
                 key: 'BOZZA',
                 title: 'atti in bozza',

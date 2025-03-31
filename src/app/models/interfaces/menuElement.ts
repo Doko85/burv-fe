@@ -1,12 +1,12 @@
 import { ButtonMenuType } from "../enums/buttonMenuTypeEnum";
 
-export interface MenuElement{
+export type MenuElement = {
     id: string;
     displayName: string;
     route?: string;
     code: string;
     funcCode?: string;
-    childrens?: Array<MenuElement>;
+    childrens?: MenuElement[];
     isActive?: boolean;
     type: ButtonMenuType;
     tooltip?: string;
