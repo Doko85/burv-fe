@@ -12,16 +12,16 @@ import { CommonModule } from '@angular/common';
   selector: 'app-profile',
   templateUrl: './profile.component.html',
   styleUrl: './profile.component.scss',
-  imports: [CommonModule]
+  imports: [CommonModule],
 })
-export class ProfileComponent{
+export class ProfileComponent {
   readonly sessionService: SessionService = inject(SessionService);
   readonly layoutService: LayoutService = inject(LayoutService);
   readonly routerUtilsService: RouterUtilsService = inject(RouterUtilsService);
   readonly oidcSecurityService: OidcSecurityService = inject(OidcSecurityService);
   readonly profileService: ProfileService = inject(ProfileService);
 
-  logout(){
+  logout() {
     this.oidcSecurityService.logoffAndRevokeTokens();
     this.sessionService.clear();
     this.profileService.untoggleProfile();

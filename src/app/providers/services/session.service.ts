@@ -1,17 +1,14 @@
 import { Injectable } from '@angular/core';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class SessionService {
-
-  constructor() { }
-
-  getUserToken() : string{
+  getUserToken(): string {
     return '';
   }
 
-  getUser(): any{
+  getUser(): null {
     return null;
   }
 

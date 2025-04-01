@@ -7,7 +7,5 @@ export const loaderInterceptor: HttpInterceptorFn = (req, next) => {
   const loaderService: LoaderService = inject(LoaderService);
 
   loaderService.showLoader();
-  return next(req).pipe(
-    finalize(() => loaderService.hideLoader())
-  );
+  return next(req).pipe(finalize(() => loaderService.hideLoader()));
 };

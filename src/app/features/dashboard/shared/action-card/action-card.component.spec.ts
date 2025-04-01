@@ -8,9 +8,8 @@ describe('ActionCardComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ActionCardComponent]
-    })
-    .compileComponents();
+      imports: [ActionCardComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(ActionCardComponent);
     component = fixture.componentInstance;

@@ -6,7 +6,7 @@ import { LoaderService } from 'app/providers/services/loader.service';
   selector: 'app-loader',
   templateUrl: './loader.component.html',
   styleUrl: './loader.component.scss',
-  imports: [CommonModule]
+  imports: [CommonModule],
 })
 export class LoaderComponent {
   loaderService: LoaderService = inject(LoaderService);

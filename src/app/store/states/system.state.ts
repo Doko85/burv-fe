@@ -1,3 +1,3 @@
-export interface SystemState{
-    readonly loading: boolean;
-}
+export type SystemState = {
+  readonly loading: boolean;
+};
