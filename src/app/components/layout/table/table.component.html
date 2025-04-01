@@ -9,7 +9,7 @@
     <thead class="table-dark">
       <tr>
         @if (selectable() && selectPosition() === 'start') {
-          <th class="d-flex justify-content-center align-items-center"><input type="checkbox" [defaultChecked]="false" (input)="selectAll($event)" /></th>
+          <th><input type="checkbox" [defaultChecked]="false" (input)="selectAll($event)" /></th>
         }
         @for (heading of headings(); track heading) {
           <th>{{ heading | uppercase }}</th>
@@ -18,7 +18,7 @@
           <th>Azioni</th>
         }
         @if (selectable() && selectPosition() === 'end') {
-          <th class="d-flex justify-content-center align-items-center"><input type="checkbox" [defaultChecked]="false" (input)="selectAll($event)" /></th>
+          <th><input type="checkbox" [defaultChecked]="false" (input)="selectAll($event)" /></th>
         }
       </tr>
     </thead>
@@ -42,19 +42,19 @@
       }
     </tbody>
     <tfoot>
-      <!-- paginator -->
     </tfoot>
   </table>
 </article>
+<app-paginator [paginatorInput]="{totalItems: totalItems()}" (paginatorChange)="paginatorChange.emit($event)" />
 }
 
 <ng-template #rowTemplate let-row>
   @if (selectable() && selectPosition() === 'start') {
-    <td class="d-flex justify-content-center align-items-center p-2"><input type="checkbox" [defaultChecked]="false" (input)="handleRowSelection($event, row)" /></td>
+    <td><input type="checkbox" [defaultChecked]="false" (input)="handleRowSelection($event, row)" /></td>
   }
   <ng-container *ngTemplateOutlet="columnsTemplate; context: { $implicit: row }"></ng-container>
   @if (selectable() && selectPosition() === 'end') {
-    <td class="d-flex justify-content-center align-items-center p-2"><input type="checkbox" [defaultChecked]="false" (input)="handleRowSelection($event, row)" /></td>
+    <td><input type="checkbox" [defaultChecked]="false" (input)="handleRowSelection($event, row)" /></td>
   }
 </ng-template>
 

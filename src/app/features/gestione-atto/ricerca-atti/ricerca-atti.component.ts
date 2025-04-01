@@ -1,23 +1,22 @@
 import { AfterViewInit, Component, inject, TemplateRef, viewChild } from '@angular/core';
-import { Paginator } from '@components/core/paginator/models/paginator.view';
-import { PaginatorComponent } from '@components/core/paginator/paginator.component';
 import { AttoResponse } from '@features/gestione-atto/ricerca-atti/models/atto-response';
 import { RicercaAttiViewService } from '@features/gestione-atto/ricerca-atti/services/ricerca-atti.view.service';
 import { FiltriAttiComponent } from './components/filtri-atti/filtri-atti.component';
 import { DatePipe } from '@angular/common';
 import { TableComponent } from '@components/layout/table/table.component';
 import { TableColumn } from '@components/layout/table/models/table-column.type';
+import { Paginator } from '@components/layout/paginator/models/paginator.view';
 
 @Component({
   selector: 'app-ricerca-atti',
-  imports: [PaginatorComponent, TableComponent, FiltriAttiComponent, DatePipe],
+  imports: [ TableComponent, FiltriAttiComponent, DatePipe],
   templateUrl: './ricerca-atti.component.html',
   styleUrl: './ricerca-atti.component.scss',
   providers: [RicercaAttiViewService]
 })
 export default class RicercaAttiComponent implements AfterViewInit {
   readonly #viewService = inject(RicercaAttiViewService);
-  paginator: Paginator = new Paginator();
+  // paginator: Paginator = new Paginator();
   tableData: AttoResponse[] = this.#viewService.getData();
   
   dataAttoTpl = viewChild('dataAttoTpl', { read: TemplateRef });
@@ -28,14 +27,14 @@ export default class RicercaAttiComponent implements AfterViewInit {
     const resultTable = this.#viewService.getTableData('');
     if(resultTable){
       this.tableData = resultTable.data;
-      this.paginator.totalItems = resultTable.totalItems;
+      // this.paginator.totalItems = resultTable.totalItems;
     }
 
     this.columns = this.#viewService.getColumns(this.dataAttoTpl()!);
   }
 
-  onPageChanged() {
-    console.log(this.paginator.currentPage);
+  onPageChanged(paginator: Paginator) {
+    console.log(paginator);
   }
 
   edit(row: AttoResponse): void {

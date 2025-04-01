@@ -3,14 +3,13 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, OnInit, ou
 import { TableColumn } from './models/table-column.type';
 import { TableViewService } from './providers/table-view.service';
 import { SelectPosition } from './models/select-position.type';
+import { PaginatorComponent } from '../paginator/paginator.component';
+import { Paginator } from '../paginator/models/paginator.view';
 
-function fromNumberToArray(value: number): number[] {
-  return [...Array(value).keys()].map((i) => i + 1);
-}
 
 @Component({
   selector: 'app-table',
-  imports: [UpperCasePipe, NgTemplateOutlet],
+  imports: [UpperCasePipe, NgTemplateOutlet, PaginatorComponent],
   templateUrl: './table.component.html',
   styleUrl: './table.component.scss',
   providers: [TableViewService],
@@ -19,24 +18,17 @@ function fromNumberToArray(value: number): number[] {
 export class TableComponent implements OnInit {
   columns = input.required<TableColumn[] | undefined>();
   data = input.required<any[]>();
+  totalItems = input.required<number>();
   actionsTemplate = input<TemplateRef<unknown> | null>(null);
   clickableRows = input<boolean>(false);
   dblClickableRows = input<boolean>(false);
   clickedRow = output<any>();
   dblClickedRow = output<any>();
+  paginatorChange = output<Paginator>();
 
   headings = computed(() => this.#viewService.getHeadings(this.columns()));
 
   readonly #viewService = inject(TableViewService);
-
-  //#region PAGINATION
-  page = input<number>(1);
-  pageSize = input<number>(10);
-  pageSizeOptions = input<number[]>([50, 100, 200, 500]);
-  maxVisiblePages = input<number>(5);
-  pages = computed(() => fromNumberToArray(this.maxVisiblePages()));
-  pageChanged = output<number>();
-  //#endregion
   
   //#region SELECTION
   selectable = input<boolean>(false);
