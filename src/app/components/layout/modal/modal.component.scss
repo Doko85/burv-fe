@@ -1,45 +1,43 @@
-.modal.marginTop{
-    margin: 35vh auto 20px;
+.modal.marginTop {
+  margin: 35vh auto 20px;
 }
 
-.modal{
-    display: inherit; 
-    pointer-events: none;
-    margin: auto 20px;
-    max-width: none;
-    .modal
-    {
-        &-sm {
-            width: 30%;
-        }
-        &-md {
-            width: 50%;
-        }
-        &-lg {
-            width: 80%;
-        }
+.modal {
+  display: inherit;
+  pointer-events: none;
+  margin: auto 20px;
+  max-width: none;
+  .modal {
+    &-sm {
+      width: 30%;
     }
-    .modal-dialog{
-        .modal-content{
-            border-radius: 4px;
-            .modal-header{
-                padding-top: 10px;
-                .modal-title{
-                    padding:0px;
-                    color: #00677f !important;
-                }
-            }
-            .modal-body{
-                position: relative;
-                -ms-flex: 1 1 auto;
-                flex: 1 1 auto;
-                padding: 24px;
-                max-height: 75vh;
-                overflow-y: scroll;
-            }
-            .modal-footer{
-                
-            }
-        }
+    &-md {
+      width: 50%;
     }
-} 
+    &-lg {
+      width: 80%;
+    }
+  }
+  .modal-dialog {
+    .modal-content {
+      border-radius: 4px;
+      .modal-header {
+        padding-top: 10px;
+        .modal-title {
+          padding: 0px;
+          color: #00677f !important;
+        }
+      }
+      .modal-body {
+        position: relative;
+        -ms-flex: 1 1 auto;
+        flex: 1 1 auto;
+        padding: 24px;
+        max-height: 75vh;
+        overflow-y: scroll;
+      }
+      .modal-footer {
+      }
+    }
+  }
+}

@@ -1,16 +1,17 @@
-import { HttpClient } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
 import { DashboardData } from '@models/types/dashboard-data.type';
+
+import { Injectable } from '@angular/core';
+
 import { Observable, of } from 'rxjs';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class DashboardHttpService {
-  readonly #http: HttpClient = inject(HttpClient);
+  // readonly #http: HttpClient = inject(HttpClient);
 
-  data(mode: number): Observable<DashboardData>{
-    switch (mode){
+  data(mode: number): Observable<DashboardData> {
+    switch (mode) {
       case 1:
         return this.dashboardData();
       case 2:
@@ -22,39 +23,39 @@ export class DashboardHttpService {
     }
   }
 
-  dashboardData(): Observable<DashboardData>{
+  dashboardData(): Observable<DashboardData> {
     return of({
       inserzioni: {
         NON_VALIDATI: 5,
-        VALIDATI: 20
+        VALIDATI: 20,
       },
       bollettini: {
         BOZZA: 5,
         DA_CONFERMARE: 3,
         DA_FIRMARE: 2,
         FIRMATI: 45,
-        PUBBLICATI: 40
-      }
+        PUBBLICATI: 40,
+      },
     });
   }
-  gestioneInserzioniData(): Observable<DashboardData>{
+  gestioneInserzioniData(): Observable<DashboardData> {
     return of({
       inserzioni: {
         BOZZA: 5,
         INVIATI: 5,
-        RIFIUTATI: 20
-      }
+        RIFIUTATI: 20,
+      },
     });
   }
-  gestioneBollettiniData(): Observable<DashboardData>{
+  gestioneBollettiniData(): Observable<DashboardData> {
     return of({
       bollettini: {
         BOZZA: 5,
         DA_CONFERMARE: 3,
         DA_FIRMARE: 2,
         FIRMATI: 45,
-        PUBBLICATI: 40
-      }
+        PUBBLICATI: 40,
+      },
     });
   }
 }

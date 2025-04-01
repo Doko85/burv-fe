@@ -1,31 +1,28 @@
-
 @if (isVisible) {
-    <div class="modal" role="dialog" [ngClass]="{'marginTop': marginTop}">
-      <div class="modal-dialog" [ngClass]="{'modal-sm': size==='sm', 'modal-md': size==='md', 'modal-lg': size==='lg', 'modal-xl': size==='xl'}">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h4 class="modal-title">{{title}}</h4>
-            <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Chiudi finestra modale"  (click)="closeModal()">
-            </button>
-          </div>
-          @if (!customModal) {
-            <div class="modal-body">
-              <ng-content></ng-content>
-            </div>
-            @if (showFooter) {
-              <div class="modal-footer">
-                <button type="button" class="btn btn-outline-secondary btn-custom" (click)="closeModal()">{{cancelActionLabel}}</button>
-                @if (confirm) {
-                  <button type="button" class="btn btn-success btn-search" (click)="confirm()" [title]="confirmActionLabel">{{confirmActionLabel}}</button>
-                }
-              </div>
-            }
-          }
-          @else {
-            <ng-content select="[customModal]"></ng-content>
-          }
+  <div class="modal" role="dialog" [ngClass]="{ marginTop: marginTop }">
+    <div class="modal-dialog" [ngClass]="{ 'modal-sm': size === 'sm', 'modal-md': size === 'md', 'modal-lg': size === 'lg', 'modal-xl': size === 'xl' }">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h4 class="modal-title">{{ title }}</h4>
+          <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Chiudi finestra modale" (click)="closeModal()"></button>
         </div>
+        @if (!customModal) {
+          <div class="modal-body">
+            <ng-content></ng-content>
+          </div>
+          @if (showFooter) {
+            <div class="modal-footer">
+              <button type="button" class="btn btn-outline-secondary btn-custom" (click)="closeModal()">{{ cancelActionLabel }}</button>
+              @if (confirm) {
+                <button type="button" class="btn btn-success btn-search" (click)="confirm()" [title]="confirmActionLabel">{{ confirmActionLabel }}</button>
+              }
+            </div>
+          }
+        } @else {
+          <ng-content select="[customModal]"></ng-content>
+        }
       </div>
     </div>
-  }
-  <div><div class="modal-backdrop show" (click)="closeModal()" [ngStyle]="{'display': isVisible ? 'block' : 'none' } "></div>
+  </div>
+}
+<div><div class="modal-backdrop show" (click)="closeModal()" [ngStyle]="{ display: isVisible ? 'block' : 'none' }"></div></div>

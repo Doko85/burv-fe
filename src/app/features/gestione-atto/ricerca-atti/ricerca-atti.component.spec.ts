@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+
 import RicercaAttiComponent from './ricerca-atti.component';
- 
 
 describe('RicercaAttiComponent', () => {
   let component: RicercaAttiComponent;
@@ -8,9 +8,8 @@ describe('RicercaAttiComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [RicercaAttiComponent]
-    })
-    .compileComponents();
+      imports: [RicercaAttiComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(RicercaAttiComponent);
     component = fixture.componentInstance;

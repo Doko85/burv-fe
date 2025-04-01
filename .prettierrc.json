@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json.schemastore.org/prettierrc",
+  "useTabs": false,
+  "singleQuote": true,
+  "bracketSpacing": true,
+  "printWidth": 160,
+  "semi": true,
+  "trailingComma": "all",
+  "bracketSameLine": true,
+  "plugins": ["@trivago/prettier-plugin-sort-imports"],
+  "importOrder": ["^@angular/", "^[a-z]", "^@app/", "^[./]"],
+  "importOrderParserPlugins": ["classProperties", "decorators-legacy", "typescript"],
+  "importOrderSeparation": true,
+  "importOrderGroupNamespaceSpecifiers": true,
+  "importOrderSortSpecifiers": true,
+  "importOrderCaseInsensitive": true
+}

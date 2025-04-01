@@ -4,8 +4,6 @@ import { Component } from '@angular/core';
   selector: 'app-inserimento-atto',
   imports: [],
   templateUrl: './inserimento-atto.component.html',
-  styleUrl: './inserimento-atto.component.scss'
+  styleUrl: './inserimento-atto.component.scss',
 })
-export default class InserimentoAttoComponent {
-
-}
+export default class InserimentoAttoComponent {}

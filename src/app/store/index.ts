@@ -1,19 +1,19 @@
 import { ActionReducerMap } from '@ngrx/store';
 import { StoreDevtoolsConfig } from '@ngrx/store-devtools';
 import { AppState } from '@store/states/app.state';
-import { accountReducers } from './reducers/account.reducers';
-import { systemReducers } from './reducers/system.reducers';
+
 import { Type } from '@angular/core';
 
+import { accountReducers } from './reducers/account.reducers';
+import { systemReducers } from './reducers/system.reducers';
+
 export const reducers: ActionReducerMap<AppState> = {
-    account: accountReducers,
-    system: systemReducers
-}
+  account: accountReducers,
+  system: systemReducers,
+};
 
-export const effects: Array<Type<unknown>> = [
-
-]
+export const effects: Type<unknown>[] = [];
 
 export const devtoolsConfig: StoreDevtoolsConfig = {
-    maxAge: 25
-}
+  maxAge: 25,
+};

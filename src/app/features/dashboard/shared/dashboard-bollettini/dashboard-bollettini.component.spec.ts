@@ -8,9 +8,8 @@ describe('DashboardBollettinoComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [DashboardBollettinoComponent]
-    })
-    .compileComponents();
+      imports: [DashboardBollettinoComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(DashboardBollettinoComponent);
     component = fixture.componentInstance;

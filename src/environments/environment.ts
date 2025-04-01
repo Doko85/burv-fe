@@ -1,3 +1,4 @@
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
 const ENV_VARS = { ...window['env'] };
 
@@ -8,7 +9,7 @@ export const environment = {
     fake: false,
     enabled: true,
     encriptedUser: true,
-    ...ENV_VARS.auth
+    ...ENV_VARS.auth,
   },
   app: {
     title: 'Regione del Veneto',
@@ -18,10 +19,10 @@ export const environment = {
     customItems: {
       urls: {
         oldApplication: 'https://bur.collaudo.regione.veneto.it/Burvet/Public/Login',
-      }
+      },
     },
   },
   api: {
     api_url: ENV_VARS.api_url,
-  }
+  },
 };

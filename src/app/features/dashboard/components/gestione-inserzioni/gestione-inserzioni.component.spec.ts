@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+
 import GestioneInserzioniComponent from './gestione-inserzioni.component';
 
 describe('GestioneInserzioniComponent', () => {
@@ -7,9 +8,8 @@ describe('GestioneInserzioniComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [GestioneInserzioniComponent]
-    })
-    .compileComponents();
+      imports: [GestioneInserzioniComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(GestioneInserzioniComponent);
     component = fixture.componentInstance;

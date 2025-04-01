@@ -8,9 +8,8 @@ describe('DashboardInsersioniComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [DashboardInsersioniComponent]
-    })
-    .compileComponents();
+      imports: [DashboardInsersioniComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(DashboardInsersioniComponent);
     component = fixture.componentInstance;

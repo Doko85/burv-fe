@@ -1,20 +1,20 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+
 import { Notif } from 'app/models/interfaces/notif';
+import { BehaviorSubject } from 'rxjs';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class NotifService {
-
   private notificationsSubject = new BehaviorSubject<Notif[]>([]);
   notifications$ = this.notificationsSubject.asObservable();
 
-  addNotification(message: string, type: 'success' | 'info' | 'warning' | 'danger' = 'info', duration: number = 5000) {
+  addNotification(message: string, type: 'success' | 'info' | 'warning' | 'danger' = 'info', duration = 5000) {
     const newNotification: Notif = {
       id: Date.now(),
       message,
-      type
+      type,
     };
     this.notificationsSubject.next([...this.notificationsSubject.value, newNotification]);
 
@@ -22,8 +22,6 @@ export class NotifService {
   }
 
   removeNotification(id: number) {
-    this.notificationsSubject.next(
-      this.notificationsSubject.value.filter(notification => notification.id !== id)
-    );
+    this.notificationsSubject.next(this.notificationsSubject.value.filter((notification) => notification.id !== id));
   }
 }

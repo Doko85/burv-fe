@@ -1,6 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, inject } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 
 import { ButtonMenuType } from 'app/models/enums/buttonMenuTypeEnum';
@@ -15,7 +14,7 @@ import { SessionService } from 'app/providers/services/session.service';
   selector: 'app-menu',
   templateUrl: './menu.component.html',
   styleUrl: './menu.component.scss',
-  imports: [CommonModule]
+  imports: [CommonModule],
 })
 export class MenuComponent {
   readonly router: Router = inject(Router);
@@ -23,21 +22,8 @@ export class MenuComponent {
   readonly routerUtilsService: RouterUtilsService = inject(RouterUtilsService);
   readonly layoutService: LayoutService = inject(LayoutService);
   readonly profileService: ProfileService = inject(ProfileService);
-  readonly #destroyRef: DestroyRef = inject(DestroyRef);
 
   ButtonMenuType = ButtonMenuType;
-  menuItems : Array<MenuElement> = [];
-  breadcrumbMenu : Array<BreadcrumbMenu> = [];
-
-  ngOnInit(): void {
-    
-    // this.toggleProfile = this.sessionService.getUser() != undefined;
-
-    // this.profileService.user$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe(() => {
-    //   this.setMenuByUserRole();
-    // });
-
-    // this.setMenuByUserRole();
-    // this.routeChange();
-  }
+  menuItems: MenuElement[] = [];
+  breadcrumbMenu: BreadcrumbMenu[] = [];
 }

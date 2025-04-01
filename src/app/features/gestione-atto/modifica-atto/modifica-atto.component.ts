@@ -4,8 +4,6 @@ import { Component } from '@angular/core';
   selector: 'app-modifica-atto',
   imports: [],
   templateUrl: './modifica-atto.component.html',
-  styleUrl: './modifica-atto.component.scss'
+  styleUrl: './modifica-atto.component.scss',
 })
-export default class ModificaAttoComponent {
-
-}
+export default class ModificaAttoComponent {}

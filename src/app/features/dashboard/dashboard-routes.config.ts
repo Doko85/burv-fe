@@ -1,70 +1,72 @@
-import { Routes } from "@angular/router";
-import { environment } from "environments/environment";
-import { Roles } from "@models/roles";
-import { authorizedRolesGuard } from "@providers/guards/authorized-roles.guard";
-import { DASHBOARD_CONFIG } from "./configs/dashboard.config";
-import { DashboardData, DashboardDataItem } from "@models/types/dashboard-data.type";
-import { DashboardBollettiniComponent } from '@features/dashboard/shared/dashboard-bollettini/dashboard-bollettini.component';
+import { Roles } from '@models/roles';
+import { DashboardData, DashboardDataItem } from '@models/types/dashboard-data.type';
+import { authorizedRolesGuard } from '@providers/guards/authorized-roles.guard';
+
+import { Routes } from '@angular/router';
+
+import { environment } from 'environments/environment';
+
+import { DASHBOARD_CONFIG } from './configs/dashboard.config';
 
 export const DASHBOARD_ROUTES: Routes = [
-	{
-		path: 'dashboard-burv',
-		loadComponent: () => import('./components/dashboard-burv/dashboard-burv.component'),
-		title: `${environment.app.title} - Gestione Inserzioni Ufficio BURV`,
-		data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPER_USER, Roles.NEW_FIRMA] },
-		canActivate: [authorizedRolesGuard],
-		resolve: {
-			data: (): DashboardData => DASHBOARD_CONFIG['dashboard_burv']
-		}
-	},
-	{
-		path: 'dashboard-inserzionisti',
-		loadComponent: () => import('./components/dashboard-inserzionisti/dashboard-inserzionisti.component'),
-		title: `${environment.app.title} - Gestione Inserzioni per Inserzionisti`,
-		data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_INSERZIONISTA] },
-		canActivate: [authorizedRolesGuard],
-		resolve: {
-			data: (): DashboardData => DASHBOARD_CONFIG['dashboard_inserzionisti']
-		}
-	},
-	{
-		path: 'atti-validati',
-		loadComponent: () => import('./components/atti-validati/atti-validati.component'),
-		title: `${environment.app.title} - Gestione Inserzioni Ufficio BURV - Atti Validati`,
-		data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPER_USER, Roles.NEW_FIRMA] },
-		canActivate: [authorizedRolesGuard],
-		resolve: {
-			data: (): DashboardDataItem | undefined => DASHBOARD_CONFIG['dashboard_burv'].inserzioni?.find(i => i.key === 'VALIDATI')
-		}
-	},
-	{
-		path: 'atti-non-validati',
-		loadComponent: () => import('./components/atti-non-validati/atti-non-validati.component'),
-		title: `${environment.app.title} - Gestione Inserzioni Ufficio BURV - Atti Non Validati`,
-		data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPER_USER, Roles.NEW_FIRMA] },
-		canActivate: [authorizedRolesGuard],
-		resolve: {
-			data: (): DashboardDataItem | undefined => DASHBOARD_CONFIG['dashboard_burv'].inserzioni?.find(i => i.key === 'NON_VALIDATI')
-		}
-	},
-	{
-		path: 'gestione-inserzioni',
-		loadComponent: () => import('./components/gestione-inserzioni/gestione-inserzioni.component'),
-		title: `${environment.app.title} - Gestione Inserzioni`,
-		data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPER_USER, Roles.NEW_FIRMA] },
-		canActivate: [authorizedRolesGuard],
-		resolve: {
-			data: (): DashboardDataItem[] => DASHBOARD_CONFIG['dashboard_burv'].inserzioni || []
-		}
-	},
-	{
-		path: 'gestione-bollettini',
-		loadComponent: () => import('./components/gestione-bollettini/gestione-bollettini.component'),
-		title: `${environment.app.title} - Gestione Bollettini`,
-		data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPER_USER, Roles.NEW_FIRMA] },
-		canActivate: [authorizedRolesGuard],
-		resolve: {
-			data: (): DashboardDataItem[] => DASHBOARD_CONFIG['dashboard_burv'].bollettini || []
-		}
-	}
+  {
+    path: 'dashboard-burv',
+    loadComponent: () => import('./components/dashboard-burv/dashboard-burv.component'),
+    title: `${environment.app.title} - Gestione Inserzioni Ufficio BURV`,
+    data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPER_USER, Roles.NEW_FIRMA] },
+    canActivate: [authorizedRolesGuard],
+    resolve: {
+      data: (): DashboardData => DASHBOARD_CONFIG['dashboard_burv'],
+    },
+  },
+  {
+    path: 'dashboard-inserzionisti',
+    loadComponent: () => import('./components/dashboard-inserzionisti/dashboard-inserzionisti.component'),
+    title: `${environment.app.title} - Gestione Inserzioni per Inserzionisti`,
+    data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_INSERZIONISTA] },
+    canActivate: [authorizedRolesGuard],
+    resolve: {
+      data: (): DashboardData => DASHBOARD_CONFIG['dashboard_inserzionisti'],
+    },
+  },
+  {
+    path: 'atti-validati',
+    loadComponent: () => import('./components/atti-validati/atti-validati.component'),
+    title: `${environment.app.title} - Gestione Inserzioni Ufficio BURV - Atti Validati`,
+    data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPER_USER, Roles.NEW_FIRMA] },
+    canActivate: [authorizedRolesGuard],
+    resolve: {
+      data: (): DashboardDataItem | undefined => DASHBOARD_CONFIG['dashboard_burv'].inserzioni?.find((i) => i.key === 'VALIDATI'),
+    },
+  },
+  {
+    path: 'atti-non-validati',
+    loadComponent: () => import('./components/atti-non-validati/atti-non-validati.component'),
+    title: `${environment.app.title} - Gestione Inserzioni Ufficio BURV - Atti Non Validati`,
+    data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPER_USER, Roles.NEW_FIRMA] },
+    canActivate: [authorizedRolesGuard],
+    resolve: {
+      data: (): DashboardDataItem | undefined => DASHBOARD_CONFIG['dashboard_burv'].inserzioni?.find((i) => i.key === 'NON_VALIDATI'),
+    },
+  },
+  {
+    path: 'gestione-inserzioni',
+    loadComponent: () => import('./components/gestione-inserzioni/gestione-inserzioni.component'),
+    title: `${environment.app.title} - Gestione Inserzioni`,
+    data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPER_USER, Roles.NEW_FIRMA] },
+    canActivate: [authorizedRolesGuard],
+    resolve: {
+      data: (): DashboardDataItem[] => DASHBOARD_CONFIG['dashboard_burv'].inserzioni || [],
+    },
+  },
+  {
+    path: 'gestione-bollettini',
+    loadComponent: () => import('./components/gestione-bollettini/gestione-bollettini.component'),
+    title: `${environment.app.title} - Gestione Bollettini`,
+    data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPER_USER, Roles.NEW_FIRMA] },
+    canActivate: [authorizedRolesGuard],
+    resolve: {
+      data: (): DashboardDataItem[] => DASHBOARD_CONFIG['dashboard_burv'].bollettini || [],
+    },
+  },
 ];

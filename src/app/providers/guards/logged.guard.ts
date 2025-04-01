@@ -1,8 +1,9 @@
-import { inject } from "@angular/core";
-import { Store } from "@ngrx/store";
-import { selectUser } from "@store/selectors/account.selectors";
+import { Store } from '@ngrx/store';
+import { selectUser } from '@store/selectors/account.selectors';
+
+import { inject } from '@angular/core';
 
 export const loggedGuard = () => {
-    const store = inject(Store);
-    return store.select(selectUser);
-}
+  const store = inject(Store);
+  return store.select(selectUser);
+};

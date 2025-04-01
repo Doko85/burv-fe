@@ -1,10 +1,8 @@
-import { createReducer } from "@ngrx/store";
-import { SystemState } from "@store/states/system.state";
+import { createReducer } from '@ngrx/store';
+import { SystemState } from '@store/states/system.state';
 
 const INIT_STATE: SystemState = {
-    loading: false
-}
+  loading: false,
+};
 
-export const systemReducers = createReducer(
-    INIT_STATE
-)
+export const systemReducers = createReducer(INIT_STATE);
