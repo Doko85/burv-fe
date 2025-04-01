@@ -1,7 +1,8 @@
 import { HttpInterceptorFn } from '@angular/common/http';
-import { environment } from 'environments/environment';
-import { SessionService } from 'app/providers/services/session.service';
 import { inject } from '@angular/core';
+
+import { SessionService } from 'app/providers/services/session.service';
+import { environment } from 'environments/environment';
 
 export const authCustomInterceptor: HttpInterceptorFn = (req, next) => {
   const sessionService = inject(SessionService);

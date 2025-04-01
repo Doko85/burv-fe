@@ -1,5 +1,7 @@
-import { Injectable } from '@angular/core';
 import { DashboardData } from '@models/types/dashboard-data.type';
+
+import { Injectable } from '@angular/core';
+
 import { Observable, of } from 'rxjs';
 
 @Injectable({

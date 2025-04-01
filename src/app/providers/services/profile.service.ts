@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+
 import { UserProfile } from 'app/models/interfaces/user-profile';
 import { BehaviorSubject } from 'rxjs';
 

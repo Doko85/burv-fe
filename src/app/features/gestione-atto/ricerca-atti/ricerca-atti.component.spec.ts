@@ -8,9 +8,8 @@ describe('RicercaAttiComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [RicercaAttiComponent]
-    })
-    .compileComponents();
+      imports: [RicercaAttiComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(RicercaAttiComponent);
     component = fixture.componentInstance;

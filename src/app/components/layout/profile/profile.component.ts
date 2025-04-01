@@ -1,12 +1,12 @@
+import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
-import { OidcSecurityService } from 'angular-auth-oidc-client';
 
+import { OidcSecurityService } from 'angular-auth-oidc-client';
+import { routingConfig } from 'app/configs/routingConfig';
 import { LayoutService } from 'app/providers/services/layout.service';
+import { ProfileService } from 'app/providers/services/profile.service';
 import { RouterUtilsService } from 'app/providers/services/router-utils.service';
 import { SessionService } from 'app/providers/services/session.service';
-import { routingConfig } from 'app/configs/routingConfig';
-import { ProfileService } from 'app/providers/services/profile.service';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-profile',

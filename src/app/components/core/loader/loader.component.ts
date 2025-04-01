@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
+
 import { LoaderService } from 'app/providers/services/loader.service';
 
 @Component({

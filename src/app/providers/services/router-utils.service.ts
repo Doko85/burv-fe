@@ -1,18 +1,20 @@
 import { inject, Injectable } from '@angular/core';
 import {
-  Router,
-  NavigationExtras,
   ActivatedRoute,
-  RouterEvent,
-  RouteConfigLoadStart,
-  RouteConfigLoadEnd,
-  ChildActivationStart,
-  ChildActivationEnd,
-  ActivationStart,
   ActivationEnd,
+  ActivationStart,
+  ChildActivationEnd,
+  ChildActivationStart,
+  NavigationExtras,
+  RouteConfigLoadEnd,
+  RouteConfigLoadStart,
+  Router,
+  RouterEvent,
   Scroll,
 } from '@angular/router';
+
 import { Observable } from 'rxjs';
+
 import { SessionService } from './session.service';
 
 @Injectable({

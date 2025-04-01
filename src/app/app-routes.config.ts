@@ -1,6 +1,7 @@
-import { Routes } from '@angular/router';
 import { DASHBOARD_ROUTES } from '@features/dashboard/dashboard-routes.config';
 import { GETSIONE_ATTI_ROUTES } from '@features/gestione-atto/gestione-atti-routes.config';
+
+import { Routes } from '@angular/router';
 
 export const ROUTES: Routes = [
   {

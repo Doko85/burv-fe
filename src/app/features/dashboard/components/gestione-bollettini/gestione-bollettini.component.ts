@@ -1,8 +1,10 @@
-import { AfterViewInit, Component, inject, Input, TemplateRef, ViewChild } from '@angular/core';
-import { DashboardDataItem, DashboardDataItemKey } from '@models/types/dashboard-data.type';
-import { GestioneBollettiniViewService } from './services/gestione-bollettini-view.service';
 import { ActionCardConfig } from '@features/dashboard/shared/action-card/models/action-card-config.type';
 import { DashboardBollettiniComponent } from '@features/dashboard/shared/dashboard-bollettini/dashboard-bollettini.component';
+import { DashboardDataItem, DashboardDataItemKey } from '@models/types/dashboard-data.type';
+
+import { AfterViewInit, Component, inject, Input, TemplateRef, ViewChild } from '@angular/core';
+
+import { GestioneBollettiniViewService } from './services/gestione-bollettini-view.service';
 
 @Component({
   selector: 'app-gestione-bollettini',

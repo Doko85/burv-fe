@@ -1,32 +1,32 @@
 .fixed-top {
-	display: flex;
-	flex-direction: column-reverse;
-	align-items: flex-end;
-	padding: 1rem;
-	position: fixed;
-	top: 0;
-	right: 0;
-	z-index: 1050;
-	width: auto;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-end;
+  padding: 1rem;
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 1050;
+  width: auto;
 }
 
 .toast {
-	min-width: 300px;
-	margin-bottom: 10px;
+  min-width: 300px;
+  margin-bottom: 10px;
 }
 
 .bi-toast-danger {
-	background-color: indianred;
+  background-color: indianred;
 }
 
 .bi-toast-info {
-	background-color: lightblue;
+  background-color: lightblue;
 }
 
 .bi-toast-success {
-	background-color: lightgreen;
+  background-color: lightgreen;
 }
 
 .bi-toast-warning {
-	background-color: darkorange;
+  background-color: darkorange;
 }

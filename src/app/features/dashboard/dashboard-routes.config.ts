@@ -1,9 +1,12 @@
-import { Routes } from '@angular/router';
-import { environment } from 'environments/environment';
 import { Roles } from '@models/roles';
-import { authorizedRolesGuard } from '@providers/guards/authorized-roles.guard';
-import { DASHBOARD_CONFIG } from './configs/dashboard.config';
 import { DashboardData, DashboardDataItem } from '@models/types/dashboard-data.type';
+import { authorizedRolesGuard } from '@providers/guards/authorized-roles.guard';
+
+import { Routes } from '@angular/router';
+
+import { environment } from 'environments/environment';
+
+import { DASHBOARD_CONFIG } from './configs/dashboard.config';
 
 export const DASHBOARD_ROUTES: Routes = [
   {

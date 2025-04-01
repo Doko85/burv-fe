@@ -5,7 +5,7 @@ const angular = require('angular-eslint');
 
 module.exports = tseslint.config(
   {
-    ignores: ['.dist', '.angular', '.vscode','.husky','node_modules', '**/*.js']
+    ignores: ['.dist', '.angular', '.vscode', '.husky', 'node_modules', '**/*.js'],
   },
   {
     files: ['**/*.ts'],

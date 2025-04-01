@@ -8,9 +8,8 @@ describe('DashboardBurvComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [DashboardBurvComponent]
-    })
-    .compileComponents();
+      imports: [DashboardBurvComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(DashboardBurvComponent);
     component = fixture.componentInstance;

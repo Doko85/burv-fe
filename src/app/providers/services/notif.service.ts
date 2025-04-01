@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+
 import { Notif } from 'app/models/interfaces/notif';
+import { BehaviorSubject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',

@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
+
 import { NotifService } from 'app/providers/services/notif.service';
 
 @Component({

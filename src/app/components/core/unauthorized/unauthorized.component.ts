@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+
 import { routingConfig } from 'app/configs/routingConfig';
 import { RouterUtilsService } from 'app/providers/services/router-utils.service';
 import { SessionService } from 'app/providers/services/session.service';

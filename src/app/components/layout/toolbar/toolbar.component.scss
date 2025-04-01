@@ -1,37 +1,37 @@
 .responsive {
-	background: inherit;
-	display: flex;
-	align-items: center;
+  background: inherit;
+  display: flex;
+  align-items: center;
 
-	display: block;
-	padding: 0;
+  display: block;
+  padding: 0;
 
-	&.r {
-		&-d35-m60 {
-			width: 35%;
-			@media (max-width: 720px) {
-				width: 60%;
-				padding-right: 0px;
-			}
-		}
-		&-d65-m40 {
-			width: 65%;
-			@media (max-width: 720px) {
-				width: 40%;
-				padding-left: 0px;
-			}
-		}
-	}
+  &.r {
+    &-d35-m60 {
+      width: 35%;
+      @media (max-width: 720px) {
+        width: 60%;
+        padding-right: 0px;
+      }
+    }
+    &-d65-m40 {
+      width: 65%;
+      @media (max-width: 720px) {
+        width: 40%;
+        padding-left: 0px;
+      }
+    }
+  }
 }
 
 .it-header-slim-wrapper {
-	background-color: hsl(210, 53%, 19%);
+  background-color: hsl(210, 53%, 19%);
 }
 
 // this media query align the hamburger icon with user's info on the right side
 @media (max-width: 991px) {
-	.mobile-flex-custom {
-		display: flex;
-		align-items: center;
-	}
+  .mobile-flex-custom {
+    display: flex;
+    align-items: center;
+  }
 }

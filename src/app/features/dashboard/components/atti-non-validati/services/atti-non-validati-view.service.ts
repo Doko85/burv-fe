@@ -1,6 +1,7 @@
-import { Injectable } from '@angular/core';
 import { ActionCardConfig } from '@features/dashboard/shared/action-card/models/action-card-config.type';
 import { DashboardDataItem } from '@models/types/dashboard-data.type';
+
+import { Injectable } from '@angular/core';
 
 @Injectable()
 export class DashboardAttiNonValidatiViewService {

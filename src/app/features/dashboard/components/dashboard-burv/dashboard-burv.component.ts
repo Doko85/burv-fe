@@ -1,33 +1,35 @@
-import { AfterViewInit, Component, inject, Input, TemplateRef, ViewChild } from '@angular/core';
 import { ActionCardConfig } from '@features/dashboard/shared/action-card/models/action-card-config.type';
 import { DashboardBollettiniComponent } from '@features/dashboard/shared/dashboard-bollettini/dashboard-bollettini.component';
 import { DashboardInserzioniComponent } from '@features/dashboard/shared/dashboard-inserzioni/dashboard-inserzioni.component';
 import { DashboardData, DashboardDataItemKey } from '@models/types/dashboard-data.type';
-import { DashboardBurvViewService } from './services/dashboard-burv-view.service';
+
+import { AfterViewInit, Component, inject, Input, TemplateRef, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
+
+import { DashboardBurvViewService } from './services/dashboard-burv-view.service';
 
 @Component({
   selector: 'app-dashboard-burv',
   imports: [DashboardInserzioniComponent, DashboardBollettiniComponent],
   templateUrl: './dashboard-burv.component.html',
   styleUrl: './dashboard-burv.component.scss',
-  providers: [DashboardBurvViewService]
+  providers: [DashboardBurvViewService],
 })
 export default class DashboardBurvComponent implements AfterViewInit {
   @Input() data!: DashboardData;
-  @ViewChild('searchTpl', {read: TemplateRef}) searchTpl!: TemplateRef<unknown>; 
-  @ViewChild('addTpl', {read: TemplateRef}) addTpl!: TemplateRef<unknown>;
+  @ViewChild('searchTpl', { read: TemplateRef }) searchTpl!: TemplateRef<unknown>;
+  @ViewChild('addTpl', { read: TemplateRef }) addTpl!: TemplateRef<unknown>;
 
   readonly #router = inject(Router);
   readonly #viewService = inject(DashboardBurvViewService);
-  cards_inserzioni: Array<ActionCardConfig> | undefined;
-  cards_bollettini: Array<ActionCardConfig> | undefined;
-  
+  cards_inserzioni: ActionCardConfig[] | undefined;
+  cards_bollettini: ActionCardConfig[] | undefined;
+
   ngAfterViewInit(): void {
-    if(this.data?.inserzioni){
+    if (this.data?.inserzioni) {
       this.cards_inserzioni = this.#viewService.getCardsInserzioni(this.data, this.searchTpl, this.addTpl);
     }
-    if(this.data?.bollettini){
+    if (this.data?.bollettini) {
       this.cards_bollettini = this.#viewService.getCardsBollettini(this.data, this.searchTpl, this.addTpl);
     }
   }
