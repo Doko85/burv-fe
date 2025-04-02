@@ -31,4 +31,4 @@ export const CKEDITOR_CONFIG = {
     ['Maximize', 'ShowBlocks'],
   ],
   removePlugins: 'elementspath',
-};
+} as const;
