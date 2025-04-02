@@ -1,29 +1,26 @@
 import { Component, computed, input, output } from '@angular/core';
-import { createPaginator, Paginator } from './models/paginator.view';
 
+import { createPaginator, Paginator } from './models/paginator.view';
 
 @Component({
   selector: 'app-paginator',
   imports: [],
   templateUrl: './paginator.component.html',
-  styleUrl: './paginator.component.scss'
+  styleUrl: './paginator.component.scss',
 })
-export class PaginatorComponent{
+export class PaginatorComponent {
   readonly paginatorInput = input<Partial<Paginator>>();
 
-  readonly paginator = computed(() =>
-    createPaginator(this.paginatorInput())
-  );
+  readonly paginator = computed(() => createPaginator(this.paginatorInput()));
 
   paginatorChange = output<Paginator>();
 
   get totalPages(): number {
     return Math.ceil(this.paginator().totalItems / this.paginator().pageSize);
   }
-  
+
   get visiblePages(): number[] {
     const total = this.totalPages;
-    console.log('total: ', total)
     if (total === 0) return [];
 
     const half = Math.floor(this.paginator().maxVisiblePages / 2);
@@ -35,9 +32,7 @@ export class PaginatorComponent{
       start = Math.max(end - this.paginator().maxVisiblePages + 1, 1);
     }
 
-    const arrayt = Array.from({ length: end - start + 1 }, (_, i) => start + i) ?? 1;
-    console.log('Array: ', arrayt)
-    return arrayt;
+    return Array.from({ length: end - start + 1 }, (_, i) => start + i) ?? 1;
   }
 
   selectPage(page: number, event: Event) {
@@ -56,5 +51,4 @@ export class PaginatorComponent{
       this.paginatorChange.emit(this.paginator());
     }
   }
-
 }
