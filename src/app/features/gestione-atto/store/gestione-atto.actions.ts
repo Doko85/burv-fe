@@ -1,0 +1,12 @@
+import { ListItem } from '@models/types/list-item.type';
+import { createActionGroup, emptyProps, props } from '@ngrx/store';
+
+export const GestioneAttoActions = createActionGroup({
+ source: 'Gestione Atto',
+ events: {
+  GetTypes: emptyProps(),
+  GetTypesSuccess: props<{ types: ListItem[] }>(),
+  GetMateria: emptyProps(),
+  GetMateriaSuccess: props<{ materia: ListItem[] }>(),
+ },
+});

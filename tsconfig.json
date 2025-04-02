@@ -21,6 +21,7 @@
     "paths": {
       "@components/*": ["app/components/*"],
       "@configs/*": ["app/configs/*"],
+      "@data/*": ["app/data/*"],
       "@directives/*": ["app/directives/*"],
       "@features/*": ["app/features/*"],
       "@models/*": ["app/models/*"],
