@@ -30,4 +30,5 @@ export const CKEDITOR_CONFIG = {
     ['TextColor', 'BGColor'],
     ['Maximize', 'ShowBlocks'],
   ],
+  removePlugins: 'elementspath',
 };
