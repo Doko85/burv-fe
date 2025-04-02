@@ -1,0 +1,37 @@
+import { FormControl, FormGroup } from '@angular/forms';
+
+export type AttoForm = {
+  tipo_atto: FormControl<string>;
+  extra_fields?: FormGroup<AttoFormExtraFieldType>;
+};
+
+export type AttoFormExtraFieldType = AttoLeggeRegionaleForm;
+
+export type AttoLeggeRegionaleForm = {
+  numero_atto: FormControl<string>;
+  data_atto: FormControl<string>;
+  oggetto_txt: FormControl<string>;
+  formula_iniziale: FormControl<string>;
+  testo: FormControl<string>;
+  formula_finale: FormControl<string>;
+  luogo_data: FormControl<string>;
+  firma: FormControl<string>;
+  articoli: FormControl<string>;
+  ndr: FormControl<string>;
+  dati_informativi: FormControl<string>;
+} & AttoForm;
+
+export type AAAA = {
+  ente_inserzionista: FormControl<string>;
+  ente_autore: FormControl<string>;
+  tipologia: FormControl<string>;
+  tipologia_fatturazione: FormControl<string>;
+  pec: FormControl<string>;
+  cig: FormControl<string>;
+  cup: FormControl<string>;
+  numero_determina: FormControl<string>;
+  data_determina: FormControl<string>;
+  split_payment: FormControl<number | boolean>;
+  tipo_pagamento: FormControl<string>;
+  sottoscrivente: FormControl<string>;
+};

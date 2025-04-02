@@ -1,1 +1,57 @@
-<p>inserimento-atto works!</p>
+<section class="d-flex flex-column g-3 p-3">
+  <h3>Inserimento Atto</h3>
+
+  @if (form) {
+    <form [formGroup]="form" (ngSubmit)="test()" class="inserimento-atto-form">
+      <article class="form-group">
+        <h6>Tipo Atto</h6>
+        <section class="select-wrapper w-25">
+          <select formControlName="tipo_atto">
+            @for (type of types(); track type.value) {
+              <option [value]="type.description">{{ type.description }}</option>
+            }
+          </select>
+        </section>
+      </article>
+
+      @if (form.controls.extra_fields) {
+        <article class="row">
+          <section class="col-12">
+            <app-form-lr-ls-rcr-rgr
+              *showField="
+                [
+                  tipi_atto.LEGGI_REGIONALI,
+                  tipi_atto.LEGGI_REGIONALI_STATUTARIE,
+                  tipi_atto.REGOLAMENTI_DELLA_GIUNTA_REGIONALE,
+                  tipi_atto.REGOLAMENTI_DEL_CONSIGLIO_REGIONALE,
+                ];
+                tipoAtto: tipo_atto
+              "
+              [form]="form.controls.extra_fields"
+              [fieldsToReset]="fieldsToReset()"
+              (resetField)="toggleFieldToReset($event)" />
+          </section>
+        </article>
+
+        <article class="col-12">
+          <div class="row">
+            <div class="col-6">
+              <button type="button" class="btn btn-warning me-3">ANTEPRIMA PDF</button>
+              <button type="button" class="btn btn-warning me-3">ANTEPRIMA HTML</button>
+            </div>
+            <div class="col-6">
+              <button type="button" class="btn btn-warning me-3" (click)="resetFields()">PULISCI CAMPI</button>
+              <button type="button" class="btn btn-secondary me-3" (click)="abort()">ANNULLA</button>
+              <button type="submit" class="btn btn-primary me-3">SALVA</button>
+              <button type="button" class="btn btn-success me-3" (click)="validate()">VALIDA</button>
+            </div>
+          </div>
+        </article>
+      }
+    </form>
+  }
+</section>
+
+<!-- id="formGroupExampleInputWithHelp" -->
+<!-- aria-describedby="formGroupExampleInputWithHelpDescription" -->
+<!-- <small id="formGroupExampleInputWithHelpDescription" class="form-text">Ulteriore testo informativo</small> -->

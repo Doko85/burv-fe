@@ -1,0 +1,36 @@
+@use './variables';
+
+input[type=date], 
+input[type=datetime-local], 
+input[type=email], 
+input[type=number], 
+input[type=password], 
+input[type=search], 
+input[type=tel], 
+input[type=text], 
+input[type=time], 
+input[type=url], 
+textarea {
+    border-radius: 8px !important;
+    border: 1px solid lightgray !important;
+
+    &.form-control {
+        min-height: 3.5rem !important;
+    }
+}
+
+.inserimento-atto-form {
+    h3 {
+        color: variables.$main-color;
+    }
+}
+
+.select-wrapper select {
+    border-radius: 8px !important;
+    border: 1px solid lightgray !important;
+    min-height: 3.5rem;
+
+    &::after {
+        padding-right: .5rem;
+    }
+}
