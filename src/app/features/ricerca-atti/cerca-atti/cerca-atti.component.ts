@@ -2,36 +2,38 @@ import { Paginator } from '@components/layout/paginator/models/paginator.view';
 import { TableColumn } from '@components/layout/table/models/table-column.type';
 import { TableComponent } from '@components/layout/table/table.component';
 import { CercaAttiViewService } from '@features/ricerca-atti/cerca-atti/services/cerca-atti.view.service';
-import { FiltriAttiComponent } from '@features/ricerca-atti/components/filtri-atti/filtri-atti.component';
 import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 
 import { DatePipe } from '@angular/common';
 import { AfterViewInit, Component, inject, TemplateRef, viewChild } from '@angular/core';
+import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-cerca-atti',
-  imports: [TableComponent, FiltriAttiComponent, DatePipe],
+  imports: [TableComponent, ReactiveFormsModule, DatePipe],
   templateUrl: './cerca-atti.component.html',
   styleUrl: './cerca-atti.component.scss',
   providers: [CercaAttiViewService],
 })
 export default class CercaAttiComponent implements AfterViewInit {
   readonly #viewService = inject(CercaAttiViewService);
-  // paginator: Paginator = new Paginator();
   tableData: AttoResponse[] = this.#viewService.getData();
 
   dataAttoTpl = viewChild('dataAttoTpl', { read: TemplateRef });
+  dataInvioAttoTpl = viewChild('dataInvioAttoTpl', { read: TemplateRef });
 
   columns?: TableColumn[];
 
+  form!: FormGroup;
+
   ngAfterViewInit(): void {
     const resultTable = this.#viewService.getTableData();
+    this.form = this.#viewService.getEmptyForm();
     if (resultTable) {
       this.tableData = resultTable.data;
-      // this.paginator.totalItems = resultTable.totalItems;
     }
 
-    this.columns = this.#viewService.getColumns(this.dataAttoTpl()!);
+    this.columns = this.#viewService.getColumns(this.dataAttoTpl()!, this.dataInvioAttoTpl()!);
   }
 
   onPageChanged(paginator: Paginator) {
@@ -48,5 +50,21 @@ export default class CercaAttiComponent implements AfterViewInit {
 
   dblClicked(row: AttoResponse): void {
     alert('doppio click' + JSON.stringify(row));
+  }
+
+  cerca() {
+    console.log(this.form);
+  }
+
+  resetta() {
+    this.form = this.#viewService.getEmptyForm();
+  }
+
+  associa() {
+    console.log('associa');
+  }
+
+  rifiuta() {
+    console.log('rifiuta');
   }
 }

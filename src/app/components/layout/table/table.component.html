@@ -13,7 +13,7 @@
             <th>{{ heading | uppercase }}</th>
           }
           @if (actionsTemplate()) {
-            <th>Azioni</th>
+            <th>{{ labelOperazioni() }}</th>
           }
           @if (selectable() && selectPosition() === 'end') {
             <th><input type="checkbox" [defaultChecked]="false" (input)="selectAll($event)" /></th>
@@ -46,11 +46,11 @@
 
 <ng-template #rowTemplate let-row>
   @if (selectable() && selectPosition() === 'start') {
-    <td><input type="checkbox" [defaultChecked]="false" (input)="handleRowSelection($event, row)" /></td>
+    <td><input type="checkbox" [checked]="isSelected(row)" (input)="handleRowSelection($event, row)" /></td>
   }
   <ng-container *ngTemplateOutlet="columnsTemplate; context: { $implicit: row }"></ng-container>
   @if (selectable() && selectPosition() === 'end') {
-    <td><input type="checkbox" [defaultChecked]="false" (input)="handleRowSelection($event, row)" /></td>
+    <td><input type="checkbox" [checked]="isSelected(row)" (input)="handleRowSelection($event, row)" /></td>
   }
 </ng-template>
 

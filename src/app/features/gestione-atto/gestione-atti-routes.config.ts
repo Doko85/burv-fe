@@ -7,13 +7,6 @@ import { environment } from 'environments/environment';
 
 export const GETSIONE_ATTI_ROUTES: Routes = [
   {
-    path: 'ricerca-atti',
-    loadComponent: () => import('../gestione-atto/ricerca-atti/ricerca-atti.component'),
-    title: `${environment.app.title} - Gestione Inserzioni - Ricerca Atti`,
-    data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPER_USER, Roles.NEW_FIRMA, Roles.NEW_INSERZIONISTA] },
-    canActivate: [authorizedRolesGuard],
-  },
-  {
     path: 'inserimento-atto',
     loadComponent: () => import('../gestione-atto/inserimento-atto/inserimento-atto.component'),
     title: `${environment.app.title} - Gestione Inserzioni - Inserimento Nuovo Atto`,

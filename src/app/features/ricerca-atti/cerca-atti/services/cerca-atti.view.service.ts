@@ -3,10 +3,11 @@ import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { GridData } from '@models/types/gridData';
 
 import { Injectable, TemplateRef } from '@angular/core';
+import { FormControl, FormGroup } from '@angular/forms';
 
 @Injectable()
 export class CercaAttiViewService {
-  getColumns(dataAttoTpl: TemplateRef<unknown>): TableColumn[] {
+  getColumns(dataAttoTpl: TemplateRef<unknown>, dataInvioAttoTpl: TemplateRef<unknown>): TableColumn[] {
     return [
       { propName: 'codiceInterno', label: 'codice interno', template: null },
       { propName: 'struttura', label: 'struttura', template: null },
@@ -14,6 +15,7 @@ export class CercaAttiViewService {
       { propName: 'tipologia', label: 'tipologia', template: null },
       { propName: 'oggetto', label: 'oggetto', template: null },
       { propName: 'dataAtto', label: 'data atto', template: dataAttoTpl },
+      { propName: 'dataInvioAtto', label: 'data invio atto', template: dataInvioAttoTpl },
       { propName: 'numeroAtto', label: 'numero atto', template: null },
       { propName: 'stato', label: 'stato', template: null },
     ];
@@ -28,6 +30,7 @@ export class CercaAttiViewService {
         tipologia: 'Delibera',
         oggetto: 'Approvazione bilancio previsionale 2025',
         dataAtto: new Date('2025-01-15'),
+        dataInvioAtto: new Date('2025-01-18'),
         numeroAtto: '1',
         stato: 'Pubblicato',
       },
@@ -38,6 +41,7 @@ export class CercaAttiViewService {
         tipologia: 'Ordinanza',
         oggetto: 'Limitazione traffico veicolare nei mesi invernali',
         dataAtto: new Date('2025-02-10'),
+        dataInvioAtto: new Date('2025-02-11'),
         numeroAtto: '12',
         stato: 'Bozza',
       },
@@ -48,6 +52,7 @@ export class CercaAttiViewService {
         tipologia: 'Determina',
         oggetto: 'Contributi alle famiglie numerose',
         dataAtto: new Date('2025-03-05'),
+        dataInvioAtto: new Date('2025-03-06'),
         numeroAtto: '205',
         stato: 'Approvato',
       },
@@ -58,6 +63,7 @@ export class CercaAttiViewService {
         tipologia: 'Delibera',
         oggetto: 'Interventi di manutenzione stradale',
         dataAtto: new Date('2025-03-20'),
+        dataInvioAtto: new Date('2025-03-21'),
         numeroAtto: '78',
         stato: 'Pubblicato',
       },
@@ -68,6 +74,7 @@ export class CercaAttiViewService {
         tipologia: 'Ordinanza',
         oggetto: 'Programmazione eventi culturali estivi',
         dataAtto: new Date('2025-04-02'),
+        dataInvioAtto: new Date('2025-04-03'),
         numeroAtto: '44',
         stato: 'Revocato',
       },
@@ -78,6 +85,7 @@ export class CercaAttiViewService {
         tipologia: 'Determina',
         oggetto: 'Acquisto dispositivi di protezione individuale',
         dataAtto: new Date('2025-01-25'),
+        dataInvioAtto: new Date('2025-01-26'),
         numeroAtto: '301',
         stato: 'Approvato',
       },
@@ -88,6 +96,7 @@ export class CercaAttiViewService {
         tipologia: 'Delibera',
         oggetto: "Ristrutturazione scuola primaria 'Manzoni'",
         dataAtto: new Date('2025-05-10'),
+        dataInvioAtto: new Date('2025-05-11'),
         numeroAtto: '91',
         stato: 'Pubblicato',
       },
@@ -98,6 +107,7 @@ export class CercaAttiViewService {
         tipologia: 'Ordinanza',
         oggetto: 'Chiusura strade per evento sportivo',
         dataAtto: new Date('2025-06-12'),
+        dataInvioAtto: new Date('2025-06-13'),
         numeroAtto: '150',
         stato: 'Bozza',
       },
@@ -108,6 +118,7 @@ export class CercaAttiViewService {
         tipologia: 'Determina',
         oggetto: 'Assunzione personale a tempo determinato',
         dataAtto: new Date('2025-02-18'),
+        dataInvioAtto: new Date('2025-02-19'),
         numeroAtto: '32',
         stato: 'Approvato',
       },
@@ -118,6 +129,7 @@ export class CercaAttiViewService {
         tipologia: 'Delibera',
         oggetto: 'Aggiornamento sistemi informatici provinciali',
         dataAtto: new Date('2025-03-30'),
+        dataInvioAtto: new Date('2025-04-01'),
         numeroAtto: '67',
         stato: 'Pubblicato',
       },
@@ -129,5 +141,18 @@ export class CercaAttiViewService {
       totalItems: 230,
       data: this.getData(),
     };
+  }
+
+  getEmptyForm(): FormGroup {
+    return new FormGroup({
+      filter_codiceInterno: new FormControl(),
+      filter_tipologia: new FormControl(),
+      filter_stato: new FormControl(),
+      filter_oggetto: new FormControl(),
+      filter_data: new FormControl(),
+      filter_struttura: new FormControl(),
+      filter_enteInserzionista: new FormControl(),
+      filter_numeroAtto: new FormControl(),
+    });
   }
 }

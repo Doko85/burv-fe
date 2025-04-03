@@ -88,6 +88,19 @@ button {
           }
         }
 
+        &.btn-action {
+          border: 2px solid;
+          color: hsl(0, 0%, 100%);
+          background-color: hsl(189, 90%, 20%);
+          border-color: hsl(189, 90%, 20%);
+
+          &:hover {
+            color: hsl(189, 90%, 20%);
+            background-color: transparent;
+            background-image: none;
+          }
+        }
+
         &.btn-outline-secondary {
           border: 2px solid;
           color: hsl(210, 17%, 44%);
@@ -111,6 +124,15 @@ button {
           color: #fff;
         }
       }
+    }
+  }
+}
+
+footer {
+  .action-groups {
+    text-align: right;
+    button:last-of-type {
+      margin-right: 0;
     }
   }
 }

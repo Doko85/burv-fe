@@ -23,6 +23,7 @@ export class TableComponent implements OnInit {
   actionsTemplate = input<TemplateRef<unknown> | null>(null);
   clickableRows = input<boolean>(false);
   dblClickableRows = input<boolean>(false);
+  labelOperazioni = input<string>('Operazioni');
   clickedRow = output<any>();
   dblClickedRow = output<any>();
   paginatorChange = output<Paginator>();
@@ -40,6 +41,10 @@ export class TableComponent implements OnInit {
 
   ngOnInit(): void {
     console.log(this.data());
+  }
+
+  isSelected(row: any): boolean {
+    return this.selectedItems.some((item) => item[this.elementDiscriminator()] === row[this.elementDiscriminator()]);
   }
 
   handleRowSelection({ target }: Event, row: any): void {

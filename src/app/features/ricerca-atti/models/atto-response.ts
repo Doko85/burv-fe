@@ -5,6 +5,7 @@ export type AttoResponse = {
   tipologia: string;
   oggetto: string;
   dataAtto: Date;
+  dataInvioAtto?: Date;
   numeroAtto: string;
   stato: string;
 };
