@@ -34,12 +34,15 @@ export default class DashboardBurvComponent implements AfterViewInit {
     }
   }
 
-  handleClick(key: DashboardDataItemKey) {
+  handleClick(key: DashboardDataItemKey | string) {
     if (key === 'VALIDATI') {
       this.#router.navigateByUrl('/atti-validati');
     }
     if (key === 'NON_VALIDATI') {
       this.#router.navigateByUrl('/atti-non-validati');
+    }
+    if (key === 'inserimento-atto') {
+      this.#router.navigateByUrl(key);
     }
   }
 }

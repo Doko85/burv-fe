@@ -2,14 +2,12 @@
 // @use 'src/assets/scss/variables';
 @use 'primeicons/primeicons.css';
 @use './assets/scss/forms';
-
-$main-color: hsl(210, 53%, 19%);
-$main-radius: 5px;
+@use './assets/scss/variables';
 
 .dashboard {
   .header-separator {
-    background: $main-color;
-    border-radius: $main-radius;
+    background: variables.$main-color;
+    border-radius: variables.$main-radius;
     color: white;
     display: flex;
     justify-content: space-between;

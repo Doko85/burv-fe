@@ -8,4 +8,5 @@ export type ActionCardConfig = {
   content?: TemplateRef<unknown>;
   count?: number;
   classes: string;
+  url?: string;
 };

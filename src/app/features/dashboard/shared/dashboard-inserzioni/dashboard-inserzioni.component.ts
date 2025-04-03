@@ -15,5 +15,5 @@ import { ActionCardConfig } from '../action-card/models/action-card-config.type'
 export class DashboardInserzioniComponent {
   title = input<string>();
   @Input() cards: ActionCardConfig[] | undefined;
-  @Output() clicked: EventEmitter<DashboardDataItemKey> = new EventEmitter<DashboardDataItemKey>();
+  @Output() clicked: EventEmitter<DashboardDataItemKey | string> = new EventEmitter<DashboardDataItemKey | string>();
 }

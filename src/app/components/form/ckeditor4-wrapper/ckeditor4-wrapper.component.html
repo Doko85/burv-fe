@@ -1,0 +1,10 @@
+<ng-container [formGroup]="form()">
+  @if (viewConfig()) {
+    <ckeditor
+      id="ckeditor_{{ fieldName() }}"
+      [config]="viewConfig()"
+      editorUrl="https://cdn.ckeditor.com/4.22.1/full/ckeditor.js"
+      [formControlName]="fieldName()"
+      [data]="data()" />
+  }
+</ng-container>

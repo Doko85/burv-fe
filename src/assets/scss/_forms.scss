@@ -23,12 +23,6 @@ textarea {
  }
 }
 
-.inserimento-atto-form {
- h3 {
-  color: variables.$main-color;
- }
-}
-
 .select-wrapper select {
  border-radius: 8px !important;
  border: 1px solid lightgray !important;
@@ -38,3 +32,10 @@ textarea {
   padding-right: 0.5rem;
  }
 }
+
+// INSERIMENTO ATTO
+.inserimento-atto-form {
+  h3 {
+   color: variables.$main-color;
+  }
+ }

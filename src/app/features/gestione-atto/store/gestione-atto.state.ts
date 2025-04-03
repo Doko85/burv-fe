@@ -1,6 +1,8 @@
 import { ListItem } from '@models/types/list-item.type';
 
 export type GestioneAttoState = {
- types: ListItem[];
- materia: ListItem[];
+  atto_integrale: ListItem[];
+  materia: ListItem[];
+  sottoscrivente: ListItem[];
+  types: ListItem[];
 };
