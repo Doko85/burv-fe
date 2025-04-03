@@ -1,9 +1,9 @@
 import { CKEDITOR_CONFIG } from '@configs/ckeditor.config';
 
 import { Injectable } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 
-import { AttoForm, AttoLeggeRegionaleForm } from '../models/atto-form.type';
+import { AttoCircolareForm, AttoForm, AttoLeggeRegionaleForm, AttoSottoscriventeForm } from '../models/atto-form.type';
 import { TipoAtto } from '../models/tipo-atto';
 
 @Injectable()
@@ -26,43 +26,42 @@ export class GestioneAttoViewService {
    case TipoAtto.LEGGI_REGIONALI_STATUTARIE:
    case TipoAtto.REGOLAMENTI_DEL_CONSIGLIO_REGIONALE:
    case TipoAtto.REGOLAMENTI_DELLA_GIUNTA_REGIONALE:
-    return this.getLrLsRcrRgrForm(tipo_atto, data);
+    return this.getLrLsRcrRgrForm(data);
    case TipoAtto.CIRCOLARI:
-    return this.getCircolareForm(tipo_atto, data);
+    return this.getCircolareForm(data);
    default:
     return this.initForm({ tipo_atto });
   }
  }
 
- private getLrLsRcrRgrForm(tipo_atto: string, data = null): FormGroup<AttoLeggeRegionaleForm> {
+ private getLrLsRcrRgrForm(data = null): FormGroup<AttoLeggeRegionaleForm> {
   return new FormGroup<AttoLeggeRegionaleForm>({
-   numero_atto: new FormControl<string>(data?.['numero_atto'] ?? '', { nonNullable: true }),
-   data_atto: new FormControl<string>('', { nonNullable: true }),
-   oggetto_txt: new FormControl<string>('', { nonNullable: true }),
-   formula_iniziale: new FormControl<string>('', { nonNullable: true }),
-   testo: new FormControl<string>('', { nonNullable: true }),
-   formula_finale: new FormControl<string>('', { nonNullable: true }),
-   luogo_data: new FormControl<string>('', { nonNullable: true }),
-   firma: new FormControl<string>('', { nonNullable: true }),
-   articoli: new FormControl<string>('', { nonNullable: true }),
-   ndr: new FormControl<string>('', { nonNullable: true }),
-   dati_informativi: new FormControl<string>('', { nonNullable: true }),
+   numero_atto: new FormControl<string>(data?.['numero_atto'] ?? '', { nonNullable: true, validators: [Validators.required] }),
+   data_atto: new FormControl<string>('', { nonNullable: true, validators: [Validators.required] }),
+   oggetto: new FormControl<string>('', { nonNullable: true, validators: [Validators.required] }),
+   formula_iniziale: new FormControl<string>('', { nonNullable: true, validators: [Validators.required] }),
+   testo: new FormControl<string>('', { nonNullable: true, validators: [Validators.required] }),
+   formula_finale: new FormControl<string>('', { nonNullable: true, validators: [Validators.required] }),
+   luogo_data: new FormControl<string>('', { nonNullable: true, validators: [Validators.required] }),
+   firma: new FormControl<string>('', { nonNullable: true, validators: [Validators.required] }),
+   articoli: new FormControl<string | null>(null),
+   ndr: new FormControl<string | null>(null),
+   dati_informativi: new FormControl<string | null>(null),
   });
  }
 
- private getCircolareForm(tipo_atto: string, data = null): FormGroup {
-  return new FormGroup<AttoLeggeRegionaleForm>({
-   numero_atto: new FormControl<string>(data?.['numero_atto'] ?? '', { nonNullable: true }),
-   data_atto: new FormControl<string>('', { nonNullable: true }),
-   oggetto_txt: new FormControl<string>('', { nonNullable: true }),
-   formula_iniziale: new FormControl<string>('', { nonNullable: true }),
-   testo: new FormControl<string>('', { nonNullable: true }),
-   formula_finale: new FormControl<string>('', { nonNullable: true }),
-   luogo_data: new FormControl<string>('', { nonNullable: true }),
-   firma: new FormControl<string>('', { nonNullable: true }),
-   articoli: new FormControl<string>('', { nonNullable: true }),
-   ndr: new FormControl<string>('', { nonNullable: true }),
-   dati_informativi: new FormControl<string>('', { nonNullable: true }),
+ private getCircolareForm(data = null): FormGroup<AttoCircolareForm> {
+  return new FormGroup<AttoCircolareForm>({
+   numero_atto: new FormControl<string>(data?.['numero_atto'] ?? '', { nonNullable: true, validators: [Validators.required] }),
+   data_atto: new FormControl<string>('', { nonNullable: true, validators: [Validators.required] }),
+   oggetto: new FormControl<string>('', { nonNullable: true, validators: [Validators.required] }),
+   materia: new FormControl<string>('', { nonNullable: true, validators: [Validators.required] }),
+   testo: new FormControl<string>('', { nonNullable: true, validators: [Validators.required] }),
+   ndr: new FormControl<string | null>(null),
+   sottoscrivente: new FormGroup<AttoSottoscriventeForm>({
+    prefix: new FormControl<string>('', { nonNullable: true }),
+    sottoscrivente: new FormControl<string>('', { nonNullable: true }),
+   }),
   });
  }
 }

@@ -1,89 +1,86 @@
 @if (form()) {
-  <form class="row g-3" [formGroup]="form()">
-    <section class="col-6">
-      <article class="form-group">
-        <h6>Numero</h6>
-        <input type="text" class="form-control" formControlName="numero_atto" />
-      </article>
-    </section>
-    <section class="col-6">
-      <article class="form-group">
-        <h6>Data</h6>
-        <input type="date" class="form-control" formControlName="data_atto" />
-      </article>
-    </section>
-    <section class="col-12 mt-4">
-      <article class="form-group">
-        <h6>Oggetto</h6>
-        <input type="text" class="form-control" formControlName="oggetto_txt" />
-      </article>
-    </section>
-    <section class="col-12">
-      <article class="inserimento-atto-initial-formula mb-3">
-        <h6>Formula Iniziale</h6>
-        <app-reset-field (changed)="resetField.emit($event)" fieldName="formula_iniziale" [fieldsToReset]="fieldsToReset()" />
-        <ckeditor
-          name="ckeditor_initial_formula"
-          [config]="config"
-          editorUrl="https://cdn.ckeditor.com/4.22.1/full/ckeditor.js"
-          formControlName="formula_iniziale" />
-      </article>
-    </section>
-    <section class="col-12">
-      <article class="inserimento-atto-text mb-3">
-        <h6>Testo</h6>
-        <app-reset-field (changed)="resetField.emit($event)" fieldName="testo" [fieldsToReset]="fieldsToReset()" />
-        <ckeditor name="ckeditor_text" [config]="config" editorUrl="https://cdn.ckeditor.com/4.22.1/full/ckeditor.js" formControlName="testo" />
-      </article>
-    </section>
-    <section class="col-12">
-      <article class="inserimento-atto-final-formula mb-3">
-        <h6>Formula Finale</h6>
-        <app-reset-field (changed)="resetField.emit($event)" fieldName="formula_finale" [fieldsToReset]="fieldsToReset()" />
-        <ckeditor
-          name="ckeditor_final_formula"
-          [config]="config"
-          editorUrl="https://cdn.ckeditor.com/4.22.1/full/ckeditor.js"
-          formControlName="formula_finale" />
-      </article>
-    </section>
-    <section class="col-6">
-      <article class="form-group">
-        <h6>Luogo e Data</h6>
-        <input type="text" class="form-control" formControlName="luogo_data" />
-      </article>
-    </section>
-    <section class="col-6">
-      <article class="form-group">
-        <h6>Firma</h6>
-        <input type="text" class="form-control" formControlName="firma" />
-      </article>
-    </section>
-    <section class="col-12">
-      <article class="inserimento-atto-articles mb-3">
-        <h6>Indice degli Articoli</h6>
-        <app-reset-field (changed)="resetField.emit($event)" fieldName="articoli" [fieldsToReset]="fieldsToReset()" />
-        <ckeditor name="ckeditor_articles" [config]="config" editorUrl="https://cdn.ckeditor.com/4.22.1/full/ckeditor.js" formControlName="articoli" />
-      </article>
-    </section>
-    <section class="col-12">
-      <article class="inserimento-atto-ndr mb-3">
-        <h6>Note di Redazione</h6>
-        <app-reset-field (changed)="resetField.emit($event)" fieldName="ndr" [fieldsToReset]="fieldsToReset()" />
-        <ckeditor name="ckeditor_ndr" [config]="config" editorUrl="https://cdn.ckeditor.com/4.22.1/full/ckeditor.js" formControlName="ndr" />
-      </article>
-    </section>
-    <section class="col-12">
-      <article class="inserimento-atto-attachments mb-3">
-        <h6>Allegati</h6>
-      </article>
-    </section>
-    <section class="col-12">
-      <article class="inserimento-atto-info-data mb-3">
-        <h6>Dati Informativi</h6>
-        <app-reset-field (changed)="resetField.emit($event)" fieldName="dati_informativi" [fieldsToReset]="fieldsToReset()" />
-        <ckeditor name="ckeditor_info_data" [config]="config" editorUrl="https://cdn.ckeditor.com/4.22.1/full/ckeditor.js" formControlName="dati_informativi" />
-      </article>
-    </section>
-  </form>
+ <form class="row g-3" [formGroup]="form()">
+  <section class="col-6">
+   <article class="form-group">
+    <h6>Numero</h6>
+    <input type="text" class="form-control" formControlName="numero_atto" />
+   </article>
+  </section>
+  <section class="col-6">
+   <article class="form-group">
+    <h6>Data</h6>
+    <input type="date" class="form-control" formControlName="data_atto" />
+   </article>
+  </section>
+  <section class="col-12">
+   <article class="inserimento-atto-oggetto mb-3">
+    <h6>Oggetto</h6>
+    <app-reset-field (changed)="resetField.emit($event)" fieldName="oggetto" [fieldsToReset]="fieldsToReset()" />
+    <ckeditor name="ckeditor_oggetto" [config]="config" editorUrl="https://cdn.ckeditor.com/4.22.1/full/ckeditor.js" formControlName="oggetto" />
+   </article>
+  </section>
+  <section class="col-12">
+   <article class="inserimento-atto-initial-formula mb-3">
+    <h6>Formula Iniziale</h6>
+    <app-reset-field (changed)="resetField.emit($event)" fieldName="formula_iniziale" [fieldsToReset]="fieldsToReset()" />
+    <ckeditor
+     name="ckeditor_initial_formula"
+     [config]="config"
+     editorUrl="https://cdn.ckeditor.com/4.22.1/full/ckeditor.js"
+     formControlName="formula_iniziale" />
+   </article>
+  </section>
+  <section class="col-12">
+   <article class="inserimento-atto-text mb-3">
+    <h6>Testo</h6>
+    <app-reset-field (changed)="resetField.emit($event)" fieldName="testo" [fieldsToReset]="fieldsToReset()" />
+    <ckeditor name="ckeditor_text" [config]="config" editorUrl="https://cdn.ckeditor.com/4.22.1/full/ckeditor.js" formControlName="testo" />
+   </article>
+  </section>
+  <section class="col-12">
+   <article class="inserimento-atto-final-formula mb-3">
+    <h6>Formula Finale</h6>
+    <app-reset-field (changed)="resetField.emit($event)" fieldName="formula_finale" [fieldsToReset]="fieldsToReset()" />
+    <ckeditor name="ckeditor_final_formula" [config]="config" editorUrl="https://cdn.ckeditor.com/4.22.1/full/ckeditor.js" formControlName="formula_finale" />
+   </article>
+  </section>
+  <section class="col-6">
+   <article class="form-group">
+    <h6>Luogo e Data</h6>
+    <input type="text" class="form-control" formControlName="luogo_data" />
+   </article>
+  </section>
+  <section class="col-6">
+   <article class="form-group">
+    <h6>Firma</h6>
+    <input type="text" class="form-control" formControlName="firma" />
+   </article>
+  </section>
+  <section class="col-12">
+   <article class="inserimento-atto-articles mb-3">
+    <h6>Indice degli Articoli</h6>
+    <app-reset-field (changed)="resetField.emit($event)" fieldName="articoli" [fieldsToReset]="fieldsToReset()" />
+    <ckeditor name="ckeditor_articles" [config]="config" editorUrl="https://cdn.ckeditor.com/4.22.1/full/ckeditor.js" formControlName="articoli" />
+   </article>
+  </section>
+  <section class="col-12">
+   <article class="inserimento-atto-ndr mb-3">
+    <h6>Note di Redazione</h6>
+    <app-reset-field (changed)="resetField.emit($event)" fieldName="ndr" [fieldsToReset]="fieldsToReset()" />
+    <ckeditor name="ckeditor_ndr" [config]="config" editorUrl="https://cdn.ckeditor.com/4.22.1/full/ckeditor.js" formControlName="ndr" />
+   </article>
+  </section>
+  <section class="col-12">
+   <article class="inserimento-atto-attachments mb-3">
+    <h6>Allegati</h6>
+   </article>
+  </section>
+  <section class="col-12">
+   <article class="inserimento-atto-info-data mb-3">
+    <h6>Dati Informativi</h6>
+    <app-reset-field (changed)="resetField.emit($event)" fieldName="dati_informativi" [fieldsToReset]="fieldsToReset()" />
+    <ckeditor name="ckeditor_info_data" [config]="config" editorUrl="https://cdn.ckeditor.com/4.22.1/full/ckeditor.js" formControlName="dati_informativi" />
+   </article>
+  </section>
+ </form>
 }

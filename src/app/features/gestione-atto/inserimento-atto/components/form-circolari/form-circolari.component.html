@@ -12,16 +12,29 @@
     <input type="date" class="form-control" formControlName="data_atto" />
    </article>
   </section>
-  <section class="col-12 mt-4">
+  <section class="col-12">
    <article class="form-group">
     <h6>Oggetto</h6>
-    <input type="text" class="form-control" formControlName="oggetto_txt" />
+    <app-reset-field (changed)="resetField.emit($event)" fieldName="oggetto" [fieldsToReset]="fieldsToReset()" />
+    <ckeditor name="ckeditor_oggetto" [config]="config" editorUrl="https://cdn.ckeditor.com/4.22.1/full/ckeditor.js" formControlName="oggetto" />
    </article>
   </section>
-  <section class="col-12">
+  <section class="col-4">
    <article class="inserimento-atto-materia mb-3">
     <h6>Materia</h6>
-    <section class="select-wrapper w-25">
+    <section class="select-wrapper w-100">
+     <select formControlName="materia">
+      @for (materia of materia$ | async; track materia.value) {
+       <option [value]="materia.description">{{ materia.description }}</option>
+      }
+     </select>
+    </section>
+   </article>
+  </section>
+  <section class="col-4">
+   <article class="inserimento-atto-materia mb-3">
+    <h6>Sottoscrivente</h6>
+    <section class="select-wrapper w-100">
      <select formControlName="materia">
       @for (materia of materia$ | async; track materia.value) {
        <option [value]="materia.description">{{ materia.description }}</option>

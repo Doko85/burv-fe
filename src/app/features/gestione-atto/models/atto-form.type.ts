@@ -10,27 +10,26 @@ export type AttoFormExtraFieldType = AttoLeggeRegionaleForm | AttoCircolareForm;
 type BaseExtraFieldsType = {
  numero_atto: FormControl<string>;
  data_atto: FormControl<string>;
+ oggetto: FormControl<string>;
 };
 
 export type AttoLeggeRegionaleForm = {
- oggetto_txt: FormControl<string>;
  formula_iniziale: FormControl<string>;
  testo: FormControl<string>;
  formula_finale: FormControl<string>;
  luogo_data: FormControl<string>;
  firma: FormControl<string>;
- articoli: FormControl<string>;
- ndr: FormControl<string>;
- dati_informativi: FormControl<string>;
+ articoli: FormControl<string | null>;
+ ndr: FormControl<string | null>;
+ dati_informativi: FormControl<string | null>;
  // allegati
 } & BaseExtraFieldsType;
 
 export type AttoCircolareForm = {
- oggetto_txt: FormControl<string>;
  materia: FormControl<string>;
  testo: FormControl<string>;
- sottoscrivente: FormControl<string>;
- ndr: FormControl<string>;
+ sottoscrivente: FormGroup<AttoSottoscriventeForm>;
+ ndr: FormControl<string | null>;
  // allegati
 } & BaseExtraFieldsType;
 
@@ -46,5 +45,10 @@ export type AAAA = {
  data_determina: FormControl<string>;
  split_payment: FormControl<number | boolean>;
  tipo_pagamento: FormControl<string>;
+ sottoscrivente: FormControl<string>;
+};
+
+export type AttoSottoscriventeForm = {
+ prefix: FormControl<string>;
  sottoscrivente: FormControl<string>;
 };

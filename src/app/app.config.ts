@@ -1,5 +1,6 @@
+import * as gestioneAttoState from '@features/gestione-atto/store';
 import { provideEffects } from '@ngrx/effects';
-import { provideStore } from '@ngrx/store';
+import { provideState, provideStore } from '@ngrx/store';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
 import { authCustomInterceptor, loaderInterceptor } from '@providers/interceptors';
 
@@ -13,13 +14,14 @@ import * as store from './store';
 import { ROUTES } from './app-routes.config';
 
 export const appConfig: ApplicationConfig = {
-  providers: [
-    importProvidersFrom(BrowserModule),
-    provideAnimations(),
-    provideHttpClient(withFetch(), withInterceptors([authCustomInterceptor, loaderInterceptor])),
-    provideRouter(ROUTES, withInMemoryScrolling(), withComponentInputBinding(), withViewTransitions(), withRouterConfig({ onSameUrlNavigation: 'reload' })),
-    provideStore(store.reducers),
-    provideEffects([...store.effects]),
-    provideStoreDevtools(store.devtoolsConfig),
-  ],
+ providers: [
+  importProvidersFrom(BrowserModule),
+  provideAnimations(),
+  provideHttpClient(withFetch(), withInterceptors([authCustomInterceptor, loaderInterceptor])),
+  provideRouter(ROUTES, withInMemoryScrolling(), withComponentInputBinding(), withViewTransitions(), withRouterConfig({ onSameUrlNavigation: 'reload' })),
+  provideStore(store.reducers),
+  provideState(gestioneAttoState.feature),
+  provideEffects([...store.effects, ...gestioneAttoState.effects]),
+  provideStoreDevtools(store.devtoolsConfig),
+ ],
 };
