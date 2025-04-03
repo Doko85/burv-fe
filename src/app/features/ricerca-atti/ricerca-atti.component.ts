@@ -5,7 +5,7 @@ import { TableComponent } from '@components/layout/table/table.component';
 import { DatePipe } from '@angular/common';
 import { AfterViewInit, Component, inject, TemplateRef, viewChild } from '@angular/core';
 
-import { RicercaAttiViewService } from './cerca-atti/services/ricerca-atti.view.service';
+import { RicercaAttiViewService } from './cerca-atti/services/cerca-atti.view.service';
 import { FiltriAttiComponent } from './components/filtri-atti/filtri-atti.component';
 import { AttoResponse } from './models/atto-response';
 

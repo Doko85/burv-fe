@@ -1,7 +1,7 @@
 import { Paginator } from '@components/layout/paginator/models/paginator.view';
 import { TableColumn } from '@components/layout/table/models/table-column.type';
 import { TableComponent } from '@components/layout/table/table.component';
-import { RicercaAttiViewService } from '@features/ricerca-atti/cerca-atti/services/ricerca-atti.view.service';
+import { CercaAttiViewService } from '@features/ricerca-atti/cerca-atti/services/cerca-atti.view.service';
 import { FiltriAttiComponent } from '@features/ricerca-atti/components/filtri-atti/filtri-atti.component';
 import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 
@@ -13,10 +13,10 @@ import { AfterViewInit, Component, inject, TemplateRef, viewChild } from '@angul
   imports: [TableComponent, FiltriAttiComponent, DatePipe],
   templateUrl: './cerca-atti.component.html',
   styleUrl: './cerca-atti.component.scss',
-  providers: [RicercaAttiViewService],
+  providers: [CercaAttiViewService],
 })
 export default class CercaAttiComponent implements AfterViewInit {
-  readonly #viewService = inject(RicercaAttiViewService);
+  readonly #viewService = inject(CercaAttiViewService);
   // paginator: Paginator = new Paginator();
   tableData: AttoResponse[] = this.#viewService.getData();
 

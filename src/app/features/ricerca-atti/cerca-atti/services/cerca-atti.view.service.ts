@@ -5,7 +5,7 @@ import { GridData } from '@models/types/gridData';
 import { Injectable, TemplateRef } from '@angular/core';
 
 @Injectable()
-export class RicercaAttiViewService {
+export class CercaAttiViewService {
   getColumns(dataAttoTpl: TemplateRef<unknown>): TableColumn[] {
     return [
       { propName: 'codiceInterno', label: 'codice interno', template: null },
