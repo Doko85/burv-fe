@@ -1,4 +1,4 @@
 export type GridData<T> = {
-    data: T[];
-    totalItems: number;
-}
+  data: T[];
+  totalItems: number;
+};

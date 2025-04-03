@@ -1,11 +1,12 @@
-import { UpperCasePipe, NgTemplateOutlet } from '@angular/common';
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { NgTemplateOutlet, UpperCasePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input, OnInit, output, TemplateRef } from '@angular/core';
+
+import { Paginator } from '../paginator/models/paginator.view';
+import { PaginatorComponent } from '../paginator/paginator.component';
+import { SelectPosition } from './models/select-position.type';
 import { TableColumn } from './models/table-column.type';
 import { TableViewService } from './providers/table-view.service';
-import { SelectPosition } from './models/select-position.type';
-import { PaginatorComponent } from '../paginator/paginator.component';
-import { Paginator } from '../paginator/models/paginator.view';
-
 
 @Component({
   selector: 'app-table',
@@ -13,7 +14,7 @@ import { Paginator } from '../paginator/models/paginator.view';
   templateUrl: './table.component.html',
   styleUrl: './table.component.scss',
   providers: [TableViewService],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TableComponent implements OnInit {
   columns = input.required<TableColumn[] | undefined>();
@@ -29,7 +30,7 @@ export class TableComponent implements OnInit {
   headings = computed(() => this.#viewService.getHeadings(this.columns()));
 
   readonly #viewService = inject(TableViewService);
-  
+
   //#region SELECTION
   selectable = input<boolean>(false);
   selectPosition = input<SelectPosition>('end');

@@ -1,7 +1,7 @@
-import { TemplateRef } from "@angular/core";
+import { TemplateRef } from '@angular/core';
 
 export type TableColumn = {
-    label: string;
-    propName: string;
-    template: TemplateRef<unknown> | null;
-}
+  label: string;
+  propName: string;
+  template: TemplateRef<unknown> | null;
+};

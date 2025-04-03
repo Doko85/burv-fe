@@ -67,9 +67,10 @@ $main-radius: 5px;
 button {
   &.btn {
     &.btn- {
-
       &custom {
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 1px 1px rgba(0, 0, 0, 0.075);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.15),
+          0 1px 1px rgba(0, 0, 0, 0.075);
         border-radius: var(--bs-btn-border-radius);
         font-size: 16px;
         font-weight: var(--bs-btn-font-weight);
@@ -99,7 +100,6 @@ button {
             border-color: transparent;
           }
         }
-
       }
 
       &search {
@@ -111,7 +111,6 @@ button {
           color: #fff;
         }
       }
-
     }
   }
 }

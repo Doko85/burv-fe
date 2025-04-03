@@ -1,1 +1,1 @@
-export type SelectPosition = 'start' | 'end'
+export type SelectPosition = 'start' | 'end';
