@@ -51,7 +51,7 @@ export const RICERCA_ATTI_ROUTES: Routes = [
   },
   {
     path: 'non-validati-I-II/ddr-ord-in-solo-oggetto-da-validare',
-    loadComponent: () => import('@features/ricerca-atti/non-validati-I-II/nv12-bozza/nv12-bozza.component'),
+    loadComponent: () => import('@features/ricerca-atti/non-validati-I-II/nv12-ddr-ord-ogg-validare/nv12-ddr-ord-ogg-validare.component'),
     title: `${environment.app.title} - Ricerca Atti - Non Validati Parte I e II`,
     data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPER_USER, Roles.NEW_FIRMA, Roles.NEW_INSERZIONISTA] },
     canActivate: [authorizedRolesGuard],

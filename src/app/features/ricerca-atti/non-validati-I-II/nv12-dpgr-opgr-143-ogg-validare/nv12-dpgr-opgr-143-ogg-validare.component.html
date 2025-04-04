@@ -1,1 +1,69 @@
-<p>nv12-dpgr-opgr-143-ogg-validare works!</p>
+<section class="d-flex flex-column">
+  <h2>Gestione Inserzioni - UFFICIO BURV</h2>
+  <p>Atti non Validati parte I e II - DPGR/OPGR da 143 in solo oggetto da validare</p>
+  @if (form) {
+    <form [formGroup]="form">
+      <div>
+        <div class="row">
+          <div class="col-md-4">
+            <label class="input-title">Numero Atto</label>
+            <input type="text" class="form-control" formControlName="filter_numeroAtto" />
+          </div>
+          <div class="col-md-4">
+            <label class="input-title">Data Atto</label>
+            <input type="date" class="form-control" formControlName="filter_dataAtto" />
+          </div>
+          <div class="col-md-4">
+            <label class="input-title">Codice Interno</label>
+            <input type="text" class="form-control" formControlName="filter_codiceInterno" />
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <div class="form-row">
+      <div class="form-group col text-center mb-1">
+        <button type="button" class="btn btn-custom btn-action" (click)="cerca()" title="Cerca">Filtra</button>
+        <button type="button" class="btn btn-custom btn-outline-secondary btn-search" (click)="resetta()" title="Reset">Reset</button>
+      </div>
+    </div>
+  }
+</section>
+
+<section>
+  <app-table
+    [columns]="columns"
+    [data]="tableData"
+    [totalItems]="153"
+    [actionsTemplate]="actionsTemplate"
+    [selectable]="true"
+    elementDiscriminator="codiceInterno"
+    [dblClickableRows]="true"
+    (clickedRow)="clicked($event)"
+    (dblClickedRow)="dblClicked($event)"
+    (paginatorChange)="onPageChanged($event)" />
+</section>
+
+<footer>
+  <section class="action-groups">
+    <button type="button" class="btn btn-custom btn-action" (click)="associa()" title="Cerca">Associa</button>
+    <button type="button" class="btn btn-custom btn-outline-secondary btn-search" (click)="rifiuta()" title="Reset">Rifiuta</button>
+  </section>
+</footer>
+
+<!-- #region templates -->
+<ng-template #dataAttoTpl let-row>
+  {{ row.dataAtto | date }}
+</ng-template>
+
+<ng-template #actionsTemplate let-row>
+  <ul class="list-unstyled d-flex justify-content-center align-items-center mb-0">
+    <li class="p-1"><i class="pi pi-pencil" title="Modifica" (click)="$event.stopPropagation(); edit(row)"></i></li>
+    <li class="p-1"><i class="pi pi-file-check" title="Valida" (click)="$event.stopPropagation(); edit(row)"></i></li>
+    <li class="p-1"><i class="pi pi-times-circle" title="Rifiuta" (click)="$event.stopPropagation(); edit(row)"></i></li>
+    <li class="p-1"><i class="pi pi-file-pdf" title="Anteprima Pdf" (click)="$event.stopPropagation(); edit(row)"></i></li>
+    <li class="p-1"><i class="pi pi-file" title="Anteprima Html" (click)="$event.stopPropagation(); edit(row)"></i></li>
+    <li class="p-1"><i class="pi pi-book" title="Consulta Storico" (click)="$event.stopPropagation(); edit(row)"></i></li>
+  </ul>
+</ng-template>
+<!-- #endregion templates -->
