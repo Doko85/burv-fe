@@ -140,3 +140,40 @@ footer {
 .cursor-pointer {
   cursor: pointer;
 }
+
+.e-align{
+  &.orizontal{
+    text-align: center !important;
+  }
+  &.vertical{
+    vertical-align: middle;
+  }
+  &.right{
+    text-align: right;
+  }
+}
+
+.pi{
+  font-size: 1.2rem !important;
+  padding-right: 5px !important;
+  color: hsl(210, 53%, 19%) !important;
+  &.icon-primary{color:#06c!important}
+  &.icon-secondary{color:#5c6f82!important}
+  &.icon-success{color:#008758!important}
+  &.icon-info{color:#979899!important}
+  &.icon-warning{color:#a66300!important}
+  &.icon-danger{color:#d9364f!important}
+  &.icon-light{color:#e9e6f2!important}
+  &.icon-dark{color:#17324d!important}
+  &.icon-black{color:#000!important}
+  &.icon-white{color:#fff!important}
+  &.icon-100{color:#e3e4e6!important}
+  &.icon-200{color:#cacacc!important}
+  &.icon-300{color:#b1b1b3!important}
+  &.icon-400{color:#979899!important}
+  &.icon-500{color:#7e7f80!important}
+  &.icon-600{color:#656566!important}
+  &.icon-700{color:#4c4c4d!important}
+  &.icon-800{color:#323333!important}
+  &.icon-900{color:#19191a!important}
+}

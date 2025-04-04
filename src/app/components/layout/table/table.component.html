@@ -58,7 +58,7 @@
   @for (column of columns(); track column) {
     @let propName = column.propName;
     @let element = row[propName];
-    <td>
+    <td [class]="column.classBody">
       <ng-container *ngTemplateOutlet="column.template || defaultTemplate; context: { $implicit: row }"></ng-container>
       <ng-template #defaultTemplate let-row>{{ element }}</ng-template>
     </td>
