@@ -1,0 +1,59 @@
+@use '../../../../assets/scss/variables';
+
+.attachments {
+  .p-fileupload {
+    border: 0 !important;
+  
+    .p-fileupload-header {
+      padding: 1rem 0;
+    }
+  
+    .p-fileupload-content {
+      padding: 1rem 0;
+    }
+
+    .alert {
+      background-size: 1.75rem !important;
+    }
+  }
+}
+.file-upload-header {
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  flex-direction: column;
+}
+
+.file-upload-table {
+  width: 75%;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+
+  table {
+    border-spacing: 0;
+    border-collapse: collapse;
+    border-style: hidden;
+    width: 100%;
+  }
+
+  th, td {
+    padding: 0.5rem;
+    text-align: left;
+  }
+
+  th {
+    background-color: variables.$main-color;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+  }
+
+  td {
+    border-bottom: 1px solid #ddd;
+    padding: 1rem;
+  }
+
+  i.pi {
+    cursor: pointer;
+  }
+}

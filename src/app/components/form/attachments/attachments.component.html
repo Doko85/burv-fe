@@ -1,0 +1,73 @@
+<section class="attachments">
+  <article class="file-upload-header py-3 w-100">
+    <input type="file" hidden #fileInput (change)="onSelectedFiles($event)" [accept]="accept()" [multiple]="true" />
+    <button type="button" tabindex="-1" class="btn btn-outline-secondary w-25 d-flex justify-content-between align-items-center" (click)="fileInput.click()">
+      Scegli files <i class="pi pi-upload ms-3"></i>
+    </button>
+    <small class="fst-italic text-secondary pt-2"
+      >Seleziona uno o più files da caricare, la dimensione massima consentita per ogni file è di {{ maxFileSize() | filesize }}</small
+    >
+  </article>
+  @if (errors.size?.length) {
+    <ng-container *ngTemplateOutlet="fileUploadError; context: { $implicit: errors.size, type: 'size' }"></ng-container>
+  }
+  @if (errors.extension?.length) {
+    <ng-container *ngTemplateOutlet="fileUploadError; context: { $implicit: errors.extension, type: 'extension' }"></ng-container>
+  }
+  @if (errors.maxFiles?.length) {
+    <ng-container *ngTemplateOutlet="fileUploadError; context: { $implicit: errors.maxFiles, type: 'maxFiles' }"></ng-container>
+  }
+
+  <ng-template #fileUploadError let-errors let-type="type">
+    @for (error of errors; track error.name) {
+      <article
+        class="alert alert-danger alert-dismissible fade show my-1"
+        role="alert"
+        style="background-size: 1.75rem; padding: 0.5rem 1rem; padding-left: 4rem">
+        <p class="mb-0">
+          @if (type === 'size') {
+            <strong>Attenzione</strong> Dimensione del file non corretta.
+          } @else if (type === 'extension') {
+            <strong>Attenzione</strong> Estensione del file non consentita.
+          } @else if (type === 'maxFiles') {
+            <strong>Attenzione</strong> Limite raggiunto dei files da poter caricare.
+          }
+        </p>
+        <span style="font-size: 1rem">
+          @if (type === 'size') {
+            Il file <strong>{{ error.name }}</strong> supera le dimensioni consentite di {{ maxFileSize() | filesize }}
+          } @else if (type === 'extension') {
+            Non è possibile caricare il file <strong>{{ error.name }}</strong> perché ha un'estensione articleersa da quelle consentite.
+          } @else if (type === 'maxFiles') {
+            Elimina il file <strong>{{ error.name }}</strong> e salva il tuo lavoro.
+          }
+        </span>
+        <button type="button" class="btn-close" aria-label="Chiudi avviso" (click)="$event.preventDefault(); onRemoveError($index, type)"></button>
+      </article>
+    }
+  </ng-template>
+  @if (selectedFiles.length) {
+    <article class="file-upload-table">
+      <table>
+        <thead>
+          <tr>
+            <th>File</th>
+            <th>Dimensione</th>
+            <th>Elimina</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (file of selectedFiles; track file) {
+            <tr>
+              <td>{{ file.name }}</td>
+              <td style="text-align: center">{{ file.size | filesize }}</td>
+              <td style="text-align: center">
+                <i role="button" class="pi pi-trash" style="cursor: pointer; font-size: 1.5rem" (click)="onRemoveFile($index)"></i>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </article>
+  }
+</section>

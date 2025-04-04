@@ -1,3 +1,4 @@
+import { AttachmentsComponent } from '@components/form/attachments/attachments.component';
 import { Ckeditor4WrapperComponent } from '@components/form/ckeditor4-wrapper/ckeditor4-wrapper.component';
 import { ResetFieldEvent } from '@features/gestione-atto/shared/reset-field/reset-field-event.type';
 import { ResetFieldComponent } from '@features/gestione-atto/shared/reset-field/reset-field.component';
@@ -20,7 +21,7 @@ import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-form-dpgr-opgr',
-  imports: [ReactiveFormsModule, ResetFieldComponent, Ckeditor4WrapperComponent, AsyncPipe, NgTemplateOutlet],
+  imports: [ReactiveFormsModule, ResetFieldComponent, Ckeditor4WrapperComponent, AsyncPipe, NgTemplateOutlet, AttachmentsComponent],
   templateUrl: './form-dpgr-opgr.component.html',
   styleUrl: './form-dpgr-opgr.component.scss',
 })
