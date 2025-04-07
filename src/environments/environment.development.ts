@@ -6,7 +6,7 @@ export const environment = {
   production: ENV_VARS.configuration,
   crypto_key: ENV_VARS.crypto_key,
   auth: {
-    fake: false,
+    fake: true,
     enabled: true,
     encriptedUser: true,
     ...ENV_VARS.auth,
@@ -16,6 +16,7 @@ export const environment = {
     subtitle: 'Bollettino Ufficiale Regione Veneto',
     imageUrl: 'assets/img/company_logo.png',
     imagePdfUrl: 'assets/img/logo.png',
+    oldUrl: 'https://bur.collaudo.regione.veneto.it/BurvServices/pubblica/HomeConsultazione.aspx',
     customItems: {
       urls: {
         oldApplication: 'https://bur.collaudo.regione.veneto.it/Burvet/Public/Login',

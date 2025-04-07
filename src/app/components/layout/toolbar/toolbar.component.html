@@ -1,14 +1,12 @@
-@if (layoutService.menu$ | async) {
-  <div class="it-header-slim-wrapper">
-    <div class="container">
-      <div class="row mobile-flex-custom">
-        <div class="it-header-navbar-wrapper responsive r-d65-m40">
-          <app-menu></app-menu>
-        </div>
-        <div class="responsive r-d35-m60">
-          <app-profile></app-profile>
+@if (menu$ | async; as menu) {
+    <div class="it-header-slim-wrapper">
+      <div class="container">
+        <div class="row mobile-flex-custom" >
+          <div class="it-header-navbar-wrapper responsive">
+            <app-menu [menu]="menu"></app-menu>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-}
+  }
+  
