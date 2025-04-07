@@ -1,12 +1,14 @@
-import { HttpClient } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
 import { MenuItem } from '@components/layout/menu/models/menu-items.type';
 import { User } from '@models/types/user.type';
+
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+
 import { environment } from 'environments/environment';
-import { Observable, of } from 'rxjs';
+import { Observable } from 'rxjs';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class UserHttpService {
   readonly #http: HttpClient = inject(HttpClient);

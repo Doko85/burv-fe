@@ -1,11 +1,17 @@
 <div class="container menu-container">
   <nav class="navbar navbar-expand-lg has-megamenu" aria-label="Navigazione principale">
-    <button class="custom-navbar-toggler" type="button" aria-controls="nav0" aria-expanded="false"
-      aria-label="Mostra/Nascondi la navigazione" data-bs-toggle="navbarcollapsible" data-bs-target="#nav0">
+    <button
+      class="custom-navbar-toggler"
+      type="button"
+      aria-controls="nav0"
+      aria-expanded="false"
+      aria-label="Mostra/Nascondi la navigazione"
+      data-bs-toggle="navbarcollapsible"
+      data-bs-target="#nav0">
       <i class="pi pi-bars"></i>
     </button>
-    <div class="navbar-collapsable" id="nav0" style="display: none;">
-      <div class="overlay" style="display: none;"></div>
+    <div class="navbar-collapsable" id="nav0" style="display: none">
+      <div class="overlay" style="display: none"></div>
       <div class="close-div">
         <button class="btn close-menu" type="button">
           <span class="visually-hidden">Nascondi la navigazione</span>
@@ -15,66 +21,83 @@
       <div class="menu-wrapper">
         <ul class="navbar-nav">
           @for (item of menu(); track item) {
-          @switch (item.type) {
-          <!-- SINGLE BUTTON -->
-          @case (MenuItemButtonType.SINGLE) {
-          <li class="nav-item" [ngClass]="{'active': item.isActive}">
-            <a class="nav-link" [ngClass]="{'active': item.isActive}" [href]="item.route" aria-current="page"
-              data-bs-toggle="tooltip" [title]="item.tooltip">
-              <span>
-                {{item.displayName}}
-              </span>
-            </a>
-          </li>
-          }
-          <!-- DROPDOWN MENU -->
-          @case (MenuItemButtonType.DROPDOWN) {
-          <li class="nav-item dropdown" [ngClass]="{'active': item.isActive}" data-bs-toggle="tooltip"
-            [title]="item.tooltip">
-            <a class="nav-link dropdown-toggle" [ngClass]="{'active': item.isActive}" data-bs-toggle="dropdown"
-              aria-expanded="false" [id]="item.id">
-              <span>{{item.displayName}}</span>
-              <i class="pi pi-chevron-down icon-xs" title="Espandi"></i>
-            </a>
-            <div class="dropdown-menu" role="region" [attr.aria-labelledby]="item.id">
-              <div class="link-list-wrapper">
-                <div class="link-list-heading">Sezione</div>
-                <ul class="link-list">
-                  @for (child of item.children; track child) {
-                  <li><a class="dropdown-item list-item" [href]="child.route" [ngClass]="{'active': child.isActive}"
-                      data-bs-toggle="tooltip" [title]="child.tooltip"><span>{{child.displayName}}</span></a></li>
-                  }
-                </ul>
-              </div>
-            </div>
-          </li>
-          }
-          <!-- MEGAMENU -->
-          @case (MenuItemButtonType.MEGAMENU) {
-          <li class="nav-item dropdown megamenu" [ngClass]="{'active': item.isActive}" data-bs-toggle="tooltip"
-            [title]="item.tooltip">
-            <a class="nav-link dropdown-toggle" [ngClass]="{'active': item.isActive}" data-bs-toggle="dropdown"
-              aria-expanded="false" [id]="item.id">
-              <span>{{item.displayName}}</span>
-              <i class="pi pi-chevron-down icon-xs" title="Espandi"></i>
-            </a>
-            <div class="dropdown-menu" role="region" [attr.aria-labelledby]="item.id">
-              <div class="row">
-                @for (child of item.children; track child) {
-                <div class="col-12 col-lg-4">
-                  <div class="link-list-wrapper">
-                    <ul class="link-list">
-                      <li><a class="dropdown-item list-item" [href]="child.route" [ngClass]="{'active': child.isActive}"
-                          data-bs-toggle="tooltip" [title]="child.tooltip"><span>{{child.displayName}}</span></a></li>
-                    </ul>
+            @switch (item.type) {
+              <!-- SINGLE BUTTON -->
+              @case (MenuItemButtonType.SINGLE) {
+                <li class="nav-item" [ngClass]="{ active: item.isActive }">
+                  <a
+                    class="nav-link"
+                    [ngClass]="{ active: item.isActive }"
+                    [href]="item.route"
+                    aria-current="page"
+                    data-bs-toggle="tooltip"
+                    [title]="item.tooltip">
+                    <span>
+                      {{ item.displayName }}
+                    </span>
+                  </a>
+                </li>
+              }
+              <!-- DROPDOWN MENU -->
+              @case (MenuItemButtonType.DROPDOWN) {
+                <li class="nav-item dropdown" [ngClass]="{ active: item.isActive }" data-bs-toggle="tooltip" [title]="item.tooltip">
+                  <a class="nav-link dropdown-toggle" [ngClass]="{ active: item.isActive }" data-bs-toggle="dropdown" aria-expanded="false" [id]="item.id">
+                    <span>{{ item.displayName }}</span>
+                    <i class="pi pi-chevron-down icon-xs" title="Espandi"></i>
+                  </a>
+                  <div class="dropdown-menu" role="region" [attr.aria-labelledby]="item.id">
+                    <div class="link-list-wrapper">
+                      <div class="link-list-heading">Sezione</div>
+                      <ul class="link-list">
+                        @for (child of item.children; track child) {
+                          <li>
+                            <a
+                              class="dropdown-item list-item"
+                              [href]="child.route"
+                              [ngClass]="{ active: child.isActive }"
+                              data-bs-toggle="tooltip"
+                              [title]="child.tooltip"
+                              ><span>{{ child.displayName }}</span></a
+                            >
+                          </li>
+                        }
+                      </ul>
+                    </div>
                   </div>
-                </div>
-                }
-              </div>
-            </div>
-          </li>
-          }
-          }
+                </li>
+              }
+              <!-- MEGAMENU -->
+              @case (MenuItemButtonType.MEGAMENU) {
+                <li class="nav-item dropdown megamenu" [ngClass]="{ active: item.isActive }" data-bs-toggle="tooltip" [title]="item.tooltip">
+                  <a class="nav-link dropdown-toggle" [ngClass]="{ active: item.isActive }" data-bs-toggle="dropdown" aria-expanded="false" [id]="item.id">
+                    <span>{{ item.displayName }}</span>
+                    <i class="pi pi-chevron-down icon-xs" title="Espandi"></i>
+                  </a>
+                  <div class="dropdown-menu" role="region" [attr.aria-labelledby]="item.id">
+                    <div class="row">
+                      @for (child of item.children; track child) {
+                        <div class="col-12 col-lg-4">
+                          <div class="link-list-wrapper">
+                            <ul class="link-list">
+                              <li>
+                                <a
+                                  class="dropdown-item list-item"
+                                  [href]="child.route"
+                                  [ngClass]="{ active: child.isActive }"
+                                  data-bs-toggle="tooltip"
+                                  [title]="child.tooltip"
+                                  ><span>{{ child.displayName }}</span></a
+                                >
+                              </li>
+                            </ul>
+                          </div>
+                        </div>
+                      }
+                    </div>
+                  </div>
+                </li>
+              }
+            }
           }
         </ul>
       </div>

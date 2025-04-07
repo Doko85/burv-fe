@@ -1,34 +1,33 @@
 .reg-logo {
-    max-width: 82px;
-    max-height: 82px;
-    margin-right: 20px;
+  max-width: 82px;
+  max-height: 82px;
+  margin-right: 20px;
 }
 
 header.it-header-wrapper .it-nav-wrapper .it-brand-wrapper {
-    padding-left: 0;
+  padding-left: 0;
 }
 
 .it-nav-wrapper {
-    min-width: 100%;
+  min-width: 100%;
 }
 
-
 .it-header-center-wrapper {
-    background: hsl(210, 53%, 19%) !important;
+  background: hsl(210, 53%, 19%) !important;
 }
 
 .container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .header-right {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    a{
-        text-decoration: none;
-        color: white;
-    }
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  a {
+    text-decoration: none;
+    color: white;
+  }
 }

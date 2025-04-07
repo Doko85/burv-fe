@@ -1,12 +1,14 @@
 import { Component } from '@angular/core';
+
 import { environment } from 'environments/environment';
+
 import { ProfileComponent } from '../profile/profile.component';
 
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
-  imports: [ ProfileComponent ]
+  imports: [ProfileComponent],
 })
 export class HeaderComponent {
   oldUrl = environment.app.oldUrl;
@@ -14,4 +16,3 @@ export class HeaderComponent {
   applicationTitle = environment.app.title;
   applicationSubtitile = environment.app.subtitle;
 }
-

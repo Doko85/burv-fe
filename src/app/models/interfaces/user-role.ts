@@ -1,6 +1,6 @@
-export interface UserRole {
-    Description?: string;
-    Code: string;
-    Functionalities: Array<string>;
-    DefaultPage?: string;
-}
+export type UserRole = {
+  Description?: string;
+  Code: string;
+  Functionalities: string[];
+  DefaultPage?: string;
+};

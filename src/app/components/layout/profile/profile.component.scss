@@ -1,41 +1,42 @@
-.rounded-icon{
-    width: 1.5em;
-    height: 1.5em;
-    border-radius: 12px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: #fff;
-    margin-right: 0.5em;
-    .icon.icon-primary{
-        margin: 0;
-    }
-    i.pi{
-        color: hsl(210, 53%, 19%) !important;
-    }
+.rounded-icon {
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #fff;
+  margin-right: 0.5em;
+  .icon.icon-primary {
+    margin: 0;
+  }
+  i.pi {
+    color: hsl(210, 53%, 19%) !important;
+  }
 }
 
-.it-header-slim-wrapper{
-    @media (max-width: 720px) {
-        padding: 0px;
-    }
+.it-header-slim-wrapper {
+  @media (max-width: 720px) {
+    padding: 0px;
+  }
 }
 
-.span-signle-bold{
-    display: block; font-weight:bold;
+.span-signle-bold {
+  display: block;
+  font-weight: bold;
 }
 
-.profile{
-    text-decoration: none !important;
-    width: 200px;
+.profile {
+  text-decoration: none !important;
+  width: 200px;
 }
 
 a.nav-link.profile {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-.span-signle-bold{
-    color: white;
+.span-signle-bold {
+  color: white;
 }
