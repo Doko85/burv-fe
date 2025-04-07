@@ -1,3 +1,4 @@
+import { ModalComponent } from '@components/layout/modal/modal.component';
 import { Paginator } from '@components/layout/paginator/models/paginator.view';
 import { TableColumn } from '@components/layout/table/models/table-column.type';
 import { TableComponent } from '@components/layout/table/table.component';
@@ -10,7 +11,7 @@ import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-cerca-atti',
-  imports: [TableComponent, ReactiveFormsModule, DatePipe],
+  imports: [TableComponent, ReactiveFormsModule, DatePipe, ModalComponent],
   templateUrl: './cerca-atti.component.html',
   styleUrl: './cerca-atti.component.scss',
   providers: [CercaAttiViewService],
@@ -25,6 +26,10 @@ export default class CercaAttiComponent implements AfterViewInit {
   columns?: TableColumn[];
 
   form!: FormGroup;
+
+  attoModal?: AttoResponse;
+  validaOpen = false;
+  eliminaOpen = false;
 
   ngAfterViewInit(): void {
     const resultTable = this.#viewService.getTableData();
@@ -42,6 +47,34 @@ export default class CercaAttiComponent implements AfterViewInit {
 
   edit(row: AttoResponse): void {
     alert('click edit' + JSON.stringify(row));
+  }
+
+  valida(row: AttoResponse): void {
+    this.attoModal = row;
+    console.log(row);
+    this.validaOpen = true;
+  }
+
+  confermaValidazione() {
+    // logica di eliminazione dell'atto
+    this.closeModal();
+  }
+
+  delete(row: AttoResponse): void {
+    this.attoModal = row;
+    console.log(row);
+    this.eliminaOpen = true;
+  }
+
+  confermaAEliminazione() {
+    // logica di eliminazione dell'atto
+    this.closeModal();
+  }
+
+  closeModal() {
+    this.validaOpen = false;
+    this.eliminaOpen = false;
+    this.attoModal = undefined;
   }
 
   clicked(row: AttoResponse): void {

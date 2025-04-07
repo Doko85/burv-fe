@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, input, output, TemplateRef } from '@angular/core';
 
 @Component({
   selector: 'app-modal',
@@ -8,16 +8,19 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
   imports: [CommonModule],
 })
 export class ModalComponent {
-  @Input() title!: string;
-  @Input() isVisible!: boolean;
-  @Input() size: 'sm' | 'md' | 'lg' | 'xl' = 'md';
-  @Input() marginTop = true;
-  @Input() confirmActionLabel = 'Salva';
-  @Input() cancelActionLabel = 'Chiudi';
-  @Input() showFooter = true;
-  @Input() customModal = false;
-  @Input() confirm?: (...args: unknown[]) => void;
-  @Output() closed: EventEmitter<void> = new EventEmitter<void>();
+  title = input.required<string>();
+  isVisible = input.required<boolean>();
+  size = input<'sm' | 'md' | 'lg' | 'xl'>('md');
+  marginTop = input<boolean>(true);
+  confirmActionLabel = input<string>('Salva');
+  cancelActionLabel = input<string>('Chiudi');
+  showFooter = input<boolean>(true);
+  customModal = input<boolean>(false);
+  needConfirm = input<boolean>(true);
+  inputTemplate = input<TemplateRef<unknown> | null>(null);
+
+  confirm = output<void>();
+  closed = output<void>();
 
   /**
    * Azione di chiusura e annullamento dell'azione della modale

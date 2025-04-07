@@ -108,12 +108,44 @@
 <ng-template #actionsTemplate let-row>
   <ul class="list-unstyled d-flex justify-content-center align-items-center mb-0">
     <li class="p-1"><i class="pi pi-pencil" title="Modifica" (click)="$event.stopPropagation(); edit(row)"></i></li>
-    <li class="p-1"><i class="pi pi-file-check" title="Valida" (click)="$event.stopPropagation(); edit(row)"></i></li>
+    <li class="p-1"><i class="pi pi-file-check" title="Valida" (click)="$event.stopPropagation(); valida(row)"></i></li>
     <li class="p-1"><i class="pi pi-times-circle" title="Rifiuta" (click)="$event.stopPropagation(); edit(row)"></i></li>
-    <li class="p-1"><i class="pi pi-trash" title="Elimina" (click)="$event.stopPropagation(); edit(row)"></i></li>
+    <li class="p-1"><i class="pi pi-trash" title="Elimina" (click)="$event.stopPropagation(); delete(row)"></i></li>
     <li class="p-1"><i class="pi pi-file-pdf" title="Anteprima Pdf" (click)="$event.stopPropagation(); edit(row)"></i></li>
     <li class="p-1"><i class="pi pi-file" title="Anteprima Html" (click)="$event.stopPropagation(); edit(row)"></i></li>
     <li class="p-1"><i class="pi pi-book" title="Consulta Storico" (click)="$event.stopPropagation(); edit(row)"></i></li>
   </ul>
 </ng-template>
 <!-- #endregion templates -->
+
+<!-- #regione modali -->
+
+<!-- #region validazione atti -->
+<app-modal title="Validazione Atto" [isVisible]="validaOpen" size="lg" [showFooter]="false" confirmActionLabel="Valida" (closed)="closeModal()">
+  <div class="area-info">
+    <div class="grid-container">
+      <div><strong>Tipologia Atto:</strong> {{ attoModal?.tipologia }}</div>
+      <div><strong>Data Decreto:</strong> {{ attoModal?.dataAtto | date }}</div>
+      <div><strong>Numero:</strong> {{ attoModal?.numeroAtto }}</div>
+      <div><strong>Oggetto:</strong> {{ attoModal?.oggetto }}</div>
+    </div>
+  </div>
+  <section>
+    <p>Provedere con la validazione dell'atto {{ attoModal?.numeroAtto }}?</p>
+  </section>
+  <section>
+    <button type="button" class="btn btn-custom btn-action" (click)="confermaValidazione()" title="Cerca">Conferma</button>
+    <button type="button" class="btn btn-custom btn-outline-secondary btn-search" (click)="closeModal()" title="Reset">Annulla</button>
+  </section>
+</app-modal>
+<!-- #endregion validazione atti -->
+
+<!-- #region elimina atto -->
+<app-modal [title]="'Elimina Atto Numero' + attoModal?.numeroAtto" [isVisible]="eliminaOpen" size="lg" confirmActionLabel="Conferma" (closed)="closeModal()">
+  <section>
+    <p>Sei sicuro di voler eliminare questo atto? Questa azione è irreversibile.</p>
+  </section>
+</app-modal>
+<!-- #endregion elimina atto -->
+
+<!-- #endregione modali -->
