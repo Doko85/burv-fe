@@ -10,12 +10,12 @@ $main-color: hsl(210, 53%, 19%);
 $main-radius: 5px;
 .navbar-nav li a.nav-link {
   border-radius: $main-radius;
-  i{
+  i {
     font-size: 12px !important;
-    &.pi-chevron-down{
+    &.pi-chevron-down {
       color: white !important;
     }
-    &:hover{
+    &:hover {
       color: $main-color !important;
     }
   }
@@ -23,9 +23,9 @@ $main-radius: 5px;
     text-decoration: none;
     background: white;
     color: $main-color;
-    i.pi-chevron-down{
+    i.pi-chevron-down {
       color: $main-color !important;
-      }
+    }
   }
 }
 //#endregion MENU NAVIGATION
