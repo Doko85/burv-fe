@@ -45,16 +45,16 @@ export default class AttiNonValidatiComponent implements OnInit {
         this.#router.navigateByUrl('/non-validati-I-II/atti-in-bozza');
         break;
       }
-      case 'DELIBERE_INTEGRALI_DA_VALIDARE': {
+      case 'DGR_DA_VALIDARE': {
         this.#router.navigateByUrl('/non-validati-I-II/dgr-da-validare');
         break;
       }
-      case 'DPGR_143_DA_VALIDARE': {
-        this.#router.navigateByUrl('/non-validati-I-II/ddr-odr-integrali-143');
+      case 'DPGR_OPGR_143_DA_VALIDARE': {
+        this.#router.navigateByUrl('/non-validati-I-II/dpgr-opgr-143');
         break;
       }
       case 'DDR_ODR_143': {
-        this.#router.navigateByUrl('/non-validati-I-II/dpgr-opgr-143');
+        this.#router.navigateByUrl('/non-validati-I-II/ddr-odr-integrali-143');
         break;
       }
       case 'DDR_ODR_INTEGRALI_DA_VALIDARE': {
@@ -65,7 +65,7 @@ export default class AttiNonValidatiComponent implements OnInit {
         this.#router.navigateByUrl('/non-validati-I-II/ddr-ord-in-solo-oggetto-da-validare');
         break;
       }
-      case 'DELIBERE_OGGETTO_DA_VALIDARE': {
+      case 'DPGR_OPGR_143_OGGETTO_DA_VALIDARE': {
         this.#router.navigateByUrl('/non-validati-I-II/dpgr-opgr-143-solo-oggetto-da-validare');
         break;
       }

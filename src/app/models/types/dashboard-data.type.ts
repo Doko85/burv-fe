@@ -25,12 +25,12 @@ export type InserzioniBurvValidatiIII_IV_Type = InserzioniBurvNonValidatiI_II_Ty
 export type InserzioniBurvNonValidatiType = InserzioniBurvValidatiType;
 export type InserzioniBurvNonValidatiI_II_Type =
   | 'BOZZA'
-  | 'DELIBERE_INTEGRALI_DA_VALIDARE'
-  | 'DPGR_143_DA_VALIDARE'
+  | 'DGR_DA_VALIDARE'
+  | 'DPGR_OPGR_143_DA_VALIDARE'
   | 'DDR_ODR_143'
   | 'DDR_ODR_INTEGRALI_DA_VALIDARE'
   | 'DDR_ORD_OGGETTO_DA_VALIDARE'
-  | 'DELIBERE_OGGETTO_DA_VALIDARE';
+  | 'DPGR_OPGR_143_OGGETTO_DA_VALIDARE';
 export type InserzioniBurvNonValidatiIII_IV_Type = 'BOZZA' | 'DA_VALIDARE' | 'PRESIDENTE_DA_VALIDARE';
 
 export type BollettiniType = 'BOZZA' | 'DA_CONFERMARE' | 'DA_FIRMARE' | 'FIRMATI' | 'PUBBLICATI';
