@@ -15,7 +15,7 @@ export const authorizedRolesGuard = (route: ActivatedRouteSnapshot) => {
       const authorizedRoles = route.data['authorizedRoles'] as string[];
       console.log('authorizedRoles', authorizedRoles);
       console.log('roles', role);
-      return authorizedRoles.includes(role.code);
+      return authorizedRoles.includes(role.code.toUpperCase());
     }),
   );
 };

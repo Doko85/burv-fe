@@ -17,7 +17,7 @@ export type DashboardDataItemKey =
   | InserzioniBurvNonValidatiIII_IV_Type
   | BollettiniType;
 
-export type InserzioniBurvType = 'NON_VALIDATI' | 'VALIDATI';
+export type InserzioniBurvType = 'NON_VALIDATI' | 'VALIDATI' | 'CERCA_ATTI';
 export type InserzioniInserzionistiType = 'BOZZA' | 'INVIATI' | 'RIFIUTATI';
 export type InserzioniBurvValidatiType = 'ATTI_PARTE_I_II' | 'ATTI_PARTE_III_IV';
 export type InserzioniBurvValidatiI_II_Type = 'ATTI_VALIDATI' | 'ATTI_ASSOCIATI';

@@ -5,7 +5,7 @@ import { Routes } from '@angular/router';
 
 import { environment } from 'environments/environment';
 
-export const GETSIONE_ATTI_ROUTES: Routes = [
+export const GETSTIONE_ATTI_ROUTES: Routes = [
   {
     path: 'inserimento-atto',
     loadComponent: () => import('../gestione-atto/inserimento-atto/inserimento-atto.component'),
