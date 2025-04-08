@@ -10,14 +10,14 @@ export const GETSIONE_ATTI_ROUTES: Routes = [
     path: 'inserimento-atto',
     loadComponent: () => import('../gestione-atto/inserimento-atto/inserimento-atto.component'),
     title: `${environment.app.title} - Gestione Inserzioni - Inserimento Nuovo Atto`,
-    data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPER_USER, Roles.NEW_FIRMA, Roles.NEW_INSERZIONISTA] },
+    data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_FIRMA, Roles.NEW_INSERZIONISTA] },
     canActivate: [authorizedRolesGuard],
   },
   {
     path: 'modifica-atto',
     loadComponent: () => import('../gestione-atto/modifica-atto/modifica-atto.component'),
     title: `${environment.app.title} - Gestione Inserzioni - Modifica Atto`,
-    data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPER_USER, Roles.NEW_FIRMA, Roles.NEW_INSERZIONISTA] },
+    data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_FIRMA, Roles.NEW_INSERZIONISTA] },
     canActivate: [authorizedRolesGuard],
   },
 ];

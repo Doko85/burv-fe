@@ -2,7 +2,17 @@
   <div class="header">
     <div class="main-header">
       <app-header />
-      <app-toolbar />
+      @if (menu$ | async; as menu) {
+        <div class="it-header-slim-wrapper">
+          <div class="container">
+            <div class="row mobile-flex-custom">
+              <div class="it-header-navbar-wrapper responsive">
+                <app-menu [menu]="menu"></app-menu>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
     </div>
   </div>
   <div class="content" class="main-body">
