@@ -33,7 +33,7 @@ $main-radius: 5px;
       th {
         color: white !important;
         background-color: $main-color !important;
-
+        vertical-align: middle;
         &:first-child {
           border-top-left-radius: $main-radius;
         }
@@ -133,6 +133,7 @@ button {
 footer {
   .action-groups {
     text-align: right;
+    padding-bottom: 1rem;
     button:last-of-type {
       margin-right: 0;
     }

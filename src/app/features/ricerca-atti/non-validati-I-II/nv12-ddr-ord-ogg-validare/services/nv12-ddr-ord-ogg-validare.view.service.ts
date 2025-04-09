@@ -15,7 +15,7 @@ export class Nv12DdrOrdOggValidareViewService {
       { propName: 'struttura', label: 'struttura', template: null },
       { propName: 'oggetto', label: 'oggetto', template: null },
       { propName: 'codiceInterno', label: 'codice interno', template: null },
-      { propName: 'bollettinoDelPersonale', label: 'bollettino del presidente', template: bollettinoDelPersonaleTpl, classBody: 'e-align orizontal' },
+      { propName: 'bollettinoDelPersonale', label: 'bollettino del personale', template: bollettinoDelPersonaleTpl, classBody: 'e-align orizontal' },
     ];
   }
 

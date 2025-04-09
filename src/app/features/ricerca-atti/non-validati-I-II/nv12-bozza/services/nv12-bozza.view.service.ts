@@ -14,7 +14,13 @@ export class Nv12BozzaViewService {
       { propName: 'oggetto', label: 'oggetto', template: null },
       { propName: 'codiceInterno', label: 'codice interno', template: null },
       { propName: 'dataAtto', label: 'data atto', template: dataAttoTpl },
-      { propName: 'bollettinoDelPersonale', label: 'bollettino del presidente', template: bollettinoDelPersonaleTpl, classBody: 'e-align orizontal' },
+      {
+        propName: 'bollettinoDelPersonale',
+        label: 'bollettino del personale',
+        template: bollettinoDelPersonaleTpl,
+        classHeader: 'e-align orizontal',
+        classBody: 'e-align orizontal',
+      },
     ];
   }
 

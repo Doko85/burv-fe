@@ -9,8 +9,8 @@
           @if (selectable() && selectPosition() === 'start') {
             <th><input type="checkbox" [defaultChecked]="false" (input)="selectAll($event)" /></th>
           }
-          @for (heading of headings(); track heading) {
-            <th>{{ heading | uppercase }}</th>
+          @for (col of columns(); track col) {
+            <th [class]="col.classHeader">{{ col.label | uppercase }}</th>
           }
           @if (actionsTemplate()) {
             <th>{{ labelOperazioni() }}</th>
