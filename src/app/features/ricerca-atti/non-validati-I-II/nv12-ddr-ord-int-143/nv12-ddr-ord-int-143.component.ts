@@ -40,18 +40,6 @@ export default class Nv12DdrOrdInt143Component implements AfterViewInit {
     console.log(paginator);
   }
 
-  edit(row: AttoResponse): void {
-    alert('click edit' + JSON.stringify(row));
-  }
-
-  clicked(row: AttoResponse): void {
-    alert('click' + JSON.stringify(row));
-  }
-
-  dblClicked(row: AttoResponse): void {
-    alert('doppio click' + JSON.stringify(row));
-  }
-
   cerca() {
     console.log(this.form);
   }
@@ -60,11 +48,30 @@ export default class Nv12DdrOrdInt143Component implements AfterViewInit {
     this.form = this.#viewService.getEmptyForm();
   }
 
-  associa() {
-    console.log('associa');
+  modifica(row: AttoResponse): void {
+    console.log('modifica', row);
+  }
+  valida(row: AttoResponse): void {
+    console.log('valida', row);
+  }
+  rifiuta(row: AttoResponse): void {
+    console.log('rifiuta', row);
+  }
+  anteprimaPdf(row: AttoResponse): void {
+    console.log('anteprimaPdf', row);
+  }
+  anteprimaHtml(row: AttoResponse): void {
+    console.log('anteprimaHtml', row);
+  }
+  consultaStorico(row: AttoResponse): void {
+    console.log('consultaStorico', row);
   }
 
-  rifiuta() {
-    console.log('rifiuta');
+  validaSelezionati() {
+    console.log('validaSelezionati');
+  }
+
+  rifiutaSelezionati() {
+    console.log('rifiutaSelezionati');
   }
 }

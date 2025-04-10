@@ -1,6 +1,6 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import Nv12BozzaComponent from '@features/ricerca-atti/non-validati-I-II/nv12-bozza/nv12-bozza.component';
 
-import { Nv12BozzaComponent } from './nv12-bozza.component';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 describe('Nv12BozzaComponent', () => {
   let component: Nv12BozzaComponent;

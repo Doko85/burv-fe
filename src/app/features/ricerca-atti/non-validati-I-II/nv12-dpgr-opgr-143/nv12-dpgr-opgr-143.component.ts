@@ -40,18 +40,6 @@ export default class Nv12DpgrOpgr143Component implements AfterViewInit {
     console.log(paginator);
   }
 
-  edit(row: AttoResponse): void {
-    alert('click edit' + JSON.stringify(row));
-  }
-
-  clicked(row: AttoResponse): void {
-    alert('click' + JSON.stringify(row));
-  }
-
-  dblClicked(row: AttoResponse): void {
-    alert('doppio click' + JSON.stringify(row));
-  }
-
   cerca() {
     console.log(this.form);
   }
@@ -59,12 +47,30 @@ export default class Nv12DpgrOpgr143Component implements AfterViewInit {
   resetta() {
     this.form = this.#viewService.getEmptyForm();
   }
-
-  associa() {
-    console.log('associa');
+  modifica(row: AttoResponse): void {
+    console.log('modifica', row);
+  }
+  valida(row: AttoResponse): void {
+    console.log('valida', row);
+  }
+  elimina(row: AttoResponse): void {
+    console.log('elimina', row);
+  }
+  anteprimaPdf(row: AttoResponse): void {
+    console.log('anteprimaPdf', row);
+  }
+  anteprimaHtml(row: AttoResponse): void {
+    console.log('anteprimaHtml', row);
+  }
+  consultaSotrico(row: AttoResponse): void {
+    console.log('consultaSotrico', row);
   }
 
-  rifiuta() {
+  validaSelezionati() {
+    console.log('valida');
+  }
+
+  rifiutaSelezionati() {
     console.log('rifiuta');
   }
 }

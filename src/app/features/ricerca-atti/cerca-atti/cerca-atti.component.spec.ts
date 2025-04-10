@@ -1,6 +1,6 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import CercaAttiComponent from '@features/ricerca-atti/cerca-atti/cerca-atti.component';
 
-import { CercaAttiComponent } from './cerca-atti.component';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 describe('CercaAttiComponent', () => {
   let component: CercaAttiComponent;

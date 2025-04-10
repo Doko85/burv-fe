@@ -45,13 +45,9 @@ export default class CercaAttiComponent implements AfterViewInit {
     console.log(paginator);
   }
 
-  edit(row: AttoResponse): void {
-    alert('click edit' + JSON.stringify(row));
-  }
-
   valida(row: AttoResponse): void {
+    console.log('valida', row);
     this.attoModal = row;
-    console.log(row);
     this.validaOpen = true;
   }
 
@@ -60,9 +56,9 @@ export default class CercaAttiComponent implements AfterViewInit {
     this.closeModal();
   }
 
-  delete(row: AttoResponse): void {
+  elimina(row: AttoResponse): void {
+    console.log('elimina', row);
     this.attoModal = row;
-    console.log(row);
     this.eliminaOpen = true;
   }
 
@@ -77,14 +73,6 @@ export default class CercaAttiComponent implements AfterViewInit {
     this.attoModal = undefined;
   }
 
-  clicked(row: AttoResponse): void {
-    alert('click' + JSON.stringify(row));
-  }
-
-  dblClicked(row: AttoResponse): void {
-    alert('doppio click' + JSON.stringify(row));
-  }
-
   cerca() {
     console.log(this.form);
   }
@@ -93,11 +81,25 @@ export default class CercaAttiComponent implements AfterViewInit {
     this.form = this.#viewService.getEmptyForm();
   }
 
-  associa() {
-    console.log('associa');
+  modifica(row: AttoResponse): void {
+    console.log('modifica', row);
   }
-
-  rifiuta() {
-    console.log('rifiuta');
+  rifiuta(row: AttoResponse): void {
+    console.log('rifiuta', row);
+  }
+  anteprimaPdf(row: AttoResponse): void {
+    console.log('anteprimaPdf', row);
+  }
+  anteprimaHtml(row: AttoResponse): void {
+    console.log('anteprimaHtml', row);
+  }
+  consultaStorico(row: AttoResponse): void {
+    console.log('consultaStorico', row);
+  }
+  validaSelezionati() {
+    console.log('validaSelezionati');
+  }
+  rifiutaSelezionati() {
+    console.log('rifiutaSelezionati');
   }
 }
