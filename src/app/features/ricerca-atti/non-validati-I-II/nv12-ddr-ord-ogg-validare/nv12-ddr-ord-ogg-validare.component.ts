@@ -67,11 +67,15 @@ export default class Nv12DdrOrdOggValidareComponent implements AfterViewInit {
     console.log('consultaSotrico', row);
   }
 
+  associaAlPersonale() {
+    console.log('associaAlPersonale');
+  }
+
   validaSelezionati() {
-    console.log('valida');
+    console.log('validaSelezionati');
   }
 
   rifiutaSelezionati() {
-    console.log('rifiuta');
+    console.log('rifiutaSelezionati');
   }
 }

@@ -21,11 +21,9 @@
       </div>
     </form>
 
-    <div class="form-row">
-      <div class="form-group col text-center mb-1">
-        <button type="button" class="btn btn-custom btn-action" (click)="cerca()" title="Cerca">Filtra</button>
-        <button type="button" class="btn btn-custom btn-outline-secondary btn-search" (click)="resetta()" title="Reset">Reset</button>
-      </div>
+    <div class="filter-actions">
+      <button type="button" class="btn btn-custom btn-action" (click)="cerca()" title="Cerca">Filtra</button>
+      <button type="button" class="btn btn-custom btn-outline-secondary" (click)="resetta()" title="Reset">Reset</button>
     </div>
   }
 </section>
@@ -45,8 +43,9 @@
 
 <footer>
   <section class="action-groups">
+    <button type="button" class="btn btn-custom btn-action" (click)="associaAlPersonale()" title="Cerca">Associabili al Personale</button>
     <button type="button" class="btn btn-custom btn-action" (click)="validaSelezionati()" title="Cerca">Valida</button>
-    <button type="button" class="btn btn-custom btn-outline-secondary btn-search" (click)="rifiutaSelezionati()" title="Reset">Rifiuta</button>
+    <button type="button" class="btn btn-custom btn-outline-secondary" (click)="rifiutaSelezionati()" title="Reset">Rifiuta</button>
   </section>
 </footer>
 

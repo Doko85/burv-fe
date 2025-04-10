@@ -21,7 +21,7 @@
                 {{ confirmActionLabel() }}
               </button>
             }
-            <button type="button" class="btn btn-custom btn-outline-secondary btn-search" (click)="closed.emit()">{{ cancelActionLabel() }}</button>
+            <button type="button" class="btn btn-custom btn-outline-secondary" (click)="closed.emit()">{{ cancelActionLabel() }}</button>
           </div>
         }
 
@@ -33,7 +33,7 @@
             <div class="modal-footer">
               <button type="button" class="btn btn-outline-secondary btn-custom" (click)="closed.emit()">{{ cancelActionLabel() }}</button>
               @if (needConfirm()) {
-                <button type="button" class="btn btn-success btn-search" (click)="confirm.emit()" [title]="confirmActionLabel()">{{ confirmActionLabel() }}</button>
+                <button type="button" class="btn btn-success" (click)="confirm.emit()" [title]="confirmActionLabel()">{{ confirmActionLabel() }}</button>
               }
             </div>
           }

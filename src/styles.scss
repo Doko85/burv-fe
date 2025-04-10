@@ -130,13 +130,22 @@ button {
   }
 }
 
+.action-groups {
+  gap: 1rem;
+  display: flex;
+  padding-bottom: 1rem;
+}
+
+.filter-actions {
+  gap: 1rem;
+  display: flex;
+  padding-top: 1rem;
+  justify-content: center;
+}
+
 footer {
   .action-groups {
-    text-align: right;
-    padding-bottom: 1rem;
-    button:last-of-type {
-      margin-right: 0;
-    }
+    justify-content: flex-end;
   }
 }
 
@@ -217,4 +226,40 @@ footer {
   &.icon-900 {
     color: #19191a !important;
   }
+}
+
+.m {
+  &-t {
+    &-20 {
+      margin-top: 20px;
+    }
+  }
+}
+
+.area-info {
+  margin-bottom: 20px;
+
+  .grid-container {
+    display: grid;
+    gap: 20px;
+    &.r2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    div {
+      display: flex;
+      align-items: center;
+    }
+  }
+}
+
+.title-in-line {
+  font-weight: bold;
+  margin-right: 5px;
+  color: hsl(210, 53%, 19%);
+}
+
+.nota-campo {
+  font-size: 0.8rem;
+  font-style: italic;
 }

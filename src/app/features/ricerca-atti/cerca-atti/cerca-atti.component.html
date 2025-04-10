@@ -66,11 +66,9 @@
       </div>
     </form>
 
-    <div class="form-row">
-      <div class="form-group col text-center mb-1">
-        <button type="button" class="btn btn-custom btn-action" (click)="cerca()" title="Cerca">Filtra</button>
-        <button type="button" class="btn btn-custom btn-outline-secondary btn-search" (click)="resetta()" title="Reset">Reset</button>
-      </div>
+    <div class="filter-actions">
+      <button type="button" class="btn btn-custom btn-action" (click)="cerca()" title="Cerca">Filtra</button>
+      <button type="button" class="btn btn-custom btn-outline-secondary" (click)="resetta()" title="Reset">Reset</button>
     </div>
   }
 </section>
@@ -91,7 +89,7 @@
 <footer>
   <section class="action-groups">
     <button type="button" class="btn btn-custom btn-action" (click)="validaSelezionati()" title="Cerca">Valida</button>
-    <button type="button" class="btn btn-custom btn-outline-secondary btn-search" (click)="rifiutaSelezionati()" title="Reset">Rifiuta</button>
+    <button type="button" class="btn btn-custom btn-outline-secondary" (click)="rifiutaSelezionati()" title="Reset">Rifiuta</button>
   </section>
 </footer>
 
@@ -120,27 +118,36 @@
 <!-- #regione modali -->
 
 <!-- #region validazione atti -->
-<app-modal title="Validazione Atto" [isVisible]="validaOpen" size="lg" [showFooter]="false" confirmActionLabel="Valida" (closed)="closeModal()">
+<app-modal title="Validazione/Associazione Atto" [isVisible]="validaOpen" size="lg" [showFooter]="false" confirmActionLabel="Valida" (closed)="closeModal()">
   <div class="area-info">
-    <div class="grid-container">
-      <div><strong>Tipologia Atto:</strong> {{ attoModal?.tipologia }}</div>
-      <div><strong>Data Decreto:</strong> {{ attoModal?.dataAtto | date }}</div>
-      <div><strong>Numero:</strong> {{ attoModal?.numeroAtto }}</div>
-      <div><strong>Oggetto:</strong> {{ attoModal?.oggetto }}</div>
+    <div class="grid-container r2">
+      <div><label class="title-in-line">Tipologia Atto:</label> {{ attoModal?.tipologia }}</div>
+      <div><label class="title-in-line">Data Decreto:</label> {{ attoModal?.dataAtto | date }}</div>
+      <div><label class="title-in-line">Numero:</label> {{ attoModal?.numeroAtto }}</div>
+      <div><label class="title-in-line">Oggetto:</label> {{ attoModal?.oggetto }}</div>
     </div>
+    <div class="m-t-20">
+      <label class="title-in-line">Seleziona bollettino </label>
+      <select>
+        <option></option>
+        <option>Bollettino Ufficiale N. 31 del 04/03/2025</option>
+        <option>Bollettino Ufficiale N. 41 del 01/04/2025</option>
+        <option>Bollettino Ufficiale N. 43 del 04/04/2025</option>
+        <option>Bollettino Ufficiale N. 45 del 08/04/2025</option>
+      </select>
+    </div>
+    <p class="nota-campo">Se non viene selezionato nessun bollettino, la conferma andrà solo a validare l'atto senza associarlo ad un bollettino</p>
   </div>
-  <section>
-    <p>Provedere con la validazione dell'atto {{ attoModal?.numeroAtto }}?</p>
-  </section>
-  <section>
+
+  <section class="action-groups">
     <button type="button" class="btn btn-custom btn-action" (click)="confermaValidazione()" title="Cerca">Conferma</button>
-    <button type="button" class="btn btn-custom btn-outline-secondary btn-search" (click)="closeModal()" title="Reset">Annulla</button>
+    <button type="button" class="btn btn-custom btn-outline-secondary" (click)="closeModal()" title="Reset">Annulla</button>
   </section>
 </app-modal>
 <!-- #endregion validazione atti -->
 
 <!-- #region elimina atto -->
-<app-modal [title]="'Elimina Atto Numero' + attoModal?.numeroAtto" [isVisible]="eliminaOpen" size="lg" confirmActionLabel="Conferma" (closed)="closeModal()">
+<app-modal [title]="'Elimina Atto Numero ' + attoModal?.numeroAtto" [isVisible]="eliminaOpen" size="lg" confirmActionLabel="Conferma" (closed)="closeModal()">
   <section>
     <p>Sei sicuro di voler eliminare questo atto? Questa azione è irreversibile.</p>
   </section>

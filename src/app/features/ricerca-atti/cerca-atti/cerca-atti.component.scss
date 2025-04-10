@@ -9,24 +9,3 @@ button.accordion-button {
 .accordion-body {
   padding: 0rem 0rem 2rem 0rem;
 }
-
-.area-info {
-  margin-bottom: 20px;
-
-  .grid-container {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-
-    div {
-      display: flex;
-      align-items: center;
-
-      strong {
-        font-weight: bold;
-        margin-right: 5px;
-        color: hsl(210, 53%, 19%);
-      }
-    }
-  }
-}
