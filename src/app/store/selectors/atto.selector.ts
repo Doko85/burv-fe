@@ -1,0 +1,8 @@
+import { GridData } from '@models/types/grid-data.type';
+import { StoricoAtto } from '@models/types/storico-atto.type';
+import { createSelector } from '@ngrx/store';
+import { AppState } from '@store/states/app.state';
+import { AttoState } from '@store/states/atto.state';
+
+const attoState = (state: AppState): AttoState => state.atto;
+export const selectStoricoAtto = createSelector(attoState, (state: AttoState): GridData<StoricoAtto> | undefined => state.storicoAtto);

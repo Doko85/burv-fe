@@ -1,6 +1,6 @@
 import { TableColumn } from '@components/layout/table/models/table-column.type';
 import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
-import { GridData } from '@models/types/gridData';
+import { GridData } from '@models/types/grid-data.type';
 
 import { Injectable, TemplateRef } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';

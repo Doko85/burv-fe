@@ -68,7 +68,7 @@
 
     <div class="filter-actions">
       <button type="button" class="btn btn-custom btn-action" (click)="cerca()" title="Cerca">Filtra</button>
-      <button type="button" class="btn btn-custom btn-outline-secondary" (click)="resetta()" title="Reset">Reset</button>
+      <button type="button" class="btn btn-custom btn-outline-secondary" (click)="resetta()">Reset</button>
     </div>
   }
 </section>
@@ -89,7 +89,7 @@
 <footer>
   <section class="action-groups">
     <button type="button" class="btn btn-custom btn-action" (click)="validaSelezionati()" title="Cerca">Valida</button>
-    <button type="button" class="btn btn-custom btn-outline-secondary" (click)="rifiutaSelezionati()" title="Reset">Rifiuta</button>
+    <button type="button" class="btn btn-custom btn-outline-secondary" (click)="rifiutaSelezionati()">Rifiuta</button>
   </section>
 </footer>
 
@@ -110,7 +110,7 @@
     <li class="p-1"><i class="pi pi-trash" title="Elimina" (click)="$event.stopPropagation(); openElimina(row)"></i></li>
     <li class="p-1"><i class="pi pi-file-pdf" title="Anteprima Pdf" (click)="$event.stopPropagation(); anteprimaPdf(row)"></i></li>
     <li class="p-1"><i class="pi pi-file" title="Anteprima Html" (click)="$event.stopPropagation(); anteprimaHtml(row)"></i></li>
-    <li class="p-1"><i class="pi pi-book" title="Consulta Storico" (click)="$event.stopPropagation(); consultaStorico(row)"></i></li>
+    <li class="p-1"><i class="pi pi-book" title="Consulta Storico" (click)="$event.stopPropagation(); openConsultaStorico(row)"></i></li>
   </ul>
 </ng-template>
 <!-- #endregion templates -->
@@ -141,7 +141,7 @@
 
   <section class="action-groups">
     <button type="button" class="btn btn-custom btn-action" (click)="confermaValidazione()" title="Cerca">Conferma</button>
-    <button type="button" class="btn btn-custom btn-outline-secondary" (click)="closeModal()" title="Reset">Annulla</button>
+    <button type="button" class="btn btn-custom btn-outline-secondary" (click)="closeModal()">Annulla</button>
   </section>
 </app-modal>
 <!-- #endregion validazione atti -->
@@ -160,6 +160,14 @@
   </app-modal>
 }
 <!-- #endregion rifiuta atto -->
+
+<!-- #region consulta storico -->
+@if (consultaStoricoOpen) {
+  <app-modal [title]="'Storico Atto ' + attoModal!.codiceInterno" [isVisible]="consultaStoricoOpen" size="xl" [showFooter]="false" (closed)="closeModal()">
+    <app-consulta-storico [atto]="attoModal!" (closeSection)="closeModal()" />
+  </app-modal>
+}
+<!-- #endregion consulta storico -->
 
 <!-- #region elimina atto -->
 <app-modal

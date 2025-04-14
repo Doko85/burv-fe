@@ -1,3 +1,5 @@
+import { PagingFilter } from '@models/types/pagin-filter.type';
+
 import { Component, computed, input, output } from '@angular/core';
 
 import { createPaginator, Paginator } from './models/paginator.view';
@@ -17,6 +19,13 @@ export class PaginatorComponent {
 
   get totalPages(): number {
     return Math.ceil(this.paginator().totalItems / this.paginator().pageSize);
+  }
+
+  getPagingFilter(): PagingFilter {
+    return {
+      pageIndex: this.paginator().currentPage,
+      pageSize: this.paginator().pageSize,
+    };
   }
 
   get visiblePages(): number[] {

@@ -9,12 +9,13 @@ import { DatePipe } from '@angular/common';
 import { AfterViewInit, Component, inject, TemplateRef, viewChild } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
+import { ConsultaStoricoComponent } from '../components/consulta-storico/consulta-storico.component';
 import { RifiutaAttoComponent } from '../components/rifiuta-atto/rifiuta-atto.component';
 import { RifiutaAtto } from '../models/rifiuta-atto-request';
 
 @Component({
   selector: 'app-cerca-atti',
-  imports: [TableComponent, ReactiveFormsModule, DatePipe, ModalComponent, RifiutaAttoComponent],
+  imports: [TableComponent, ReactiveFormsModule, DatePipe, ModalComponent, RifiutaAttoComponent, ConsultaStoricoComponent],
   templateUrl: './cerca-atti.component.html',
   styleUrl: './cerca-atti.component.scss',
   providers: [CercaAttiViewService],
@@ -34,6 +35,7 @@ export default class CercaAttiComponent implements AfterViewInit {
   validaOpen = false;
   eliminaOpen = false;
   rifiutaOpen = false;
+  consultaStoricoOpen = false;
 
   ngAfterViewInit(): void {
     const resultTable = this.#viewService.getTableData();
@@ -74,7 +76,6 @@ export default class CercaAttiComponent implements AfterViewInit {
   openRifiuta(row: AttoResponse): void {
     this.attoModal = row;
     this.rifiutaOpen = true;
-    console.log('rifiuta', row);
   }
 
   confermaRifiuta(rifiutaAtto: RifiutaAtto) {
@@ -82,10 +83,16 @@ export default class CercaAttiComponent implements AfterViewInit {
     this.closeModal();
   }
 
+  openConsultaStorico(row: AttoResponse): void {
+    this.attoModal = row;
+    this.consultaStoricoOpen = true;
+  }
+
   closeModal() {
     this.validaOpen = false;
     this.rifiutaOpen = false;
     this.eliminaOpen = false;
+    this.consultaStoricoOpen = false;
     this.attoModal = undefined;
   }
 
@@ -106,9 +113,6 @@ export default class CercaAttiComponent implements AfterViewInit {
   }
   anteprimaHtml(row: AttoResponse): void {
     console.log('anteprimaHtml', row);
-  }
-  consultaStorico(row: AttoResponse): void {
-    console.log('consultaStorico', row);
   }
   validaSelezionati() {
     console.log('validaSelezionati');

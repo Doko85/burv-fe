@@ -1,1 +1,47 @@
-<p>consulta-storico works!</p>
+<section class="form-section">
+  <form [formGroup]="form">
+    <div>
+      <section class="row">
+        <div class="col-4">
+          <label class="title-in-line">Numero Atto</label>
+          <input type="text" class="form-control" formControlName="consultaStorico_numeroAtto" />
+        </div>
+        <div class="col-4">
+          <label class="title-in-line">Operazione</label>
+          <input type="text" class="form-control" formControlName="consultaStorico_operazione" />
+        </div>
+        <div class="col-4">
+          <label class="input-title">Data Atto</label>
+          <input type="date" class="form-control" formControlName="consultaStorico_dataOperazione" />
+        </div>
+      </section>
+    </div>
+  </form>
+
+  <div class="filter-actions">
+    <button type="button" class="btn btn-custom btn-action" (click)="cerca()" title="Cerca">Filtra</button>
+    <button type="button" class="btn btn-custom btn-outline-secondary" (click)="resetta()">Reset</button>
+  </div>
+</section>
+
+<section>
+  @if (storicoAtto$ | async; as storicoAtto) {
+    <app-table
+      #table
+      [columns]="columns"
+      [data]="storicoAtto.data"
+      [totalItems]="storicoAtto.totalItems"
+      elementDiscriminator="codiceInterno"
+      (paginatorChange)="onPageChanged($event)" />
+  }
+</section>
+<footer>
+  <section class="action-groups">
+    <button type="button" class="btn btn-custom btn-outline-secondary" (click)="closeSection.emit()">Chiudi</button>
+    <button type="button" [disabled]="!form.valid" class="btn btn-custom btn-danger" (click)="esportExcel()" title="Cerca">Esport in formato excel</button>
+  </section>
+</footer>
+
+<ng-template #dataAttoTpl let-row>
+  {{ row.dataAtto | date }}
+</ng-template>

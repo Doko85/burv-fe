@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, input, output, TemplateRef } from '@angular/core';
+import { Component, input, OnDestroy, output, TemplateRef } from '@angular/core';
 
 @Component({
   selector: 'app-modal',
@@ -7,7 +7,7 @@ import { Component, input, output, TemplateRef } from '@angular/core';
   styleUrl: './modal.component.scss',
   imports: [CommonModule],
 })
-export class ModalComponent {
+export class ModalComponent implements OnDestroy {
   title = input.required<string>();
   isVisible = input.required<boolean>();
   size = input<'sm' | 'md' | 'lg' | 'xl'>('md');
@@ -21,6 +21,13 @@ export class ModalComponent {
 
   confirm = output<void>();
   closed = output<void>();
+
+  constructor() {
+    document.body.classList.toggle('lock-scroll', true);
+  }
+  ngOnDestroy(): void {
+    document.body.classList.toggle('lock-scroll', false);
+  }
 
   /**
    * Azione di chiusura e annullamento dell'azione della modale

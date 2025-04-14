@@ -1,0 +1,22 @@
+import { Actions, createEffect, ofType } from '@ngrx/effects';
+import { AttoHttpService } from '@providers/services/http/atto-http.service';
+import { AttoActions } from '@store/actions/atto.actions';
+
+import { inject, Injectable } from '@angular/core';
+
+import { map, switchMap } from 'rxjs';
+
+@Injectable()
+export class AttoEffects {
+  readonly #actions = inject(Actions);
+  readonly #httpService = inject(AttoHttpService);
+
+  storicoAtto$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(AttoActions.getStoricoAtto),
+      switchMap((consultaStoricoRequest) =>
+        this.#httpService.getStoricoAtto(consultaStoricoRequest).pipe(map((storicoAtto) => AttoActions.getStoricoAttoSuccess({ storicoAtto }))),
+      ),
+    );
+  });
+}
