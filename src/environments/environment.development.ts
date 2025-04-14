@@ -24,6 +24,10 @@ export const environment = {
     },
   },
   api: {
-    api_url: 'https://localhost:7242/api/',
+    api_url: 'http://localhost:5069/api/',
+  },
+  hubs: {
+    hubs_url: 'http://localhost:5069/hubs/',
+    gestione_atti_autosave_interval: 300_000,
   },
 };
