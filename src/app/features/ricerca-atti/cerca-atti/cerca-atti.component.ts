@@ -9,9 +9,12 @@ import { DatePipe } from '@angular/common';
 import { AfterViewInit, Component, inject, TemplateRef, viewChild } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
+import { rifiutaAttoComponent } from '../components/rifiuta-atto/rifiuta-atto.component';
+import { RifiutaAtto } from '../models/rifiuta-atto-request';
+
 @Component({
   selector: 'app-cerca-atti',
-  imports: [TableComponent, ReactiveFormsModule, DatePipe, ModalComponent],
+  imports: [TableComponent, ReactiveFormsModule, DatePipe, ModalComponent, rifiutaAttoComponent],
   templateUrl: './cerca-atti.component.html',
   styleUrl: './cerca-atti.component.scss',
   providers: [CercaAttiViewService],
@@ -30,6 +33,7 @@ export default class CercaAttiComponent implements AfterViewInit {
   attoModal?: AttoResponse;
   validaOpen = false;
   eliminaOpen = false;
+  rifiutaOpen = false;
 
   ngAfterViewInit(): void {
     const resultTable = this.#viewService.getTableData();
@@ -45,7 +49,7 @@ export default class CercaAttiComponent implements AfterViewInit {
     console.log(paginator);
   }
 
-  valida(row: AttoResponse): void {
+  openValida(row: AttoResponse): void {
     console.log('valida', row);
     this.attoModal = row;
     this.validaOpen = true;
@@ -56,19 +60,31 @@ export default class CercaAttiComponent implements AfterViewInit {
     this.closeModal();
   }
 
-  elimina(row: AttoResponse): void {
+  openElimina(row: AttoResponse): void {
     console.log('elimina', row);
     this.attoModal = row;
     this.eliminaOpen = true;
   }
 
-  confermaAEliminazione() {
+  confermaEliminazione() {
     // logica di eliminazione dell'atto
+    this.closeModal();
+  }
+
+  openRifiuta(row: AttoResponse): void {
+    this.attoModal = row;
+    this.rifiutaOpen = true;
+    console.log('rifiuta', row);
+  }
+
+  confermaRifiuta(rifiutaAtto: RifiutaAtto) {
+    console.log('confermaRifiuta', rifiutaAtto);
     this.closeModal();
   }
 
   closeModal() {
     this.validaOpen = false;
+    this.rifiutaOpen = false;
     this.eliminaOpen = false;
     this.attoModal = undefined;
   }
@@ -84,9 +100,7 @@ export default class CercaAttiComponent implements AfterViewInit {
   modifica(row: AttoResponse): void {
     console.log('modifica', row);
   }
-  rifiuta(row: AttoResponse): void {
-    console.log('rifiuta', row);
-  }
+
   anteprimaPdf(row: AttoResponse): void {
     console.log('anteprimaPdf', row);
   }

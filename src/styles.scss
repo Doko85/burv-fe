@@ -103,6 +103,19 @@ button {
           }
         }
 
+        &.btn-danger {
+          border: 2px solid;
+          color: hsl(0, 0%, 100%);
+          background-color: hsl(354, 72%, 20%);
+          border-color: hsl(354, 72%, 20%);
+
+          &:hover {
+            color: hsl(354, 72%, 20%);
+            background-color: transparent;
+            background-image: none;
+          }
+        }
+
         &.btn-outline-secondary {
           border: 2px solid;
           color: hsl(210, 17%, 44%);

@@ -1,0 +1,20 @@
+<section>
+  <p>Per procedere con il rifiuto dell'atto inserire una motivazione da mandare per email:</p>
+
+  <form [formGroup]="form">
+    <div class="row col-4">
+      <label class="title-in-line">Recapito Ente Autore</label>
+      <input type="text" class="form-control" formControlName="rifiutaAtto_recapito" />
+    </div>
+    <div class="row">
+      <label class="title-in-line">Testo Mail</label>
+      <input type="textarea" class="form-control" formControlName="rifiutaAtto_testoMail" />
+    </div>
+  </form>
+</section>
+<footer>
+  <section class="action-groups">
+    <button type="button" class="btn btn-custom btn-outline-secondary" (click)="closeSection.emit()" title="Reset">Annulla</button>
+    <button type="button" [disabled]="!form.valid" class="btn btn-custom btn-danger" (click)="confermaRifiuto()" title="Cerca">Conferma</button>
+  </section>
+</footer>
