@@ -9,12 +9,12 @@ import { DatePipe } from '@angular/common';
 import { AfterViewInit, Component, inject, TemplateRef, viewChild } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
-import { rifiutaAttoComponent } from '../components/rifiuta-atto/rifiuta-atto.component';
+import { RifiutaAttoComponent } from '../components/rifiuta-atto/rifiuta-atto.component';
 import { RifiutaAtto } from '../models/rifiuta-atto-request';
 
 @Component({
   selector: 'app-cerca-atti',
-  imports: [TableComponent, ReactiveFormsModule, DatePipe, ModalComponent, rifiutaAttoComponent],
+  imports: [TableComponent, ReactiveFormsModule, DatePipe, ModalComponent, RifiutaAttoComponent],
   templateUrl: './cerca-atti.component.html',
   styleUrl: './cerca-atti.component.scss',
   providers: [CercaAttiViewService],

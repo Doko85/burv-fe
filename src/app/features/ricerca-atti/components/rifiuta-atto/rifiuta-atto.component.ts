@@ -10,7 +10,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
   templateUrl: './rifiuta-atto.component.html',
   styleUrl: './rifiuta-atto.component.scss',
 })
-export class rifiutaAttoComponent {
+export class RifiutaAttoComponent {
   atto = input.required<AttoResponse>();
   rifiutaAtto = output<RifiutaAtto>();
   closeSection = output();
