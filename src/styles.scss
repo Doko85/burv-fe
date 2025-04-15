@@ -24,10 +24,15 @@ $main-radius: 5px;
   }
 }
 
+app-table{
+  article{
+    margin-top: 1rem !important;
+  }
+}
+
 .table {
   border-radius: $main-radius;
   box-shadow: 0 0 0 1px $main-color;
-
   thead {
     tr {
       th {

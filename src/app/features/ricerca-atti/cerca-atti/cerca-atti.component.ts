@@ -7,10 +7,11 @@ import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { GridData } from '@models/types/grid-data.type';
 import { PagingFilter } from '@models/types/pagin-filter.type';
 import { Store } from '@ngrx/store';
+import { CustomDatePipe } from '@providers/pipes/custom-date.pipe';
 import { AttoActions } from '@store/actions/atto.actions';
 import { selectCercaAtto } from '@store/selectors/atto.selector';
 
-import { CommonModule, DatePipe } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, inject, TemplateRef, viewChild } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
@@ -24,7 +25,7 @@ import { RifiutaAtto } from '../models/rifiuta-atto-request';
 
 @Component({
   selector: 'app-cerca-atti',
-  imports: [TableComponent, ReactiveFormsModule, DatePipe, ModalComponent, RifiutaAttoComponent, ConsultaStoricoComponent, CommonModule],
+  imports: [TableComponent, ReactiveFormsModule, CustomDatePipe, ModalComponent, RifiutaAttoComponent, ConsultaStoricoComponent, CommonModule],
   templateUrl: './cerca-atti.component.html',
   styleUrl: './cerca-atti.component.scss',
   providers: [CercaAttiViewService],
@@ -56,10 +57,10 @@ export default class CercaAttiComponent implements AfterViewInit {
 
   constructor() {
     this.form = this.#viewService.getEmptyForm();
-    this.columns = this.#viewService.getColumns(this.dataAttoTpl()!, this.dataInvioAttoTpl()!);
   }
 
   ngAfterViewInit(): void {
+    this.columns = this.#viewService.getColumns(this.dataAttoTpl()!, this.dataInvioAttoTpl()!);
     this.cercaAtto$ = this.store.select(selectCercaAtto);
   }
 

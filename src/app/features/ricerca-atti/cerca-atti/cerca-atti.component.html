@@ -87,11 +87,11 @@
 
 <!-- #region templates -->
 <ng-template #dataAttoTpl let-row>
-  {{ row.dataAtto | date }}
+  {{ row.dataAtto | customDate }}
 </ng-template>
 
 <ng-template #dataInvioAttoTpl let-row>
-  {{ row.dataInvioAtto | date }}
+  {{ row.dataInvioAtto | customDate }}
 </ng-template>
 
 <ng-template #actionsTemplate let-row>

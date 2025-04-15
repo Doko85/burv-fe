@@ -3,7 +3,7 @@ import { provideStore } from '@ngrx/store';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
 import { authCustomInterceptor, loaderInterceptor, operationResultInterceptor } from '@providers/interceptors';
 
-import { registerLocaleData } from '@angular/common';
+import { DatePipe, registerLocaleData } from '@angular/common';
 import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
 import localeIt from '@angular/common/locales/it';
 import { ApplicationConfig, importProvidersFrom, LOCALE_ID } from '@angular/core';
@@ -26,5 +26,6 @@ export const appConfig: ApplicationConfig = {
     provideEffects([...store.effects]),
     provideStoreDevtools(store.devtoolsConfig),
     { provide: LOCALE_ID, useValue: 'it-IT' },
+    DatePipe,
   ],
 };
