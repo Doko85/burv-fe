@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Nv12DgrValidareComponent } from './nv12-dgr-validare.component';
+import Nv12DgrValidareComponent from './nv12-dgr-validare.component';
 
 describe('Nv12DgrValidareComponent', () => {
   let component: Nv12DgrValidareComponent;

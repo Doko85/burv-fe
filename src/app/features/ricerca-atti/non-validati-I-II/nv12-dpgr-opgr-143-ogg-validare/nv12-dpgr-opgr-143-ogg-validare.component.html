@@ -29,16 +29,18 @@
 </section>
 
 <section>
-  <app-table
-    [columns]="columns"
-    [data]="tableData"
-    [totalItems]="153"
-    [actionsTemplate]="actionsTemplate"
-    [selectable]="true"
-    elementDiscriminator="codiceInterno"
-    [dblClickableRows]="true"
-    (dblClickedRow)="modifica($event)"
-    (paginatorChange)="onPageChanged($event)" />
+  @if (cercaAtto$ | async; as cercaAtto) {
+    <app-table
+      [columns]="columns"
+      [data]="cercaAtto.data"
+      [totalItems]="cercaAtto.totalItems"
+      [actionsTemplate]="actionsTemplate"
+      [selectable]="true"
+      elementDiscriminator="codiceInterno"
+      [dblClickableRows]="true"
+      (dblClickedRow)="modifica($event)"
+      (paginatorChange)="onPageChanged($event)" />
+  }
 </section>
 
 <footer>

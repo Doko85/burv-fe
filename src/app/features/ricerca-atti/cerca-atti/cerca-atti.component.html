@@ -74,24 +74,16 @@
 </section>
 
 <section>
-  <app-table
-    [columns]="columns"
-    [data]="tableData"
-    [totalItems]="153"
-    [actionsTemplate]="actionsTemplate"
-    [selectable]="true"
-    elementDiscriminator="codiceInterno"
-    [dblClickableRows]="true"
-    (dblClickedRow)="modifica($event)"
-    (paginatorChange)="onPageChanged($event)" />
+  @if (cercaAtto$ | async; as cercaAtto) {
+    <app-table
+      [columns]="columns"
+      [data]="cercaAtto.data"
+      [totalItems]="cercaAtto.totalItems"
+      [actionsTemplate]="actionsTemplate"
+      (dblClickedRow)="modifica($event)"
+      (paginatorChange)="onPageChanged($event)" />
+  }
 </section>
-
-<footer>
-  <section class="action-groups">
-    <button type="button" class="btn btn-custom btn-action" (click)="validaSelezionati()" title="Cerca">Valida</button>
-    <button type="button" class="btn btn-custom btn-outline-secondary" (click)="rifiutaSelezionati()">Rifiuta</button>
-  </section>
-</footer>
 
 <!-- #region templates -->
 <ng-template #dataAttoTpl let-row>

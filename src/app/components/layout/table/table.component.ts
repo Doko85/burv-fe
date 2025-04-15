@@ -1,8 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { PagingFilter } from '@models/types/pagin-filter.type';
-
 import { NgTemplateOutlet, UpperCasePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, input, OnInit, output, TemplateRef, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, OnInit, output, TemplateRef } from '@angular/core';
 
 import { Paginator } from '../paginator/models/paginator.view';
 import { PaginatorComponent } from '../paginator/paginator.component';
@@ -29,8 +27,6 @@ export class TableComponent implements OnInit {
   clickedRow = output<any>();
   dblClickedRow = output<any>();
   paginatorChange = output<Paginator>();
-
-  @ViewChild(PaginatorComponent) paginator!: PaginatorComponent;
 
   headings = computed(() => this.#viewService.getHeadings(this.columns()));
 
@@ -70,9 +66,5 @@ export class TableComponent implements OnInit {
         this.selectedItems = [];
       }
     }
-  }
-
-  getPagingFilter(): PagingFilter {
-    return { ...this.paginator?.getPagingFilter(), sorting: this.sorting ?? '' };
   }
 }

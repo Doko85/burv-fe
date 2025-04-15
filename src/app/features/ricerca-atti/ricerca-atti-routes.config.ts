@@ -7,7 +7,7 @@ import { environment } from 'environments/environment';
 
 export const RICERCA_ATTI_ROUTES: Routes = [
   {
-    path: 'cerca-atti',
+    path: 'cerca-atto',
     loadComponent: () => import('@features/ricerca-atti/cerca-atti/cerca-atti.component'),
     title: `${environment.app.title} - Ricerca Atti`,
     data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_FIRMA, Roles.NEW_INSERZIONISTA] },

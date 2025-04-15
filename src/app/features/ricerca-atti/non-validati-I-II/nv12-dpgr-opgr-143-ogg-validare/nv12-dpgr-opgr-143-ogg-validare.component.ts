@@ -2,23 +2,31 @@ import { Paginator } from '@components/layout/paginator/models/paginator.view';
 import { TableColumn } from '@components/layout/table/models/table-column.type';
 import { TableComponent } from '@components/layout/table/table.component';
 import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
+import { AttoSearchType } from '@features/ricerca-atti/models/atto-search-type.enum';
+import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
+import { GridData } from '@models/types/grid-data.type';
+import { PagingFilter } from '@models/types/pagin-filter.type';
+import { Store } from '@ngrx/store';
+import { AttoActions } from '@store/actions/atto.actions';
+import { selectCercaAtto } from '@store/selectors/atto.selector';
 
-import { DatePipe } from '@angular/common';
+import { CommonModule, DatePipe } from '@angular/common';
 import { AfterViewInit, Component, inject, TemplateRef, viewChild } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+
+import { Observable } from 'rxjs';
 
 import { Nv12DpgrOpgr143OggValidareViewService } from './services/nv12-dpgr-opgr-143-ogg-validare.view.service';
 
 @Component({
   selector: 'app-nv12-dpgr-opgr-143-ogg-validare',
-  imports: [TableComponent, ReactiveFormsModule, DatePipe],
+  imports: [TableComponent, ReactiveFormsModule, DatePipe, CommonModule],
   templateUrl: './nv12-dpgr-opgr-143-ogg-validare.component.html',
   styleUrl: './nv12-dpgr-opgr-143-ogg-validare.component.scss',
   providers: [Nv12DpgrOpgr143OggValidareViewService],
 })
 export default class Nv12DpgrOpgr143OggValidareComponent implements AfterViewInit {
   readonly #viewService = inject(Nv12DpgrOpgr143OggValidareViewService);
-  tableData: AttoResponse[] = this.#viewService.getData();
 
   dataAttoTpl = viewChild('dataAttoTpl', { read: TemplateRef });
 
@@ -26,21 +34,44 @@ export default class Nv12DpgrOpgr143OggValidareComponent implements AfterViewIni
 
   form!: FormGroup;
 
-  ngAfterViewInit(): void {
-    const resultTable = this.#viewService.getTableData();
+  readonly store = inject(Store);
+
+  cercaAtto$!: Observable<GridData<AttoResponse> | undefined>;
+
+  pagingFilter?: PagingFilter;
+
+  attoSearchType: AttoSearchType = AttoSearchType.NONVALIDATI_I_II_DPGR_OPGR_143_OGGETTO_DA_VALIDARE;
+
+  constructor() {
     this.form = this.#viewService.getEmptyForm();
-    if (resultTable) {
-      this.tableData = resultTable.data;
-    }
+  }
 
+  ngAfterViewInit(): void {
     this.columns = this.#viewService.getColumns(this.dataAttoTpl()!);
+    this.cercaAtto$ = this.store.select(selectCercaAtto);
+    this.cerca();
+  }
+  onPageChanged(paginator: Paginator) {
+    if (!this.pagingFilter) {
+      this.pagingFilter = {};
+    }
+    this.pagingFilter.pageIndex = paginator.currentPage;
+    this.pagingFilter.pageSize = paginator.pageSize;
+    this.cerca();
   }
 
-  onPageChanged(paginator: Paginator) {
-    console.log(paginator);
+  getRequest(): CercaAttoRequest {
+    return {
+      attoSearchType: this.attoSearchType,
+      numAtto: this.form.get('filter_numeroAtto')?.value,
+      dataAtto: this.form.get('filter_dataAtto')?.value,
+      idAtto: this.form.get('filter_codiceInterno')?.value,
+      ...this.pagingFilter,
+    };
   }
+
   cerca() {
-    console.log(this.form);
+    this.store.dispatch(AttoActions.getCercaAtto(this.getRequest()));
   }
 
   resetta() {

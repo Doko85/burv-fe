@@ -3,13 +3,14 @@ import { TableColumn } from '@components/layout/table/models/table-column.type';
 import { TableComponent } from '@components/layout/table/table.component';
 import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { GridData } from '@models/types/grid-data.type';
+import { PagingFilter } from '@models/types/pagin-filter.type';
 import { StoricoAtto } from '@models/types/storico-atto.type';
 import { Store } from '@ngrx/store';
 import { AttoActions } from '@store/actions/atto.actions';
 import { selectStoricoAtto } from '@store/selectors/atto.selector';
 
 import { CommonModule, DatePipe } from '@angular/common';
-import { AfterViewInit, Component, inject, input, output, TemplateRef, ViewChild, viewChild } from '@angular/core';
+import { AfterViewInit, Component, inject, input, output, TemplateRef, viewChild } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 import { Observable } from 'rxjs';
@@ -27,7 +28,6 @@ import { ConsultaStoricoViewService } from './services/consulta-storico.view.ser
 export class ConsultaStoricoComponent implements AfterViewInit {
   atto = input.required<AttoResponse>();
   closeSection = output();
-  @ViewChild(TableComponent) table!: TableComponent;
 
   readonly #viewService = inject(ConsultaStoricoViewService);
   readonly store = inject(Store);
@@ -37,6 +37,8 @@ export class ConsultaStoricoComponent implements AfterViewInit {
   columns?: TableColumn[];
 
   dataAttoTpl = viewChild('dataAttoTpl', { read: TemplateRef });
+
+  pagingFilter?: PagingFilter;
 
   constructor() {
     this.form = this.#viewService.getEmptyForm();
@@ -57,12 +59,16 @@ export class ConsultaStoricoComponent implements AfterViewInit {
       numeroAtto: this.form.get('consultaStorico_numeroAtto')?.value,
       operazione: this.form.get('consultaStorico_operazione')?.value,
       dataOperazine: this.form.get('consultaStorico_dataOperazione')?.value,
-      ...this.table?.getPagingFilter(),
+      ...this.pagingFilter,
     };
   }
 
   onPageChanged(paginator: Paginator) {
-    console.log(paginator);
+    if (!this.pagingFilter) {
+      this.pagingFilter = {};
+    }
+    this.pagingFilter.pageIndex = paginator.currentPage;
+    this.pagingFilter.pageSize = paginator.pageSize;
   }
 
   cerca() {

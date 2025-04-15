@@ -9,5 +9,6 @@ export type PagingFilter = {
    *  Può essere null (se è null la lista non sarà paginata)
    */
   pageSize?: number;
-  sorting?: string | undefined;
+  orderColumn?: string | undefined;
+  typeOrder?: string | undefined;
 };

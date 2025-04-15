@@ -4,30 +4,45 @@ import { TableColumn } from '@components/layout/table/models/table-column.type';
 import { TableComponent } from '@components/layout/table/table.component';
 import { CercaAttiViewService } from '@features/ricerca-atti/cerca-atti/services/cerca-atti.view.service';
 import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
+import { GridData } from '@models/types/grid-data.type';
+import { PagingFilter } from '@models/types/pagin-filter.type';
+import { Store } from '@ngrx/store';
+import { AttoActions } from '@store/actions/atto.actions';
+import { selectCercaAtto } from '@store/selectors/atto.selector';
 
-import { DatePipe } from '@angular/common';
+import { CommonModule, DatePipe } from '@angular/common';
 import { AfterViewInit, Component, inject, TemplateRef, viewChild } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
+import { Observable } from 'rxjs';
+
 import { ConsultaStoricoComponent } from '../components/consulta-storico/consulta-storico.component';
 import { RifiutaAttoComponent } from '../components/rifiuta-atto/rifiuta-atto.component';
+import { AttoSearchType } from '../models/atto-search-type.enum';
+import { CercaAttoRequest } from '../models/cerca-atto-request.type';
 import { RifiutaAtto } from '../models/rifiuta-atto-request';
 
 @Component({
   selector: 'app-cerca-atti',
-  imports: [TableComponent, ReactiveFormsModule, DatePipe, ModalComponent, RifiutaAttoComponent, ConsultaStoricoComponent],
+  imports: [TableComponent, ReactiveFormsModule, DatePipe, ModalComponent, RifiutaAttoComponent, ConsultaStoricoComponent, CommonModule],
   templateUrl: './cerca-atti.component.html',
   styleUrl: './cerca-atti.component.scss',
   providers: [CercaAttiViewService],
 })
 export default class CercaAttiComponent implements AfterViewInit {
   readonly #viewService = inject(CercaAttiViewService);
-  tableData: AttoResponse[] = this.#viewService.getData();
+  readonly store = inject(Store);
+
+  // tableData: AttoResponse[] = this.#viewService.getData();
 
   dataAttoTpl = viewChild('dataAttoTpl', { read: TemplateRef });
   dataInvioAttoTpl = viewChild('dataInvioAttoTpl', { read: TemplateRef });
 
+  cercaAtto$!: Observable<GridData<AttoResponse> | undefined>;
+
   columns?: TableColumn[];
+
+  pagingFilter?: PagingFilter;
 
   form!: FormGroup;
 
@@ -37,18 +52,35 @@ export default class CercaAttiComponent implements AfterViewInit {
   rifiutaOpen = false;
   consultaStoricoOpen = false;
 
-  ngAfterViewInit(): void {
-    const resultTable = this.#viewService.getTableData();
-    this.form = this.#viewService.getEmptyForm();
-    if (resultTable) {
-      this.tableData = resultTable.data;
-    }
+  attoSearchType: AttoSearchType = AttoSearchType.CERCA_ATTO;
 
+  constructor() {
+    this.form = this.#viewService.getEmptyForm();
     this.columns = this.#viewService.getColumns(this.dataAttoTpl()!, this.dataInvioAttoTpl()!);
   }
 
+  ngAfterViewInit(): void {
+    this.cercaAtto$ = this.store.select(selectCercaAtto);
+  }
+
   onPageChanged(paginator: Paginator) {
-    console.log(paginator);
+    if (!this.pagingFilter) {
+      this.pagingFilter = {};
+    }
+    this.pagingFilter.pageIndex = paginator.currentPage;
+    this.pagingFilter.pageSize = paginator.pageSize;
+    this.cerca();
+  }
+
+  getRequest(): CercaAttoRequest {
+    return {
+      attoSearchType: this.attoSearchType,
+      numAtto: this.form.get('filter_numeroAtto')?.value,
+      dataAtto: this.form.get('filter_dataAtto')?.value,
+      idAtto: this.form.get('filter_codiceInterno')?.value,
+      idStruttura: this.form.get('filter_struttura')?.value,
+      ...this.pagingFilter,
+    };
   }
 
   openValida(row: AttoResponse): void {
@@ -97,7 +129,7 @@ export default class CercaAttiComponent implements AfterViewInit {
   }
 
   cerca() {
-    console.log(this.form);
+    this.store.dispatch(AttoActions.getCercaAtto(this.getRequest()));
   }
 
   resetta() {
@@ -113,11 +145,5 @@ export default class CercaAttiComponent implements AfterViewInit {
   }
   anteprimaHtml(row: AttoResponse): void {
     console.log('anteprimaHtml', row);
-  }
-  validaSelezionati() {
-    console.log('validaSelezionati');
-  }
-  rifiutaSelezionati() {
-    console.log('rifiutaSelezionati');
   }
 }

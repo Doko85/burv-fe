@@ -19,4 +19,13 @@ export class AttoEffects {
       ),
     );
   });
+
+  cercaAtto$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(AttoActions.getCercaAtto),
+      switchMap((cercaAttoRequest) =>
+        this.#httpService.getCercaAtto(cercaAttoRequest).pipe(map((cercaAtto) => AttoActions.getCercaAttoSuccess({ cercaAtto }))),
+      ),
+    );
+  });
 }

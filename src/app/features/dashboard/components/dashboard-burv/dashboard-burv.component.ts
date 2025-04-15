@@ -43,7 +43,7 @@ export default class DashboardBurvComponent implements AfterViewInit {
       this.#router.navigateByUrl('/atti-non-validati');
     }
     if (key === 'CERCA_ATTI') {
-      this.#router.navigateByUrl('/cerca-atti');
+      this.#router.navigateByUrl('/cerca-atto');
     }
   }
 }

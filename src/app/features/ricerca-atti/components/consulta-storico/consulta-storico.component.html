@@ -27,7 +27,6 @@
 <section>
   @if (storicoAtto$ | async; as storicoAtto) {
     <app-table
-      #table
       [columns]="columns"
       [data]="storicoAtto.data"
       [totalItems]="storicoAtto.totalItems"
