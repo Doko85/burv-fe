@@ -1,7 +1,7 @@
 import { provideEffects } from '@ngrx/effects';
 import { provideStore } from '@ngrx/store';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
-import { authCustomInterceptor, loaderInterceptor, operationResultInterceptor } from '@providers/interceptors';
+import { authCustomInterceptor, loaderInterceptor, operationResultInterceptor, roleInterceptor } from '@providers/interceptors';
 
 import { DatePipe, registerLocaleData } from '@angular/common';
 import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
@@ -20,7 +20,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     importProvidersFrom(BrowserModule),
     provideAnimations(),
-    provideHttpClient(withFetch(), withInterceptors([authCustomInterceptor, loaderInterceptor, operationResultInterceptor])),
+    provideHttpClient(withFetch(), withInterceptors([authCustomInterceptor, loaderInterceptor, operationResultInterceptor, roleInterceptor])),
     provideRouter(ROUTES, withInMemoryScrolling(), withComponentInputBinding(), withViewTransitions(), withRouterConfig({ onSameUrlNavigation: 'reload' })),
     provideStore(store.reducers),
     provideEffects([...store.effects]),
