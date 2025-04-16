@@ -7,12 +7,12 @@ import { FormControl, FormGroup } from '@angular/forms';
 export class Nv12DdrOrdIntValidareViewService {
   getColumns(dataAttoTpl: TemplateRef<unknown>): TableColumn[] {
     return [
-      { propName: 'tipologia', label: 'tipologia', template: null },
-      { propName: 'numeroAtto', label: 'numero atto', template: null },
-      { propName: 'dataAtto', label: 'data atto', template: dataAttoTpl },
-      { propName: 'struttura', label: 'struttura', template: null },
-      { propName: 'oggetto', label: 'oggetto', template: null },
       { propName: 'codiceInterno', label: 'codice interno', template: null },
+      { propName: 'tipologia', label: 'tipologia', template: null },
+      { propName: 'struttura', label: 'struttura', template: null },
+      { propName: 'numeroAtto', label: 'n. atto', template: null },
+      { propName: 'dataAtto', label: 'data atto', template: dataAttoTpl },
+      { propName: 'oggetto', label: 'oggetto', template: null },
     ];
   }
 

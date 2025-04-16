@@ -19,13 +19,23 @@ import { Observable } from 'rxjs';
 
 import { ConsultaStoricoComponent } from '../components/consulta-storico/consulta-storico.component';
 import { RifiutaAttoComponent } from '../components/rifiuta-atto/rifiuta-atto.component';
+import { ValidaAssociaComponent } from '../components/valida-associa/valida-associa.component';
 import { AttoSearchType } from '../models/atto-search-type.enum';
 import { CercaAttoRequest } from '../models/cerca-atto-request.type';
 import { RifiutaAtto } from '../models/rifiuta-atto-request';
 
 @Component({
   selector: 'app-cerca-atti',
-  imports: [TableComponent, ReactiveFormsModule, CustomDatePipe, ModalComponent, RifiutaAttoComponent, ConsultaStoricoComponent, CommonModule],
+  imports: [
+    TableComponent,
+    ReactiveFormsModule,
+    CustomDatePipe,
+    ModalComponent,
+    RifiutaAttoComponent,
+    ConsultaStoricoComponent,
+    CommonModule,
+    ValidaAssociaComponent,
+  ],
   templateUrl: './cerca-atti.component.html',
   styleUrl: './cerca-atti.component.scss',
   providers: [CercaAttiViewService],
@@ -85,12 +95,16 @@ export default class CercaAttiComponent implements AfterViewInit {
   }
 
   openValida(row: AttoResponse): void {
-    console.log('valida', row);
     this.attoModal = row;
     this.validaOpen = true;
   }
 
-  confermaValidazione() {
+  confermaValidazione(idBollettino: number | undefined) {
+    if (idBollettino) {
+      console.log('Valida e Associa atto al bollettino', idBollettino);
+    } else {
+      console.log('Valida atto');
+    }
     // logica di eliminazione dell'atto
     this.closeModal();
   }

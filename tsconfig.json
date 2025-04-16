@@ -25,7 +25,8 @@
       "@features/*": ["app/features/*"],
       "@models/*": ["app/models/*"],
       "@providers/*": ["app/providers/*"],
-      "@store/*": ["app/store/*"]
+      "@store/*": ["app/store/*"],
+      "@assets/*": ["assets/*"]
     }
   },
   "angularCompilerOptions": {

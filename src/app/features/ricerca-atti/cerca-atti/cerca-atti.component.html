@@ -1,6 +1,5 @@
 <section class="d-flex flex-column">
-  <h2>Gestione Inserzioni - UFFICIO BURV</h2>
-  <p>Cerca Atti</p>
+  <h2>Cerca Atto - Gestione Inserzioni</h2>
   @if (form) {
     <form [formGroup]="form">
       <div>
@@ -110,32 +109,11 @@
 <!-- #regione modali -->
 
 <!-- #region validazione atti -->
-<app-modal title="Validazione/Associazione Atto" [isVisible]="validaOpen" size="lg" [showFooter]="false" confirmActionLabel="Valida" (closed)="closeModal()">
-  <div class="area-info">
-    <div class="grid-container r2">
-      <div><label class="title-in-line">Tipologia Atto:</label> {{ attoModal?.tipologia }}</div>
-      <div><label class="title-in-line">Data Decreto:</label> {{ attoModal?.dataAtto | date }}</div>
-      <div><label class="title-in-line">Numero:</label> {{ attoModal?.numeroAtto }}</div>
-      <div><label class="title-in-line">Oggetto:</label> {{ attoModal?.oggetto }}</div>
-    </div>
-    <div class="m-t-20">
-      <label class="title-in-line">Seleziona bollettino </label>
-      <select>
-        <option></option>
-        <option>Bollettino Ufficiale N. 31 del 04/03/2025</option>
-        <option>Bollettino Ufficiale N. 41 del 01/04/2025</option>
-        <option>Bollettino Ufficiale N. 43 del 04/04/2025</option>
-        <option>Bollettino Ufficiale N. 45 del 08/04/2025</option>
-      </select>
-    </div>
-    <p class="nota-campo">Se non viene selezionato nessun bollettino, la conferma andrà solo a validare l'atto senza associarlo ad un bollettino</p>
-  </div>
-
-  <section class="action-groups">
-    <button type="button" class="btn btn-custom btn-action" (click)="confermaValidazione()" title="Cerca">Conferma</button>
-    <button type="button" class="btn btn-custom btn-outline-secondary" (click)="closeModal()">Annulla</button>
-  </section>
-</app-modal>
+@if (validaOpen) {
+  <app-modal title="Validazione/Associazione Atto" [isVisible]="validaOpen" size="xl" [showFooter]="false" (closed)="closeModal()">
+    <app-valida-associa [atto]="attoModal!" (closeSection)="closeModal()" (conferma)="confermaValidazione($event)" />
+  </app-modal>
+}
 <!-- #endregion validazione atti -->
 
 <!-- #region rifiuta atto -->

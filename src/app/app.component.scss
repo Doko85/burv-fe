@@ -1,3 +1,5 @@
+@use '@assets/scss/_variables.scss' as *;
+
 .main-body {
   // max-width: 1250px;
   max-width: 95%;
@@ -11,7 +13,7 @@
 }
 
 .header {
-  background-color: hsl(210, 53%, 19%);
+  background-color: $main-color;
 }
 
 .main-layout {
@@ -29,6 +31,6 @@
 }
 
 .it-header-slim-wrapper {
-  background-color: hsl(210, 53%, 19%) !important;
+  background-color: $main-color !important;
 }
 // #endregion

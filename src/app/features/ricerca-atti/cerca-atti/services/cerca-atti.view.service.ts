@@ -14,7 +14,7 @@ export class CercaAttiViewService {
       { propName: 'oggetto', label: 'oggetto', template: null },
       { propName: 'dataAtto', label: 'data atto', template: dataAttoTpl },
       { propName: 'dataInvioAtto', label: 'data invio atto', template: dataInvioAttoTpl },
-      { propName: 'numeroAtto', label: 'numero atto', template: null },
+      { propName: 'numeroAtto', label: 'n. atto', template: null },
       { propName: 'stato', label: 'stato', template: null },
     ];
   }

@@ -1,5 +1,5 @@
 <section class="d-flex flex-column">
-  <h2>Gestione Inserzioni - UFFICIO BURV</h2>
+  <h2>Atti non Validati - Gestione Inserzioni</h2>
   <p>Atti non Validati parte I e II - DDR/ODR SOLO OGGETTO DA VALIDARE</p>
   @if (form) {
     <form [formGroup]="form">
@@ -10,12 +10,12 @@
             <input type="text" class="form-control" formControlName="filter_struttura" />
           </div>
           <div class="col-md-4">
-            <label class="input-title">Numero Atto</label>
-            <input type="text" class="form-control" formControlName="filter_numeroAtto" />
-          </div>
-          <div class="col-md-4">
             <label class="input-title">Data Atto</label>
             <input type="date" class="form-control" formControlName="filter_dataAtto" />
+          </div>
+          <div class="col-md-4">
+            <label class="input-title">Numero Atto</label>
+            <input type="text" class="form-control" formControlName="filter_numeroAtto" />
           </div>
         </div>
       </div>

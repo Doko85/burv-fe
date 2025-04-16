@@ -1,19 +1,16 @@
-// /* You can add global styles to this file, and also import other style files */
-// @use 'src/assets/scss/variables';
 @use 'primeicons/primeicons.css';
-
-$main-color: hsl(210, 53%, 19%);
-$main-radius: 5px;
-
+@use '@assets/scss/_variables.scss' as *;
+ 
 .dashboard {
   .header-separator {
     background: $main-color;
     border-radius: $main-radius;
     color: white;
-    display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 8px 16px;
+    text-align: center;
+    font-weight: bold;
   }
 
   .cards {
@@ -186,7 +183,7 @@ footer {
 .pi {
   font-size: 1.2rem !important;
   padding-right: 5px !important;
-  color: hsl(210, 53%, 19%) !important;
+  color: $main-color !important;
   &.icon-primary {
     color: #06c !important;
   }
@@ -274,7 +271,7 @@ footer {
 .title-in-line {
   font-weight: bold;
   margin-right: 5px;
-  color: hsl(210, 53%, 19%);
+  color: $main-color;
 }
 
 .nota-campo {

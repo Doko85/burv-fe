@@ -7,9 +7,9 @@ import { FormControl, FormGroup } from '@angular/forms';
 export class Nv12DpgrOpgr143OggValidareViewService {
   getColumns(dataAttoTpl: TemplateRef<unknown>): TableColumn[] {
     return [
-      { propName: 'tipologia', label: 'tipologia', template: null },
-      { propName: 'numeroAtto', label: 'numero atto', template: null },
+      { propName: 'numeroAtto', label: 'n. atto', template: null },
       { propName: 'dataAtto', label: 'data atto', template: dataAttoTpl },
+      { propName: 'tipologia', label: 'tipologia', template: null },
       { propName: 'oggetto', label: 'oggetto', template: null },
       { propName: 'codiceInterno', label: 'codice interno', template: null },
     ];

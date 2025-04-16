@@ -1,3 +1,5 @@
+@use '@assets/scss/_variables.scss' as *;
+
 .menu-container {
   .pi {
     margin-left: 0.5rem;
@@ -6,8 +8,6 @@
 }
 
 //#region MENU NAVIGATION
-$main-color: hsl(210, 53%, 19%);
-$main-radius: 5px;
 .navbar-nav li a.nav-link {
   border-radius: $main-radius;
   i {

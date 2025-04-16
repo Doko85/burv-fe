@@ -7,7 +7,7 @@ import { FormControl, FormGroup } from '@angular/forms';
 export class Nv12VediTuttiViewService {
   getColumns(dataAttoTpl: TemplateRef<unknown>, dataInvioAttoTpl: TemplateRef<unknown>): TableColumn[] {
     return [
-      { propName: 'numeroAtto', label: 'numero atto', template: null },
+      { propName: 'numeroAtto', label: 'n. atto', template: null },
       { propName: 'dataAtto', label: 'data atto', template: dataAttoTpl },
       { propName: 'dataInvioAtto', label: 'data invio atto', template: dataInvioAttoTpl },
       { propName: 'tipologia', label: 'tipologia', template: null },
