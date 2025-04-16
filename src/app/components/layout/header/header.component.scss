@@ -16,10 +16,11 @@ header.it-header-wrapper .it-nav-wrapper .it-brand-wrapper {
   background: hsl(210, 53%, 19%) !important;
 }
 
-.container {
+.header-container {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  width: 100%;
 }
 
 .header-right {

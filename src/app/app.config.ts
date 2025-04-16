@@ -3,14 +3,18 @@ import { provideStore } from '@ngrx/store';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
 import { authCustomInterceptor, loaderInterceptor, operationResultInterceptor } from '@providers/interceptors';
 
+import { DatePipe, registerLocaleData } from '@angular/common';
 import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
-import { ApplicationConfig, importProvidersFrom } from '@angular/core';
+import localeIt from '@angular/common/locales/it';
+import { ApplicationConfig, importProvidersFrom, LOCALE_ID } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { provideRouter, withComponentInputBinding, withInMemoryScrolling, withRouterConfig, withViewTransitions } from '@angular/router';
 
 import * as store from './store';
 import { ROUTES } from './app-routes.config';
+
+registerLocaleData(localeIt);
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -21,5 +25,7 @@ export const appConfig: ApplicationConfig = {
     provideStore(store.reducers),
     provideEffects([...store.effects]),
     provideStoreDevtools(store.devtoolsConfig),
+    { provide: LOCALE_ID, useValue: 'it-IT' },
+    DatePipe,
   ],
 };

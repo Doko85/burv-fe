@@ -3,6 +3,7 @@ import { DashboardInserzioniComponent } from '@features/dashboard/shared/dashboa
 import { DashboardDataItem, DashboardDataItemKey } from '@models/types/dashboard-data.type';
 
 import { Component, inject, Input, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 
 import { DashboardAttiNonValidatiViewService } from './services/atti-non-validati-view.service';
 
@@ -17,6 +18,7 @@ export default class AttiNonValidatiComponent implements OnInit {
   @Input() data!: DashboardDataItem;
 
   readonly #viewService = inject(DashboardAttiNonValidatiViewService);
+  readonly #router = inject(Router);
   cards_inserzioni: ActionCardConfig[] | undefined;
   cards_parte_I_II: ActionCardConfig[] | undefined;
   cards_parte_III_IV: ActionCardConfig[] | undefined;
@@ -26,14 +28,47 @@ export default class AttiNonValidatiComponent implements OnInit {
   }
 
   handleClick(key: DashboardDataItemKey): void {
-    if (key === 'ATTI_PARTE_I_II') {
-      const inserzioni = this.data.items?.find((i) => i.key === 'ATTI_PARTE_I_II');
-      this.cards_parte_I_II = this.#viewService.getCardsParteI_II(inserzioni!);
-      this.cards_parte_III_IV = undefined;
-    } else if (key === 'ATTI_PARTE_III_IV') {
-      const inserzioni = this.data.items?.find((i) => i.key === 'ATTI_PARTE_III_IV');
-      this.cards_parte_III_IV = this.#viewService.getCardsParteIII_IV(inserzioni!);
-      this.cards_parte_I_II = undefined;
+    switch (key) {
+      case 'ATTI_PARTE_I_II': {
+        const inserzioni = this.data.items?.find((i) => i.key === 'ATTI_PARTE_I_II');
+        this.cards_parte_I_II = this.#viewService.getCardsParteI_II(inserzioni!);
+        this.cards_parte_III_IV = undefined;
+        break;
+      }
+      case 'ATTI_PARTE_III_IV': {
+        const inserzioni = this.data.items?.find((i) => i.key === 'ATTI_PARTE_III_IV');
+        this.cards_parte_III_IV = this.#viewService.getCardsParteIII_IV(inserzioni!);
+        this.cards_parte_I_II = undefined;
+        break;
+      }
+      case 'BOZZA': {
+        this.#router.navigateByUrl('/non-validati-I-II/atti-in-bozza');
+        break;
+      }
+      case 'DGR_DA_VALIDARE': {
+        this.#router.navigateByUrl('/non-validati-I-II/dgr-da-validare');
+        break;
+      }
+      case 'DPGR_OPGR_143_DA_VALIDARE': {
+        this.#router.navigateByUrl('/non-validati-I-II/dpgr-opgr-143');
+        break;
+      }
+      case 'DDR_ODR_143': {
+        this.#router.navigateByUrl('/non-validati-I-II/ddr-odr-integrali-143');
+        break;
+      }
+      case 'DDR_ODR_INTEGRALI_DA_VALIDARE': {
+        this.#router.navigateByUrl('/non-validati-I-II/ddr-odr-integrali-da-validare');
+        break;
+      }
+      case 'DDR_ORD_OGGETTO_DA_VALIDARE': {
+        this.#router.navigateByUrl('/non-validati-I-II/ddr-ord-in-solo-oggetto-da-validare');
+        break;
+      }
+      case 'DPGR_OPGR_143_OGGETTO_DA_VALIDARE': {
+        this.#router.navigateByUrl('/non-validati-I-II/dpgr-opgr-143-solo-oggetto-da-validare');
+        break;
+      }
     }
   }
 }

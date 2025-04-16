@@ -25,7 +25,6 @@
         padding-top: 10px;
         .modal-title {
           padding: 0px;
-          color: #00677f !important;
         }
       }
       .modal-body {
@@ -34,9 +33,11 @@
         flex: 1 1 auto;
         padding: 24px;
         max-height: 75vh;
+        padding-bottom: 0;
         overflow-y: scroll;
       }
       .modal-footer {
+        justify-content: flex-end;
       }
     }
   }

@@ -5,14 +5,7 @@ import { Routes } from '@angular/router';
 
 import { environment } from 'environments/environment';
 
-export const GESTIONE_ATTI_ROUTES: Routes = [
-  {
-    path: 'ricerca-atti',
-    loadComponent: () => import('../gestione-atto/ricerca-atti/ricerca-atti.component'),
-    title: `${environment.app.title} - Gestione Inserzioni - Ricerca Atti`,
-    data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_FIRMA, Roles.NEW_INSERZIONISTA] },
-    canActivate: [authorizedRolesGuard],
-  },
+export const GETSTIONE_ATTI_ROUTES: Routes = [
   {
     path: 'inserimento-atto',
     loadComponent: () => import('../gestione-atto/inserimento-atto/inserimento-atto.component'),

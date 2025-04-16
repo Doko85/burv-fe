@@ -1,5 +1,6 @@
 import { DASHBOARD_ROUTES } from '@features/dashboard/dashboard-routes.config';
-import { GESTIONE_ATTI_ROUTES } from '@features/gestione-atto/gestione-atti-routes.config';
+import { GETSTIONE_ATTI_ROUTES } from '@features/gestione-atto/gestione-atti-routes.config';
+import { RICERCA_ATTI_ROUTES } from '@features/ricerca-atti/ricerca-atti-routes.config';
 
 import { Routes } from '@angular/router';
 
@@ -25,7 +26,8 @@ export const ROUTES: Routes = [
     // ]
   },
   ...DASHBOARD_ROUTES,
-  ...GESTIONE_ATTI_ROUTES,
+  ...GETSTIONE_ATTI_ROUTES,
+  ...RICERCA_ATTI_ROUTES,
   { path: 'unauthorized', loadComponent: () => import('@components/core/unauthorized/unauthorized.component') },
   { path: '**', loadComponent: () => import('@components/core/not-found/not-found.component') },
 ];

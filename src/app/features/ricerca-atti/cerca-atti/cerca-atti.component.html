@@ -1,0 +1,178 @@
+<section class="d-flex flex-column">
+  <h2>Gestione Inserzioni - UFFICIO BURV</h2>
+  <p>Cerca Atti</p>
+  @if (form) {
+    <form [formGroup]="form">
+      <div>
+        <div class="row">
+          <div class="col-md-4">
+            <label class="input-title">Codice interno</label>
+            <input type="text" class="form-control" formControlName="filter_codiceInterno" />
+          </div>
+          <div class="col-md-4">
+            <label class="input-title">Tipologia</label>
+            <input type="text" class="form-control" formControlName="filter_tipologia" />
+          </div>
+          <div class="col-md-4">
+            <label class="input-title">Stato Atto</label>
+            <input type="text" class="form-control" formControlName="filter_stato" />
+          </div>
+        </div>
+        <div class="accordion" id="accordionExample1">
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="heading1">
+              <button
+                class="accordion-button"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapse1"
+                aria-expanded="false"
+                aria-controls="collapse1">
+                Ricerca Avanzata
+              </button>
+            </h2>
+            <div id="collapse1" class="accordion-collapse collapse" data-bs-parent="#accordionExample1" role="region" aria-labelledby="heading1">
+              <div class="accordion-body">
+                <div class="row p-0-5">
+                  <div class="col-md-4">
+                    <label class="input-title">Oggetto</label>
+                    <input type="text" class="form-control" formControlName="filter_oggetto" />
+                  </div>
+                  <div class="col-md-4">
+                    <label class="input-title">Data Atto</label>
+                    <input type="date" class="form-control" formControlName="filter_dataAtto" />
+                  </div>
+                  <div class="col-md-4">
+                    <label class="input-title">Data invio Atto</label>
+                    <input type="date" class="form-control" formControlName="filter_dataInvioAtto" />
+                  </div>
+                  <div class="col-md-4">
+                    <label class="input-title">Struttura</label>
+                    <input type="text" class="form-control" formControlName="filter_struttura" />
+                  </div>
+                  <div class="col-md-4">
+                    <label class="input-title">Ente Inserzionista</label>
+                    <input type="text" class="form-control" formControlName="filter_enteInserzionista" />
+                  </div>
+                  <div class="col-md-4">
+                    <label class="input-title">Numero Atto</label>
+                    <input type="text" class="form-control" formControlName="filter_numeroAtto" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <div class="filter-actions">
+      <button type="button" class="btn btn-custom btn-action" (click)="cerca()" title="Cerca">Filtra</button>
+      <button type="button" class="btn btn-custom btn-outline-secondary" (click)="resetta()">Reset</button>
+    </div>
+  }
+</section>
+
+<section>
+  @if (cercaAtto$ | async; as cercaAtto) {
+    <app-table
+      [columns]="columns"
+      [data]="cercaAtto.data"
+      [totalItems]="cercaAtto.totalItems"
+      [actionsTemplate]="actionsTemplate"
+      (dblClickedRow)="modifica($event)"
+      (paginatorChange)="onPageChanged($event)" />
+  }
+</section>
+
+<!-- #region templates -->
+<ng-template #dataAttoTpl let-row>
+  {{ row.dataAtto | customDate }}
+</ng-template>
+
+<ng-template #dataInvioAttoTpl let-row>
+  {{ row.dataInvioAtto | customDate }}
+</ng-template>
+
+<ng-template #actionsTemplate let-row>
+  <ul class="list-unstyled d-flex justify-content-center align-items-center mb-0">
+    <li class="p-1"><i class="pi pi-pencil" title="Modifica" (click)="$event.stopPropagation(); modifica(row)"></i></li>
+    <li class="p-1"><i class="pi pi-file-check" title="Valida" (click)="$event.stopPropagation(); openValida(row)"></i></li>
+    <li class="p-1"><i class="pi pi-times-circle" title="Rifiuta" (click)="$event.stopPropagation(); openRifiuta(row)"></i></li>
+    <li class="p-1"><i class="pi pi-trash" title="Elimina" (click)="$event.stopPropagation(); openElimina(row)"></i></li>
+    <li class="p-1"><i class="pi pi-file-pdf" title="Anteprima Pdf" (click)="$event.stopPropagation(); anteprimaPdf(row)"></i></li>
+    <li class="p-1"><i class="pi pi-file" title="Anteprima Html" (click)="$event.stopPropagation(); anteprimaHtml(row)"></i></li>
+    <li class="p-1"><i class="pi pi-book" title="Consulta Storico" (click)="$event.stopPropagation(); openConsultaStorico(row)"></i></li>
+  </ul>
+</ng-template>
+<!-- #endregion templates -->
+
+<!-- #regione modali -->
+
+<!-- #region validazione atti -->
+<app-modal title="Validazione/Associazione Atto" [isVisible]="validaOpen" size="lg" [showFooter]="false" confirmActionLabel="Valida" (closed)="closeModal()">
+  <div class="area-info">
+    <div class="grid-container r2">
+      <div><label class="title-in-line">Tipologia Atto:</label> {{ attoModal?.tipologia }}</div>
+      <div><label class="title-in-line">Data Decreto:</label> {{ attoModal?.dataAtto | date }}</div>
+      <div><label class="title-in-line">Numero:</label> {{ attoModal?.numeroAtto }}</div>
+      <div><label class="title-in-line">Oggetto:</label> {{ attoModal?.oggetto }}</div>
+    </div>
+    <div class="m-t-20">
+      <label class="title-in-line">Seleziona bollettino </label>
+      <select>
+        <option></option>
+        <option>Bollettino Ufficiale N. 31 del 04/03/2025</option>
+        <option>Bollettino Ufficiale N. 41 del 01/04/2025</option>
+        <option>Bollettino Ufficiale N. 43 del 04/04/2025</option>
+        <option>Bollettino Ufficiale N. 45 del 08/04/2025</option>
+      </select>
+    </div>
+    <p class="nota-campo">Se non viene selezionato nessun bollettino, la conferma andrà solo a validare l'atto senza associarlo ad un bollettino</p>
+  </div>
+
+  <section class="action-groups">
+    <button type="button" class="btn btn-custom btn-action" (click)="confermaValidazione()" title="Cerca">Conferma</button>
+    <button type="button" class="btn btn-custom btn-outline-secondary" (click)="closeModal()">Annulla</button>
+  </section>
+</app-modal>
+<!-- #endregion validazione atti -->
+
+<!-- #region rifiuta atto -->
+@if (rifiutaOpen) {
+  <app-modal
+    title="Rifiuta Atto"
+    [isVisible]="rifiutaOpen"
+    size="lg"
+    [showFooter]="false"
+    confirmActionLabel="Conferma"
+    (closed)="closeModal()"
+    (confirm)="confermaEliminazione()">
+    <app-rifiuta-atto [atto]="attoModal!" (rifiutaAtto)="confermaRifiuta($event)" (closeSection)="closeModal()" />
+  </app-modal>
+}
+<!-- #endregion rifiuta atto -->
+
+<!-- #region consulta storico -->
+@if (consultaStoricoOpen) {
+  <app-modal [title]="'Storico Atto ' + attoModal!.codiceInterno" [isVisible]="consultaStoricoOpen" size="xl" [showFooter]="false" (closed)="closeModal()">
+    <app-consulta-storico [atto]="attoModal!" (closeSection)="closeModal()" />
+  </app-modal>
+}
+<!-- #endregion consulta storico -->
+
+<!-- #region elimina atto -->
+<app-modal
+  [title]="'Elimina Atto Numero ' + attoModal?.numeroAtto"
+  [isVisible]="eliminaOpen"
+  size="lg"
+  confirmActionLabel="Conferma"
+  (closed)="closeModal()"
+  (confirm)="confermaEliminazione()">
+  <section>
+    <p>Sei sicuro di voler eliminare questo atto? Questa azione è irreversibile.</p>
+  </section>
+</app-modal>
+<!-- #endregion elimina atto -->
+
+<!-- #endregione modali -->

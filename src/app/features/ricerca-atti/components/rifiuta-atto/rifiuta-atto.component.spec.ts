@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { RicercaAttiComponent } from './ricerca-atti.component';
+import { RifiutaAttoComponent } from './rifiuta-atto.component';
 
-describe('RicercaAttiComponent', () => {
-  let component: RicercaAttiComponent;
-  let fixture: ComponentFixture<RicercaAttiComponent>;
+describe('RifiutaAttoComponent', () => {
+  let component: RifiutaAttoComponent;
+  let fixture: ComponentFixture<RifiutaAttoComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [RicercaAttiComponent],
+      imports: [RifiutaAttoComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(RicercaAttiComponent);
+    fixture = TestBed.createComponent(RifiutaAttoComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
