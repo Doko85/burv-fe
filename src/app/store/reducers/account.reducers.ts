@@ -11,7 +11,7 @@ const INIT_STATE: AccountState = {
 export const accountReducers = createReducer(
   INIT_STATE,
   on(AccountActions.getProfileSuccess, (state: AccountState, { user }) => {
-    return { ...state, user, selectedRole: user.roles[0] ?? null };
+    return { ...state, user, selectedRole: state.selectedRole ?? user.roles[0] ?? null };
   }),
   on(AccountActions.setSelectedRole, (state: AccountState, { selectedRole }) => ({ ...state, selectedRole })),
   on(AccountActions.getMenuSuccess, (state: AccountState, { menu }) => ({ ...state, menu })),

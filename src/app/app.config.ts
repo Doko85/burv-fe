@@ -11,6 +11,8 @@ import { BrowserModule } from '@angular/platform-browser';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { provideRouter, withComponentInputBinding, withInMemoryScrolling, withRouterConfig, withViewTransitions } from '@angular/router';
 
+import { localStorageSync } from 'ngrx-store-localstorage';
+
 import * as store from './store';
 import { ROUTES } from './app-routes.config';
 
@@ -22,7 +24,19 @@ export const appConfig: ApplicationConfig = {
     provideAnimations(),
     provideHttpClient(withFetch(), withInterceptors([authCustomInterceptor, loaderInterceptor, operationResultInterceptor, roleInterceptor])),
     provideRouter(ROUTES, withInMemoryScrolling(), withComponentInputBinding(), withViewTransitions(), withRouterConfig({ onSameUrlNavigation: 'reload' })),
-    provideStore(store.reducers),
+    provideStore(store.reducers, {
+      metaReducers: [
+        localStorageSync({
+          keys: [
+            {
+              account: ['selectedRole'],
+            },
+          ],
+          storage: window.sessionStorage,
+          rehydrate: true,
+        }),
+      ],
+    }),
     provideEffects([...store.effects]),
     provideStoreDevtools(store.devtoolsConfig),
     { provide: LOCALE_ID, useValue: 'it-IT' },

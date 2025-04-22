@@ -20,7 +20,7 @@ export class AccountEffects {
 
   menu$ = createEffect(() => {
     return this.#actions.pipe(
-      ofType(AccountActions.getMenu),
+      ofType(AccountActions.getMenu, AccountActions.setSelectedRole),
       switchMap(() => this.#httpService.getMenu().pipe(map((menu) => AccountActions.getMenuSuccess({ menu })))),
     );
   });
