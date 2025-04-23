@@ -1,0 +1,48 @@
+@use './assets/scss/_variables.scss' as *;
+
+.recap-board {
+  width: 70%;
+  border: solid 1px;
+  border-radius: $main-radius;
+  border-color: $main-color;
+  margin-bottom: 2rem;
+  hr {
+    border-color: $main-color;
+  }
+
+  .header {
+    height: 3rem;
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    background-color: $main-color;
+    hr {
+      border-color: $main-color;
+    }
+
+    color: white;
+    font-weight: bold;
+    text-align: center;
+  }
+  .body {
+    padding: 10px;
+  }
+
+  .footer {
+    background-color: $main-color;
+    color: white;
+    font-weight: bold;
+    text-align: center;
+    div.row:first-child * {
+      display: block !important;
+    }
+  }
+}
+
+.ricalcola-btn{
+  align-content: end;
+  button{
+    min-height: 3.5rem !important;
+    background-color: $main-color !important;
+  }
+}

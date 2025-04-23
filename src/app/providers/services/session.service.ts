@@ -5,7 +5,7 @@ import { Injectable } from '@angular/core';
 })
 export class SessionService {
   getUserToken(): string {
-    return '';
+    return 'FRNLRA63S69L736Q';
   }
 
   getUser(): null {

@@ -39,4 +39,36 @@ export class GestioneAttoEffects {
       switchMap(() => this.#httpService.getSottoscrivente().pipe(map((sottoscrivente) => GestioneAttoActions.getSottoscriventeSuccess({ sottoscrivente })))),
     );
   });
+
+  tipoConcorso$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(GestioneAttoActions.getTipoConcorso),
+      switchMap(() => this.#httpService.getTipoConcorso().pipe(map((tipo_concorso) => GestioneAttoActions.getTipoConcorsoSuccess({ tipo_concorso })))),
+    );
+  });
+
+  codiceFatturazione$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(GestioneAttoActions.getCodiceFatturazione),
+      switchMap(() =>
+        this.#httpService.getCodiceFatturazione().pipe(map((codice_fatturazione) => GestioneAttoActions.getCodiceFatturazioneSuccess({ codice_fatturazione }))),
+      ),
+    );
+  });
+
+  tipoPagamento$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(GestioneAttoActions.getTipoPagamento),
+      switchMap(() => this.#httpService.getTipoConcorso().pipe(map((tipo_pagamento) => GestioneAttoActions.getTipoPagamentoSuccess({ tipo_pagamento })))),
+    );
+  });
+
+  estrattoConcorso$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(GestioneAttoActions.getEstrattoConcorso),
+      switchMap(() =>
+        this.#httpService.getTipoConcorso().pipe(map((estratto_concorso) => GestioneAttoActions.getEstrattoConcorsoSuccess({ estratto_concorso }))),
+      ),
+    );
+  });
 }

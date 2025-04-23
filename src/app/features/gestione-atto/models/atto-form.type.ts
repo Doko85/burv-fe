@@ -5,7 +5,7 @@ export type AttoForm = {
   extra_fields?: FormGroup<AttoFormExtraFieldType>;
 };
 
-export type AttoFormExtraFieldType = AttoLeggeRegionaleForm | AttoCircolareForm;
+export type AttoFormExtraFieldType = AttoLeggeRegionaleForm | AttoCircolareForm | ConcorsoForm | AttiEntiVariForm;
 
 type BaseExtraFieldsType = {
   numero_atto: FormControl<string>;
@@ -30,6 +30,46 @@ export type AttoCircolareForm = {
   testo: FormControl<string>;
   sottoscrivente: FormControl<string>;
   ndr: FormControl<string | null>;
+  // allegati
+} & BaseExtraFieldsType;
+
+export type ConcorsoForm = {
+  tipo_Concorso: FormControl<number>;
+  codice_fatturazione: FormControl<number>;
+  cod_ufficio: FormControl<string | null>;
+  cig: FormControl<string | null>;
+  cup: FormControl<string | null>;
+  numero_fatturazione: FormControl<string | null>;
+  data_fatturazione: FormControl<Date | null>;
+  split_payment: FormControl<boolean | null>;
+  tipo_pagamento: FormControl<number | null>;
+  ente_inserzionista: FormControl<string | null>;
+  ente_autore: FormControl<string | null>;
+  oggetto: FormControl<string>;
+  testo: FormControl<string>;
+  sottoscrivente: FormControl<string>;
+  ndr: FormControl<string | null>;
+  importo: FormControl<number | null>;
+  // allegati
+};
+export type AttiEntiVariForm = {
+  codice_fatturazione: FormControl<number>;
+  cig: FormControl<string | null>;
+  cup: FormControl<string | null>;
+  numero_determina: FormControl<string | null>;
+  data_determina: FormControl<Date | null>;
+  split_payment: FormControl<boolean | null>;
+  tipo_pagamento: FormControl<number | null>;
+  ente_inserzionista: FormControl<string | null>;
+  ente_autore: FormControl<string | null>;
+  materia: FormControl<number>;
+  testo: FormControl<string>;
+  sottoscrivente: FormControl<string>;
+  ndr: FormControl<string | null>;
+  importo: FormControl<number | null>;
+  ufficio: FormControl<string | null>;
+  telefono: FormControl<string | null>;
+  email: FormControl<string | null>;
   // allegati
 } & BaseExtraFieldsType;
 

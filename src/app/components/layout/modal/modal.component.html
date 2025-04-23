@@ -1,28 +1,47 @@
-@if (isVisible) {
-  <div class="modal" role="dialog" [ngClass]="{ marginTop: marginTop }">
-    <div class="modal-dialog" [ngClass]="{ 'modal-sm': size === 'sm', 'modal-md': size === 'md', 'modal-lg': size === 'lg', 'modal-xl': size === 'xl' }">
+@if (isVisible()) {
+  <div class="modal" role="dialog">
+    <div
+      class="modal-dialog"
+      [ngClass]="{ 'modal-sm': size() === 'sm', 'modal-md': size() === 'md', 'modal-lg': size() === 'lg', 'modal-xl': size() === 'xl' }">
       <div class="modal-content">
         <div class="modal-header">
-          <h4 class="modal-title">{{ title }}</h4>
-          <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Chiudi finestra modale" (click)="closeModal()"></button>
+          <h4 class="modal-title">{{ title() }}</h4>
+          <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Chiudi finestra modale" (click)="closed.emit()"></button>
         </div>
-        @if (!customModal) {
+        <div class="modal-body">
+          <ng-container *ngTemplateOutlet="inputTemplate() || defaultTemplate"></ng-container>
+          <ng-template #defaultTemplate let-row>
+            <ng-content></ng-content>
+          </ng-template>
+        </div>
+        @if (showFooter()) {
+          <div class="modal-footer">
+            @if (needConfirm()) {
+              <button type="button" class="btn btn-custom btn-action" (click)="confirm.emit()" [title]="confirmActionLabel()">
+                {{ confirmActionLabel() }}
+              </button>
+            }
+            <button type="button" class="btn btn-custom btn-outline-secondary" (click)="closed.emit()">{{ cancelActionLabel() }}</button>
+          </div>
+        }
+
+        <!-- @if (!customModal()) {
           <div class="modal-body">
             <ng-content></ng-content>
           </div>
-          @if (showFooter) {
+          @if (showFooter()) {
             <div class="modal-footer">
-              <button type="button" class="btn btn-outline-secondary btn-custom" (click)="closeModal()">{{ cancelActionLabel }}</button>
-              @if (confirm) {
-                <button type="button" class="btn btn-success btn-search" (click)="confirm()" [title]="confirmActionLabel">{{ confirmActionLabel }}</button>
+              <button type="button" class="btn btn-outline-secondary btn-custom" (click)="closed.emit()">{{ cancelActionLabel() }}</button>
+              @if (needConfirm()) {
+                <button type="button" class="btn btn-success" (click)="confirm.emit()" [title]="confirmActionLabel()">{{ confirmActionLabel() }}</button>
               }
             </div>
           }
         } @else {
           <ng-content select="[customModal]"></ng-content>
-        }
+        } -->
       </div>
     </div>
   </div>
 }
-<div><div class="modal-backdrop show" (click)="closeModal()" [ngStyle]="{ display: isVisible ? 'block' : 'none' }"></div></div>
+<div><div class="modal-backdrop show" (click)="closed.emit()" [ngStyle]="{ display: isVisible() ? 'block' : 'none' }"></div></div>

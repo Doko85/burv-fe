@@ -28,10 +28,11 @@
     "bootstrap-italia": "^2.14.0",
     "ckeditor4": "^4.22.1",
     "ckeditor4-angular": "^4.0.1",
+    "ngrx-store-localstorage": "^19.0.1",
     "primeicons": "^7.0.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
-    "zone.js": "~0.15.0"
+    "zone.js": "^0.15.0"
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "^19.2.6",

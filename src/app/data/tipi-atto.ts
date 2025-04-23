@@ -2,7 +2,7 @@ import { ListItem } from '@models/types/list-item.type';
 
 export const TIPI_ATTO = [
   { value: 1, description: 'Appalti', code: '160' },
-  { value: 2, description: 'Atti di Enti Vari ', code: '200' },
+  { value: 2, description: 'Atti di Enti Vari', code: '200' },
   { value: 3, description: 'Avvisi', code: '180' },
   { value: 4, description: 'Avvisi di Rettifica', code: '210' },
   { value: 5, description: 'Circolari', code: '40' },

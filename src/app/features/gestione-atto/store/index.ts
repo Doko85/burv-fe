@@ -8,6 +8,15 @@ export const feature = createFeature({
   reducer,
 });
 
-export const { selectMateria, selectTypes, selectAtto_integrale, selectSottoscrivente } = feature;
+export const {
+  selectMateria,
+  selectTypes,
+  selectAtto_integrale,
+  selectSottoscrivente,
+  selectTipo_concorso,
+  selectCodice_fatturazione,
+  selectTipo_pagamento,
+  selectEstratto_concorso,
+} = feature;
 
 export const effects = [GestioneAttoEffects];
