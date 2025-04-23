@@ -1,3 +1,5 @@
+@use '@assets/scss/_variables.scss' as *;
+
 .rounded-icon {
   width: 1.5em;
   height: 1.5em;
@@ -11,7 +13,7 @@
     margin: 0;
   }
   i.pi {
-    color: hsl(210, 53%, 19%) !important;
+    color: $main-color !important;
   }
 }
 
@@ -29,4 +31,14 @@
 .profile {
   text-decoration: none !important;
   width: 200px;
+}
+
+a.nav-link.profile {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.span-signle-bold {
+  color: white;
 }

@@ -1,0 +1,31 @@
+@use '@assets/scss/_variables.scss' as *;
+
+.menu-container {
+  .pi {
+    margin-left: 0.5rem;
+    font-size: 14px;
+  }
+}
+
+//#region MENU NAVIGATION
+.navbar-nav li a.nav-link {
+  border-radius: $main-radius;
+  i {
+    font-size: 12px !important;
+    &.pi-chevron-down {
+      color: white !important;
+    }
+    &:hover {
+      color: $main-color !important;
+    }
+  }
+  &:hover:not(.active) {
+    text-decoration: none;
+    background: white;
+    color: $main-color;
+    i.pi-chevron-down {
+      color: $main-color !important;
+    }
+  }
+}
+//#endregion MENU NAVIGATION

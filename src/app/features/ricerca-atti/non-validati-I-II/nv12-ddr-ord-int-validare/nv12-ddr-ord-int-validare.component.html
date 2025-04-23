@@ -1,0 +1,68 @@
+<section class="d-flex flex-column">
+  <h2>Atti non Validati - Gestione Inserzioni</h2>
+  <p>Atti non Validati parte I e II - DDR/ODR INTEGRALI DA VALIDARE</p>
+  @if (form) {
+    <form [formGroup]="form">
+      <div>
+        <div class="row">
+          <div class="col-md-4">
+            <label class="input-title">Struttura</label>
+            <input type="text" class="form-control" formControlName="filter_struttura" />
+          </div>
+          <div class="col-md-4">
+            <label class="input-title">Numero Atto</label>
+            <input type="text" class="form-control" formControlName="filter_numeroAtto" />
+          </div>
+          <div class="col-md-4">
+            <label class="input-title">Data Atto</label>
+            <input type="date" class="form-control" formControlName="filter_dataAtto" />
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <div class="filter-actions">
+      <button type="button" class="btn btn-custom btn-action" (click)="cerca()" title="Cerca">Filtra</button>
+      <button type="button" class="btn btn-custom btn-outline-secondary" (click)="resetta()">Reset</button>
+    </div>
+  }
+</section>
+
+<section>
+  @if (cercaAtto$ | async; as cercaAtto) {
+    <app-table
+      [columns]="columns"
+      [data]="cercaAtto.data"
+      [totalItems]="cercaAtto.totalItems"
+      [actionsTemplate]="actionsTemplate"
+      [selectable]="true"
+      elementDiscriminator="codiceInterno"
+      [dblClickableRows]="true"
+      (dblClickedRow)="modifica($event)"
+      (paginatorChange)="onPageChanged($event)" />
+  }
+</section>
+
+<footer>
+  <section class="action-groups">
+    <button type="button" class="btn btn-custom btn-action" (click)="validaSelezionati()" title="Cerca">Valida</button>
+    <button type="button" class="btn btn-custom btn-outline-secondary" (click)="rifiutaSelezionati()">Rifiuta</button>
+  </section>
+</footer>
+
+<!-- #region templates -->
+<ng-template #dataAttoTpl let-row>
+  {{ row.dataAtto | date }}
+</ng-template>
+
+<ng-template #actionsTemplate let-row>
+  <ul class="list-unstyled d-flex justify-content-center align-items-center mb-0">
+    <li class="p-1"><i class="pi pi-pencil" title="Modifica" (click)="$event.stopPropagation(); modifica(row)"></i></li>
+    <li class="p-1"><i class="pi pi-file-check" title="Valida" (click)="$event.stopPropagation(); valida(row)"></i></li>
+    <li class="p-1"><i class="pi pi-trash" title="Elimina" (click)="$event.stopPropagation(); elimina(row)"></i></li>
+    <li class="p-1"><i class="pi pi-file-pdf" title="Anteprima Pdf" (click)="$event.stopPropagation(); anteprimaPdf(row)"></i></li>
+    <li class="p-1"><i class="pi pi-file" title="Anteprima Html" (click)="$event.stopPropagation(); anteprimaHtml(row)"></i></li>
+    <li class="p-1"><i class="pi pi-book" title="Consulta Storico" (click)="$event.stopPropagation(); consultaSotrico(row)"></i></li>
+  </ul>
+</ng-template>
+<!-- #endregion templates -->

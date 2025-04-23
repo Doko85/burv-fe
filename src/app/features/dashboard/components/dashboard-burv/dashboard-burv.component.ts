@@ -44,5 +44,8 @@ export default class DashboardBurvComponent implements AfterViewInit {
     if (key === 'inserimento-atto') {
       this.#router.navigateByUrl(key);
     }
+    if (key === 'CERCA_ATTI') {
+      this.#router.navigateByUrl('/cerca-atto');
+    }
   }
 }

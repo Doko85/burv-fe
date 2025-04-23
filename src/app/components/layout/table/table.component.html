@@ -1,0 +1,71 @@
+@if (columns() && data()) {
+  @if (selectable()) {
+    <article class="d-flex justify-content-end align-items-center">elementi selezionati: {{ selectedItems.length }}</article>
+  }
+  <article>
+    <table class="table table-striped table-hover">
+      <thead class="table-dark">
+        <tr>
+          @if (selectable() && selectPosition() === 'start') {
+            <th><input type="checkbox" [defaultChecked]="false" (input)="selectAll($event)" /></th>
+          }
+          @for (col of columns(); track col) {
+            <th [class]="col.classHeader">{{ col.label | uppercase }}</th>
+          }
+          @if (actionsTemplate()) {
+            <th>{{ labelOperazioni() }}</th>
+          }
+          @if (selectable() && selectPosition() === 'end') {
+            <th><input type="checkbox" [defaultChecked]="false" (input)="selectAll($event)" /></th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of data(); track row) {
+          <!-- it's not possible to catch both (click) and (dblclick) events on the same element because only the (click) one will fire -->
+          @if (dblClickableRows()) {
+            <tr class="table-active cursor-pointer" (dblclick)="$event.stopPropagation(); dblClickedRow.emit(row)">
+              <ng-container *ngTemplateOutlet="rowTemplate; context: { $implicit: row }"></ng-container>
+            </tr>
+          } @else if (clickableRows()) {
+            <tr class="table-active cursor-pointer" (click)="$event.stopPropagation(); clickedRow.emit(row)">
+              <ng-container *ngTemplateOutlet="rowTemplate; context: { $implicit: row }"></ng-container>
+            </tr>
+          } @else {
+            <tr class="table-active">
+              <ng-container *ngTemplateOutlet="rowTemplate; context: { $implicit: row }"></ng-container>
+            </tr>
+          }
+        }
+      </tbody>
+      <tfoot></tfoot>
+    </table>
+  </article>
+  <app-paginator [paginatorInput]="{ totalItems: totalItems() }" (paginatorChange)="paginatorChange.emit($event)" />
+}
+
+<ng-template #rowTemplate let-row>
+  @if (selectable() && selectPosition() === 'start') {
+    <td><input type="checkbox" [checked]="isSelected(row)" (input)="handleRowSelection($event, row)" /></td>
+  }
+  <ng-container *ngTemplateOutlet="columnsTemplate; context: { $implicit: row }"></ng-container>
+  @if (selectable() && selectPosition() === 'end') {
+    <td><input type="checkbox" [checked]="isSelected(row)" (input)="handleRowSelection($event, row)" /></td>
+  }
+</ng-template>
+
+<ng-template #columnsTemplate let-row>
+  @for (column of columns(); track column) {
+    @let propName = column.propName;
+    @let element = row[propName];
+    <td [class]="column.classBody">
+      <ng-container *ngTemplateOutlet="column.template || defaultTemplate; context: { $implicit: row }"></ng-container>
+      <ng-template #defaultTemplate let-row>{{ element }}</ng-template>
+    </td>
+  }
+  @if (actionsTemplate()) {
+    <td class="table-actions">
+      <ng-container *ngTemplateOutlet="actionsTemplate(); context: { $implicit: row }"></ng-container>
+    </td>
+  }
+</ng-template>

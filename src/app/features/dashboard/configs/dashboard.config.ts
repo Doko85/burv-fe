@@ -17,12 +17,12 @@ export const DASHBOARD_CONFIG: Record<string, DashboardData> = {
                 items: [],
               },
               {
-                key: 'DELIBERE_INTEGRALI_DA_VALIDARE',
+                key: 'DGR_DA_VALIDARE',
                 count: 0,
                 items: [],
               },
               {
-                key: 'DPGR_143_DA_VALIDARE',
+                key: 'DPGR_OPGR_143_DA_VALIDARE',
                 count: 2,
                 items: [],
               },
@@ -42,8 +42,8 @@ export const DASHBOARD_CONFIG: Record<string, DashboardData> = {
                 items: [],
               },
               {
-                key: 'DELIBERE_OGGETTO_DA_VALIDARE',
-                count: 0,
+                key: 'DPGR_OPGR_143_OGGETTO_DA_VALIDARE',
+                count: 13,
                 items: [],
               },
             ],

@@ -20,6 +20,7 @@ export class DashboardBurvViewService {
         classes: 'bg-green',
       },
       {
+        key: 'CERCA_ATTI',
         title: 'cerca atto',
         classes: 'bg-red',
         content: searchTpl,

@@ -1,18 +1,36 @@
+@use '@assets/scss/_variables.scss' as *;
+
 .main-body {
-  max-width: 1250px;
+  // max-width: 1250px;
+  max-width: 95%;
   margin: 0 auto;
-  padding-top: 4rem;
 }
 
 .main-header {
-  max-width: 1250px;
+  // max-width: 1250px;
+  max-width: 95%;
   margin: 0 auto;
 }
 
 .header {
-  background-color: hsl(210, 53%, 19%);
+  background-color: $main-color;
 }
 
 .main-layout {
   height: 100vh;
 }
+
+// #region HEADER
+.responsive {
+  background: inherit;
+  display: flex;
+  align-items: center;
+
+  display: block;
+  padding: 0;
+}
+
+.it-header-slim-wrapper {
+  background-color: $main-color !important;
+}
+// #endregion

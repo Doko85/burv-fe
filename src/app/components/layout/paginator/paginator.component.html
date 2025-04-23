@@ -1,0 +1,54 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-2">
+  <!-- Selezione elementi per pagina -->
+  <div class="d-flex align-items-center gap-2">
+    <label for="pageSize" class="form-label mb-0">Elementi per pagina:</label>
+    <select id="pageSize" class="form-select form-select-sm w-auto" [value]="paginator().pageSize" (change)="onPageSizeChange($event)">
+      @for (size of paginator().pageSizeOptions; track size) {
+        <option [value]="size">{{ size }}</option>
+      }
+    </select>
+  </div>
+
+  <!-- Navigazione pagine -->
+  @if (totalPages >= 1) {
+    <nav aria-label="Navigazione pagine">
+      <ul class="pagination mb-0">
+        <li class="page-item" [class.disabled]="paginator().currentPage === 1">
+          <a class="page-link" href="#" (click)="selectPage(1, $event)">
+            <span aria-hidden="true">&laquo;&laquo;</span>
+            <span class="visually-hidden">Prima</span>
+          </a>
+        </li>
+
+        <li class="page-item" [class.disabled]="paginator().currentPage === 1">
+          <a class="page-link" href="#" (click)="selectPage(paginator().currentPage - 1, $event)">
+            <span aria-hidden="true">&laquo;</span>
+            <span class="visually-hidden">Precedente</span>
+          </a>
+        </li>
+
+        @for (page of visiblePages; track page) {
+          <li class="page-item" [class.active]="page === paginator().currentPage">
+            <a class="page-link" href="#" (click)="selectPage(page, $event)">
+              {{ page }}
+            </a>
+          </li>
+        }
+
+        <li class="page-item" [class.disabled]="paginator().currentPage === totalPages">
+          <a class="page-link" href="#" (click)="selectPage(paginator().currentPage + 1, $event)">
+            <span aria-hidden="true">&raquo;</span>
+            <span class="visually-hidden">Successiva</span>
+          </a>
+        </li>
+
+        <li class="page-item" [class.disabled]="paginator().currentPage === totalPages">
+          <a class="page-link" href="#" (click)="selectPage(totalPages, $event)">
+            <span aria-hidden="true">&raquo;&raquo;</span>
+            <span class="visually-hidden">Ultima</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  }
+</div>
