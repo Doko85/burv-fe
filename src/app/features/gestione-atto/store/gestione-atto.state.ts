@@ -5,4 +5,7 @@ export type GestioneAttoState = {
   materia: ListItem[];
   sottoscrivente: ListItem[];
   types: ListItem[];
+  tipo_concorso: ListItem[];
+  codice_fatturazione: ListItem[];
+  tipo_pagamento: ListItem[];
 };

@@ -12,5 +12,11 @@ export const GestioneAttoActions = createActionGroup({
     GetAttoIntegraleSuccess: props<{ atto_integrale: ListItem[] }>(),
     GetSottoscrivente: emptyProps(),
     GetSottoscriventeSuccess: props<{ sottoscrivente: ListItem[] }>(),
+    GetTipoConcorso: emptyProps(),
+    GetTipoConcorsoSuccess: props<{ tipo_concorso: ListItem[] }>(),
+    GetCodiceFatturazione: props<{ tipoConcorso: number }>(),
+    GetCodiceFatturazioneSuccess: props<{ codice_fatturazione: ListItem[] }>(),
+    GetTipoPagamento: emptyProps(),
+    GetTipoPagamentoSuccess: props<{ tipo_pagamento: ListItem[] }>(),
   },
 });

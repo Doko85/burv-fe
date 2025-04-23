@@ -8,6 +8,9 @@ const INIT_STATE: GestioneAttoState = {
   materia: [],
   sottoscrivente: [],
   types: [],
+  tipo_concorso: [],
+  codice_fatturazione: [],
+  tipo_pagamento: [],
 };
 
 export const reducer = createReducer(
@@ -16,4 +19,10 @@ export const reducer = createReducer(
   on(GestioneAttoActions.getMateriaSuccess, (state: GestioneAttoState, { materia }): GestioneAttoState => ({ ...state, materia })),
   on(GestioneAttoActions.getAttoIntegraleSuccess, (state: GestioneAttoState, { atto_integrale }): GestioneAttoState => ({ ...state, atto_integrale })),
   on(GestioneAttoActions.getSottoscriventeSuccess, (state: GestioneAttoState, { sottoscrivente }): GestioneAttoState => ({ ...state, sottoscrivente })),
+  on(GestioneAttoActions.getTipoConcorsoSuccess, (state: GestioneAttoState, { tipo_concorso }): GestioneAttoState => ({ ...state, tipo_concorso })),
+  on(
+    GestioneAttoActions.getCodiceFatturazioneSuccess,
+    (state: GestioneAttoState, { codice_fatturazione }): GestioneAttoState => ({ ...state, codice_fatturazione }),
+  ),
+  on(GestioneAttoActions.getTipoPagamentoSuccess, (state: GestioneAttoState, { tipo_pagamento }): GestioneAttoState => ({ ...state, tipo_pagamento })),
 );

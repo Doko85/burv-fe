@@ -9,16 +9,28 @@ import { debounceTime, distinctUntilChanged } from 'rxjs';
 
 import { ShowFieldDirective } from '../directives/show-field.directive';
 import { AttoForm, AttoFormExtraFieldType } from '../models/atto-form.type';
+import { TarifarrioAttoType } from '../models/tariffario-atto.type';
 import { TipoAtto } from '../models/tipo-atto';
 import { GestioneAttoViewService } from '../services/gestione-atto-view.service';
 import { ResetFieldEvent } from '../shared/reset-field/reset-field-event.type';
+import { CalcolaImportiComponent } from './components/calcola-importi/calcola-importi.component';
 import { FormCircolariComponent } from './components/form-circolari/form-circolari.component';
+import { FormConcorsiComponent } from './components/form-concorsi/form-concorsi.component';
 import { FormDpgrOpgrComponent } from './components/form-dpgr-opgr/form-dpgr-opgr.component';
 import { FormLrLsRcrRgrComponent } from './components/form-lr-ls-rcr-rgr/form-lr-ls-rcr-rgr.component';
 
 @Component({
   selector: 'app-inserimento-atto',
-  imports: [ReactiveFormsModule, CKEditorModule, FormLrLsRcrRgrComponent, FormCircolariComponent, FormDpgrOpgrComponent, ShowFieldDirective],
+  imports: [
+    ReactiveFormsModule,
+    CKEditorModule,
+    FormLrLsRcrRgrComponent,
+    FormCircolariComponent,
+    FormDpgrOpgrComponent,
+    ShowFieldDirective,
+    FormConcorsiComponent,
+    CalcolaImportiComponent,
+  ],
   templateUrl: './inserimento-atto.component.html',
   styleUrl: './inserimento-atto.component.scss',
   providers: [GestioneAttoViewService],
@@ -32,6 +44,16 @@ export default class InserimentoAttoComponent implements OnInit {
 
   form: FormGroup<AttoForm> | undefined = undefined;
   fieldsToReset = signal<string[]>([]);
+
+  tariffario: TarifarrioAttoType = {
+    tariffa_caratteri: 0.05,
+    aliquota_caratteri: 22,
+    num_caratteri: 1000,
+    tariffa_file: 0.05,
+    aliquota_file: 22,
+    peso_file: 0,
+    importo: 0,
+  };
 
   tipi_atto = TipoAtto;
   get tipo_atto() {

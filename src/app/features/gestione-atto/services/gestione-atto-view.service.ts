@@ -1,7 +1,14 @@
 import { Injectable } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 
-import { AttoCircolareForm, AttoDPGROPGRIntegraleForm, AttoDPGROPGRSoloOggettoForm, AttoForm, AttoLeggeRegionaleForm } from '../models/atto-form.type';
+import {
+  AttoCircolareForm,
+  AttoDPGROPGRIntegraleForm,
+  AttoDPGROPGRSoloOggettoForm,
+  AttoForm,
+  AttoLeggeRegionaleForm,
+  ConcorsoForm,
+} from '../models/atto-form.type';
 import { TipoAtto } from '../models/tipo-atto';
 
 @Injectable()
@@ -32,6 +39,8 @@ export class GestioneAttoViewService {
         } else {
           return this.getDPGROPGRSoloOggettoForm(data);
         }
+      case TipoAtto.CONCORSI:
+        return this.getConcorsiForm();
       default:
         return this.initForm({ tipo_atto });
     }
@@ -63,6 +72,26 @@ export class GestioneAttoViewService {
       testo: new FormControl<string>('', { nonNullable: true, validators: [Validators.required] }),
       ndr: new FormControl<string | null>(null),
       sottoscrivente: new FormControl<string>('', { nonNullable: true }),
+      // allegati
+    });
+  }
+  private getConcorsiForm(): FormGroup<ConcorsoForm> {
+    return new FormGroup<ConcorsoForm>({
+      tipo_Concorso: new FormControl<number>(-1, { nonNullable: true, validators: [Validators.required] }),
+      codice_fatturazione: new FormControl<number>(-1, { nonNullable: true, validators: [Validators.required] }),
+      cig: new FormControl<string | null>(null),
+      cup: new FormControl<string | null>(null),
+      numero_fatturazione: new FormControl<string | null>(null),
+      data_fatturazione: new FormControl<Date | null>(null),
+      split_payment: new FormControl<boolean>(false),
+      tipo_pagamento: new FormControl<number>(0),
+      ente_inserzionista: new FormControl<string>(''),
+      ente_autore: new FormControl<string>(''),
+      oggetto: new FormControl<string>('', { nonNullable: true, validators: [Validators.required] }),
+      testo: new FormControl<string>('', { nonNullable: true, validators: [Validators.required] }),
+      sottoscrivente: new FormControl<string>('', { nonNullable: true }),
+      ndr: new FormControl<string | null>(null),
+      importo: new FormControl<number>(0),
       // allegati
     });
   }

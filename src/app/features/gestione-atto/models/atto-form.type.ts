@@ -5,7 +5,7 @@ export type AttoForm = {
   extra_fields?: FormGroup<AttoFormExtraFieldType>;
 };
 
-export type AttoFormExtraFieldType = AttoLeggeRegionaleForm | AttoCircolareForm;
+export type AttoFormExtraFieldType = AttoLeggeRegionaleForm | AttoCircolareForm | ConcorsoForm;
 
 type BaseExtraFieldsType = {
   numero_atto: FormControl<string>;
@@ -32,6 +32,25 @@ export type AttoCircolareForm = {
   ndr: FormControl<string | null>;
   // allegati
 } & BaseExtraFieldsType;
+
+export type ConcorsoForm = {
+  tipo_Concorso: FormControl<number>;
+  codice_fatturazione: FormControl<number>;
+  cig: FormControl<string | null>;
+  cup: FormControl<string | null>;
+  numero_fatturazione: FormControl<string | null>;
+  data_fatturazione: FormControl<Date | null>;
+  split_payment: FormControl<boolean | null>;
+  tipo_pagamento: FormControl<number | null>;
+  ente_inserzionista: FormControl<string | null>;
+  ente_autore: FormControl<string | null>;
+  oggetto: FormControl<string>;
+  testo: FormControl<string>;
+  sottoscrivente: FormControl<string>;
+  ndr: FormControl<string | null>;
+  importo: FormControl<number | null>;
+  // allegati
+};
 
 export type AAAA = {
   ente_inserzionista: FormControl<string>;
