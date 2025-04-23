@@ -16,6 +16,7 @@ import { Observable, of } from 'rxjs';
 })
 export class GestioneAttoHttpService {
   getTypes(): Observable<ListItem[]> {
+    // return of(TIPI_ATTO.sort((a, b) => (a.description ?? 0) > (b.description ?? 0) ? 1 : -1));
     return of(TIPI_ATTO.sort((a, b) => +(a?.code ?? 0) - +(b?.code ?? 0)));
   }
 
@@ -35,9 +36,8 @@ export class GestioneAttoHttpService {
     return of(TIPO_CONCORSO);
   }
 
-  getCodiceFatturazione(tipoConcorso: number): Observable<ListItem[]> {
-    if (tipoConcorso === 1) return of(CODICE_FATTURAZIONE);
-    return of(CODICE_FATTURAZIONE.filter((x) => x.value != 1));
+  getCodiceFatturazione(): Observable<ListItem[]> {
+    return of(CODICE_FATTURAZIONE);
   }
 
   getTipoPagamento(): Observable<ListItem[]> {

@@ -14,6 +14,7 @@ import { TipoAtto } from '../models/tipo-atto';
 import { GestioneAttoViewService } from '../services/gestione-atto-view.service';
 import { ResetFieldEvent } from '../shared/reset-field/reset-field-event.type';
 import { CalcolaImportiComponent } from './components/calcola-importi/calcola-importi.component';
+import { FormAttiEntiVariComponent } from './components/form-atti-enti-vari/form-atti-enti-vari.component';
 import { FormCircolariComponent } from './components/form-circolari/form-circolari.component';
 import { FormConcorsiComponent } from './components/form-concorsi/form-concorsi.component';
 import { FormDpgrOpgrComponent } from './components/form-dpgr-opgr/form-dpgr-opgr.component';
@@ -30,6 +31,7 @@ import { FormLrLsRcrRgrComponent } from './components/form-lr-ls-rcr-rgr/form-lr
     ShowFieldDirective,
     FormConcorsiComponent,
     CalcolaImportiComponent,
+    FormAttiEntiVariComponent,
   ],
   templateUrl: './inserimento-atto.component.html',
   styleUrl: './inserimento-atto.component.scss',
@@ -76,6 +78,7 @@ export default class InserimentoAttoComponent implements OnInit {
           }
         },
       });
+    // this.form.get('tipo_atto')?.setValue(TipoAtto.CONCORSI);
   }
   // ngAfterViewInit(): void {
   //   const script = this.renderer2.createElement('script');

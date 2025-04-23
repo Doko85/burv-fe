@@ -1,28 +1,44 @@
 @if (form()) {
   <form class="row g-3" [formGroup]="form()">
+    <div class="row">
+      <section class="col-6">
+        <article class="inserimento-atto-materia mb-3">
+          <h6>Tipo Concorso</h6>
+          <section class="select-wrapper w-100">
+            <select formControlName="tipo_Concorso">
+              @for (concorso of tipo_concorso$ | async; track concorso.value) {
+                <option [value]="concorso.value">{{ concorso.description }}</option>
+              }
+            </select>
+          </section>
+        </article>
+      </section>
+    </div>
     <section class="col-6">
       <article class="inserimento-atto-materia mb-3">
-        <h6>Tipo Concorso</h6>
+        <h6>Codice Fatturazione</h6>
         <section class="select-wrapper w-100">
-          <select formControlName="tipo_Concorso" (change)="onTipoConcorsoChange()">
-            @for (concorso of tipo_concorso$ | async; track concorso.value) {
-              <option [value]="concorso.value">{{ concorso.description }}</option>
+          <select formControlName="codice_fatturazione">
+            @if (concorsoType === 1) {
+              @for (codFatturazione of codice_fatturazione$ | async; track codFatturazione.value) {
+                <option [value]="codFatturazione.value">{{ codFatturazione.description }}</option>
+              }
+            } @else {
+              @for (codFatturazione of estratto_concorso$ | async; track codFatturazione.value) {
+                <option [value]="codFatturazione.value">{{ codFatturazione.description }}</option>
+              }
             }
           </select>
         </section>
       </article>
     </section>
     <section class="col-6">
-      <article class="inserimento-atto-materia mb-3">
-        <h6>Codice Fatturazione</h6>
-        <section class="select-wrapper w-100">
-          <select formControlName="codice_fatturazione">
-            @for (codFatturazione of codice_fatturazione$ | async; track codFatturazione.value) {
-              <option [value]="codFatturazione.value">{{ codFatturazione.description }}</option>
-            }
-          </select>
-        </section>
-      </article>
+      @if (showCodUfficio) {
+        <article class="form-group">
+          <h6>Codice Ufficio</h6>
+          <input type="text" class="form-control" formControlName="cod_ufficio" />
+        </article>
+      }
     </section>
     <section class="col-6">
       <article class="form-group">

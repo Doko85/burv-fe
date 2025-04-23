@@ -11,6 +11,7 @@ const INIT_STATE: GestioneAttoState = {
   tipo_concorso: [],
   codice_fatturazione: [],
   tipo_pagamento: [],
+  estratto_concorso: [],
 };
 
 export const reducer = createReducer(
@@ -25,4 +26,5 @@ export const reducer = createReducer(
     (state: GestioneAttoState, { codice_fatturazione }): GestioneAttoState => ({ ...state, codice_fatturazione }),
   ),
   on(GestioneAttoActions.getTipoPagamentoSuccess, (state: GestioneAttoState, { tipo_pagamento }): GestioneAttoState => ({ ...state, tipo_pagamento })),
+  on(GestioneAttoActions.getEstrattoConcorsoSuccess, (state: GestioneAttoState, { estratto_concorso }): GestioneAttoState => ({ ...state, estratto_concorso })),
 );

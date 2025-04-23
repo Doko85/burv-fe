@@ -1,7 +1,7 @@
-@use './variables';
+@use '@assets/scss/_variables.scss' as *;
 
 .form-group {
-  margin-bottom: 2rem !important;
+  margin-bottom: 1rem !important;
 }
 
 input[type='date'],
@@ -19,14 +19,14 @@ textarea {
   border: 1px solid lightgray !important;
 
   &.form-control {
-    min-height: 3.5rem !important;
+    min-height: 2rem !important;
   }
 }
 
 .select-wrapper select {
   border-radius: 8px !important;
   border: 1px solid lightgray !important;
-  min-height: 3.5rem;
+  min-height: 2rem;
 
   &::after {
     padding-right: 0.5rem;
@@ -36,6 +36,6 @@ textarea {
 // INSERIMENTO ATTO
 .inserimento-atto-form {
   h3 {
-    color: variables.$main-color;
+    color: $main-color;
   }
 }

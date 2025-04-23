@@ -50,10 +50,8 @@ export class GestioneAttoEffects {
   codiceFatturazione$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(GestioneAttoActions.getCodiceFatturazione),
-      switchMap((request) =>
-        this.#httpService
-          .getCodiceFatturazione(request.tipoConcorso)
-          .pipe(map((codice_fatturazione) => GestioneAttoActions.getCodiceFatturazioneSuccess({ codice_fatturazione }))),
+      switchMap(() =>
+        this.#httpService.getCodiceFatturazione().pipe(map((codice_fatturazione) => GestioneAttoActions.getCodiceFatturazioneSuccess({ codice_fatturazione }))),
       ),
     );
   });
@@ -62,6 +60,15 @@ export class GestioneAttoEffects {
     return this.#actions.pipe(
       ofType(GestioneAttoActions.getTipoPagamento),
       switchMap(() => this.#httpService.getTipoConcorso().pipe(map((tipo_pagamento) => GestioneAttoActions.getTipoPagamentoSuccess({ tipo_pagamento })))),
+    );
+  });
+
+  estrattoConcorso$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(GestioneAttoActions.getEstrattoConcorso),
+      switchMap(() =>
+        this.#httpService.getTipoConcorso().pipe(map((estratto_concorso) => GestioneAttoActions.getEstrattoConcorsoSuccess({ estratto_concorso }))),
+      ),
     );
   });
 }

@@ -8,4 +8,5 @@ export type GestioneAttoState = {
   tipo_concorso: ListItem[];
   codice_fatturazione: ListItem[];
   tipo_pagamento: ListItem[];
+  estratto_concorso: ListItem[];
 };

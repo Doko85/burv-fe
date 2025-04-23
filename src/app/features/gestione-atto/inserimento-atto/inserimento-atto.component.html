@@ -48,11 +48,16 @@
               [form]="form.controls.extra_fields"
               [fieldsToReset]="fieldsToReset()"
               (resetField)="toggleFieldToReset($event)" />
+            <app-form-atti-enti-vari
+              *showField="[tipi_atto.ATTI_DI_ENTI_VARI]; tipoAtto: tipo_atto"
+              [form]="form.controls.extra_fields"
+              [fieldsToReset]="fieldsToReset()"
+              (resetField)="toggleFieldToReset($event)" />
           </section>
         </article>
         <article class="row">
           <section class="col-12">
-            <app-calcola-importi *showField="[tipi_atto.CONCORSI]; tipoAtto: tipo_atto" [tariffario]="tariffario" />
+            <app-calcola-importi *showField="[tipi_atto.CONCORSI, tipi_atto.ATTI_DI_ENTI_VARI]; tipoAtto: tipo_atto" [tariffario]="tariffario" />
           </section>
         </article>
 
