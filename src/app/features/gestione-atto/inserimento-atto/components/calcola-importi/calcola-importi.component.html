@@ -45,9 +45,9 @@
           <input disabled type="text" class="form-control" [value]="tariffario()?.importo | currency: 'EUR'" />
         </article>
       </section>
-      <section class="col-4">
+      <section class="col-4 ricalcola-btn">
         <article class="form-group">
-          <button type="button" class="btn btn-custom btn-action" (click)="ricalcola()" title="Cerca">Ricalcola</button>
+          <button type="button" class="btn btn-success me-3" (click)="ricalcola()">Ricalcola</button>
         </article>
       </section>
     </div>
