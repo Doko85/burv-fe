@@ -4,11 +4,15 @@ import { AccountState } from '@store/states/account.state';
 
 const INIT_STATE: AccountState = {
   user: undefined,
+  selectedRole: undefined,
   menu: [],
 };
 
 export const accountReducers = createReducer(
   INIT_STATE,
-  on(AccountActions.getProfileSuccess, (state: AccountState, { user }) => ({ ...state, user })),
+  on(AccountActions.getProfileSuccess, (state: AccountState, { user }) => {
+    return { ...state, user, selectedRole: state.selectedRole ?? user.roles[0] ?? null };
+  }),
+  on(AccountActions.setSelectedRole, (state: AccountState, { selectedRole }) => ({ ...state, selectedRole })),
   on(AccountActions.getMenuSuccess, (state: AccountState, { menu }) => ({ ...state, menu })),
 );
