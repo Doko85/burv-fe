@@ -15,22 +15,26 @@
       "prefix": "app",
       "architect": {
         "build": {
-          "builder": "@angular-devkit/build-angular:browser",
+          "builder": "@angular-devkit/build-angular:application",
           "options": {
             "outputPath": "dist/eos-880-burv-fe",
             "index": "src/index.html",
-            "main": "src/main.ts",
+            "browser": "src/main.ts",
             "polyfills": ["zone.js"],
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": [
-              {
-                "glob": "**/*",
-                "input": "public"
-              },
               "src/assets"
             ],
-            "styles": ["src/styles.scss", "node_modules/bootstrap-italia/dist/css/bootstrap-italia.min.css"],
+            "styles": [
+              "node_modules/bootstrap-italia/dist/css/bootstrap-italia.min.css",
+              "src/styles.scss" 
+            ],
+            "stylePreprocessorOptions": {
+              "includePaths": [
+                "src/assets/scss"
+              ]
+            },
             "scripts": ["node_modules/bootstrap-italia/dist/js/bootstrap-italia.bundle.min.js"],
             "allowedCommonJsDependencies": [
               "deepmerge"

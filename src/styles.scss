@@ -1,6 +1,6 @@
 @use 'primeicons/primeicons.css';
-@use './assets/scss/variables';
-@use './assets/scss/forms';
+@use './variables';
+@use 'forms';
 
 .dashboard {
   .header-separator {
