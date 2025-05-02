@@ -1,5 +1,4 @@
-@use '@assets/scss/_variables.scss' as *;
-
+@use 'assets/scss/_variables';
 .reg-logo {
   max-width: 82px;
   max-height: 82px;
@@ -15,7 +14,7 @@ header.it-header-wrapper .it-nav-wrapper .it-brand-wrapper {
 }
 
 .it-header-center-wrapper {
-  background: $main-color !important;
+  background: variables.$main-color !important;
 }
 
 .header-container {

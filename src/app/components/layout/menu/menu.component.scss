@@ -1,5 +1,4 @@
-@use '@assets/scss/_variables.scss' as *;
-
+@use 'assets/scss/_variables';
 .menu-container {
   .pi {
     margin-left: 0.5rem;
@@ -9,22 +8,22 @@
 
 //#region MENU NAVIGATION
 .navbar-nav li a.nav-link {
-  border-radius: $main-radius;
+  border-radius: variables.$main-radius;
   i {
     font-size: 12px !important;
     &.pi-chevron-down {
       color: white !important;
     }
     &:hover {
-      color: $main-color !important;
+      color: variables.$main-color !important;
     }
   }
   &:hover:not(.active) {
     text-decoration: none;
     background: white;
-    color: $main-color;
+    color: variables.$main-color;
     i.pi-chevron-down {
-      color: $main-color !important;
+      color: variables.$main-color !important;
     }
   }
 }
