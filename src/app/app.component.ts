@@ -10,6 +10,7 @@ import { AsyncPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
+import { OidcSecurityService } from 'angular-auth-oidc-client';
 import { environment } from 'environments/environment';
 import { Observable } from 'rxjs';
 
@@ -21,18 +22,34 @@ type WindowEnv = Window & typeof globalThis & { env: unknown };
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
   imports: [AsyncPipe, RouterOutlet, HeaderComponent, MenuComponent, LoaderComponent],
+  providers: [OidcSecurityService],
 })
 export class AppComponent {
   title = 'EOS_880Burv_FE';
 
   readonly store = inject(Store);
-  menu$: Observable<MenuItem[]>;
+  readonly oidcSecurityService = inject(OidcSecurityService);
+  menu$?: Observable<MenuItem[]>;
 
   constructor() {
     console.log(environment);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     (window as any)['env'] = undefined;
-    this.store.dispatch(AccountActions.getMenu());
-    this.menu$ = this.store.select(selectUserMenu);
+
+    this.oidcSecurityService.checkAuth().subscribe(({ isAuthenticated, accessToken }) => {
+      if (isAuthenticated) {
+        const savedToken = sessionStorage.getItem('access_token');
+
+        if (savedToken !== accessToken) {
+          sessionStorage.setItem('access_token', accessToken);
+          this.store.dispatch(AccountActions.getProfile());
+          this.store.dispatch(AccountActions.getMenu());
+        }
+        this.menu$ = this.store.select(selectUserMenu);
+      } else {
+        this.oidcSecurityService.authorize();
+      }
+    });
+    // this.store.dispatch(AccountActions.getMenu());
   }
 }

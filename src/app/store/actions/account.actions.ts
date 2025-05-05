@@ -11,5 +11,6 @@ export const AccountActions = createActionGroup({
     SetSelectedRole: props<{ selectedRole: Role }>(),
     GetMenu: emptyProps(),
     GetMenuSuccess: props<{ menu: MenuItem[] }>(),
+    Logout: emptyProps(),
   },
 });
