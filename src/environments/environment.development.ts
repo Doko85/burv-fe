@@ -24,6 +24,5 @@ export const environment = {
     },
   },
   api: {
-    api_url: 'http://10.39.7.106:8081/api/',
-  },
+    api_url: 'https://localhost:7242/api/',
 };
