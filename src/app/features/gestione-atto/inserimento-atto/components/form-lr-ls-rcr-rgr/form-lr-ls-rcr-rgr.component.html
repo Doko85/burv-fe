@@ -1,0 +1,89 @@
+@if (form()) {
+  <form class="row g-3" [formGroup]="form()">
+    <section class="col-6">
+      <article class="form-group">
+        <h6>Numero</h6>
+        <input type="text" class="form-control" formControlName="numero_atto" />
+      </article>
+    </section>
+    <section class="col-6">
+      <article class="form-group">
+        <h6>Data</h6>
+        <input type="date" class="form-control" formControlName="data_atto" />
+      </article>
+    </section>
+    <section class="col-12">
+      <article class="inserimento-atto-oggetto mb-3">
+        <h6>Oggetto</h6>
+        <app-reset-field (changed)="resetField.emit($event)" fieldName="oggetto" [fieldsToReset]="fieldsToReset()" />
+        <app-ckeditor4-wrapper [form]="form()" fieldName="oggetto" />
+      </article>
+    </section>
+    <section class="col-12">
+      <article class="inserimento-atto-initial-formula mb-3">
+        <h6>Formula Iniziale</h6>
+        <app-reset-field (changed)="resetField.emit($event)" fieldName="formula_iniziale" [fieldsToReset]="fieldsToReset()" />
+        <app-ckeditor4-wrapper [form]="form()" fieldName="formula_iniziale" />
+      </article>
+    </section>
+    <section class="col-12">
+      <article class="inserimento-atto-text mb-3">
+        <h6>Testo</h6>
+        <app-reset-field (changed)="resetField.emit($event)" fieldName="testo" [fieldsToReset]="fieldsToReset()" />
+        <app-ckeditor4-wrapper [form]="form()" fieldName="testo" />
+      </article>
+    </section>
+    <section class="col-12">
+      <article class="inserimento-atto-final-formula mb-3">
+        <h6>Formula Finale</h6>
+        <app-reset-field (changed)="resetField.emit($event)" fieldName="formula_finale" [fieldsToReset]="fieldsToReset()" />
+        <app-ckeditor4-wrapper [form]="form()" fieldName="formula_finale" />
+      </article>
+    </section>
+    <section class="col-6">
+      <article class="form-group">
+        <h6>Luogo e Data</h6>
+        <input type="text" class="form-control" formControlName="luogo_data" />
+      </article>
+    </section>
+    <section class="col-6">
+      <article class="inserimento-atto-materia mb-3">
+        <h6>Sottoscrivente</h6>
+        <section class="select-wrapper w-100">
+          <select formControlName="sottoscrivente">
+            @for (sottoscrivente of sottoscrivente$ | async; track sottoscrivente.value) {
+              <option [value]="sottoscrivente.value">{{ sottoscrivente.description }}</option>
+            }
+          </select>
+        </section>
+      </article>
+    </section>
+    <section class="col-12">
+      <article class="inserimento-atto-articles mb-3">
+        <h6>Indice degli Articoli</h6>
+        <app-reset-field (changed)="resetField.emit($event)" fieldName="articoli" [fieldsToReset]="fieldsToReset()" />
+        <app-ckeditor4-wrapper [form]="form()" fieldName="articoli" />
+      </article>
+    </section>
+    <section class="col-12">
+      <article class="inserimento-atto-ndr mb-3">
+        <h6>Note di Redazione</h6>
+        <app-reset-field (changed)="resetField.emit($event)" fieldName="ndr" [fieldsToReset]="fieldsToReset()" />
+        <app-ckeditor4-wrapper [form]="form()" fieldName="ndr" />
+      </article>
+    </section>
+    <section class="col-12">
+      <article class="inserimento-atto-attachments mb-3">
+        <h6>Allegati</h6>
+        <app-attachments [maxFileSize]="83886080.04" fieldName="allegati" />
+      </article>
+    </section>
+    <section class="col-12">
+      <article class="inserimento-atto-info-data mb-3">
+        <h6>Dati Informativi</h6>
+        <app-reset-field (changed)="resetField.emit($event)" fieldName="dati_informativi" [fieldsToReset]="fieldsToReset()" />
+        <app-ckeditor4-wrapper [form]="form()" fieldName="dati_informativi" />
+      </article>
+    </section>
+  </form>
+}

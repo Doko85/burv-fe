@@ -19,14 +19,15 @@
     "target": "ES2022",
     "module": "ES2022",
     "paths": {
+      "@assets/*": ["assets/*"],
       "@components/*": ["app/components/*"],
       "@configs/*": ["app/configs/*"],
+      "@data/*": ["app/data/*"],
       "@directives/*": ["app/directives/*"],
       "@features/*": ["app/features/*"],
       "@models/*": ["app/models/*"],
       "@providers/*": ["app/providers/*"],
-      "@store/*": ["app/store/*"],
-      "@assets/*": ["assets/*"]
+      "@store/*": ["app/store/*"]
     }
   },
   "angularCompilerOptions": {

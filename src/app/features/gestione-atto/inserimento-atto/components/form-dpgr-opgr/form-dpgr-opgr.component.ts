@@ -1,0 +1,68 @@
+import { AttachmentsComponent } from '@components/form/attachments/attachments.component';
+import { Ckeditor4WrapperComponent } from '@components/form/ckeditor4-wrapper/ckeditor4-wrapper.component';
+import { ResetFieldEvent } from '@features/gestione-atto/shared/reset-field/reset-field-event.type';
+import { ResetFieldComponent } from '@features/gestione-atto/shared/reset-field/reset-field.component';
+import { selectAtto_integrale, selectMateria, selectSottoscrivente } from '@features/gestione-atto/store';
+import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
+import { ListItem } from '@models/types/list-item.type';
+import { Store } from '@ngrx/store';
+
+import { AsyncPipe, NgTemplateOutlet } from '@angular/common';
+import { Component, DestroyRef, inject, input, OnInit, output } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+
+import { Observable } from 'rxjs';
+
+/**
+ * This component is for the unique form for the following types
+ * DECRETO_DEL_PRESIDENTE_DELLA_GIUNTA_REGIONALE, ORDINANZE_DEL_PRESIDENTE_DELLA_GIUNTA_REGIONALE
+ **/
+
+@Component({
+  selector: 'app-form-dpgr-opgr',
+  imports: [ReactiveFormsModule, ResetFieldComponent, Ckeditor4WrapperComponent, AsyncPipe, NgTemplateOutlet, AttachmentsComponent],
+  templateUrl: './form-dpgr-opgr.component.html',
+  styleUrl: './form-dpgr-opgr.component.scss',
+})
+export class FormDpgrOpgrComponent implements OnInit {
+  form = input.required<FormGroup>();
+  fieldsToReset = input.required<string[]>();
+  resetField = output<ResetFieldEvent>();
+
+  readonly #destroyRef = inject(DestroyRef);
+  readonly #store = inject(Store);
+
+  integrale$: Observable<ListItem[]>;
+  materia$: Observable<ListItem[]>;
+  sottoscrivente$: Observable<ListItem[]>;
+
+  constructor() {
+    this.integrale$ = this.#store.select(selectAtto_integrale);
+    this.materia$ = this.#store.select(selectMateria);
+    this.sottoscrivente$ = this.#store.select(selectSottoscrivente);
+  }
+
+  ngOnInit(): void {
+    this.#store.dispatch(GestioneAttoActions.getAttoIntegrale());
+    this.#store.dispatch(GestioneAttoActions.getMateria());
+    this.#store.dispatch(GestioneAttoActions.getSottoscrivente());
+
+    this.form()
+      .get('atto_integrale')
+      ?.valueChanges.pipe(takeUntilDestroyed(this.#destroyRef))
+      .subscribe({
+        next: (value: string) => {
+          if (value === 'S') {
+            this.form().addControl('dirigente', new FormControl<string>('Il Dirigente', { nonNullable: true, validators: [Validators.required] }));
+            this.form().addControl('ndr', new FormControl<string | null>(null));
+            this.form().addControl('note_trasparenza', new FormControl<string | null>(null));
+            this.form().addControl('premessa', new FormControl<string | null>(null));
+            this.form().addControl('dispositivo', new FormControl<string | null>(null));
+          } else {
+            ['ndr', 'dirigente', 'premessa', 'dispositivo', 'note_trasparenza'].forEach((field) => this.form().removeControl(field));
+          }
+        },
+      });
+  }
+}

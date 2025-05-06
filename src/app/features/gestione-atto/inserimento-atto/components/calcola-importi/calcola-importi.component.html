@@ -1,0 +1,55 @@
+<div class="recap-board">
+  <div class="header">Importi</div>
+  <div class="body">
+    <div class="area-info row">
+      <section class="col-4">
+        <article class="form-group">
+          <h6>Tariffa per numero caratteri</h6>
+          <input disabled type="text" class="form-control" [value]="tariffario()?.tariffa_caratteri | currency: 'EUR'" />
+        </article>
+      </section>
+      <section class="col-4">
+        <article class="form-group">
+          <h6>Aliquota IVA</h6>
+          <input disabled type="text" class="form-control" [value]="tariffario()?.aliquota_caratteri | percent" />
+        </article>
+      </section>
+      <section class="col-4">
+        <article class="form-group">
+          <h6>Numero di caratteri</h6>
+          <input disabled type="text" class="form-control" [value]="tariffario()?.num_caratteri" />
+        </article>
+      </section>
+
+      <section class="col-4">
+        <article class="form-group">
+          <h6>Tariffa per 500 kb</h6>
+          <input disabled type="text" class="form-control" [value]="tariffario()?.tariffa_caratteri | currency: 'EUR'" />
+        </article>
+      </section>
+      <section class="col-4">
+        <article class="form-group">
+          <h6>Aliquota IVA</h6>
+          <input disabled type="number" class="form-control" [value]="tariffario()?.aliquota_file | percent" />
+        </article>
+      </section>
+      <section class="col-4">
+        <article class="form-group">
+          <h6>Peso complessivo allegati</h6>
+          <input disabled type="text" class="form-control" [value]="tariffario()?.num_caratteri" />
+        </article>
+      </section>
+      <section class="col-4">
+        <article class="form-group">
+          <h6>Importo netto totale</h6>
+          <input disabled type="text" class="form-control" [value]="tariffario()?.importo | currency: 'EUR'" />
+        </article>
+      </section>
+      <section class="col-4 ricalcola-btn">
+        <article class="form-group">
+          <button type="button" class="btn btn-success me-3" (click)="ricalcola()">Ricalcola</button>
+        </article>
+      </section>
+    </div>
+  </div>
+</div>

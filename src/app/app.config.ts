@@ -1,5 +1,6 @@
+import * as gestioneAttoState from '@features/gestione-atto/store';
 import { provideEffects } from '@ngrx/effects';
-import { provideStore } from '@ngrx/store';
+import { provideState, provideStore } from '@ngrx/store';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
 import { authCustomInterceptor, loaderInterceptor, operationResultInterceptor, roleInterceptor } from '@providers/interceptors';
 
@@ -53,7 +54,8 @@ export const appConfig: ApplicationConfig = {
         }),
       ],
     }),
-    provideEffects([...store.effects]),
+    provideState(gestioneAttoState.feature),
+    provideEffects([...store.effects, ...gestioneAttoState.effects]),
     provideStoreDevtools(store.devtoolsConfig),
     { provide: LOCALE_ID, useValue: 'it-IT' },
     DatePipe,

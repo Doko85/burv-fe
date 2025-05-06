@@ -27,7 +27,7 @@ export default class DashboardInserzionistiComponent implements AfterViewInit {
     this.cards_inserzioni = this.#viewService.getCardsInserzioni(this.data, this.searchTpl, this.addTpl);
   }
 
-  handleClick(key: DashboardDataItemKey) {
+  handleClick(key: DashboardDataItemKey | string) {
     console.log(key);
     if (key === 'VALIDATI') {
       this.#router.navigateByUrl('/atti-validati');

@@ -1,4 +1,6 @@
-export const CKEDITOR_CONFIG = {
+import { CKEditor4 } from 'ckeditor4-angular';
+
+export const CKEDITOR_CONFIG: CKEditor4.Config = {
   language: 'it',
   versionCheck: false,
   skin: 'moono-lisa',
@@ -31,4 +33,6 @@ export const CKEDITOR_CONFIG = {
     ['Maximize', 'ShowBlocks'],
   ],
   removePlugins: 'elementspath',
+  fontSize_defaultLabel: '10',
+  font_defaultLabel: 'Times New Roman/Times New Roman',
 } as const;

@@ -1,6 +1,7 @@
 @use 'primeicons/primeicons.css';
 @use '@assets/scss/_variables.scss' as *;
- 
+@use './assets/scss/forms';
+
 .dashboard {
   .header-separator {
     background: $main-color;
@@ -21,8 +22,8 @@
   }
 }
 
-app-table{
-  article{
+app-table {
+  article {
     margin-top: 1rem !important;
   }
 }
@@ -281,4 +282,17 @@ footer {
 
 .form-section {
   padding-bottom: 1rem;
+}
+
+
+.custom-card-action-circle{
+  i.pi{
+    padding-right: 0 !important;
+  }
+}
+
+.rounded-icon{
+  i.pi{
+    padding-right: 0 !important;
+  }
 }

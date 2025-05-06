@@ -5,7 +5,7 @@
 <div class="cards">
   @if (cards) {
     @for (card of cards; track card) {
-      <app-action-card [card]="card" (clicked)="clicked.emit(card.key)" />
+      <app-action-card [card]="card" (clicked)="clicked.emit(card.key ?? card.url)" />
     } @empty {
       <div class="empty">Nessuna inserzione presente</div>
     }

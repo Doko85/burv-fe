@@ -29,6 +29,7 @@ export class DashboardBurvViewService {
         title: 'inserimento atto',
         classes: 'bg-light-green',
         content: addTpl,
+        url: 'inserimento-atto',
       },
     ];
 

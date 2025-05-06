@@ -1,0 +1,151 @@
+@if (form()) {
+  <form class="row g-3" [formGroup]="form()">
+    <div class="row">
+      <section class="col-6">
+        <article class="inserimento-atto-materia mb-3">
+          <h6>Tipo Concorso</h6>
+          <section class="select-wrapper w-100">
+            <select formControlName="tipo_Concorso">
+              @for (concorso of tipo_concorso$ | async; track concorso.value) {
+                <option [value]="concorso.value">{{ concorso.description }}</option>
+              }
+            </select>
+          </section>
+        </article>
+      </section>
+    </div>
+    <section class="col-6">
+      <article class="inserimento-atto-materia mb-3">
+        <h6>Codice Fatturazione</h6>
+        <section class="select-wrapper w-100">
+          <select formControlName="codice_fatturazione">
+            @if (concorsoType === 1) {
+              @for (codFatturazione of codice_fatturazione$ | async; track codFatturazione.value) {
+                <option [value]="codFatturazione.value">{{ codFatturazione.description }}</option>
+              }
+            } @else {
+              @for (codFatturazione of estratto_concorso$ | async; track codFatturazione.value) {
+                <option [value]="codFatturazione.value">{{ codFatturazione.description }}</option>
+              }
+            }
+          </select>
+        </section>
+      </article>
+    </section>
+    <section class="col-6">
+      @if (showCodUfficio) {
+        <article class="form-group">
+          <h6>Codice Ufficio</h6>
+          <input type="text" class="form-control" formControlName="cod_ufficio" />
+        </article>
+      }
+    </section>
+    <section class="col-6">
+      <article class="form-group">
+        <h6>Cig</h6>
+        <input type="text" class="form-control" formControlName="cig" />
+      </article>
+    </section>
+    <section class="col-6">
+      <article class="form-group">
+        <h6>Cup</h6>
+        <input type="text" class="form-control" formControlName="cup" />
+      </article>
+    </section>
+    <section class="col-3">
+      <article class="form-group">
+        <h6>Numero Fatturazione</h6>
+        <input type="text" class="form-control" formControlName="numero_fatturazione" />
+      </article>
+    </section>
+    <section class="col-3">
+      <article class="form-group">
+        <h6>Data Fatturazione</h6>
+        <input type="date" class="form-control" formControlName="data_fatturazione" />
+      </article>
+    </section>
+    <section class="col-3">
+      <article class="inserimento-atto-materia mb-3">
+        <h6>Split Payment</h6>
+        <section class="select-wrapper w-100">
+          <select formControlName="split_payment">
+            @for (pagamento of splitPayment; track pagamento.value) {
+              <option [value]="pagamento.description">{{ pagamento.text }}</option>
+            }
+          </select>
+        </section>
+      </article>
+    </section>
+    <section class="col-3">
+      <article class="inserimento-atto-materia mb-3">
+        <h6>Tipo Pagamento</h6>
+        <section class="select-wrapper w-100">
+          <select formControlName="tipo_pagamento">
+            @for (tipoPag of tipo_pagamento$ | async; track tipoPag.value) {
+              <option [value]="tipoPag.value">{{ tipoPag.description }}</option>
+            }
+          </select>
+        </section>
+      </article>
+    </section>
+    <section class="col-6">
+      <article class="form-group">
+        <h6>Ente Inserzionista</h6>
+        <input type="text" class="form-control" formControlName="ente_inserzionista" />
+      </article>
+    </section>
+    <section class="col-6">
+      <article class="form-group">
+        <h6>Ente Autore</h6>
+        <input type="text" class="form-control" formControlName="ente_autore" />
+      </article>
+    </section>
+    <section class="col-12">
+      <article class="form-group">
+        <h6>Oggetto</h6>
+        <app-reset-field (changed)="resetField.emit($event)" fieldName="oggetto" [fieldsToReset]="fieldsToReset()" />
+        <app-ckeditor4-wrapper [form]="form()" fieldName="oggetto" />
+      </article>
+    </section>
+    <section class="col-12">
+      <article class="inserimento-atto-text mb-3">
+        <h6>Testo</h6>
+        <app-reset-field (changed)="resetField.emit($event)" fieldName="testo" [fieldsToReset]="fieldsToReset()" />
+      </article>
+      <app-ckeditor4-wrapper [form]="form()" fieldName="testo" />
+    </section>
+
+    <section class="col-4">
+      <article class="inserimento-atto-materia mb-3">
+        <h6>Sottoscrivente</h6>
+        <section class="select-wrapper w-100">
+          <select formControlName="sottoscrivente">
+            @for (sottoscrivente of sottoscrivente$ | async; track sottoscrivente.value) {
+              <option [value]="sottoscrivente.value">{{ sottoscrivente.description }}</option>
+            }
+          </select>
+        </section>
+      </article>
+    </section>
+
+    <section class="col-12">
+      <article class="inserimento-atto-ndr mb-3">
+        <h6>Note di Redazione</h6>
+        <app-reset-field (changed)="resetField.emit($event)" fieldName="ndr" [fieldsToReset]="fieldsToReset()" />
+        <app-ckeditor4-wrapper [form]="form()" fieldName="ndr" />
+      </article>
+    </section>
+    <section class="col-12">
+      <article class="inserimento-atto-attachments mb-3">
+        <h6>Allegati</h6>
+        <app-attachments [maxFileSize]="83886080.04" fieldName="allegati" />
+      </article>
+    </section>
+    <section class="col-6">
+      <article class="form-group">
+        <h6>Importo Da Versare</h6>
+        <input type="text" class="form-control" formControlName="importo" />
+      </article>
+    </section>
+  </form>
+}

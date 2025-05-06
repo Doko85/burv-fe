@@ -27,7 +27,7 @@ export default class AttiNonValidatiComponent implements OnInit {
     this.cards_inserzioni = this.#viewService.getCardsInserzioni(this.data);
   }
 
-  handleClick(key: DashboardDataItemKey): void {
+  handleClick(key: DashboardDataItemKey | string): void {
     switch (key) {
       case 'ATTI_PARTE_I_II': {
         const inserzioni = this.data.items?.find((i) => i.key === 'ATTI_PARTE_I_II');
