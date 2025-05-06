@@ -28,6 +28,7 @@ export const ROUTES: Routes = [
   ...DASHBOARD_ROUTES,
   ...GETSTIONE_ATTI_ROUTES,
   ...RICERCA_ATTI_ROUTES,
+  { path: 'login', loadComponent: () => import('@features/login/login.component') },
   { path: 'unauthorized', loadComponent: () => import('@components/core/unauthorized/unauthorized.component') },
   { path: '**', loadComponent: () => import('@components/core/not-found/not-found.component') },
 ];

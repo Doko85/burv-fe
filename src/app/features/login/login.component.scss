@@ -1,0 +1,29 @@
+div.section.section-muted {
+    min-height: calc(100vh - 120px);
+
+    @media (max-width: 720px) {
+        min-height: calc(100vh - 80px);
+    }
+
+    div.section-content {
+        width: 576px;
+
+        @media (max-width: 720px) {
+            width: 310px;
+        }
+        box-shadow: 12px 12px 24px #b2b8c9, -12px -12px 24px #f0f8ff;
+    }
+    background-color: inherit;
+    margin-top: clamp(-7%, -7%, 0%); /*-10vh*/
+}
+
+.password-icon {
+    background-color: inherit;
+}
+
+.card:after {
+    margin-top: 25px !important;
+    @media (max-width: 767px) {
+        margin-top: 10px !important;
+    }
+}

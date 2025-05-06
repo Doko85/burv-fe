@@ -3,6 +3,7 @@ import { HeaderComponent } from '@components/layout/header/header.component';
 import { MenuComponent } from '@components/layout/menu/menu.component';
 import { MenuItem } from '@components/layout/menu/models/menu-items.type';
 import { Store } from '@ngrx/store';
+import { AuthService } from '@providers/services/auth.service';
 import { AccountActions } from '@store/actions/account.actions';
 import { selectUserMenu } from '@store/selectors/account.selectors';
 
@@ -28,7 +29,8 @@ export class AppComponent {
   title = 'EOS_880Burv_FE';
 
   readonly store = inject(Store);
-  readonly oidcSecurityService = inject(OidcSecurityService);
+  readonly #authService = inject(AuthService);
+  readonly #oidcSecurityService = inject(OidcSecurityService);
   menu$?: Observable<MenuItem[]>;
 
   constructor() {
@@ -36,7 +38,13 @@ export class AppComponent {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     (window as any)['env'] = undefined;
 
-    this.oidcSecurityService.checkAuth().subscribe(({ isAuthenticated, accessToken }) => {
+    // this.#authService.checkAuth().subscribe((isAuth) => {
+    //   if (isAuth) {
+    //     this.menu$ = this.store.select(selectUserMenu);
+    //   }
+    // });
+
+    this.#oidcSecurityService.checkAuth().subscribe(({ isAuthenticated, accessToken }) => {
       if (isAuthenticated) {
         const savedToken = sessionStorage.getItem('access_token');
 
@@ -47,9 +55,9 @@ export class AppComponent {
         }
         this.menu$ = this.store.select(selectUserMenu);
       } else {
-        this.oidcSecurityService.authorize();
+        this.#authService.login();
       }
     });
-    // this.store.dispatch(AccountActions.getMenu());
+    this.store.dispatch(AccountActions.getMenu());
   }
 }

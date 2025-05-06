@@ -4,6 +4,7 @@ import { authorizedRolesGuard } from '@providers/guards/authorized-roles.guard';
 
 import { Routes } from '@angular/router';
 
+import { AutoLoginPartialRoutesGuard } from 'angular-auth-oidc-client';
 import { environment } from 'environments/environment';
 
 import { DASHBOARD_CONFIG } from './configs/dashboard.config';
@@ -14,7 +15,7 @@ export const DASHBOARD_ROUTES: Routes = [
     loadComponent: () => import('./components/dashboard-burv/dashboard-burv.component'),
     title: `${environment.app.title} - Gestione Inserzioni Ufficio BURV`,
     data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_FIRMA] },
-    canActivate: [authorizedRolesGuard],
+    canActivate: [authorizedRolesGuard, AutoLoginPartialRoutesGuard],
     resolve: {
       data: (): DashboardData => DASHBOARD_CONFIG['dashboard_burv'],
     },
@@ -24,7 +25,7 @@ export const DASHBOARD_ROUTES: Routes = [
     loadComponent: () => import('./components/dashboard-inserzionisti/dashboard-inserzionisti.component'),
     title: `${environment.app.title} - Gestione Inserzioni per Inserzionisti`,
     data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_INSERZIONISTA] },
-    canActivate: [authorizedRolesGuard],
+    canActivate: [authorizedRolesGuard, AutoLoginPartialRoutesGuard],
     resolve: {
       data: (): DashboardData => DASHBOARD_CONFIG['dashboard_inserzionisti'],
     },
@@ -34,7 +35,7 @@ export const DASHBOARD_ROUTES: Routes = [
     loadComponent: () => import('./components/atti-validati/atti-validati.component'),
     title: `${environment.app.title} - Gestione Inserzioni Ufficio BURV - Atti Validati`,
     data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_FIRMA] },
-    canActivate: [authorizedRolesGuard],
+    canActivate: [authorizedRolesGuard, AutoLoginPartialRoutesGuard],
     resolve: {
       data: (): DashboardDataItem | undefined => DASHBOARD_CONFIG['dashboard_burv'].inserzioni?.find((i) => i.key === 'VALIDATI'),
     },
@@ -44,7 +45,7 @@ export const DASHBOARD_ROUTES: Routes = [
     loadComponent: () => import('./components/atti-non-validati/atti-non-validati.component'),
     title: `${environment.app.title} - Gestione Inserzioni Ufficio BURV - Atti Non Validati`,
     data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_FIRMA] },
-    canActivate: [authorizedRolesGuard],
+    canActivate: [authorizedRolesGuard, AutoLoginPartialRoutesGuard],
     resolve: {
       data: (): DashboardDataItem | undefined => DASHBOARD_CONFIG['dashboard_burv'].inserzioni?.find((i) => i.key === 'NON_VALIDATI'),
     },
@@ -54,7 +55,7 @@ export const DASHBOARD_ROUTES: Routes = [
     loadComponent: () => import('./components/gestione-inserzioni/gestione-inserzioni.component'),
     title: `${environment.app.title} - Gestione Inserzioni`,
     data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_FIRMA] },
-    canActivate: [authorizedRolesGuard],
+    canActivate: [authorizedRolesGuard, AutoLoginPartialRoutesGuard],
     resolve: {
       data: (): DashboardDataItem[] => DASHBOARD_CONFIG['dashboard_burv'].inserzioni || [],
     },
@@ -64,7 +65,7 @@ export const DASHBOARD_ROUTES: Routes = [
     loadComponent: () => import('./components/gestione-bollettini/gestione-bollettini.component'),
     title: `${environment.app.title} - Gestione Bollettini`,
     data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_FIRMA] },
-    canActivate: [authorizedRolesGuard],
+    canActivate: [authorizedRolesGuard, AutoLoginPartialRoutesGuard],
     resolve: {
       data: (): DashboardDataItem[] => DASHBOARD_CONFIG['dashboard_burv'].bollettini || [],
     },
