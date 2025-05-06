@@ -15,4 +15,5 @@ export const accountReducers = createReducer(
   }),
   on(AccountActions.setSelectedRole, (state: AccountState, { selectedRole }) => ({ ...state, selectedRole })),
   on(AccountActions.getMenuSuccess, (state: AccountState, { menu }) => ({ ...state, menu })),
+  on(AccountActions.logout, () => INIT_STATE),
 );
