@@ -5,7 +5,7 @@ ARG NODE_VERSION=22.14.0
 FROM node:${NODE_VERSION}-alpine AS builder
 
 # Copy package.json file
-COPY package*.json .
+COPY package*.json ./
 
 # Install dependencies
 RUN npm ci && mkdir /app && mv ./node_modules /app/node_modules
