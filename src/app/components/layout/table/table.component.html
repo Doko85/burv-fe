@@ -2,7 +2,7 @@
   @if (selectable()) {
     <article class="d-flex justify-content-end align-items-center">elementi selezionati: {{ selectedItems.length }}</article>
   }
-  <article>
+  <article class="table-container">
     <table class="table table-striped table-hover">
       <thead class="table-dark">
         <tr>
@@ -13,7 +13,7 @@
             <th [class]="col.classHeader">{{ col.label | uppercase }}</th>
           }
           @if (actionsTemplate()) {
-            <th>{{ labelOperazioni() }}</th>
+            <th class="e-align orizontal">{{ labelOperazioni() }}</th>
           }
           @if (selectable() && selectPosition() === 'end') {
             <th><input type="checkbox" [defaultChecked]="false" (input)="selectAll($event)" /></th>
@@ -64,7 +64,7 @@
     </td>
   }
   @if (actionsTemplate()) {
-    <td class="table-actions">
+    <td class="table-actions e-align orizontal">
       <ng-container *ngTemplateOutlet="actionsTemplate(); context: { $implicit: row }"></ng-container>
     </td>
   }

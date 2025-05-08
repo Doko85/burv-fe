@@ -10,6 +10,8 @@ export const environment = {
     enabled: true,
     encriptedUser: true,
     ...ENV_VARS.auth,
+    authority: 'https://vamis.collaudo.regione.veneto.it/oauth2/token',
+    client_id: 'kqQKeooYYwjfJrwXoxiD_USnjKUa',
   },
   app: {
     title: 'Regione del Veneto',
