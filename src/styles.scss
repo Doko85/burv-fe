@@ -1,11 +1,11 @@
 @use 'primeicons/primeicons.css';
-@use '@assets/scss/_variables.scss' as *;
-@use './assets/scss/forms';
+@use './variables';
+@use 'forms';
 
 .dashboard {
   .header-separator {
-    background: $main-color;
-    border-radius: $main-radius;
+    background: variables.$main-color;
+    border-radius: variables.$main-radius;
     color: white;
     justify-content: space-between;
     align-items: center;
@@ -29,20 +29,20 @@ app-table {
 }
 
 .table {
-  border-radius: $main-radius;
-  box-shadow: 0 0 0 1px $main-color;
+  border-radius: variables.$main-radius;
+  box-shadow: 0 0 0 1px variables.$main-color;
   thead {
     tr {
       th {
         color: white !important;
-        background-color: $main-color !important;
+        background-color: variables.$main-color !important;
         vertical-align: middle;
         &:first-child {
-          border-top-left-radius: $main-radius;
+          border-top-left-radius: variables.$main-radius;
         }
 
         &:last-child {
-          border-top-right-radius: $main-radius;
+          border-top-right-radius: variables.$main-radius;
         }
       }
     }
@@ -62,7 +62,7 @@ app-table {
 }
 
 .input-title {
-  color: $main-color;
+  color: variables.$main-color;
   font-weight: bold;
   font-size: 1.125rem !important;
 }
@@ -184,7 +184,7 @@ footer {
 .pi {
   font-size: 1.2rem !important;
   padding-right: 5px !important;
-  color: $main-color !important;
+  color: variables.$main-color !important;
   &.icon-primary {
     color: #06c !important;
   }
@@ -272,7 +272,7 @@ footer {
 .title-in-line {
   font-weight: bold;
   margin-right: 5px;
-  color: $main-color;
+  color: variables.$main-color;
 }
 
 .nota-campo {

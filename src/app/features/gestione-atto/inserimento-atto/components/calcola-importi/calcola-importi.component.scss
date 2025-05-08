@@ -1,13 +1,13 @@
-@use './assets/scss/_variables.scss' as *;
+@use 'variables';
 
 .recap-board {
   width: 70%;
   border: solid 1px;
-  border-radius: $main-radius;
-  border-color: $main-color;
+  border-radius: variables.$main-radius;
+  border-color: variables.$main-color;
   margin-bottom: 2rem;
   hr {
-    border-color: $main-color;
+    border-color: variables.$main-color;
   }
 
   .header {
@@ -15,9 +15,9 @@
     justify-content: center;
     display: flex;
     align-items: center;
-    background-color: $main-color;
+    background-color: variables.$main-color;
     hr {
-      border-color: $main-color;
+      border-color: variables.$main-color;
     }
 
     color: white;
@@ -29,7 +29,7 @@
   }
 
   .footer {
-    background-color: $main-color;
+    background-color: variables.$main-color;
     color: white;
     font-weight: bold;
     text-align: center;
@@ -43,6 +43,6 @@
   align-content: end;
   button{
     min-height: 3.5rem !important;
-    background-color: $main-color !important;
+    background-color: variables.$main-color !important;
   }
 }
