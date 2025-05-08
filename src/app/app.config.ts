@@ -12,6 +12,8 @@ import { BrowserModule } from '@angular/platform-browser';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { provideRouter, withComponentInputBinding, withInMemoryScrolling, withRouterConfig, withViewTransitions } from '@angular/router';
 
+import { provideAuth } from 'angular-auth-oidc-client';
+import { environment } from 'environments/environment';
 import { localStorageSync } from 'ngrx-store-localstorage';
 
 import * as store from './store';
@@ -23,6 +25,20 @@ export const appConfig: ApplicationConfig = {
   providers: [
     importProvidersFrom(BrowserModule),
     provideAnimations(),
+    provideAuth({
+      config: {
+        authority: environment.auth.authority,
+        redirectUrl: window.location.origin,
+        postLogoutRedirectUri: window.location.origin,
+        clientId: environment.auth.client_id,
+        scope: 'openid profile email offline_access',
+        responseType: 'code',
+        silentRenew: true,
+        useRefreshToken: true,
+        triggerRefreshWhenIdTokenExpired: false,
+        renewTimeBeforeTokenExpiresInSeconds: 60,
+      },
+    }),
     provideHttpClient(withFetch(), withInterceptors([authCustomInterceptor, loaderInterceptor, operationResultInterceptor, roleInterceptor])),
     provideRouter(ROUTES, withInMemoryScrolling(), withComponentInputBinding(), withViewTransitions(), withRouterConfig({ onSameUrlNavigation: 'reload' })),
     provideStore(store.reducers, {
@@ -30,7 +46,7 @@ export const appConfig: ApplicationConfig = {
         localStorageSync({
           keys: [
             {
-              account: ['selectedRole'],
+              account: ['user', 'selectedRole', 'menu'],
             },
           ],
           storage: window.sessionStorage,
