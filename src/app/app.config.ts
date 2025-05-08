@@ -48,6 +48,9 @@ export const appConfig: ApplicationConfig = {
             {
               account: ['user', 'selectedRole', 'menu'],
             },
+            {
+              bollettino: ['tipologiaBollettino'],
+            },
           ],
           storage: window.sessionStorage,
           rehydrate: true,

@@ -1,0 +1,61 @@
+<section class="d-flex flex-column g-3 p-3">
+  <h4>Home page - Firma</h4>
+  @if (form) {
+    <form [formGroup]="form">
+      <div>
+        <div class="row">
+          <div class="col-md-3">
+            <label class="input-title">Numero</label>
+            <input type="text" class="form-control" formControlName="filter_numero" />
+          </div>
+          <div class="col-md-3">
+            <label class="input-title">Descrizione</label>
+            <input type="text" class="form-control" formControlName="filter_descrizione" />
+          </div>
+          <div class="col-md-3">
+            <label class="input-title">Tipologia</label>
+            <section class="select-wrapper w-100">
+              <select formControlName="filter_tipologia">
+                @for (tipologiaBollettino of tipologiaBollettino$ | async; track tipologiaBollettino.value) {
+                  <option [value]="tipologiaBollettino.description">{{ tipologiaBollettino.description }}</option>
+                }
+              </select>
+            </section>
+            <!-- <input type="text" class="form-control" formControlName="filter_tipologia" /> -->
+          </div>
+          <div class="col-md-3">
+            <label class="input-title">Data di pubblicazione</label>
+            <input type="date" class="form-control" formControlName="filter_dataPubblicazione" />
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <div class="filter-actions">
+      <button type="button" class="btn btn-custom btn-action" (click)="cerca()" title="Cerca">Filtra</button>
+      <button type="button" class="btn btn-custom btn-outline-secondary" (click)="resetta()">Reset</button>
+    </div>
+  }
+</section>
+
+<section>
+  @if (bollettiniDaFirmare$ | async; as bollettiniDaFirmare) {
+    <app-table
+      [columns]="columns"
+      [data]="bollettiniDaFirmare.data"
+      [totalItems]="bollettiniDaFirmare.totalItems"
+      [actionsTemplate]="actionsTemplate"
+      (paginatorChange)="onPageChanged($event)" />
+  }
+</section>
+
+<ng-template #dataPubblicazioneTpl let-row>
+  {{ row.data_pubblicazione | customDate }}
+</ng-template>
+
+<ng-template #actionsTemplate let-row>
+  <ul class="list-unstyled d-flex justify-content-center align-items-center mb-0">
+    <li class="p-1"><i class="pi pi-pen-to-square" title="Firma" (click)="$event.stopPropagation(); firma(row)"></i></li>
+    <li class="p-1"><i class="pi pi-file" title="Anteprima" (click)="$event.stopPropagation(); anteprima(row)"></i></li>
+  </ul>
+</ng-template>

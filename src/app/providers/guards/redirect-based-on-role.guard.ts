@@ -1,0 +1,29 @@
+import { Store } from '@ngrx/store';
+import { selectUserRole } from '@store/selectors/account.selectors';
+
+import { inject } from '@angular/core';
+import { CanActivateFn, RedirectCommand, Router } from '@angular/router';
+
+import { map } from 'rxjs';
+
+export const redirectBasedOnRoleGuard: CanActivateFn = () => {
+  const store = inject(Store);
+  const router = inject(Router);
+
+  return store.select(selectUserRole).pipe(
+    map((role) => {
+      const default_firma = router.createUrlTree(['bollettini-da-firmare']);
+      const default_inserzionisti = router.createUrlTree(['dashboard-inserzionisti']);
+      const default_burv = router.createUrlTree(['dashboard-burv']);
+
+      switch (role?.code.toUpperCase()) {
+        case 'NEW_FIRMA':
+          return new RedirectCommand(default_firma);
+        case 'NEW_INSERZIONISTA':
+          return new RedirectCommand(default_inserzionisti);
+        default:
+          return new RedirectCommand(default_burv);
+      }
+    }),
+  );
+};

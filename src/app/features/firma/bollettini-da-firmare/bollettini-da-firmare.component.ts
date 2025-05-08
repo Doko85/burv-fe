@@ -1,0 +1,92 @@
+import { Paginator } from '@components/layout/paginator/models/paginator.view';
+import { TableColumn } from '@components/layout/table/models/table-column.type';
+import { TableComponent } from '@components/layout/table/table.component';
+import { BollettinoDaFirmare } from '@models/types/bollettino-da-firmare.type';
+import { GridData } from '@models/types/grid-data.type';
+import { ListItem } from '@models/types/list-item.type';
+import { PagingFilter } from '@models/types/pagin-filter.type';
+import { Store } from '@ngrx/store';
+import { CustomDatePipe } from '@providers/pipes/custom-date.pipe';
+import { BollettinoActions } from '@store/actions/bollettino.actions';
+import { selectBollettiniDaFirmare, selectTipologiaBollettino } from '@store/selectors/bollettino.selector';
+
+import { CommonModule } from '@angular/common';
+import { AfterViewInit, Component, inject, OnInit, TemplateRef, viewChild } from '@angular/core';
+import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+
+import { Observable } from 'rxjs';
+
+import { BollettinoDaFirmareRequest } from '../models/bollettino-da-firmare-request.type';
+import { BollettiniDaFirmareViewService } from './services/bollettini-da-firmare.view.service';
+
+@Component({
+  selector: 'app-bollettini-da-firmare',
+  imports: [CommonModule, ReactiveFormsModule, TableComponent, CustomDatePipe],
+  templateUrl: './bollettini-da-firmare.component.html',
+  styleUrl: './bollettini-da-firmare.component.scss',
+  providers: [BollettiniDaFirmareViewService],
+})
+export default class BollettiniDaFirmareComponent implements OnInit, AfterViewInit {
+  readonly #store = inject(Store);
+  readonly #viewService = inject(BollettiniDaFirmareViewService);
+
+  dataPubblicazioneTpl = viewChild('dataPubblicazioneTpl', { read: TemplateRef });
+
+  bollettiniDaFirmare$!: Observable<GridData<BollettinoDaFirmare> | undefined>;
+  tipologiaBollettino$: Observable<ListItem[] | undefined>;
+
+  form!: FormGroup;
+
+  columns?: TableColumn[];
+
+  pagingFilter?: PagingFilter;
+
+  constructor() {
+    this.form = this.#viewService.getEmptyForm();
+    this.tipologiaBollettino$ = this.#store.select(selectTipologiaBollettino);
+    this.bollettiniDaFirmare$ = this.#store.select(selectBollettiniDaFirmare);
+  }
+  ngAfterViewInit(): void {
+    this.columns = this.#viewService.getColumns(this.dataPubblicazioneTpl()!);
+    this.#store.dispatch(BollettinoActions.getBollettiniDaFirmare(this.getRequest()));
+  }
+
+  ngOnInit(): void {
+    this.#store.dispatch(BollettinoActions.getTipologiaBollettino());
+  }
+
+  resetta() {
+    this.form = this.#viewService.getEmptyForm();
+  }
+
+  cerca() {
+    this.#store.dispatch(BollettinoActions.getBollettiniDaFirmare(this.getRequest()));
+  }
+
+  onPageChanged(paginator: Paginator) {
+    if (!this.pagingFilter) {
+      this.pagingFilter = {};
+    }
+    this.pagingFilter.pageIndex = paginator.currentPage;
+    this.pagingFilter.pageSize = paginator.pageSize;
+    this.cerca();
+  }
+
+  firma(row: BollettinoDaFirmare) {
+    console.log('Firma', row);
+  }
+
+  anteprima(row: BollettinoDaFirmare) {
+    console.log('Anteprima', row);
+  }
+
+  getRequest(): BollettinoDaFirmareRequest {
+    return {
+      numero: this.form.get('filter_numero')?.value,
+      descrizione: this.form.get('filter_descrizione')?.value,
+      tipologia_id: this.form.get('filter_tipologia')?.value,
+      data_pubblicazione: this.form.get('filter_dataPubblicazione')?.value,
+      ...this.pagingFilter,
+    };
+  }
+}

@@ -8,6 +8,7 @@ import { selectUserMenu } from '@store/selectors/account.selectors';
 
 import { AsyncPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterOutlet } from '@angular/router';
 
 import { OidcSecurityService } from 'angular-auth-oidc-client';
@@ -36,20 +37,19 @@ export class AppComponent {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     (window as any)['env'] = undefined;
 
-    this.oidcSecurityService.checkAuth().subscribe(({ isAuthenticated, accessToken }) => {
-      if (isAuthenticated) {
-        const savedToken = sessionStorage.getItem('access_token');
-
-        if (savedToken !== accessToken) {
+    this.menu$ = this.store.select(selectUserMenu);
+    this.oidcSecurityService
+      .checkAuth()
+      .pipe(takeUntilDestroyed())
+      .subscribe(({ isAuthenticated, accessToken }) => {
+        if (isAuthenticated) {
+          // const savedToken = sessionStorage.getItem('access_token');
+          // console.log(savedToken);
           sessionStorage.setItem('access_token', accessToken);
           this.store.dispatch(AccountActions.getProfile());
-          this.store.dispatch(AccountActions.getMenu());
+        } else {
+          this.oidcSecurityService.authorize();
         }
-        this.menu$ = this.store.select(selectUserMenu);
-      } else {
-        this.oidcSecurityService.authorize();
-      }
-    });
-    // this.store.dispatch(AccountActions.getMenu());
+      });
   }
 }

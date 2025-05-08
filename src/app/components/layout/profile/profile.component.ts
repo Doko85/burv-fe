@@ -30,6 +30,7 @@ export class ProfileComponent {
 
   selectRole(newRole: Role) {
     this.store.dispatch(AccountActions.setSelectedRole({ selectedRole: newRole }));
+    window.location.href = '/';
   }
 
   logout() {
