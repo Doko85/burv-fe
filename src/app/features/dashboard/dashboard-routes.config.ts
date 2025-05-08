@@ -56,7 +56,7 @@ export const DASHBOARD_ROUTES: Routes = [
     path: 'gestione-inserzioni',
     loadComponent: () => import('./components/gestione-inserzioni/gestione-inserzioni.component'),
     title: `${environment.app.title} - Gestione Inserzioni`,
-    data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_FIRMA] },
+    data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_FIRMA, Roles.NEW_INSERZIONISTA] },
     canActivate: [authorizedRolesGuard, AutoLoginPartialRoutesGuard],
     resolve: {
       data: (): DashboardDataItem[] => DASHBOARD_CONFIG['dashboard_burv'].inserzioni || [],
