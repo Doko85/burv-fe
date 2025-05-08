@@ -1,7 +1,7 @@
-@use '@assets/scss/_variables.scss' as *;
+@use 'variables';
 
 .custom-card {
-  border-radius: $main-radius;
+  border-radius: variables.$main-radius;
   color: white;
   text-align: center;
   transition: transform 0.3s ease;
