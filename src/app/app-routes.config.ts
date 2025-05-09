@@ -25,7 +25,7 @@ export const ROUTES: Routes = [
     path: 'bollettini-da-firmare',
     loadComponent: () => import('@features/firma/bollettini-da-firmare/bollettini-da-firmare.component'),
     title: `${environment.app.title} - Bollettini Da Firmare`,
-    data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_FIRMA, Roles.NEW_AMMINISTRATORE_FIRMA] },
+    data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_FIRMA, Roles.NEW_AMM_FIRMA] },
     canActivate: [authorizedRolesGuard],
   },
   { path: 'unauthorized', loadComponent: () => import('@components/core/unauthorized/unauthorized.component') },

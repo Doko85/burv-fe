@@ -16,14 +16,17 @@ export const redirectBasedOnRoleGuard: CanActivateFn = () => {
       const default_inserzionisti = router.createUrlTree(['dashboard-inserzionisti']);
       const default_burv = router.createUrlTree(['dashboard-burv']);
 
-      switch (role?.code.toUpperCase()) {
-        case 'NEW_FIRMA':
-          return new RedirectCommand(default_firma);
-        case 'NEW_INSERZIONISTA':
-          return new RedirectCommand(default_inserzionisti);
-        default:
-          return new RedirectCommand(default_burv);
+      if (role) {
+        switch (role?.code.toUpperCase()) {
+          case 'NEW_FIRMA':
+            return new RedirectCommand(default_firma);
+          case 'NEW_INSERZIONISTA':
+            return new RedirectCommand(default_inserzionisti);
+          default:
+            return new RedirectCommand(default_burv);
+        }
       }
+      return false;
     }),
   );
 };

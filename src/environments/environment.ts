@@ -6,9 +6,9 @@ export const environment = {
   production: ENV_VARS.configuration,
   crypto_key: ENV_VARS.crypto_key,
   auth: {
-    fake: true,
+    fake: false,
     enabled: true,
-    encriptedUser: true,
+    encriptedUser: false,
     ...ENV_VARS.auth,
   },
   app: {
