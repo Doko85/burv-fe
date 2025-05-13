@@ -13,7 +13,6 @@ import { environment } from 'environments/environment';
 export const ROUTES: Routes = [
   {
     path: '',
-    // redirectTo: 'dashboard-burv',
     pathMatch: 'full',
     component: EmptyComponent,
     canActivate: [redirectBasedOnRoleGuard],
