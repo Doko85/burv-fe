@@ -6,6 +6,7 @@ import { selectFormula_finale, selectFormula_iniziale, selectSottoscrivente } fr
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { ListItem } from '@models/types/list-item.type';
 import { Store } from '@ngrx/store';
+import { RequiredAsteriskDirective } from '@providers/directives/required-asterisk.directive';
 
 import { AsyncPipe } from '@angular/common';
 import { Component, DestroyRef, inject, input, OnInit, output } from '@angular/core';
@@ -21,7 +22,15 @@ import { filter, Observable, take } from 'rxjs';
 
 @Component({
   selector: 'app-form-lr-ls-rcr-rgr',
-  imports: [ReactiveFormsModule, ResetFieldComponent, Ckeditor4WrapperComponent, Ckeditor4WrapperComponent, AttachmentsComponent, AsyncPipe],
+  imports: [
+    ReactiveFormsModule,
+    ResetFieldComponent,
+    Ckeditor4WrapperComponent,
+    Ckeditor4WrapperComponent,
+    AttachmentsComponent,
+    AsyncPipe,
+    RequiredAsteriskDirective,
+  ],
   templateUrl: './form-lr-ls-rcr-rgr.component.html',
   styleUrl: './form-lr-ls-rcr-rgr.component.scss',
 })
