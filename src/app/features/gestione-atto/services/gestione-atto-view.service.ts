@@ -1,3 +1,5 @@
+import { ListItem } from '@models/types/list-item.type';
+
 import { Injectable } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 
@@ -14,14 +16,14 @@ import { TipoAtto } from '../models/tipo-atto';
 
 @Injectable()
 export class GestioneAttoViewService {
-  initForm(data?: { tipo_atto: string }): FormGroup<AttoForm> {
+  initForm(data?: { tipo_atto: ListItem }): FormGroup<AttoForm> {
     return new FormGroup<AttoForm>({
-      tipo_atto: new FormControl<string>(data?.tipo_atto ?? '', { nonNullable: true }),
+      tipo_atto: new FormControl<ListItem>(data?.tipo_atto ?? {}, { nonNullable: true }),
     });
   }
 
-  getForm(tipo_atto: string, data = null) {
-    switch (tipo_atto) {
+  getForm(tipo_atto: ListItem, data = null) {
+    switch (tipo_atto.text) {
       case TipoAtto.LEGGI_REGIONALI:
       case TipoAtto.LEGGI_REGIONALI_STATUTARIE:
       case TipoAtto.REGOLAMENTI_DEL_CONSIGLIO_REGIONALE:

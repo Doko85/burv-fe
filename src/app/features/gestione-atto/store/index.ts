@@ -17,6 +17,8 @@ export const {
   selectCodice_fatturazione,
   selectTipo_pagamento,
   selectEstratto_concorso,
+  selectFormula_iniziale,
+  selectFormula_finale,
 } = feature;
 
 export const effects = [GestioneAttoEffects];

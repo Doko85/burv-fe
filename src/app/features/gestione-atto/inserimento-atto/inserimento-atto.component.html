@@ -7,8 +7,8 @@
         <h6>Tipo Atto</h6>
         <section class="select-wrapper w-25">
           <select formControlName="tipo_atto">
-            @for (type of types(); track type.value) {
-              <option [value]="type.description">{{ type.description }}</option>
+            @for (type of types(); track type) {
+              <option [ngValue]="type">{{ type.text }}</option>
             }
           </select>
         </section>
@@ -25,31 +25,32 @@
                   tipi_atto.REGOLAMENTI_DELLA_GIUNTA_REGIONALE,
                   tipi_atto.REGOLAMENTI_DEL_CONSIGLIO_REGIONALE,
                 ];
-                tipoAtto: tipo_atto
+                tipoAtto: tipo_atto?.text
               "
+              [tipo_atto]="tipo_atto!"
               [form]="form.controls.extra_fields"
               [fieldsToReset]="fieldsToReset()"
               (resetField)="toggleFieldToReset($event)" />
             <app-form-circolari
-              *showField="[tipi_atto.CIRCOLARI]; tipoAtto: tipo_atto"
+              *showField="[tipi_atto.CIRCOLARI]; tipoAtto: tipo_atto?.text"
               [form]="form.controls.extra_fields"
               [fieldsToReset]="fieldsToReset()"
               (resetField)="toggleFieldToReset($event)" />
             <app-form-dpgr-opgr
               *showField="
                 [tipi_atto.DECRETO_DEL_PRESIDENTE_DELLA_GIUNTA_REGIONALE, tipi_atto.ORDINANZE_DEL_PRESIDENTE_DELLA_GIUNTA_REGIONALE];
-                tipoAtto: tipo_atto
+                tipoAtto: tipo_atto?.text
               "
               [form]="form.controls.extra_fields"
               [fieldsToReset]="fieldsToReset()"
               (resetField)="toggleFieldToReset($event)" />
             <app-form-concorsi
-              *showField="[tipi_atto.CONCORSI]; tipoAtto: tipo_atto"
+              *showField="[tipi_atto.CONCORSI]; tipoAtto: tipo_atto?.text"
               [form]="form.controls.extra_fields"
               [fieldsToReset]="fieldsToReset()"
               (resetField)="toggleFieldToReset($event)" />
             <app-form-atti-enti-vari
-              *showField="[tipi_atto.ATTI_DI_ENTI_VARI]; tipoAtto: tipo_atto"
+              *showField="[tipi_atto.ATTI_DI_ENTI_VARI]; tipoAtto: tipo_atto?.text"
               [form]="form.controls.extra_fields"
               [fieldsToReset]="fieldsToReset()"
               (resetField)="toggleFieldToReset($event)" />
@@ -57,7 +58,7 @@
         </article>
         <article class="row">
           <section class="col-12">
-            <app-calcola-importi *showField="[tipi_atto.CONCORSI, tipi_atto.ATTI_DI_ENTI_VARI]; tipoAtto: tipo_atto" [tariffario]="tariffario" />
+            <app-calcola-importi *showField="[tipi_atto.CONCORSI, tipi_atto.ATTI_DI_ENTI_VARI]; tipoAtto: tipo_atto?.text" [tariffario]="tariffario" />
           </section>
         </article>
 
@@ -67,11 +68,11 @@
               <button type="button" class="btn btn-warning me-3">ANTEPRIMA PDF</button>
               <button type="button" class="btn btn-warning me-3">ANTEPRIMA HTML</button>
             </div>
-            <div class="col-6">
+            <div class="col-6 d-flex justify-content-end">
               <button type="button" class="btn btn-warning me-3" (click)="resetFields()">PULISCI CAMPI</button>
               <button type="button" class="btn btn-secondary me-3" (click)="abort()">ANNULLA</button>
               <button type="submit" class="btn btn-primary me-3">SALVA</button>
-              <button type="button" class="btn btn-success me-3" (click)="validate()">VALIDA</button>
+              <button type="button" class="btn btn-success" (click)="validate()">VALIDA</button>
             </div>
           </div>
         </article>

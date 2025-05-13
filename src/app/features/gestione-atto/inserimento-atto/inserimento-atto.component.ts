@@ -39,7 +39,7 @@ import { FormLrLsRcrRgrComponent } from './components/form-lr-ls-rcr-rgr/form-lr
 })
 export default class InserimentoAttoComponent implements OnInit {
   types = input.required<ListItem[]>();
-  data = input<{ tipo_atto: string } | undefined>();
+  data = input<{ tipo_atto: ListItem } | undefined>();
 
   readonly #viewService = inject(GestioneAttoViewService);
   readonly #destroyRef = inject(DestroyRef);
@@ -69,7 +69,7 @@ export default class InserimentoAttoComponent implements OnInit {
       .get('tipo_atto')
       ?.valueChanges.pipe(debounceTime(1000), distinctUntilChanged(), takeUntilDestroyed(this.#destroyRef))
       .subscribe({
-        next: (tipo_atto: string): void => {
+        next: (tipo_atto: ListItem): void => {
           if (tipo_atto) {
             this.form?.setControl('extra_fields', this.#viewService.getForm(tipo_atto) as FormGroup<AttoFormExtraFieldType>);
             this.form?.get('tipo_atto')?.disable();

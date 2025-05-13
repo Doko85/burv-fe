@@ -20,5 +20,9 @@ export const GestioneAttoActions = createActionGroup({
     GetTipoPagamentoSuccess: props<{ tipo_pagamento: ListItem[] }>(),
     GetEstrattoConcorso: emptyProps(),
     GetEstrattoConcorsoSuccess: props<{ estratto_concorso: ListItem[] }>(),
+    GetFormulaIniziale: props<{ tipoAtto: number }>(),
+    GetFormulaInizialeSuccess: props<{ formula_iniziale: string | undefined }>(),
+    GetFormulaFinale: props<{ tipoAtto: number }>(),
+    GetFormulaFinaleSuccess: props<{ formula_finale: string | undefined }>(),
   },
 });

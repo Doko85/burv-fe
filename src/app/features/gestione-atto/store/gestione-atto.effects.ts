@@ -71,4 +71,24 @@ export class GestioneAttoEffects {
       ),
     );
   });
+
+  formulaIniziale$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(GestioneAttoActions.getFormulaIniziale),
+      switchMap((request) =>
+        this.#httpService
+          .getFormulaIniziale(request.tipoAtto)
+          .pipe(map((formula_iniziale) => GestioneAttoActions.getFormulaInizialeSuccess({ formula_iniziale }))),
+      ),
+    );
+  });
+
+  formulaFinale$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(GestioneAttoActions.getFormulaFinale),
+      switchMap((request) =>
+        this.#httpService.getFormulaFinale(request.tipoAtto).pipe(map((formula_finale) => GestioneAttoActions.getFormulaFinaleSuccess({ formula_finale }))),
+      ),
+    );
+  });
 }

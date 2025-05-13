@@ -52,7 +52,7 @@
         <section class="select-wrapper w-100">
           <select formControlName="sottoscrivente">
             @for (sottoscrivente of sottoscrivente$ | async; track sottoscrivente.value) {
-              <option [value]="sottoscrivente.value">{{ sottoscrivente.description }}</option>
+              <option [value]="sottoscrivente.value">{{ sottoscrivente.text }}</option>
             }
           </select>
         </section>

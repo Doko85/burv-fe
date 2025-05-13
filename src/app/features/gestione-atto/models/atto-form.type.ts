@@ -1,7 +1,9 @@
+import { ListItem } from '@models/types/list-item.type';
+
 import { FormControl, FormGroup } from '@angular/forms';
 
 export type AttoForm = {
-  tipo_atto: FormControl<string>;
+  tipo_atto: FormControl<ListItem>;
   extra_fields?: FormGroup<AttoFormExtraFieldType>;
 };
 

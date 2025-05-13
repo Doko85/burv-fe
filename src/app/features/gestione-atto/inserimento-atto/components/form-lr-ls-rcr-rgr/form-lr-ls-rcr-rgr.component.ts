@@ -2,16 +2,17 @@ import { AttachmentsComponent } from '@components/form/attachments/attachments.c
 import { Ckeditor4WrapperComponent } from '@components/form/ckeditor4-wrapper/ckeditor4-wrapper.component';
 import { ResetFieldEvent } from '@features/gestione-atto/shared/reset-field/reset-field-event.type';
 import { ResetFieldComponent } from '@features/gestione-atto/shared/reset-field/reset-field.component';
-import { selectSottoscrivente } from '@features/gestione-atto/store';
+import { selectFormula_finale, selectFormula_iniziale, selectSottoscrivente } from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { ListItem } from '@models/types/list-item.type';
 import { Store } from '@ngrx/store';
 
 import { AsyncPipe } from '@angular/common';
-import { Component, inject, input, OnInit, output } from '@angular/core';
+import { Component, DestroyRef, inject, input, OnInit, output } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
-import { Observable } from 'rxjs';
+import { filter, Observable, take } from 'rxjs';
 
 /**
  * This component is for the unique form for the following types
@@ -26,16 +27,43 @@ import { Observable } from 'rxjs';
 })
 export class FormLrLsRcrRgrComponent implements OnInit {
   form = input.required<FormGroup>();
+  tipo_atto = input.required<ListItem>();
   fieldsToReset = input.required<string[]>();
   resetField = output<ResetFieldEvent>();
   readonly #store = inject(Store);
+  readonly #destroyRef = inject(DestroyRef);
+
+  formulaIniziale$!: Observable<string | undefined>;
+  formulaFinale$!: Observable<string | undefined>;
 
   sottoscrivente$: Observable<ListItem[]>;
   constructor() {
     this.sottoscrivente$ = this.#store.select(selectSottoscrivente);
+    this.formulaIniziale$ = this.#store.select(selectFormula_iniziale);
+    this.formulaFinale$ = this.#store.select(selectFormula_finale);
   }
 
   ngOnInit() {
     this.#store.dispatch(GestioneAttoActions.getSottoscrivente());
+    this.#store.dispatch(GestioneAttoActions.getFormulaIniziale({ tipoAtto: this.tipo_atto().value as number }));
+    this.#store.dispatch(GestioneAttoActions.getFormulaFinale({ tipoAtto: this.tipo_atto().value as number }));
+    this.formulaIniziale$
+      .pipe(
+        filter((val): val is string => !!val),
+        take(1),
+        takeUntilDestroyed(this.#destroyRef),
+      )
+      .subscribe((formula) => {
+        this.form().get('formula_iniziale')!.setValue(formula);
+      });
+    this.formulaFinale$
+      .pipe(
+        filter((val): val is string => !!val),
+        take(1),
+        takeUntilDestroyed(this.#destroyRef),
+      )
+      .subscribe((formula) => {
+        this.form().get('formula_finale')!.setValue(formula);
+      });
   }
 }
