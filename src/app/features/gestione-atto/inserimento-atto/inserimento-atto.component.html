@@ -1,5 +1,10 @@
 <section class="d-flex flex-column g-3 p-3">
-  <h3>Inserimento Atto</h3>
+  <h3>
+    Inserimento Atto
+    @if (attoId$ | async; as idAtto) {
+      {{ idAtto }}
+    }
+  </h3>
 
   @if (form) {
     <form [formGroup]="form" (ngSubmit)="test()" class="inserimento-atto-form">
@@ -27,10 +32,12 @@
                 ];
                 tipoAtto: tipo_atto?.text
               "
+              [fileItems]="fileItems"
               [tipo_atto]="tipo_atto!"
               [form]="form.controls.extra_fields"
               [fieldsToReset]="fieldsToReset()"
-              (resetField)="toggleFieldToReset($event)" />
+              (resetField)="toggleFieldToReset($event)"
+              (filesChanged)="updateAttachments($event)" />
             <app-form-circolari
               *showField="[tipi_atto.CIRCOLARI]; tipoAtto: tipo_atto?.text"
               [form]="form.controls.extra_fields"
@@ -71,7 +78,7 @@
             <div class="col-6 d-flex justify-content-end">
               <button type="button" class="btn btn-warning me-3" (click)="resetFields()">PULISCI CAMPI</button>
               <button type="button" class="btn btn-secondary me-3" (click)="abort()">ANNULLA</button>
-              <button type="submit" class="btn btn-primary me-3">SALVA</button>
+              <button type="submit" class="btn btn-primary me-3" (click)="save()">SALVA</button>
               <button type="button" class="btn btn-success" (click)="validate()">VALIDA</button>
             </div>
           </div>

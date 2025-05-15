@@ -20,7 +20,7 @@ export type AttoLeggeRegionaleForm = {
   testo: FormControl<string>;
   formula_finale: FormControl<string>;
   luogo_data: FormControl<string>;
-  sottoscrivente: FormControl<string>;
+  sottoscrivente: FormControl<number>;
   articoli: FormControl<string | null>;
   ndr: FormControl<string | null>;
   dati_informativi: FormControl<string | null>;

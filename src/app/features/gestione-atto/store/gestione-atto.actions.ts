@@ -1,5 +1,9 @@
+import { FileItem } from '@components/form/attachments/models/file';
+import { DefaultField } from '@models/types/default-field.type';
 import { ListItem } from '@models/types/list-item.type';
 import { createActionGroup, emptyProps, props } from '@ngrx/store';
+
+import { AttoRequest } from '../models/atto-request.type';
 
 export const GestioneAttoActions = createActionGroup({
   source: 'Gestione Atto',
@@ -20,9 +24,9 @@ export const GestioneAttoActions = createActionGroup({
     GetTipoPagamentoSuccess: props<{ tipo_pagamento: ListItem[] }>(),
     GetEstrattoConcorso: emptyProps(),
     GetEstrattoConcorsoSuccess: props<{ estratto_concorso: ListItem[] }>(),
-    GetFormulaIniziale: props<{ tipoAtto: number }>(),
-    GetFormulaInizialeSuccess: props<{ formula_iniziale: string | undefined }>(),
-    GetFormulaFinale: props<{ tipoAtto: number }>(),
-    GetFormulaFinaleSuccess: props<{ formula_finale: string | undefined }>(),
+    SaveAtto: props<{ atto_request: AttoRequest; attachments: FileItem[] }>(),
+    SaveAttoSuccess: props<{ atto_id: number }>(),
+    GetFormule: props<{ tipoAtto: number }>(),
+    GetFormuleSuccess: props<{ formule: DefaultField[] }>(),
   },
 });

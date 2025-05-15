@@ -72,22 +72,20 @@ export class GestioneAttoEffects {
     );
   });
 
-  formulaIniziale$ = createEffect(() => {
+  formule$ = createEffect(() => {
     return this.#actions.pipe(
-      ofType(GestioneAttoActions.getFormulaIniziale),
-      switchMap((request) =>
-        this.#httpService
-          .getFormulaIniziale(request.tipoAtto)
-          .pipe(map((formula_iniziale) => GestioneAttoActions.getFormulaInizialeSuccess({ formula_iniziale }))),
-      ),
+      ofType(GestioneAttoActions.getFormule),
+      switchMap((request) => this.#httpService.getFormule(request.tipoAtto).pipe(map((formule) => GestioneAttoActions.getFormuleSuccess({ formule })))),
     );
   });
 
-  formulaFinale$ = createEffect(() => {
+  salvaAtto$ = createEffect(() => {
     return this.#actions.pipe(
-      ofType(GestioneAttoActions.getFormulaFinale),
+      ofType(GestioneAttoActions.saveAtto),
       switchMap((request) =>
-        this.#httpService.getFormulaFinale(request.tipoAtto).pipe(map((formula_finale) => GestioneAttoActions.getFormulaFinaleSuccess({ formula_finale }))),
+        this.#httpService
+          .saveAtto(request.atto_request, request.attachments)
+          .pipe(map((atto_response) => GestioneAttoActions.saveAttoSuccess({ atto_id: atto_response.ret_value as number }))),
       ),
     );
   });

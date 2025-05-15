@@ -1,3 +1,4 @@
+import { FileItem } from '@components/form/attachments/models/file';
 import { ATTO_INTEGRALE } from '@data/atto-integrale';
 import { CODICE_FATTURAZIONE } from '@data/codice-fatturazione';
 import { MATERIA } from '@data/materia';
@@ -5,6 +6,9 @@ import { MATERIA } from '@data/materia';
 // import { TIPI_ATTO } from '@data/tipi-atto';
 import { TIPO_CONCORSO } from '@data/tipo-concorso';
 import { TIPO_PAGAMENTO } from '@data/tipo-pagamento';
+import { AttoRequest } from '@features/gestione-atto/models/atto-request.type';
+import { ActionResult } from '@models/types/action-result.type';
+import { DefaultField } from '@models/types/default-field.type';
 import { ListItem } from '@models/types/list-item.type';
 
 import { HttpClient } from '@angular/common/http';
@@ -48,17 +52,30 @@ export class GestioneAttoHttpService {
     return of(TIPO_PAGAMENTO);
   }
 
-  getFormulaIniziale(idtipoAtto: number): Observable<string> {
-    return this.#http.post<string>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/GetDefaultFieldByTipoAtto`, {
-      codeFiled: 'FORMULA_INIZIALE',
+  getFormule(idtipoAtto: number): Observable<DefaultField[]> {
+    return this.#http.post<DefaultField[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/GetDefaultFieldByTipoAtto`, {
       idtipoAtto,
     });
   }
 
-  getFormulaFinale(idtipoAtto: number): Observable<string> {
-    return this.#http.post<string>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/GetDefaultFieldByTipoAtto`, {
-      codeFiled: 'FORMULA_FINALE',
-      idtipoAtto,
+  saveAtto(atto_request: AttoRequest, attachments: FileItem[]): Observable<ActionResult> {
+    const form_data = new FormData();
+
+    attachments.forEach((item) => {
+      form_data.append('files', item.file, item.file.name);
     });
+
+    for (const [key, value] of Object.entries(atto_request)) {
+      if (Array.isArray(value)) {
+        value.forEach((item) => {
+          form_data.append(key, JSON.stringify(item));
+        });
+      } else if (typeof value === 'object' && value !== null) {
+        form_data.append(key, JSON.stringify(value));
+      } else {
+        form_data.append(key, value !== null && value !== undefined ? value.toString() : '');
+      }
+    }
+    return this.#http.post<ActionResult>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/SaveActAsync`, form_data);
   }
 }

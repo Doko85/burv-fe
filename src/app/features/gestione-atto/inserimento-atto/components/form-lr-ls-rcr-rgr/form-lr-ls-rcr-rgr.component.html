@@ -3,7 +3,7 @@
     <section class="col-6">
       <article class="form-group">
         <h6 [appRequiredAsterisk]="'numero_atto'">Numero</h6>
-        <input type="text" class="form-control" formControlName="numero_atto" />
+        <input type="number" class="form-control" formControlName="numero_atto" />
       </article>
     </section>
     <section class="col-6">
@@ -75,7 +75,7 @@
     <section class="col-12">
       <article class="inserimento-atto-attachments mb-3">
         <h6>Allegati</h6>
-        <app-attachments [maxFileSize]="83886080.04" fieldName="allegati" />
+        <app-attachments [fileItems]="fileItems()" [maxFileSize]="83886080.04" fieldName="allegati" (filesChanged)="filesChanged.emit($event)" />
       </article>
     </section>
     <section class="col-12">

@@ -1,3 +1,4 @@
+import { DefaultField } from '@models/types/default-field.type';
 import { ListItem } from '@models/types/list-item.type';
 
 export type GestioneAttoState = {
@@ -9,6 +10,6 @@ export type GestioneAttoState = {
   codice_fatturazione: ListItem[];
   tipo_pagamento: ListItem[];
   estratto_concorso: ListItem[];
-  formula_iniziale: string | undefined;
-  formula_finale: string | undefined;
+  formule: DefaultField[];
+  atto_id: number | undefined;
 };

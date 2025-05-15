@@ -1,3 +1,5 @@
+import { FileItem } from '@components/form/attachments/models/file';
+import { AttoRequest } from '@features/gestione-atto/models/atto-request.type';
 import { ListItem } from '@models/types/list-item.type';
 
 import { Injectable } from '@angular/core';
@@ -51,6 +53,48 @@ export class GestioneAttoViewService {
     }
   }
 
+  buildRequest(tipo_atto: ListItem, form: FormGroup<AttoForm>, fileItems: FileItem[], statoCorrente = 1) {
+    switch (tipo_atto.text) {
+      case TipoAtto.LEGGI_REGIONALI:
+      case TipoAtto.LEGGI_REGIONALI_STATUTARIE:
+      case TipoAtto.REGOLAMENTI_DEL_CONSIGLIO_REGIONALE:
+      case TipoAtto.REGOLAMENTI_DELLA_GIUNTA_REGIONALE:
+        return this.buildLrLsRcrRgrFormRequest(tipo_atto, form, fileItems, statoCorrente);
+      default:
+        return null;
+    }
+  }
+
+  buildLrLsRcrRgrFormRequest(tipo_atto: ListItem, form: FormGroup<AttoForm>, fileItems: FileItem[], statoCorrente = 1) {
+    let request: AttoRequest = {
+      fkTipoAtto: tipo_atto.value as number,
+      fkStato: statoCorrente,
+    };
+    const atto = (form?.get('extra_fields') as FormGroup<AttoLeggeRegionaleForm>).getRawValue();
+    if (atto) {
+      request = {
+        numAtto: parseInt(atto.numero_atto),
+        dtDataAtto: atto.data_atto as unknown as Date,
+        dsOggetto: atto.oggetto as unknown as string,
+        deFormulazione: atto.formula_iniziale,
+        deTesto: atto.testo,
+        deFormulaFinale: atto.formula_finale,
+        dsLuogoData: atto.luogo_data,
+        fkSottoscrivente: atto.sottoscrivente,
+        deArticoli: atto.articoli ?? '',
+        deNdr: atto.ndr ?? '',
+        deDatiInformativi: atto.dati_informativi ?? '',
+        fkTipoAtto: tipo_atto.value as number,
+        fkStato: statoCorrente,
+        isIntegrale: false,
+        lst_elencoAllegati: fileItems.map((file) => {
+          return { nomeFile: file.file.name, ordinamento: file.position };
+        }),
+      };
+    }
+    return request;
+  }
+
   private getLrLsRcrRgrForm(data = null): FormGroup<AttoLeggeRegionaleForm> {
     return new FormGroup<AttoLeggeRegionaleForm>({
       numero_atto: new FormControl<string>(data?.['numero_atto'] ?? '', { nonNullable: true, validators: [Validators.required] }),
@@ -60,7 +104,7 @@ export class GestioneAttoViewService {
       testo: new FormControl<string>('', { nonNullable: true, validators: [Validators.required] }),
       formula_finale: new FormControl<string>('', { nonNullable: true, validators: [Validators.required] }),
       luogo_data: new FormControl<string>('', { nonNullable: true, validators: [Validators.required] }),
-      sottoscrivente: new FormControl<string>('', { nonNullable: true, validators: [Validators.required] }),
+      sottoscrivente: new FormControl<number>(-1, { nonNullable: true, validators: [Validators.required] }),
       articoli: new FormControl<string | null>(null),
       ndr: new FormControl<string | null>(null),
       dati_informativi: new FormControl<string | null>(null),

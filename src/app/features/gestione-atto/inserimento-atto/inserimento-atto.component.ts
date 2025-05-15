@@ -1,18 +1,25 @@
+import { FileItem } from '@components/form/attachments/models/file';
+import { AttoDetail } from '@features/gestione-atto/models/atto-detail.type';
 import { ListItem } from '@models/types/list-item.type';
+import { Store } from '@ngrx/store';
 
+import { CommonModule } from '@angular/common';
 import { Component, DestroyRef, inject, input, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 import { CKEditorModule } from 'ckeditor4-angular';
-import { debounceTime, distinctUntilChanged } from 'rxjs';
+import { distinctUntilChanged, Observable } from 'rxjs';
 
 import { ShowFieldDirective } from '../directives/show-field.directive';
 import { AttoForm, AttoFormExtraFieldType } from '../models/atto-form.type';
+import { AttoRequest } from '../models/atto-request.type';
 import { TarifarrioAttoType } from '../models/tariffario-atto.type';
 import { TipoAtto } from '../models/tipo-atto';
 import { GestioneAttoViewService } from '../services/gestione-atto-view.service';
 import { ResetFieldEvent } from '../shared/reset-field/reset-field-event.type';
+import { selectAtto_id } from '../store';
+import { GestioneAttoActions } from '../store/gestione-atto.actions';
 import { CalcolaImportiComponent } from './components/calcola-importi/calcola-importi.component';
 import { FormAttiEntiVariComponent } from './components/form-atti-enti-vari/form-atti-enti-vari.component';
 import { FormCircolariComponent } from './components/form-circolari/form-circolari.component';
@@ -32,6 +39,7 @@ import { FormLrLsRcrRgrComponent } from './components/form-lr-ls-rcr-rgr/form-lr
     FormConcorsiComponent,
     CalcolaImportiComponent,
     FormAttiEntiVariComponent,
+    CommonModule,
   ],
   templateUrl: './inserimento-atto.component.html',
   styleUrl: './inserimento-atto.component.scss',
@@ -43,9 +51,16 @@ export default class InserimentoAttoComponent implements OnInit {
 
   readonly #viewService = inject(GestioneAttoViewService);
   readonly #destroyRef = inject(DestroyRef);
+  readonly store = inject(Store);
 
   form: FormGroup<AttoForm> | undefined = undefined;
   fieldsToReset = signal<string[]>([]);
+
+  fileItems: FileItem[] = [];
+
+  attoDetail: AttoDetail = {};
+
+  attoId$?: Observable<number | undefined>;
 
   tariffario: TarifarrioAttoType = {
     tariffa_caratteri: 0.05,
@@ -64,10 +79,11 @@ export default class InserimentoAttoComponent implements OnInit {
 
   ngOnInit(): void {
     this.form = this.#viewService.initForm(this.data());
+    this.attoId$ = this.store.select(selectAtto_id);
 
     this.form
       .get('tipo_atto')
-      ?.valueChanges.pipe(debounceTime(1000), distinctUntilChanged(), takeUntilDestroyed(this.#destroyRef))
+      ?.valueChanges.pipe(distinctUntilChanged(), takeUntilDestroyed(this.#destroyRef))
       .subscribe({
         next: (tipo_atto: ListItem): void => {
           if (tipo_atto) {
@@ -78,7 +94,6 @@ export default class InserimentoAttoComponent implements OnInit {
           }
         },
       });
-    // this.form.get('tipo_atto')?.setValue(TipoAtto.CONCORSI);
   }
   // ngAfterViewInit(): void {
   //   const script = this.renderer2.createElement('script');
@@ -104,10 +119,6 @@ export default class InserimentoAttoComponent implements OnInit {
     console.log(this.form?.getRawValue());
   }
 
-  // onEditorChange(controlName: string, data: string): void {
-  //   this.form.get(controlName)?.setValue(data);
-  // }
-
   toggleFieldToReset({ event, fieldName }: ResetFieldEvent): void {
     const { checked } = event.target as HTMLInputElement;
     if (checked) {
@@ -115,6 +126,10 @@ export default class InserimentoAttoComponent implements OnInit {
     } else {
       this.fieldsToReset.set([...this.fieldsToReset().filter((f) => f === fieldName)]);
     }
+  }
+
+  updateAttachments(attachments: FileItem[]) {
+    this.fileItems = attachments;
   }
 
   resetFields(): void {
@@ -130,5 +145,10 @@ export default class InserimentoAttoComponent implements OnInit {
 
   validate(): void {
     console.log('validate');
+  }
+
+  save(): void {
+    const atto = this.#viewService.buildRequest(this.tipo_atto as ListItem, this.form as FormGroup<AttoForm>, this.fileItems, this.attoDetail?.statoAtto);
+    this.store.dispatch(GestioneAttoActions.saveAtto({ atto_request: atto as AttoRequest, attachments: this.fileItems }));
   }
 }
