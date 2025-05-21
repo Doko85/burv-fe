@@ -41,7 +41,7 @@ export default class Nv12VediTuttiComponent implements AfterViewInit {
 
   pagingFilter?: PagingFilter;
 
-  attoSearchType: AttoSearchType = AttoSearchType.NONVALIDATI_I_II_CERCA_TUTTI;
+  attoSearchType: AttoSearchType = AttoSearchType.NONVALIDATI_I_II_TUTTI;
 
   constructor() {
     this.form = this.#viewService.getEmptyForm();
@@ -64,14 +64,14 @@ export default class Nv12VediTuttiComponent implements AfterViewInit {
   getRequest(): CercaAttoRequest {
     return {
       attoSearchType: this.attoSearchType,
-      idAtto: this.form.get('filter_codiceInterno')?.value,
+      idAtto: this.form.get('filter_idAtto')?.value,
       attoType: this.form.get('filter_tipologia')?.value,
       idStato: this.form.get('filter_stato')?.value,
       oggetto: this.form.get('filter_oggetto')?.value,
       dataAtto: this.form.get('filter_dataAtto')?.value,
       dataInvioAtto: this.form.get('filter_dataInvioAtto')?.value,
       idStruttura: this.form.get('filter_struttura')?.value,
-      numAtto: this.form.get('filter_numeroAtto')?.value,
+      numAtto: this.form.get('filter_numAtto')?.value,
       ...this.pagingFilter,
     };
   }

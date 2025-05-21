@@ -59,12 +59,12 @@ export default class Nv12DdrOrdInt143Component implements AfterViewInit {
   getRequest(): CercaAttoRequest {
     return {
       attoSearchType: this.attoSearchType,
-      idAtto: this.form.get('filter_codiceInterno')?.value,
+      idAtto: this.form.get('filter_idAtto')?.value,
       idStruttura: this.form.get('filter_struttura')?.value,
       attoType: this.form.get('filter_tipologia')?.value,
       oggetto: this.form.get('filter_oggetto')?.value,
       dataAtto: this.form.get('filter_dataAtto')?.value,
-      numAtto: this.form.get('filter_numeroAtto')?.value,
+      numAtto: this.form.get('filter_numAtto')?.value,
       ...this.pagingFilter,
     };
   }

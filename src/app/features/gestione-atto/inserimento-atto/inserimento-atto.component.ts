@@ -1,7 +1,10 @@
 import { FileItem } from '@components/form/attachments/models/file';
 import { AttoDetail } from '@features/gestione-atto/models/atto-detail.type';
 import { ListItem } from '@models/types/list-item.type';
+import { Role } from '@models/types/role.type';
 import { Store } from '@ngrx/store';
+import { UserSessionService } from '@providers/services/user-session.service';
+import { selectUserRole } from '@store/selectors/account.selectors';
 
 import { CommonModule } from '@angular/common';
 import { Component, DestroyRef, inject, input, OnInit, signal } from '@angular/core';
@@ -43,13 +46,15 @@ import { FormLrLsRcrRgrComponent } from './components/form-lr-ls-rcr-rgr/form-lr
   ],
   templateUrl: './inserimento-atto.component.html',
   styleUrl: './inserimento-atto.component.scss',
-  providers: [GestioneAttoViewService],
+  providers: [GestioneAttoViewService, UserSessionService],
 })
 export default class InserimentoAttoComponent implements OnInit {
   types = input.required<ListItem[]>();
+  attoDetail? = input<AttoDetail>();
   data = input<{ tipo_atto: ListItem } | undefined>();
 
   readonly #viewService = inject(GestioneAttoViewService);
+  readonly userSessionService = inject(UserSessionService);
   readonly #destroyRef = inject(DestroyRef);
   readonly store = inject(Store);
 
@@ -58,9 +63,9 @@ export default class InserimentoAttoComponent implements OnInit {
 
   fileItems: FileItem[] = [];
 
-  attoDetail: AttoDetail = {};
-
   attoId$?: Observable<number | undefined>;
+  selectedRole$?: Observable<Role | undefined>;
+  idAtto?: number;
 
   tariffario: TarifarrioAttoType = {
     tariffa_caratteri: 0.05,
@@ -79,22 +84,42 @@ export default class InserimentoAttoComponent implements OnInit {
 
   ngOnInit(): void {
     this.form = this.#viewService.initForm(this.data());
-    this.attoId$ = this.store.select(selectAtto_id);
+    this.selectedRole$ = this.store.select(selectUserRole);
 
+    this.store
+      .select(selectAtto_id)
+      .pipe(distinctUntilChanged(), takeUntilDestroyed(this.#destroyRef))
+      .subscribe({
+        next: (attoId): void => {
+          if (attoId) {
+            this.idAtto = attoId;
+          }
+        },
+      });
+    const atto = this.attoDetail?.() ?? null;
     this.form
       .get('tipo_atto')
       ?.valueChanges.pipe(distinctUntilChanged(), takeUntilDestroyed(this.#destroyRef))
       .subscribe({
         next: (tipo_atto: ListItem): void => {
           if (tipo_atto) {
-            this.form?.setControl('extra_fields', this.#viewService.getForm(tipo_atto) as FormGroup<AttoFormExtraFieldType>);
+            this.form?.setControl('extra_fields', this.#viewService.getForm(tipo_atto, atto) as FormGroup<AttoFormExtraFieldType>);
             this.form?.get('tipo_atto')?.disable();
           } else {
             confirm('Se cambi il tipo di atto perderai tutti i dati inseriti');
           }
         },
       });
+    if (atto && atto.fK_TIPO_ATTO) {
+      if (atto.fK_TIPO_ATTO) {
+        this.form.get('tipo_atto')?.setValue(this.types().find((x) => x.value == atto!.fK_TIPO_ATTO)!);
+      }
+      if (atto.lst_elencoAllegati && atto.lst_elencoAllegati.length > 0) {
+        this.fileItems = atto.lst_elencoAllegati;
+      }
+    }
   }
+
   // ngAfterViewInit(): void {
   //   const script = this.renderer2.createElement('script');
   //   script.src = 'https://cdn.ckeditor.com/4.22.1/full/ckeditor.js';
@@ -148,7 +173,13 @@ export default class InserimentoAttoComponent implements OnInit {
   }
 
   save(): void {
-    const atto = this.#viewService.buildRequest(this.tipo_atto as ListItem, this.form as FormGroup<AttoForm>, this.fileItems, this.attoDetail?.statoAtto);
+    const atto = this.#viewService.buildRequest(
+      this.tipo_atto as ListItem,
+      this.form as FormGroup<AttoForm>,
+      this.fileItems,
+      this.attoDetail?.()?.fK_STATO,
+      this.idAtto,
+    );
     this.store.dispatch(GestioneAttoActions.saveAtto({ atto_request: atto as AttoRequest, attachments: this.fileItems }));
   }
 }

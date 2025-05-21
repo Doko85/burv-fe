@@ -19,7 +19,7 @@ import { TableViewService } from './providers/table-view.service';
 export class TableComponent implements OnInit {
   columns = input.required<TableColumn[] | undefined>();
   data = input.required<any[]>();
-  totalItems = input.required<number>();
+  totalCount = input.required<number>();
   actionsTemplate = input<TemplateRef<unknown> | null>(null);
   clickableRows = input<boolean>(false);
   dblClickableRows = input<boolean>(false);

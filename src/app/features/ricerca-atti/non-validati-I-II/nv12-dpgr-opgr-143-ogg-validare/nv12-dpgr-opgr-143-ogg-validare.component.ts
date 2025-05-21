@@ -63,9 +63,9 @@ export default class Nv12DpgrOpgr143OggValidareComponent implements AfterViewIni
   getRequest(): CercaAttoRequest {
     return {
       attoSearchType: this.attoSearchType,
-      numAtto: this.form.get('filter_numeroAtto')?.value,
+      numAtto: this.form.get('filter_numAtto')?.value,
       dataAtto: this.form.get('filter_dataAtto')?.value,
-      idAtto: this.form.get('filter_codiceInterno')?.value,
+      idAtto: this.form.get('filter_idAtto')?.value,
       ...this.pagingFilter,
     };
   }

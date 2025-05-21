@@ -11,7 +11,7 @@
           </div>
           <div class="col-md-4">
             <label class="input-title">Numero Atto</label>
-            <input type="text" class="form-control" formControlName="filter_numeroAtto" />
+            <input type="text" class="form-control" formControlName="filter_numAtto" />
           </div>
           <div class="col-md-4">
             <label class="input-title">Data Atto</label>
@@ -32,11 +32,11 @@
   @if (cercaAtto$ | async; as cercaAtto) {
     <app-table
       [columns]="columns"
-      [data]="cercaAtto.data"
-      [totalItems]="cercaAtto.totalItems"
+      [data]="cercaAtto.values"
+      [totalCount]="cercaAtto.totalCount"
       [actionsTemplate]="actionsTemplate"
       [selectable]="true"
-      elementDiscriminator="codiceInterno"
+      elementDiscriminator="idAtto"
       [dblClickableRows]="true"
       (dblClickedRow)="modifica($event)"
       (paginatorChange)="onPageChanged($event)" />

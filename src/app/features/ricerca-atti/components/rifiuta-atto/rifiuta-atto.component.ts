@@ -26,7 +26,7 @@ export class RifiutaAttoComponent {
 
   confermaRifiuto() {
     this.rifiutaAtto.emit({
-      codiceInterno: this.atto().codiceInterno,
+      idAtto: this.atto().idAtto,
       recapito: this.form.get('rifiutaAtto_recapito')?.value,
       testoMail: this.form.get('rifiutaAtto_testoMail')?.value,
     });

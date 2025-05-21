@@ -55,8 +55,8 @@ export class ConsultaStoricoComponent implements AfterViewInit {
 
   getRequest(): ConsultaStoricoRequest {
     return {
-      codiceInterno: this.atto().codiceInterno,
-      numeroAtto: this.form.get('consultaStorico_numeroAtto')?.value,
+      idAtto: this.atto().idAtto,
+      numAtto: this.form.get('consultaStorico_numAtto')?.value,
       operazione: this.form.get('consultaStorico_operazione')?.value,
       dataOperazine: this.form.get('consultaStorico_dataOperazione')?.value,
       ...this.pagingFilter,

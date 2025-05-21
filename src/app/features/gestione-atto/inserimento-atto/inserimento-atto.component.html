@@ -1,8 +1,9 @@
 <section class="d-flex flex-column g-3 p-3">
   <h3>
-    Inserimento Atto
-    @if (attoId$ | async; as idAtto) {
-      {{ idAtto }}
+    @if (idAtto) {
+      Modifica Atto {{ idAtto }}
+    } @else {
+      Inserimento Atto
     }
   </h3>
 
@@ -68,18 +69,27 @@
             <app-calcola-importi *showField="[tipi_atto.CONCORSI, tipi_atto.ATTI_DI_ENTI_VARI]; tipoAtto: tipo_atto?.text" [tariffario]="tariffario" />
           </section>
         </article>
-
         <article class="col-12">
           <div class="row">
             <div class="col-6">
-              <button type="button" class="btn btn-warning me-3">ANTEPRIMA PDF</button>
-              <button type="button" class="btn btn-warning me-3">ANTEPRIMA HTML</button>
+              @if (userSessionService.userHasFunctionality('Azione_Atto_Anteprima')) {
+                <button type="button" class="btn btn-warning me-3">ANTEPRIMA PDF</button>
+                <button type="button" class="btn btn-warning me-3">ANTEPRIMA HTML</button>
+              }
             </div>
             <div class="col-6 d-flex justify-content-end">
-              <button type="button" class="btn btn-warning me-3" (click)="resetFields()">PULISCI CAMPI</button>
-              <button type="button" class="btn btn-secondary me-3" (click)="abort()">ANNULLA</button>
-              <button type="submit" class="btn btn-primary me-3" (click)="save()">SALVA</button>
-              <button type="button" class="btn btn-success" (click)="validate()">VALIDA</button>
+              @if (userSessionService.userHasFunctionality('Azione_Atto_PulisciCampi')) {
+                <button type="button" class="btn btn-warning me-3" (click)="resetFields()">PULISCI CAMPI</button>
+              }
+              @if (userSessionService.userHasFunctionality('Azione_Atto_Annulla')) {
+                <button type="button" class="btn btn-secondary me-3" (click)="abort()">ANNULLA</button>
+              }
+              @if (userSessionService.userHasFunctionality('Azione_Atto_Salva')) {
+                <button type="submit" class="btn btn-primary me-3" (click)="save()">SALVA</button>
+              }
+              @if (userSessionService.userHasFunctionality('Azione_Atto_Valida')) {
+                <button type="button" class="btn btn-success" (click)="validate()">VALIDA</button>
+              }
             </div>
           </div>
         </article>

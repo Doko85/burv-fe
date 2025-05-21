@@ -6,6 +6,7 @@ import { MATERIA } from '@data/materia';
 // import { TIPI_ATTO } from '@data/tipi-atto';
 import { TIPO_CONCORSO } from '@data/tipo-concorso';
 import { TIPO_PAGAMENTO } from '@data/tipo-pagamento';
+import { AttoDetail } from '@features/gestione-atto/models/atto-detail.type';
 import { AttoRequest } from '@features/gestione-atto/models/atto-request.type';
 import { ActionResult } from '@models/types/action-result.type';
 import { DefaultField } from '@models/types/default-field.type';
@@ -58,11 +59,15 @@ export class GestioneAttoHttpService {
     });
   }
 
+  getAttoDetail(idAtto: number): Observable<AttoDetail> {
+    return this.#http.post<AttoDetail>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/GetAttoFullDetailAsync`, idAtto);
+  }
+
   saveAtto(atto_request: AttoRequest, attachments: FileItem[]): Observable<ActionResult> {
     const form_data = new FormData();
 
     attachments.forEach((item) => {
-      form_data.append('files', item.file, item.file.name);
+      if (item.file) form_data.append('files', item.file, item.file.name);
     });
 
     for (const [key, value] of Object.entries(atto_request)) {

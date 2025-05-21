@@ -2,7 +2,7 @@ import { BollettinoDaFirmare } from '@models/types/bollettino-da-firmare.type';
 import { GridData } from '@models/types/grid-data.type';
 
 export const BOLLETTINI_DA_FIRMARE = {
-  data: [
+  values: [
     {
       numero_bollettino: '41',
       tipologia_bollettino_id: '3',
@@ -39,5 +39,5 @@ export const BOLLETTINI_DA_FIRMARE = {
       descrizione_bollettino: 'Bollettino Ufficiale N. 58 del 06/05/2025',
     },
   ],
-  totalItems: 5,
+  totalCount: 5,
 } as GridData<BollettinoDaFirmare>;

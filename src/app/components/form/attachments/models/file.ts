@@ -1,4 +1,8 @@
 export type FileItem = {
-  position: number;
-  file: File;
+  ordinamento: number;
+  file?: File;
+  fileSize?: number;
+  idAllegato?: number;
+  nomeFile?: string;
+  nomeFileOriginale?: string;
 };

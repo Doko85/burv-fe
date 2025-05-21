@@ -59,12 +59,16 @@ export class FormLrLsRcrRgrComponent implements OnInit {
     this.#store.dispatch(GestioneAttoActions.getFormule({ tipoAtto: this.tipo_atto().value as number }));
     this.formule$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((formule) => {
       if (formule && formule.length > 0) {
-        this.form()
-          .get('formula_iniziale')!
-          .setValue(formule.find((x) => x.codeField == 'FORMULA_INIZIALE')?.defaultField);
-        this.form()
-          .get('formula_finale')!
-          .setValue(formule.find((x) => x.codeField == 'FORMULA_FINALE')?.defaultField);
+        if (!this.form().get('formula_iniziale')?.value) {
+          this.form()
+            .get('formula_iniziale')!
+            .setValue(formule.find((x) => x.codeField == 'FORMULA_INIZIALE')?.defaultField);
+        }
+        if (!this.form().get('formula_iniziale')?.value) {
+          this.form()
+            .get('formula_finale')!
+            .setValue(formule.find((x) => x.codeField == 'FORMULA_FINALE')?.defaultField);
+        }
       }
     });
   }

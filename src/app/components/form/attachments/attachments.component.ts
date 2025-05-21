@@ -34,10 +34,11 @@ export class AttachmentsComponent implements OnInit {
     const { files } = event.target as HTMLInputElement;
     if (files) {
       Array.from(files).forEach((file) => {
+        const item = { file, nomeFile: file.name, ordinamento: 0, fileSize: file.size };
         if (this.fileHasError(file)) {
-          this.handleError({ file, position: 0 });
+          this.handleError(item);
         } else {
-          this.fileItems().push({ file, position: 0 });
+          this.fileItems().push(item);
         }
       });
 
@@ -46,17 +47,17 @@ export class AttachmentsComponent implements OnInit {
   }
 
   sortByPosition(): void {
-    this.fileItems().sort((a, b) => a.position - b.position);
+    this.fileItems().sort((a, b) => a.ordinamento - b.ordinamento);
     this.updatePositions();
   }
 
   sortByDefault(): void {
-    this.fileItems().sort((a, b) => a.file.name.localeCompare(b.file.name, undefined, { numeric: true, sensitivity: 'base' }));
+    this.fileItems().sort((a, b) => a.nomeFile!.localeCompare(b.nomeFile!, undefined, { numeric: true, sensitivity: 'base' }));
     this.updatePositions();
   }
 
   updatePositions(): void {
-    this.fileItems().forEach((f, i) => (f.position = i));
+    this.fileItems().forEach((f, i) => (f.ordinamento = i));
     this.filesChanged.emit(this.fileItems());
   }
 
@@ -87,13 +88,17 @@ export class AttachmentsComponent implements OnInit {
     errors?.splice(index, 1);
   }
 
-  downloadFile(file: File): void {
-    const url = URL.createObjectURL(file);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = file.name;
-    a.click();
-    URL.revokeObjectURL(url);
+  downloadFile(file: FileItem): void {
+    if (file.idAllegato) {
+      console.log('Chiamata scarica allegato by id da implementare: ', file);
+    } else if (file.file) {
+      const url = URL.createObjectURL(file.file);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = file.nomeFile!;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
   }
 
   private fileHasError(file: File): boolean {
@@ -103,11 +108,11 @@ export class AttachmentsComponent implements OnInit {
 
   private handleError(file: FileItem): void {
     const max = this.maxFiles();
-    if (file.file.size > this.maxFileSize()) {
+    if (file.file && file.file.size > this.maxFileSize()) {
       const sizeErrors = this.errors.size || [];
       sizeErrors.push(file);
       this.errors.size = sizeErrors;
-    } else if (!this.accept().includes(file.file.type)) {
+    } else if (file.file && !this.accept().includes(file.file.type)) {
       const extensionErrors = this.errors.extension || [];
       extensionErrors.push(file);
       this.errors.extension = extensionErrors;

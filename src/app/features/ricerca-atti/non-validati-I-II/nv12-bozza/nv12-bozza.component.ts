@@ -1,4 +1,4 @@
-import { Paginator } from '@components/layout/paginator/models/paginator.view';
+import { createPaginator, Paginator } from '@components/layout/paginator/models/paginator.view';
 import { TableColumn } from '@components/layout/table/models/table-column.type';
 import { TableComponent } from '@components/layout/table/table.component';
 import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
@@ -7,12 +7,14 @@ import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-reque
 import { GridData } from '@models/types/grid-data.type';
 import { PagingFilter } from '@models/types/pagin-filter.type';
 import { Store } from '@ngrx/store';
+import { UserSessionService } from '@providers/services/user-session.service';
 import { AttoActions } from '@store/actions/atto.actions';
 import { selectCercaAtto } from '@store/selectors/atto.selector';
 
 import { CommonModule, DatePipe } from '@angular/common';
 import { AfterViewInit, Component, inject, TemplateRef, viewChild } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
 import { Observable } from 'rxjs';
 
@@ -23,11 +25,13 @@ import { Nv12BozzaViewService } from './services/nv12-bozza.view.service';
   imports: [TableComponent, ReactiveFormsModule, DatePipe, CommonModule],
   templateUrl: './nv12-bozza.component.html',
   styleUrl: './nv12-bozza.component.scss',
-  providers: [Nv12BozzaViewService],
+  providers: [Nv12BozzaViewService, UserSessionService],
 })
 export default class Nv12BozzaComponent implements AfterViewInit {
   readonly #viewService = inject(Nv12BozzaViewService);
+  readonly #router = inject(Router);
   readonly store = inject(Store);
+  readonly userSessionService = inject(UserSessionService);
 
   dataAttoTpl = viewChild('dataAttoTpl', { read: TemplateRef });
   bollettinoDelPersonaleTpl = viewChild('bollettinoDelPersonaleTpl', { read: TemplateRef });
@@ -49,7 +53,7 @@ export default class Nv12BozzaComponent implements AfterViewInit {
   ngAfterViewInit(): void {
     this.columns = this.#viewService.getColumns(this.dataAttoTpl()!, this.bollettinoDelPersonaleTpl()!);
     this.cercaAtto$ = this.store.select(selectCercaAtto);
-    this.cerca();
+    this.onPageChanged(createPaginator());
   }
   onPageChanged(paginator: Paginator) {
     if (!this.pagingFilter) {
@@ -63,9 +67,9 @@ export default class Nv12BozzaComponent implements AfterViewInit {
   getRequest(): CercaAttoRequest {
     return {
       attoSearchType: this.attoSearchType,
-      numAtto: this.form.get('filter_numeroAtto')?.value,
+      numAtto: this.form.get('filter_numAtto')?.value,
       dataAtto: this.form.get('filter_dataAtto')?.value,
-      idAtto: this.form.get('filter_codiceInterno')?.value,
+      idAtto: this.form.get('filter_idAtto')?.value,
       ...this.pagingFilter,
     };
   }
@@ -83,6 +87,7 @@ export default class Nv12BozzaComponent implements AfterViewInit {
   }
 
   modifica(row: AttoResponse): void {
+    this.#router.navigateByUrl('/modifica-atto/' + row.idAtto);
     console.log('modifica', row);
   }
   valida(row: AttoResponse): void {

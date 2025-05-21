@@ -1,4 +1,6 @@
 export type AllegatiAtto = {
-  nomeFile: string;
+  idAllegato?: number;
+  nomeFile?: string;
+  nomeFileOriginale?: string;
   ordinamento: number;
 };
