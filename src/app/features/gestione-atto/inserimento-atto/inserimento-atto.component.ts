@@ -3,13 +3,15 @@ import { AttoDetail } from '@features/gestione-atto/models/atto-detail.type';
 import { ListItem } from '@models/types/list-item.type';
 import { Role } from '@models/types/role.type';
 import { Store } from '@ngrx/store';
+import { HasFunctionalityDirective } from '@providers/directives/has-functionality.directive';
+import { NotifService } from '@providers/services/notif.service';
 import { UserSessionService } from '@providers/services/user-session.service';
 import { selectUserRole } from '@store/selectors/account.selectors';
 
 import { CommonModule } from '@angular/common';
 import { Component, DestroyRef, inject, input, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 import { CKEditorModule } from 'ckeditor4-angular';
 import { distinctUntilChanged, Observable } from 'rxjs';
@@ -43,6 +45,8 @@ import { FormLrLsRcrRgrComponent } from './components/form-lr-ls-rcr-rgr/form-lr
     CalcolaImportiComponent,
     FormAttiEntiVariComponent,
     CommonModule,
+    HasFunctionalityDirective,
+    FormsModule,
   ],
   templateUrl: './inserimento-atto.component.html',
   styleUrl: './inserimento-atto.component.scss',
@@ -54,7 +58,6 @@ export default class InserimentoAttoComponent implements OnInit {
   data = input<{ tipo_atto: ListItem } | undefined>();
 
   readonly #viewService = inject(GestioneAttoViewService);
-  readonly userSessionService = inject(UserSessionService);
   readonly #destroyRef = inject(DestroyRef);
   readonly store = inject(Store);
 
@@ -164,11 +167,21 @@ export default class InserimentoAttoComponent implements OnInit {
     this.fieldsToReset.set([]);
   }
 
+  downloadPromulga() {
+    console.log('downloadPromulga');
+  }
+
   abort(): void {
     console.log('abort');
   }
 
+  #notifServie = inject(NotifService);
+
   validate(): void {
+    this.#notifServie.addNotification('ciao', 'success');
+    this.#notifServie.addNotification('ciao', 'info');
+    this.#notifServie.addNotification('ciao', 'warning');
+    this.#notifServie.addNotification('ciao', 'danger');
     console.log('validate');
   }
 
@@ -178,7 +191,7 @@ export default class InserimentoAttoComponent implements OnInit {
       this.form as FormGroup<AttoForm>,
       this.fileItems,
       this.attoDetail?.()?.fK_STATO,
-      this.idAtto,
+      this.attoDetail?.()?.iD_ATTO ?? this.idAtto,
     );
     this.store.dispatch(GestioneAttoActions.saveAtto({ atto_request: atto as AttoRequest, attachments: this.fileItems }));
   }

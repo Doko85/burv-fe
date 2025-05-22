@@ -1,5 +1,6 @@
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { GestioneAttoHttpService } from '@providers/services/http/gestione-atto-http.service';
+import { NotifService } from '@providers/services/notif.service';
 
 import { inject, Injectable } from '@angular/core';
 
@@ -11,6 +12,7 @@ import { GestioneAttoActions } from './gestione-atto.actions';
 export class GestioneAttoEffects {
   readonly #actions = inject(Actions);
   readonly #httpService = inject(GestioneAttoHttpService);
+  readonly #notifService = inject(NotifService);
 
   types$ = createEffect(() => {
     return this.#actions.pipe(
@@ -83,9 +85,12 @@ export class GestioneAttoEffects {
     return this.#actions.pipe(
       ofType(GestioneAttoActions.saveAtto),
       switchMap((request) =>
-        this.#httpService
-          .saveAtto(request.atto_request, request.attachments)
-          .pipe(map((atto_response) => GestioneAttoActions.saveAttoSuccess({ atto_id: atto_response.ret_value as number }))),
+        this.#httpService.saveAtto(request.atto_request, request.attachments).pipe(
+          map((atto_response) => {
+            this.#notifService.addNotification('Salvataggio avvenuto con successo');
+            return GestioneAttoActions.saveAttoSuccess({ atto_id: atto_response.ret_value as number });
+          }),
+        ),
       ),
     );
   });

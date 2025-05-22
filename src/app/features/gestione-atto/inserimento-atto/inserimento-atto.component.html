@@ -71,25 +71,25 @@
         </article>
         <article class="col-12">
           <div class="row">
-            <div class="col-6">
-              @if (userSessionService.userHasFunctionality('Azione_Atto_Anteprima')) {
-                <button type="button" class="btn btn-warning me-3">ANTEPRIMA PDF</button>
-                <button type="button" class="btn btn-warning me-3">ANTEPRIMA HTML</button>
-              }
+            <div class="col-4">
+              <button appHasFunctionality="Azione_Atto_Anteprima" type="button" class="btn btn-warning me-3">ANTEPRIMA PDF</button>
+              <button appHasFunctionality="Azione_Atto_Anteprima" type="button" class="btn btn-warning me-3">ANTEPRIMA HTML</button>
             </div>
-            <div class="col-6 d-flex justify-content-end">
-              @if (userSessionService.userHasFunctionality('Azione_Atto_PulisciCampi')) {
-                <button type="button" class="btn btn-warning me-3" (click)="resetFields()">PULISCI CAMPI</button>
-              }
-              @if (userSessionService.userHasFunctionality('Azione_Atto_Annulla')) {
-                <button type="button" class="btn btn-secondary me-3" (click)="abort()">ANNULLA</button>
-              }
-              @if (userSessionService.userHasFunctionality('Azione_Atto_Salva')) {
-                <button type="submit" class="btn btn-primary me-3" (click)="save()">SALVA</button>
-              }
-              @if (userSessionService.userHasFunctionality('Azione_Atto_Valida')) {
-                <button type="button" class="btn btn-success" (click)="validate()">VALIDA</button>
-              }
+            <div class="col-8 d-flex justify-content-end">
+              <button type="button" appHasFunctionality="Azione_Atto_ScaricaPromulga" disabled class="btn btn-warning me-3" (click)="downloadPromulga()">
+                SCARICA PROMULGA
+              </button>
+              <button
+                type="button"
+                appHasFunctionality="Azione_Atto_PulisciCampi"
+                [disabled]="fieldsToReset().length > 1"
+                class="btn btn-warning me-3"
+                (click)="resetFields()">
+                PULISCI CAMPI
+              </button>
+              <button type="button" appHasFunctionality="Azione_Atto_Annulla" class="btn btn-secondary me-3" (click)="abort()">ANNULLA</button>
+              <button type="submit" appHasFunctionality="Azione_Atto_Salva" class="btn btn-primary me-3" (click)="save()">SALVA</button>
+              <button type="button" appHasFunctionality="Azione_Atto_Valida" class="btn btn-success" (click)="validate()">VALIDA</button>
             </div>
           </div>
         </article>

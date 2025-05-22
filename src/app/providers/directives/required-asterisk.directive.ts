@@ -1,4 +1,4 @@
-import { Directive, ElementRef, Input, OnInit, Renderer2 } from '@angular/core';
+import { Directive, ElementRef, inject, Input, OnInit, Renderer2 } from '@angular/core';
 import { FormGroupDirective } from '@angular/forms';
 
 @Directive({
@@ -7,14 +7,12 @@ import { FormGroupDirective } from '@angular/forms';
 export class RequiredAsteriskDirective implements OnInit {
   @Input('appRequiredAsterisk') controlName!: string;
 
-  constructor(
-    private el: ElementRef,
-    private renderer: Renderer2,
-    private formGroupDir: FormGroupDirective,
-  ) {}
+  readonly #el = inject(ElementRef);
+  readonly #renderer = inject(Renderer2);
+  readonly #formGroupDir = inject(FormGroupDirective);
 
   ngOnInit(): void {
-    const control = this.formGroupDir.form.get(this.controlName);
+    const control = this.#formGroupDir.form.get(this.controlName);
 
     if (!control) return;
 
@@ -22,14 +20,14 @@ export class RequiredAsteriskDirective implements OnInit {
     if (!isRequired) return;
 
     // Crea elemento <span>*</span>
-    const span = this.renderer.createElement('span');
-    this.renderer.setProperty(span, 'textContent', ' *');
+    const span = this.#renderer.createElement('span');
+    this.#renderer.setProperty(span, 'textContent', ' *');
 
     const updateClass = () => {
       if (control.invalid && (control.touched || control.dirty)) {
-        this.renderer.addClass(span, 'text-danger');
+        this.#renderer.addClass(span, 'text-danger');
       } else {
-        this.renderer.removeClass(span, 'text-danger');
+        this.#renderer.removeClass(span, 'text-danger');
       }
     };
 
@@ -37,7 +35,7 @@ export class RequiredAsteriskDirective implements OnInit {
     updateClass();
 
     // Inserisci lo span nel DOM
-    this.renderer.appendChild(this.el.nativeElement, span);
+    this.#renderer.appendChild(this.#el.nativeElement, span);
 
     // Riascolta ogni cambiamento
     control.statusChanges?.subscribe(() => updateClass());

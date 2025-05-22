@@ -7,6 +7,7 @@ import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-reque
 import { GridData } from '@models/types/grid-data.type';
 import { PagingFilter } from '@models/types/pagin-filter.type';
 import { Store } from '@ngrx/store';
+import { HasFunctionalityDirective } from '@providers/directives/has-functionality.directive';
 import { UserSessionService } from '@providers/services/user-session.service';
 import { AttoActions } from '@store/actions/atto.actions';
 import { selectCercaAtto } from '@store/selectors/atto.selector';
@@ -22,7 +23,7 @@ import { Nv12BozzaViewService } from './services/nv12-bozza.view.service';
 
 @Component({
   selector: 'app-nv12-bozza',
-  imports: [TableComponent, ReactiveFormsModule, DatePipe, CommonModule],
+  imports: [TableComponent, ReactiveFormsModule, DatePipe, CommonModule, HasFunctionalityDirective],
   templateUrl: './nv12-bozza.component.html',
   styleUrl: './nv12-bozza.component.scss',
   providers: [Nv12BozzaViewService, UserSessionService],
