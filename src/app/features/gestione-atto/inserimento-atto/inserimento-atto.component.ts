@@ -1,10 +1,11 @@
 import { FileItem } from '@components/form/attachments/models/file';
+import { ModalComponent } from '@components/layout/modal/modal.component';
 import { AttoDetail } from '@features/gestione-atto/models/atto-detail.type';
+import { ValidaAssociaComponent } from '@features/ricerca-atti/components/valida-associa/valida-associa.component';
 import { ListItem } from '@models/types/list-item.type';
 import { Role } from '@models/types/role.type';
 import { Store } from '@ngrx/store';
 import { HasFunctionalityDirective } from '@providers/directives/has-functionality.directive';
-import { NotifService } from '@providers/services/notif.service';
 import { UserSessionService } from '@providers/services/user-session.service';
 import { selectUserRole } from '@store/selectors/account.selectors';
 
@@ -18,6 +19,7 @@ import { distinctUntilChanged, Observable } from 'rxjs';
 
 import { ShowFieldDirective } from '../directives/show-field.directive';
 import { AttoForm, AttoFormExtraFieldType } from '../models/atto-form.type';
+import { BaseExtraFieldsType } from '../models/atto-form.type';
 import { AttoRequest } from '../models/atto-request.type';
 import { TarifarrioAttoType } from '../models/tariffario-atto.type';
 import { TipoAtto } from '../models/tipo-atto';
@@ -47,6 +49,8 @@ import { FormLrLsRcrRgrComponent } from './components/form-lr-ls-rcr-rgr/form-lr
     CommonModule,
     HasFunctionalityDirective,
     FormsModule,
+    ValidaAssociaComponent,
+    ModalComponent,
   ],
   templateUrl: './inserimento-atto.component.html',
   styleUrl: './inserimento-atto.component.scss',
@@ -81,8 +85,29 @@ export default class InserimentoAttoComponent implements OnInit {
   };
 
   tipi_atto = TipoAtto;
+
   get tipo_atto() {
     return this.form?.get('tipo_atto')?.value;
+  }
+
+  get data_atto(): Date | undefined {
+    const date = (this.form?.get('extra_fields') as unknown as FormGroup<BaseExtraFieldsType>).getRawValue()?.data_atto;
+    if (date) {
+      return new Date(date);
+    }
+    return undefined;
+  }
+
+  get numero_atto() {
+    const numero_atto = (this.form?.get('extra_fields') as unknown as FormGroup<BaseExtraFieldsType>).getRawValue()?.numero_atto;
+    if (numero_atto) {
+      return parseInt(numero_atto);
+    }
+    return;
+  }
+
+  get oggetto() {
+    return (this.form?.get('extra_fields') as unknown as FormGroup<BaseExtraFieldsType>).getRawValue()?.oggetto;
   }
 
   ngOnInit(): void {
@@ -113,7 +138,10 @@ export default class InserimentoAttoComponent implements OnInit {
           }
         },
       });
-    if (atto && atto.fK_TIPO_ATTO) {
+    if (atto) {
+      if (atto.iD_ATTO) {
+        this.idAtto = atto.iD_ATTO;
+      }
       if (atto.fK_TIPO_ATTO) {
         this.form.get('tipo_atto')?.setValue(this.types().find((x) => x.value == atto!.fK_TIPO_ATTO)!);
       }
@@ -175,16 +203,6 @@ export default class InserimentoAttoComponent implements OnInit {
     console.log('abort');
   }
 
-  #notifServie = inject(NotifService);
-
-  validate(): void {
-    this.#notifServie.addNotification('ciao', 'success');
-    this.#notifServie.addNotification('ciao', 'info');
-    this.#notifServie.addNotification('ciao', 'warning');
-    this.#notifServie.addNotification('ciao', 'danger');
-    console.log('validate');
-  }
-
   save(): void {
     const atto = this.#viewService.buildRequest(
       this.tipo_atto as ListItem,
@@ -194,5 +212,24 @@ export default class InserimentoAttoComponent implements OnInit {
       this.attoDetail?.()?.iD_ATTO ?? this.idAtto,
     );
     this.store.dispatch(GestioneAttoActions.saveAtto({ atto_request: atto as AttoRequest, attachments: this.fileItems }));
+  }
+
+  validaOpen = false;
+  openValida(): void {
+    this.validaOpen = true;
+  }
+
+  confermaValidazione(idBollettino: number | undefined) {
+    if (idBollettino) {
+      console.log('Valida e Associa atto al bollettino', idBollettino);
+    } else {
+      console.log('Valida atto');
+    }
+    // logica di eliminazione dell'atto
+    this.closeModal();
+  }
+
+  closeModal() {
+    this.validaOpen = false;
   }
 }

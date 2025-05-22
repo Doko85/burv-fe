@@ -111,7 +111,13 @@
 <!-- #region validazione atti -->
 @if (validaOpen) {
   <app-modal title="Validazione/Associazione Atto" [isVisible]="validaOpen" size="xl" [showFooter]="false" (closed)="closeModal()">
-    <app-valida-associa [atto]="attoModal!" (closeSection)="closeModal()" (conferma)="confermaValidazione($event)" />
+    <app-valida-associa
+      [tipo_atto]="attoModal!.dsTipoAtto"
+      [num_atto]="attoModal!.numAtto"
+      [data_atto]="attoModal!.dtDataAtto"
+      [oggetto_atto]="attoModal!.dsOggettoTxt"
+      (closeSection)="closeModal()"
+      (conferma)="confermaValidazione($event)" />
   </app-modal>
 }
 <!-- #endregion validazione atti -->

@@ -41,9 +41,11 @@
               (filesChanged)="updateAttachments($event)" />
             <app-form-circolari
               *showField="[tipi_atto.CIRCOLARI]; tipoAtto: tipo_atto?.text"
+              [fileItems]="fileItems"
               [form]="form.controls.extra_fields"
               [fieldsToReset]="fieldsToReset()"
-              (resetField)="toggleFieldToReset($event)" />
+              (resetField)="toggleFieldToReset($event)"
+              (filesChanged)="updateAttachments($event)" />
             <app-form-dpgr-opgr
               *showField="
                 [tipi_atto.DECRETO_DEL_PRESIDENTE_DELLA_GIUNTA_REGIONALE, tipi_atto.ORDINANZE_DEL_PRESIDENTE_DELLA_GIUNTA_REGIONALE];
@@ -89,7 +91,7 @@
               </button>
               <button type="button" appHasFunctionality="Azione_Atto_Annulla" class="btn btn-secondary me-3" (click)="abort()">ANNULLA</button>
               <button type="submit" appHasFunctionality="Azione_Atto_Salva" class="btn btn-primary me-3" (click)="save()">SALVA</button>
-              <button type="button" appHasFunctionality="Azione_Atto_Valida" class="btn btn-success" (click)="validate()">VALIDA</button>
+              <button type="button" appHasFunctionality="Azione_Atto_Valida" class="btn btn-success" (click)="openValida()">VALIDA</button>
             </div>
           </div>
         </article>
@@ -97,6 +99,20 @@
     </form>
   }
 </section>
+
+<!-- #region validazione atti -->
+@if (validaOpen) {
+  <app-modal title="Validazione/Associazione Atto" [isVisible]="validaOpen" size="xl" [showFooter]="false" (closed)="closeModal()">
+    <app-valida-associa
+      [num_atto]="numero_atto"
+      [data_atto]="data_atto"
+      [tipo_atto]="tipo_atto!.text!"
+      [oggetto_atto]="oggetto"
+      (closeSection)="closeModal()"
+      (conferma)="confermaValidazione($event)" />
+  </app-modal>
+}
+<!-- #endregion validazione atti -->
 
 <!-- id="formGroupExampleInputWithHelp" -->
 <!-- aria-describedby="formGroupExampleInputWithHelpDescription" -->

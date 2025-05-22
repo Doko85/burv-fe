@@ -10,7 +10,7 @@ export type AttoRequest = {
   deArticoli?: string;
   deFormulaFinale?: string;
   dsLuogoData?: string;
-  fkSottoscrivente?: number;
+  fkSottoscrivente?: number | undefined;
   fkMateria?: number;
   dsDirigente?: string;
   dePremessa?: string;

@@ -1,7 +1,7 @@
 import { FileItem } from '@components/form/attachments/models/file';
 import { ATTO_INTEGRALE } from '@data/atto-integrale';
 import { CODICE_FATTURAZIONE } from '@data/codice-fatturazione';
-import { MATERIA } from '@data/materia';
+// import { MATERIA } from '@data/materia';
 // import { SOTTOSCRIVENTE } from '@data/sottoscrivente';
 // import { TIPI_ATTO } from '@data/tipi-atto';
 import { TIPO_CONCORSO } from '@data/tipo-concorso';
@@ -29,7 +29,7 @@ export class GestioneAttoHttpService {
   }
 
   getMateria(): Observable<ListItem[]> {
-    return of(MATERIA);
+    return this.#http.get<ListItem[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/GetMateriaDDL`);
   }
 
   getAttoIntegrale(): Observable<ListItem[]> {

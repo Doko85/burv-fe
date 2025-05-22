@@ -1,11 +1,11 @@
-@if (atto()) {
+@if (num_atto()) {
   <div class="area-info">
-    <div><label class="title-in-line">Tipologia Atto:</label> {{ atto().dsTipoAtto }}</div>
+    <div><label class="title-in-line">Tipologia Atto:</label> {{ tipo_atto() }}</div>
     <div class="grid-container r2">
-      <div><label class="title-in-line">Data Decreto:</label> {{ atto().dtDataAtto | customDate }}</div>
-      <div><label class="title-in-line">Numero:</label> {{ atto().numAtto }}</div>
+      <div><label class="title-in-line">Data Decreto:</label> {{ data_atto() | customDate }}</div>
+      <div><label class="title-in-line">Numero:</label> {{ num_atto() }}</div>
     </div>
-    <div><label class="title-in-line">Oggetto:</label> {{ atto().dsOggettoTxt }}</div>
+    <div><label class="title-in-line">Oggetto:</label> {{ oggetto_atto() }}</div>
     <div class="m-t-20">
       <label class="title-in-line">Seleziona bollettino </label>
       <select [(ngModel)]="bollettinoSelezionato">

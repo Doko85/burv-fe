@@ -9,7 +9,7 @@ export type AttoForm = {
 
 export type AttoFormExtraFieldType = AttoLeggeRegionaleForm | AttoCircolareForm | ConcorsoForm | AttiEntiVariForm;
 
-type BaseExtraFieldsType = {
+export type BaseExtraFieldsType = {
   numero_atto: FormControl<string>;
   data_atto: FormControl<string>;
   oggetto: FormControl<string>;
@@ -20,7 +20,7 @@ export type AttoLeggeRegionaleForm = {
   testo: FormControl<string>;
   formula_finale: FormControl<string>;
   luogo_data: FormControl<string>;
-  sottoscrivente: FormControl<number>;
+  sottoscrivente: FormControl<number | undefined>;
   articoli: FormControl<string | null>;
   ndr: FormControl<string | null>;
   dati_informativi: FormControl<string | null>;
@@ -28,9 +28,9 @@ export type AttoLeggeRegionaleForm = {
 } & BaseExtraFieldsType;
 
 export type AttoCircolareForm = {
-  materia: FormControl<string>;
+  materia: FormControl<number | undefined>;
   testo: FormControl<string>;
-  sottoscrivente: FormControl<string>;
+  sottoscrivente: FormControl<number | undefined>;
   ndr: FormControl<string | null>;
   // allegati
 } & BaseExtraFieldsType;

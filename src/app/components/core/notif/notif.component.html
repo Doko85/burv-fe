@@ -3,7 +3,7 @@
     @for (notification of notifications; track notification) {
       <div class="toast show bi-toast" [ngClass]="'bi-toast-' + notification.type">
         <div class="toast-body d-flex align-items-center justify-content-between">
-          <div class="d-flex align-items-center">
+          <div class="d-flex align-items-center m-1">
             <i [ngClass]="getIconClass(notification.type)" class="me-2"></i>
             <span>{{ notification.message }}</span>
           </div>

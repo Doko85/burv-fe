@@ -87,7 +87,7 @@ export class GestioneAttoEffects {
       switchMap((request) =>
         this.#httpService.saveAtto(request.atto_request, request.attachments).pipe(
           map((atto_response) => {
-            this.#notifService.addNotification('Salvataggio avvenuto con successo');
+            this.#notifService.addNotification('Atto salvato con successo e visibile all\'interno della sezione "Gestione Inserzioni"');
             return GestioneAttoActions.saveAttoSuccess({ atto_id: atto_response.ret_value as number });
           }),
         ),

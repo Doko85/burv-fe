@@ -1,4 +1,3 @@
-import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { SelectListItem } from '@models/types/select-list-item.type';
 import { CustomDatePipe } from '@providers/pipes/custom-date.pipe';
 
@@ -13,7 +12,10 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './valida-associa.component.scss',
 })
 export class ValidaAssociaComponent {
-  atto = input.required<AttoResponse>();
+  tipo_atto = input.required<string>();
+  num_atto = input.required<number | undefined>();
+  data_atto = input.required<Date | undefined>();
+  oggetto_atto = input.required<string>();
   conferma = output<number | undefined>();
   closeSection = output();
 

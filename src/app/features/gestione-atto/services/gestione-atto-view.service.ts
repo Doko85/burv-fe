@@ -61,29 +61,26 @@ export class GestioneAttoViewService {
     idStato: number | undefined = undefined,
     idAtto: number | undefined = undefined,
   ) {
-    switch (tipo_atto.text) {
-      case TipoAtto.LEGGI_REGIONALI:
-      case TipoAtto.LEGGI_REGIONALI_STATUTARIE:
-      case TipoAtto.REGOLAMENTI_DEL_CONSIGLIO_REGIONALE:
-      case TipoAtto.REGOLAMENTI_DELLA_GIUNTA_REGIONALE:
-        return this.buildLrLsRcrRgrFormRequest(tipo_atto, form, fileItems, idStato, idAtto);
-      default:
-        return null;
-    }
-  }
-
-  buildLrLsRcrRgrFormRequest(
-    tipo_atto: ListItem,
-    form: FormGroup<AttoForm>,
-    fileItems: FileItem[],
-    idStato: number | undefined = undefined,
-    idAtto: number | undefined = undefined,
-  ) {
     const request: AttoRequest = {
       idAtto: idAtto,
       fkTipoAtto: tipo_atto.value as number,
       fkStato: idStato ?? 1,
     };
+
+    switch (tipo_atto.text) {
+      case TipoAtto.LEGGI_REGIONALI:
+      case TipoAtto.LEGGI_REGIONALI_STATUTARIE:
+      case TipoAtto.REGOLAMENTI_DEL_CONSIGLIO_REGIONALE:
+      case TipoAtto.REGOLAMENTI_DELLA_GIUNTA_REGIONALE:
+        return this.buildLrLsRcrRgrFormRequest(request, form, fileItems);
+      case TipoAtto.CIRCOLARI:
+        return this.buildCircolareFormRequest(request, form, fileItems);
+      default:
+        return null;
+    }
+  }
+
+  buildLrLsRcrRgrFormRequest(request: AttoRequest, form: FormGroup<AttoForm>, fileItems: FileItem[]) {
     const atto = (form?.get('extra_fields') as FormGroup<AttoLeggeRegionaleForm>).getRawValue();
     if (atto) {
       request.numAtto = parseInt(atto.numero_atto);
@@ -97,8 +94,22 @@ export class GestioneAttoViewService {
       request.deArticoli = atto.articoli ?? '';
       request.deNdr = atto.ndr ?? '';
       request.deDatiInformativi = atto.dati_informativi ?? '';
-      request.fkTipoAtto = tipo_atto.value as number;
       request.isIntegrale = false;
+      request.lst_elencoAllegati = fileItems;
+    }
+    return request;
+  }
+
+  buildCircolareFormRequest(request: AttoRequest, form: FormGroup<AttoForm>, fileItems: FileItem[]) {
+    const atto = (form?.get('extra_fields') as FormGroup<AttoCircolareForm>).getRawValue();
+    if (atto) {
+      request.numAtto = parseInt(atto.numero_atto);
+      request.dtDataAtto = atto.data_atto as unknown as Date;
+      request.dsOggetto = atto.oggetto as unknown as string;
+      request.deTesto = atto.testo;
+      request.fkSottoscrivente = atto.sottoscrivente;
+      request.deNdr = atto.ndr ?? '';
+      request.fkMateria = atto.materia;
       request.lst_elencoAllegati = fileItems;
     }
     return request;
@@ -113,7 +124,7 @@ export class GestioneAttoViewService {
       testo: new FormControl<string>(data?.dE_TESTO ?? '', { nonNullable: true, validators: [Validators.required] }),
       formula_finale: new FormControl<string>(data?.dE_FORMULA_FINALE ?? '', { nonNullable: true, validators: [Validators.required] }),
       luogo_data: new FormControl<string>(data?.dS_LUOGO_DATA ?? '', { nonNullable: true, validators: [Validators.required] }),
-      sottoscrivente: new FormControl<number>(data?.fK_SOTTOSCRIVENTE ?? -1, { nonNullable: true, validators: [Validators.required] }),
+      sottoscrivente: new FormControl<number | undefined>(data?.fK_SOTTOSCRIVENTE ?? undefined, { nonNullable: true, validators: [Validators.required] }),
       articoli: new FormControl<string | null>(data?.dE_ARTICOLI ?? null),
       ndr: new FormControl<string | null>(data?.dE_NDR ?? null),
       dati_informativi: new FormControl<string | null>(data?.dE_DATI_INFORMATIVI ?? null),
@@ -124,12 +135,12 @@ export class GestioneAttoViewService {
   private getCircolareForm(data: AttoDetail | null = null): FormGroup<AttoCircolareForm> {
     return new FormGroup<AttoCircolareForm>({
       numero_atto: new FormControl<string>(data?.nuM_ATTO?.toString() ?? '', { nonNullable: true, validators: [Validators.required] }),
-      data_atto: new FormControl<string>('', { nonNullable: true, validators: [Validators.required] }),
-      oggetto: new FormControl<string>('', { nonNullable: true, validators: [Validators.required] }),
-      materia: new FormControl<string>('', { nonNullable: true, validators: [Validators.required] }),
-      testo: new FormControl<string>('', { nonNullable: true, validators: [Validators.required] }),
-      ndr: new FormControl<string | null>(null),
-      sottoscrivente: new FormControl<string>('', { nonNullable: true }),
+      data_atto: new FormControl<string>(data?.dT_DATA_ATTO?.toString() ?? '', { nonNullable: true, validators: [Validators.required] }),
+      oggetto: new FormControl<string>(data?.dS_OGGETTO ?? '', { nonNullable: true, validators: [Validators.required] }),
+      materia: new FormControl<number | undefined>(data?.fK_MATERIA, { nonNullable: true, validators: [Validators.required] }),
+      testo: new FormControl<string>(data?.dE_TESTO ?? '', { nonNullable: true, validators: [Validators.required] }),
+      ndr: new FormControl<string | null>(data?.dE_NDR ?? null),
+      sottoscrivente: new FormControl<number | undefined>(data?.fK_SOTTOSCRIVENTE ?? undefined, { nonNullable: true, validators: [Validators.required] }),
       // allegati
     });
   }

@@ -1,4 +1,5 @@
 import { AttachmentsComponent } from '@components/form/attachments/attachments.component';
+import { FileItem } from '@components/form/attachments/models/file';
 import { Ckeditor4WrapperComponent } from '@components/form/ckeditor4-wrapper/ckeditor4-wrapper.component';
 import { ResetFieldEvent } from '@features/gestione-atto/shared/reset-field/reset-field-event.type';
 import { ResetFieldComponent } from '@features/gestione-atto/shared/reset-field/reset-field.component';
@@ -28,6 +29,8 @@ export class FormCircolariComponent implements OnInit {
   form = input.required<FormGroup>();
   fieldsToReset = input.required<string[]>();
   resetField = output<ResetFieldEvent>();
+  fileItems = input<FileItem[]>([]);
+  filesChanged = output<FileItem[]>();
 
   readonly #store = inject(Store);
 
