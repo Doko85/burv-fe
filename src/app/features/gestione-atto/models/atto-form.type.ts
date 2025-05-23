@@ -11,7 +11,7 @@ export type AttoFormExtraFieldType = AttoLeggeRegionaleForm | AttoCircolareForm 
 
 export type BaseExtraFieldsType = {
   numero_atto: FormControl<string>;
-  data_atto: FormControl<string>;
+  data_atto: FormControl<Date | null>;
   oggetto: FormControl<string>;
 };
 
@@ -92,8 +92,8 @@ export type AAAA = {
 
 export type AttoDPGROPGRSoloOggettoForm = {
   atto_integrale: FormControl<string>;
-  materia: FormControl<string>;
-  sottoscrivente: FormControl<string>;
+  materia: FormControl<number | undefined>;
+  sottoscrivente: FormControl<number | undefined>;
 } & BaseExtraFieldsType;
 
 export type AttoDPGROPGRIntegraleForm = {

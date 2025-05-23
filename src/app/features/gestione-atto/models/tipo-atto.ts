@@ -10,7 +10,7 @@ export const TipoAtto = {
   DECRETI_DEI_DIRIGENTI_REGIONALI: 'Decreti dei Dirigenti Regionali',
   DECRETI_DEL_DIFENSORE_CIVICO: 'Decreti del Difensore civico',
   DECRETI_DEL_PRESIDENTE_DEL_CONSIGLIO_REGIONALE: 'Decreti del Presidente del Consiglio Regionale',
-  DECRETO_DEL_PRESIDENTE_DELLA_GIUNTA_REGIONALE: 'Decreto del Presidente della Giunta regionale',
+  DECRETO_DEL_PRESIDENTE_DELLA_GIUNTA_REGIONALE: 'Decreti del Presidente della Giunta Regionale',
   DELIBERAZIONI_UFFICIO_DI_PRESIDENZA_DEL_CONSIGLIO_REGIONALE: "Deliberazioni dell'Ufficio di Presidenza del Consiglio Regionale",
   DELIBERAZIONI_DELLA_GIUNTA_REGIONALE: 'Deliberazioni della Giunta Regionale',
   DELIBERAZIONI_DEL_COMITATO_REGIONALE_PER_LE_COMUNICAZIONI_DEL_VENETO: 'Deliberazioni del Comitato Regionale per le Comunicazioni del Veneto',

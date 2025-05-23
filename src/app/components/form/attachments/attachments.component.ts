@@ -15,11 +15,15 @@ import { FileSizePipe } from './pipes/file-size.pipe';
 })
 export class AttachmentsComponent implements OnInit {
   ngOnInit(): void {
-    if (this.fileItems() && this.fileItems().length > 0) {
+    if (this.fileItems()) {
+      this.fileItemsInternal = this.fileItems();
+    }
+    if (this.fileItemsInternal && this.fileItemsInternal.length > 0) {
       this.sortByPosition();
     }
   }
   fileItems = input<FileItem[]>([]);
+  fileItemsInternal: FileItem[] = [];
   fieldName = input.required<string, string>({ transform: (value: string) => `file_upload_${value}` });
   maxFileSize = input.required<number>();
   filesChanged = output<FileItem[]>();
@@ -38,7 +42,7 @@ export class AttachmentsComponent implements OnInit {
         if (this.fileHasError(file)) {
           this.handleError(item);
         } else {
-          this.fileItems().push(item);
+          this.fileItemsInternal.push(item);
         }
       });
 
@@ -47,39 +51,39 @@ export class AttachmentsComponent implements OnInit {
   }
 
   sortByPosition(): void {
-    this.fileItems().sort((a, b) => a.ordinamento - b.ordinamento);
+    this.fileItemsInternal.sort((a, b) => a.ordinamento - b.ordinamento);
     this.updatePositions();
   }
 
   sortByDefault(): void {
-    this.fileItems().sort((a, b) => a.nomeFile!.localeCompare(b.nomeFile!, undefined, { numeric: true, sensitivity: 'base' }));
+    this.fileItemsInternal.sort((a, b) => a.nomeFile!.localeCompare(b.nomeFile!, undefined, { numeric: true, sensitivity: 'base' }));
     this.updatePositions();
   }
 
   updatePositions(): void {
-    this.fileItems().forEach((f, i) => (f.ordinamento = i));
-    this.filesChanged.emit(this.fileItems());
+    this.fileItemsInternal.forEach((f, i) => (f.ordinamento = i));
+    this.filesChanged.emit(this.fileItemsInternal);
   }
 
   onRemoveFile(index: number): void {
-    this.fileItems().splice(index, 1);
+    this.fileItemsInternal.splice(index, 1);
     this.updatePositions();
   }
 
   moveUp(index: number): void {
     if (index <= 0) return;
-    [this.fileItems()[index - 1], this.fileItems()[index]] = [this.fileItems()[index], this.fileItems()[index - 1]];
+    [this.fileItemsInternal[index - 1], this.fileItemsInternal[index]] = [this.fileItemsInternal[index], this.fileItemsInternal[index - 1]];
     this.updatePositions();
   }
 
   moveDown(index: number): void {
-    if (index >= this.fileItems().length - 1) return;
-    [this.fileItems()[index + 1], this.fileItems()[index]] = [this.fileItems()[index], this.fileItems()[index + 1]];
+    if (index >= this.fileItemsInternal.length - 1) return;
+    [this.fileItemsInternal[index + 1], this.fileItemsInternal[index]] = [this.fileItemsInternal[index], this.fileItemsInternal[index + 1]];
     this.updatePositions();
   }
 
   onDrop(event: CdkDragDrop<FileItem[]>) {
-    moveItemInArray(this.fileItems(), event.previousIndex, event.currentIndex);
+    moveItemInArray(this.fileItemsInternal, event.previousIndex, event.currentIndex);
     this.updatePositions();
   }
 
@@ -103,7 +107,7 @@ export class AttachmentsComponent implements OnInit {
 
   private fileHasError(file: File): boolean {
     const max = this.maxFiles();
-    return file.size > this.maxFileSize() || !this.accept().includes(file.type) || (!!max && this.fileItems().length >= max);
+    return file.size > this.maxFileSize() || !this.accept().includes(file.type) || (!!max && this.fileItemsInternal.length >= max);
   }
 
   private handleError(file: FileItem): void {
@@ -116,7 +120,7 @@ export class AttachmentsComponent implements OnInit {
       const extensionErrors = this.errors.extension || [];
       extensionErrors.push(file);
       this.errors.extension = extensionErrors;
-    } else if (max && this.fileItems().length >= max) {
+    } else if (max && this.fileItemsInternal.length >= max) {
       const maxFilesErrors = this.errors.maxFiles || [];
       maxFilesErrors.push(file);
       this.errors.maxFiles = maxFilesErrors;

@@ -2,7 +2,7 @@
   <form class="row g-3" [formGroup]="form()">
     <section class="col-12">
       <article class="form-group">
-        <h6>Tipologia di Pubblicazione</h6>
+        <h6 appRequiredAsterisk="">Tipologia di Pubblicazione</h6>
         <section class="select-wrapper w-25">
           <select formControlName="atto_integrale">
             @for (type of integrale$ | async; track type.value) {
@@ -16,30 +16,30 @@
     @if (atto_integrale_value) {
       <section class="col-6">
         <article class="form-group">
-          <h6>Numero</h6>
+          <h6 appRequiredAsterisk="numero_atto">Numero</h6>
           <input type="text" class="form-control" formControlName="numero_atto" />
         </article>
       </section>
       <section class="col-6">
         <article class="form-group">
-          <h6>Data</h6>
+          <h6 appRequiredAsterisk="data_atto">Data</h6>
           <input type="date" class="form-control" formControlName="data_atto" />
         </article>
       </section>
       <section class="col-12">
         <article class="form-group">
-          <h6>Oggetto</h6>
+          <h6 appRequiredAsterisk="oggetto">Oggetto</h6>
           <app-reset-field (changed)="resetField.emit($event)" fieldName="oggetto" [fieldsToReset]="fieldsToReset()" />
           <app-ckeditor4-wrapper [form]="form()" fieldName="oggetto" />
         </article>
       </section>
-      <section class="col-4">
+      <section class="col-6">
         <article class="inserimento-atto-materia mb-3">
-          <h6>Materia</h6>
+          <h6 appRequiredAsterisk="materia">Materia</h6>
           <section class="select-wrapper w-100">
             <select formControlName="materia">
               @for (materia of materia$ | async; track materia.value) {
-                <option [value]="materia.description">{{ materia.description }}</option>
+                <option [value]="materia.value">{{ materia.text }}</option>
               }
             </select>
           </section>
@@ -88,20 +88,20 @@
         <section class="col-12">
           <article class="inserimento-atto-attachments mb-3">
             <h6>Allegati</h6>
-            <app-attachments [maxFileSize]="83886080.04" fieldName="allegati" />
+            <app-attachments [fileItems]="fileItems()" [maxFileSize]="83886080.04" fieldName="allegati" (filesChanged)="filesChanged.emit($event)" />
           </article>
         </section>
       }
     }
 
     <ng-template #sottoscriventeForm>
-      <section class="col-4">
+      <section class="col-6">
         <article class="inserimento-atto-materia mb-3">
-          <h6>Sottoscrivente</h6>
+          <h6 appRequiredAsterisk="sottoscrivente">Sottoscrivente</h6>
           <section class="select-wrapper w-100">
             <select formControlName="sottoscrivente">
               @for (sottoscrivente of sottoscrivente$ | async; track sottoscrivente.value) {
-                <option [value]="sottoscrivente.value">{{ sottoscrivente.description }}</option>
+                <option [value]="sottoscrivente.value">{{ sottoscrivente.text }}</option>
               }
             </select>
           </section>

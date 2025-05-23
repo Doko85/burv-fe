@@ -75,6 +75,9 @@ export class GestioneAttoViewService {
         return this.buildLrLsRcrRgrFormRequest(request, form, fileItems);
       case TipoAtto.CIRCOLARI:
         return this.buildCircolareFormRequest(request, form, fileItems);
+      case TipoAtto.DECRETO_DEL_PRESIDENTE_DELLA_GIUNTA_REGIONALE:
+      case TipoAtto.ORDINANZE_DEL_PRESIDENTE_DELLA_GIUNTA_REGIONALE:
+        return this.buildDPGROPGRFormRequest(request, form, fileItems);
       default:
         return null;
     }
@@ -115,10 +118,32 @@ export class GestioneAttoViewService {
     return request;
   }
 
+  buildDPGROPGRFormRequest(request: AttoRequest, form: FormGroup<AttoForm>, fileItems: FileItem[]) {
+    const atto = (form?.get('extra_fields') as FormGroup).getRawValue();
+
+    request.isIntegrale = atto.atto_integrale == 'S';
+
+    request.numAtto = parseInt(atto.numero_atto);
+    request.dtDataAtto = atto.data_atto as unknown as Date;
+    request.dsOggetto = atto.oggetto as unknown as string;
+    request.fkMateria = atto.materia;
+    request.fkSottoscrivente = atto.sottoscrivente;
+
+    if (request.isIntegrale) {
+      request.notePerTrasparenza = atto.note_trasparenza;
+      request.dsDirigente = atto.dirigente;
+      request.dePremessa = atto.premessa;
+      request.deDispositivo = atto.dispositivo;
+      request.deNdr = atto.ndr ?? '';
+      request.lst_elencoAllegati = fileItems;
+    }
+    return request;
+  }
+
   private getLrLsRcrRgrForm(data: AttoDetail | null = null): FormGroup<AttoLeggeRegionaleForm> {
     return new FormGroup<AttoLeggeRegionaleForm>({
       numero_atto: new FormControl<string>(data?.nuM_ATTO?.toString() ?? '', { nonNullable: true, validators: [Validators.required] }),
-      data_atto: new FormControl<string>(data?.dT_DATA_ATTO?.toString() ?? '', { nonNullable: true, validators: [Validators.required] }),
+      data_atto: new FormControl<Date | null>(data?.dT_DATA_ATTO ?? null, { nonNullable: true, validators: [Validators.required] }),
       oggetto: new FormControl<string>(data?.dS_OGGETTO ?? '', { nonNullable: true, validators: [Validators.required] }),
       formula_iniziale: new FormControl<string>(data?.dE_FORMULAZIONE ?? '', { nonNullable: true, validators: [Validators.required] }),
       testo: new FormControl<string>(data?.dE_TESTO ?? '', { nonNullable: true, validators: [Validators.required] }),
@@ -135,12 +160,12 @@ export class GestioneAttoViewService {
   private getCircolareForm(data: AttoDetail | null = null): FormGroup<AttoCircolareForm> {
     return new FormGroup<AttoCircolareForm>({
       numero_atto: new FormControl<string>(data?.nuM_ATTO?.toString() ?? '', { nonNullable: true, validators: [Validators.required] }),
-      data_atto: new FormControl<string>(data?.dT_DATA_ATTO?.toString() ?? '', { nonNullable: true, validators: [Validators.required] }),
+      data_atto: new FormControl<Date | null>(data?.dT_DATA_ATTO ?? null, { nonNullable: true, validators: [Validators.required] }),
       oggetto: new FormControl<string>(data?.dS_OGGETTO ?? '', { nonNullable: true, validators: [Validators.required] }),
       materia: new FormControl<number | undefined>(data?.fK_MATERIA, { nonNullable: true, validators: [Validators.required] }),
       testo: new FormControl<string>(data?.dE_TESTO ?? '', { nonNullable: true, validators: [Validators.required] }),
       ndr: new FormControl<string | null>(data?.dE_NDR ?? null),
-      sottoscrivente: new FormControl<number | undefined>(data?.fK_SOTTOSCRIVENTE ?? undefined, { nonNullable: true, validators: [Validators.required] }),
+      sottoscrivente: new FormControl<number | undefined>(data?.fK_SOTTOSCRIVENTE, { nonNullable: true, validators: [Validators.required] }),
       // allegati
     });
   }
@@ -185,7 +210,7 @@ export class GestioneAttoViewService {
       telefono: new FormControl<string | null>(null),
       email: new FormControl<string | null>(null),
       numero_atto: new FormControl<string>(data?.nuM_ATTO?.toString() ?? '', { nonNullable: true, validators: [Validators.required] }),
-      data_atto: new FormControl<string>('', { nonNullable: true, validators: [Validators.required] }),
+      data_atto: new FormControl<Date | null>(data?.dT_DATA_ATTO ?? null, { nonNullable: true, validators: [Validators.required] }),
       oggetto: new FormControl<string>('', { nonNullable: true, validators: [Validators.required] }),
       // allegati
     });
@@ -195,27 +220,27 @@ export class GestioneAttoViewService {
     return new FormGroup<AttoDPGROPGRSoloOggettoForm>({
       atto_integrale: new FormControl<string>(data ? (data.fG_ATTO_INTEGRALE ? 'S' : 'N') : '', { nonNullable: true, validators: [Validators.required] }),
       numero_atto: new FormControl<string>(data?.nuM_ATTO?.toString() ?? '', { nonNullable: true, validators: [Validators.required] }),
-      data_atto: new FormControl<string>('', { nonNullable: true, validators: [Validators.required] }),
-      oggetto: new FormControl<string>('', { nonNullable: true, validators: [Validators.required] }),
-      materia: new FormControl<string>('', { nonNullable: true, validators: [Validators.required] }),
-      sottoscrivente: new FormControl<string>('', { nonNullable: true }),
+      data_atto: new FormControl<Date | null>(data?.dT_DATA_ATTO ?? null, { nonNullable: true, validators: [Validators.required] }),
+      oggetto: new FormControl<string>(data?.dS_OGGETTO ?? '', { nonNullable: true, validators: [Validators.required] }),
+      materia: new FormControl<number | undefined>(data?.fK_MATERIA, { nonNullable: true, validators: [Validators.required] }),
+      sottoscrivente: new FormControl<number | undefined>(data?.fK_SOTTOSCRIVENTE, { nonNullable: true }),
     });
   }
 
   initDPGROPGRIntegraleForm(data: AttoDetail | null = null) {
     return new FormGroup({
       dirigente: new FormControl<string>(data ? data.dS_DIRIGENTE : 'Il Presidente', { nonNullable: true }),
-      premessa: new FormControl<string | null>(null),
-      note_trasparenza: new FormControl<string | null>(null),
-      dispositivo: new FormControl<string | null>(null),
-      ndr: new FormControl<string | null>(null),
+      premessa: new FormControl<string | null>(data?.dE_PREMESSA ?? null),
+      note_trasparenza: new FormControl<string | null>(data?.dE_FORMULAZIONE ?? null),
+      dispositivo: new FormControl<string | null>(data?.dE_DISPOSITIVO ?? null),
+      ndr: new FormControl<string | null>(data?.dE_NDR ?? null),
       // allegati
     });
   }
 
   private getDPGROPGRIntegraleForm(data: AttoDetail | null = null): FormGroup<AttoDPGROPGRIntegraleForm> {
     return new FormGroup<AttoDPGROPGRIntegraleForm>({
-      ...this.getDPGROPGRSoloOggettoForm().controls,
+      ...this.getDPGROPGRSoloOggettoForm(data).controls,
       ...this.initDPGROPGRIntegraleForm(data).controls,
     });
   }

@@ -53,7 +53,9 @@
               "
               [form]="form.controls.extra_fields"
               [fieldsToReset]="fieldsToReset()"
-              (resetField)="toggleFieldToReset($event)" />
+              [fileItems]="fileItems"
+              (resetField)="toggleFieldToReset($event)"
+              (filesChanged)="updateAttachments($event)" />
             <app-form-concorsi
               *showField="[tipi_atto.CONCORSI]; tipoAtto: tipo_atto?.text"
               [form]="form.controls.extra_fields"

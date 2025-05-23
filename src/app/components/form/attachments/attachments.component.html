@@ -46,7 +46,7 @@
       </article>
     }
   </ng-template>
-  @if (fileItems().length) {
+  @if (fileItemsInternal.length) {
     <article class="file-upload-table">
       <table>
         <thead>
@@ -57,8 +57,8 @@
             <th>Azioni</th>
           </tr>
         </thead>
-        <tbody cdkDropList [cdkDropListData]="fileItems()" (cdkDropListDropped)="onDrop($event)">
-          @for (item of fileItems(); track item; let idx = $index) {
+        <tbody cdkDropList [cdkDropListData]="fileItemsInternal" (cdkDropListDropped)="onDrop($event)">
+          @for (item of fileItemsInternal; track item; let idx = $index) {
             <tr cdkDrag>
               <td cdkDragHandle>
                 <i class="pi pi-caret-up" (click)="moveUp(idx)" title="Sposta in su"></i>
