@@ -42,18 +42,13 @@ export class GestioneAttoEffects {
     );
   });
 
-  tipoConcorso$ = createEffect(() => {
-    return this.#actions.pipe(
-      ofType(GestioneAttoActions.getTipoConcorso),
-      switchMap(() => this.#httpService.getTipoConcorso().pipe(map((tipo_concorso) => GestioneAttoActions.getTipoConcorsoSuccess({ tipo_concorso })))),
-    );
-  });
-
   codiceFatturazione$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(GestioneAttoActions.getCodiceFatturazione),
-      switchMap(() =>
-        this.#httpService.getCodiceFatturazione().pipe(map((codice_fatturazione) => GestioneAttoActions.getCodiceFatturazioneSuccess({ codice_fatturazione }))),
+      switchMap((request) =>
+        this.#httpService
+          .getCodiceFatturazione(request)
+          .pipe(map((codice_fatturazione) => GestioneAttoActions.getCodiceFatturazioneSuccess({ codice_fatturazione }))),
       ),
     );
   });
@@ -61,16 +56,7 @@ export class GestioneAttoEffects {
   tipoPagamento$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(GestioneAttoActions.getTipoPagamento),
-      switchMap(() => this.#httpService.getTipoConcorso().pipe(map((tipo_pagamento) => GestioneAttoActions.getTipoPagamentoSuccess({ tipo_pagamento })))),
-    );
-  });
-
-  estrattoConcorso$ = createEffect(() => {
-    return this.#actions.pipe(
-      ofType(GestioneAttoActions.getEstrattoConcorso),
-      switchMap(() =>
-        this.#httpService.getTipoConcorso().pipe(map((estratto_concorso) => GestioneAttoActions.getEstrattoConcorsoSuccess({ estratto_concorso }))),
-      ),
+      switchMap(() => this.#httpService.getTipoPagamento().pipe(map((tipo_pagamento) => GestioneAttoActions.getTipoPagamentoSuccess({ tipo_pagamento })))),
     );
   });
 
@@ -91,6 +77,54 @@ export class GestioneAttoEffects {
             return GestioneAttoActions.saveAttoSuccess({ atto_id: atto_response.ret_value as number });
           }),
         ),
+      ),
+    );
+  });
+
+  strutture$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(GestioneAttoActions.getStrutture),
+      switchMap((request) =>
+        this.#httpService.getStrutture(request.tipoAtto, request.filter).pipe(map((strutture) => GestioneAttoActions.getStruttureSuccess({ strutture }))),
+      ),
+    );
+  });
+
+  prefissoStrutture$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(GestioneAttoActions.getPrefissoStrutture),
+      switchMap(() =>
+        this.#httpService.getPrefissoStrutture().pipe(map((prefisso_strutture) => GestioneAttoActions.getPrefissoStruttureSuccess({ prefisso_strutture }))),
+      ),
+    );
+  });
+
+  sottotipo$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(GestioneAttoActions.getSottotipo),
+      switchMap((request) => this.#httpService.getSottotipo(request.tipoAtto).pipe(map((sottotipo) => GestioneAttoActions.getSottotipoSuccess({ sottotipo })))),
+    );
+  });
+
+  ente_utente$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(GestioneAttoActions.getEnteUtente),
+      switchMap(() => this.#httpService.getEnteUtente().pipe(map((ente_utente) => GestioneAttoActions.getEnteUtenteSuccess({ ente_utente })))),
+    );
+  });
+
+  tipologie_enti$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(GestioneAttoActions.getTipoligieEnti),
+      switchMap(() => this.#httpService.getTipologieEnti().pipe(map((tipologie_enti) => GestioneAttoActions.getTipoligieEntiSuccess({ tipologie_enti })))),
+    );
+  });
+
+  enti_autore$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(GestioneAttoActions.getEnteAutore),
+      switchMap((request) =>
+        this.#httpService.getEntiAutore(request.id_tipo_ente).pipe(map((enti_autore) => GestioneAttoActions.getEnteAutoreSuccess({ enti_autore }))),
       ),
     );
   });

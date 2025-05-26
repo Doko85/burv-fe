@@ -1,0 +1,80 @@
+@if (form()) {
+  <form class="row g-3" [formGroup]="form()">
+    <section class="col-12">
+      <article class="form-group">
+        <h6 appRequiredAsterisk="">Tipologia di Pubblicazione</h6>
+        <section class="select-wrapper w-25">
+          <select formControlName="atto_integrale">
+            @for (type of integrale$ | async; track type.value) {
+              <option [value]="type.value">{{ type.description }}</option>
+            }
+          </select>
+        </section>
+      </article>
+    </section>
+    @let atto_integrale_value = form().controls['atto_integrale'].value || null;
+    @if (atto_integrale_value) {
+      <section class="col-6">
+        <article class="form-group">
+          <h6 appRequiredAsterisk="numero_atto">Numero</h6>
+          <input type="text" class="form-control" formControlName="numero_atto" />
+        </article>
+      </section>
+      <section class="col-6">
+        <article class="form-group">
+          <h6 appRequiredAsterisk="data_atto">Data</h6>
+          <input type="date" class="form-control" formControlName="data_atto" />
+        </article>
+      </section>
+      <section class="col-12">
+        <article class="form-group">
+          <h6 appRequiredAsterisk="oggetto">Oggetto</h6>
+          <app-reset-field (changed)="resetField.emit($event)" fieldName="oggetto" [fieldsToReset]="fieldsToReset()" />
+          <app-ckeditor4-wrapper [form]="form()" fieldName="oggetto" />
+        </article>
+      </section>
+      <section class="col-6">
+        <article class="inserimento-atto-materia mb-3">
+          <h6 appRequiredAsterisk="materia">Materia</h6>
+          <section class="select-wrapper w-100">
+            <select formControlName="materia">
+              @for (materia of materia$ | async; track materia.value) {
+                <option [value]="materia.value">{{ materia.text }}</option>
+              }
+            </select>
+          </section>
+        </article>
+      </section>
+
+      @if (atto_integrale_value === 'S') {
+        <section class="col-12">
+          <article class="inserimento-atto-transparency-notes mb-3">
+            <h6>Note per la Trasparenza</h6>
+            <app-reset-field (changed)="resetField.emit($event)" fieldName="note_trasparenza" [fieldsToReset]="fieldsToReset()" />
+            <app-ckeditor4-wrapper [form]="form()" fieldName="note_trasparenza" />
+          </article>
+        </section>
+        <section class="col-12">
+          <article class="inserimento-atto-premessa mb-3">
+            <h6>Premesse</h6>
+            <app-reset-field (changed)="resetField.emit($event)" fieldName="premessa" [fieldsToReset]="fieldsToReset()" />
+            <app-ckeditor4-wrapper [form]="form()" fieldName="premessa" />
+          </article>
+        </section>
+        <section class="col-12">
+          <article class="inserimento-atto-ndr mb-3">
+            <h6>Note di Redazione</h6>
+            <app-reset-field (changed)="resetField.emit($event)" fieldName="ndr" [fieldsToReset]="fieldsToReset()" />
+            <app-ckeditor4-wrapper [form]="form()" fieldName="ndr" />
+          </article>
+        </section>
+        <section class="col-12">
+          <article class="inserimento-atto-attachments mb-3">
+            <h6>Allegati</h6>
+            <app-attachments [fileItems]="fileItems()" [maxFileSize]="83886080.04" fieldName="allegati" (filesChanged)="filesChanged.emit($event)" />
+          </article>
+        </section>
+      }
+    }
+  </form>
+}

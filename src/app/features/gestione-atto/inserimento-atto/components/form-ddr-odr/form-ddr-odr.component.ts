@@ -1,0 +1,83 @@
+import { AttachmentsComponent } from '@components/form/attachments/attachments.component';
+import { FileItem } from '@components/form/attachments/models/file';
+import { Ckeditor4WrapperComponent } from '@components/form/ckeditor4-wrapper/ckeditor4-wrapper.component';
+import { ResetFieldEvent } from '@features/gestione-atto/shared/reset-field/reset-field-event.type';
+import { ResetFieldComponent } from '@features/gestione-atto/shared/reset-field/reset-field.component';
+import { selectAtto_integrale, selectMateria, selectPrefisso_strutture, selectSottoscrivente, selectStrutture } from '@features/gestione-atto/store';
+import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
+import { ListItem } from '@models/types/list-item.type';
+import { Store } from '@ngrx/store';
+
+import { AsyncPipe } from '@angular/common';
+import { Component, DestroyRef, inject, input, OnInit, output } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+
+import { Observable } from 'rxjs';
+
+/**
+ * This component is for the unique form for the following types
+ * DECRETO_DEL_PRESIDENTE_DELLA_GIUNTA_REGIONALE, ORDINANZE_DEL_PRESIDENTE_DELLA_GIUNTA_REGIONALE
+ **/
+
+@Component({
+  selector: 'app-form-ddr-odr',
+  imports: [ReactiveFormsModule, ResetFieldComponent, Ckeditor4WrapperComponent, AsyncPipe, AttachmentsComponent],
+  templateUrl: './form-ddr-odr.component.html',
+  styleUrl: './form-ddr-odr.component.scss',
+})
+export class FormDdrOdrComponent implements OnInit {
+  form = input.required<FormGroup>();
+  fieldsToReset = input.required<string[]>();
+  resetField = output<ResetFieldEvent>();
+  fileItems = input<FileItem[]>([]);
+  filesChanged = output<FileItem[]>();
+  tipo_atto = input.required<ListItem>();
+
+  readonly #destroyRef = inject(DestroyRef);
+  readonly #store = inject(Store);
+
+  integrale$: Observable<ListItem[]>;
+  materia$: Observable<ListItem[]>;
+  sottoscrivente$: Observable<ListItem[]>;
+  prefisso_strutture$: Observable<ListItem[]>;
+  strutture$: Observable<ListItem[]>;
+
+  constructor() {
+    this.integrale$ = this.#store.select(selectAtto_integrale);
+    this.materia$ = this.#store.select(selectMateria);
+    this.sottoscrivente$ = this.#store.select(selectSottoscrivente);
+    this.prefisso_strutture$ = this.#store.select(selectPrefisso_strutture);
+    this.strutture$ = this.#store.select(selectStrutture);
+  }
+
+  ngOnInit(): void {
+    this.#store.dispatch(GestioneAttoActions.getAttoIntegrale());
+    this.#store.dispatch(GestioneAttoActions.getMateria());
+    this.#store.dispatch(GestioneAttoActions.getSottoscrivente());
+    this.#store.dispatch(GestioneAttoActions.getPrefissoStrutture());
+    this.#store.dispatch(GestioneAttoActions.getStrutture({ tipoAtto: this.tipo_atto()?.value as number }));
+
+    this.form()
+      .get('atto_integrale')
+      ?.valueChanges.pipe(takeUntilDestroyed(this.#destroyRef))
+      .subscribe({
+        next: (value: string) => {
+          if (value === 'S') {
+            this.form().addControl('materia', new FormControl<number | undefined>(undefined, { nonNullable: true, validators: [Validators.required] }));
+            this.form().addControl('note_trasparenza', new FormControl<string | null>(null));
+            this.form().addControl('dirigente', new FormControl<string>('Il Presidente', { nonNullable: true, validators: [Validators.required] }));
+            this.form().addControl('premessa', new FormControl<string | null>(null));
+            this.form().addControl('azione', new FormControl<string | null>(null));
+            this.form().addControl('dispositivo', new FormControl<string | null>(null));
+            this.form().addControl('sottoscrivente', new FormControl<number | null>(null));
+            this.form().addControl('ndr', new FormControl<string | null>(null));
+          } else {
+            ['materia', 'note_trasparenza', 'dirigente', 'premessa', 'azione', 'dispositivo', 'sottoscrivente', 'ndr'].forEach((field) =>
+              this.form().removeControl(field),
+            );
+          }
+        },
+      });
+  }
+}

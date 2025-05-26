@@ -19,6 +19,12 @@ export const {
   selectEstratto_concorso,
   selectFormule,
   selectAtto_id,
+  selectStrutture,
+  selectPrefisso_strutture,
+  selectSottotipo,
+  selectEnte_utente,
+  selectTipologie_enti,
+  selectEnti_autore,
 } = feature;
 
 export const effects = [GestioneAttoEffects];

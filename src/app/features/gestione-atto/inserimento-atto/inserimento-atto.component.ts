@@ -28,11 +28,21 @@ import { ResetFieldEvent } from '../shared/reset-field/reset-field-event.type';
 import { selectAtto_id } from '../store';
 import { GestioneAttoActions } from '../store/gestione-atto.actions';
 import { CalcolaImportiComponent } from './components/calcola-importi/calcola-importi.component';
+import { FormAppaltiComponent } from './components/form-appalti/form-appalti.component';
 import { FormAttiEntiVariComponent } from './components/form-atti-enti-vari/form-atti-enti-vari.component';
+import { FormAvvisiComponent } from './components/form-avvisi/form-avvisi.component';
 import { FormCircolariComponent } from './components/form-circolari/form-circolari.component';
 import { FormConcorsiComponent } from './components/form-concorsi/form-concorsi.component';
+import { FormDcrComponent } from './components/form-dcr/form-dcr.component';
+import { FormDdrOdrComponent } from './components/form-ddr-odr/form-ddr-odr.component';
 import { FormDpgrOpgrComponent } from './components/form-dpgr-opgr/form-dpgr-opgr.component';
+import { FormDscrDdcrPcrComponent } from './components/form-dscr-ddcr-pcr/form-dscr-ddcr-pcr.component';
+import { FormDupcrComponent } from './components/form-dupcr/form-dupcr.component';
+import { FormEcarComponent } from './components/form-ecar/form-ecar.component';
+import { FormEsitiGaraComponent } from './components/form-esiti-gara/form-esiti-gara.component';
 import { FormLrLsRcrRgrComponent } from './components/form-lr-ls-rcr-rgr/form-lr-ls-rcr-rgr.component';
+import { FormPasPviaComponent } from './components/form-pas-pvia/form-pas-pvia.component';
+import { FormSorComponent } from './components/form-sor/form-sor.component';
 
 @Component({
   selector: 'app-inserimento-atto',
@@ -51,6 +61,16 @@ import { FormLrLsRcrRgrComponent } from './components/form-lr-ls-rcr-rgr/form-lr
     FormsModule,
     ValidaAssociaComponent,
     ModalComponent,
+    FormDdrOdrComponent,
+    FormDscrDdcrPcrComponent,
+    FormDupcrComponent,
+    FormDcrComponent,
+    FormSorComponent,
+    FormPasPviaComponent,
+    FormAppaltiComponent,
+    FormEsitiGaraComponent,
+    FormAvvisiComponent,
+    FormEcarComponent,
   ],
   templateUrl: './inserimento-atto.component.html',
   styleUrl: './inserimento-atto.component.scss',

@@ -1,0 +1,104 @@
+@if (form()) {
+  <form class="row g-3" [formGroup]="form()">
+    <section class="col-4">
+      <article class="inserimento-atto-materia mb-3">
+        <h6 appRequiredAsterisk="codice_fatturazione">Codice Fatturazione</h6>
+        <section class="select-wrapper w-100">
+          <select formControlName="codice_fatturazione">
+            @for (codFat of codice_fatturazione$ | async; track codFat.id) {
+              <option [value]="codFat.id">{{ codFat.descrizione }}</option>
+            }
+          </select>
+        </section>
+      </article>
+    </section>
+
+    @let codFatt = form().controls['codice_fatturazione'].value || null;
+    @if (codFatt) {
+      <section class="col-4">
+        <article class="form-group">
+          @if (codFatt.fG_FIELD_CODUFFICIO) {
+            <h6 appRequiredAsterisk="cod_uni">Forzatura Codice Ufficio</h6>
+          } @else if (codFatt.fG_FIELD_CODDESTINATARIO) {
+            <h6 appRequiredAsterisk="cod_uni">Codice Destinatario</h6>
+          }
+          <input type="text" class="form-control" formControlName="cod_uni" />
+        </article>
+      </section>
+      <section class="col-4">
+        <article class="form-group">
+          @if (codFatt.fG_FIELD_NOTE) {
+            <h6 appRequiredAsterisk="cod_uni">Note</h6>
+          } @else if (codFatt.fG_FIELD_PEC) {
+            <h6 appRequiredAsterisk="cod_uni">PEC/codice univoco</h6>
+          }
+          <input type="text" class="form-control" formControlName="note_ou" />
+        </article>
+      </section>
+    }
+
+    <section class="col-6">
+      <article class="form-group">
+        <h6 appRequiredAsterisk="cig">Cig</h6>
+        <input type="text" class="form-control" formControlName="cig" />
+      </article>
+    </section>
+    <section class="col-6">
+      <article class="form-group">
+        <h6 appRequiredAsterisk="cup">Cup</h6>
+        <input type="text" class="form-control" formControlName="cup" />
+      </article>
+    </section>
+
+    <section class="col-4">
+      <article class="form-group">
+        <h6 appRequiredAsterisk="numero_determina">Numero Determina</h6>
+        <input type="text" class="form-control" formControlName="numero_determina" />
+      </article>
+    </section>
+    <section class="col-4">
+      <article class="form-group">
+        <h6 appRequiredAsterisk="data_determina">Data Determina</h6>
+        <input type="date" class="form-control" formControlName="data_determina" />
+      </article>
+    </section>
+    <section class="col-6">
+      <article class="form-group">
+        <h6 appRequiredAsterisk="proponente">Proponente</h6>
+        <input type="text" class="form-control" formControlName="proponente" />
+      </article>
+    </section>
+    <section class="col-12">
+      <article class="inserimento-atto-text mb-3">
+        <h6>Testo</h6>
+        <app-reset-field (changed)="resetField.emit($event)" fieldName="testo" [fieldsToReset]="fieldsToReset()" />
+      </article>
+      <app-ckeditor4-wrapper [form]="form()" fieldName="testo" />
+    </section>
+    <section class="col-6">
+      <article class="inserimento-atto-materia mb-3">
+        <h6 appRequiredAsterisk="sottoscrivente">Sottoscrivente</h6>
+        <section class="select-wrapper w-100">
+          <select formControlName="sottoscrivente">
+            @for (sottoscrivente of sottoscrivente$ | async; track sottoscrivente.value) {
+              <option [value]="sottoscrivente.value">{{ sottoscrivente.text }}</option>
+            }
+          </select>
+        </section>
+      </article>
+    </section>
+    <section class="col-12">
+      <article class="inserimento-atto-ndr mb-3">
+        <h6>Note di Redazione</h6>
+        <app-reset-field (changed)="resetField.emit($event)" fieldName="ndr" [fieldsToReset]="fieldsToReset()" />
+        <app-ckeditor4-wrapper [form]="form()" fieldName="ndr" />
+      </article>
+    </section>
+    <section class="col-12">
+      <article class="inserimento-atto-attachments mb-3">
+        <h6>Allegati</h6>
+        <app-attachments [fileItems]="fileItems()" [maxFileSize]="83886080.04" fieldName="allegati" (filesChanged)="filesChanged.emit($event)" />
+      </article>
+    </section>
+  </form>
+}

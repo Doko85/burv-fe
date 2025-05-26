@@ -1,13 +1,16 @@
 import { FileItem } from '@components/form/attachments/models/file';
 import { ATTO_INTEGRALE } from '@data/atto-integrale';
-import { CODICE_FATTURAZIONE } from '@data/codice-fatturazione';
+// import { CODICE_FATTURAZIONE } from '@data/codice-fatturazione';
 // import { MATERIA } from '@data/materia';
 // import { SOTTOSCRIVENTE } from '@data/sottoscrivente';
 // import { TIPI_ATTO } from '@data/tipi-atto';
-import { TIPO_CONCORSO } from '@data/tipo-concorso';
-import { TIPO_PAGAMENTO } from '@data/tipo-pagamento';
+// import { TIPO_CONCORSO } from '@data/tipo-concorso';
+// import { TIPO_PAGAMENTO } from '@data/tipo-pagamento';
 import { AttoDetail } from '@features/gestione-atto/models/atto-detail.type';
 import { AttoRequest } from '@features/gestione-atto/models/atto-request.type';
+import { CodiceFatturazioneFilter } from '@features/gestione-atto/models/codice-fatturazione-filter.type';
+import { CodiceFatturazione } from '@features/gestione-atto/models/codice-fatturazione.type';
+import { Ente } from '@features/gestione-atto/models/ente.type';
 import { ActionResult } from '@models/types/action-result.type';
 import { DefaultField } from '@models/types/default-field.type';
 import { ListItem } from '@models/types/list-item.type';
@@ -41,16 +44,13 @@ export class GestioneAttoHttpService {
     // return of(SOTTOSCRIVENTE);
   }
 
-  getTipoConcorso(): Observable<ListItem[]> {
-    return of(TIPO_CONCORSO);
-  }
-
-  getCodiceFatturazione(): Observable<ListItem[]> {
-    return of(CODICE_FATTURAZIONE);
+  getCodiceFatturazione(filter: CodiceFatturazioneFilter): Observable<CodiceFatturazione[]> {
+    return this.#http.post<CodiceFatturazione[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/GetCodiceFatturazioneDDL`, filter);
   }
 
   getTipoPagamento(): Observable<ListItem[]> {
-    return of(TIPO_PAGAMENTO);
+    return this.#http.get<ListItem[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/GetModalitaPagamentoDDL`);
+    // return of(TIPO_PAGAMENTO);
   }
 
   getFormule(idtipoAtto: number): Observable<DefaultField[]> {
@@ -61,6 +61,35 @@ export class GestioneAttoHttpService {
 
   getAttoDetail(idAtto: number): Observable<AttoDetail> {
     return this.#http.post<AttoDetail>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/GetAttoFullDetailAsync`, idAtto);
+  }
+
+  getStrutture(idTipoAtto_DefaultStructure?: number, filter?: string): Observable<ListItem[]> {
+    return this.#http.post<ListItem[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/GetStruttureDDLAsync`, {
+      idTipoAtto_DefaultStructure,
+      filter,
+    });
+  }
+
+  getPrefissoStrutture(): Observable<ListItem[]> {
+    return this.#http.get<ListItem[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/GetPrefissoStrutturaDDL`);
+  }
+
+  getSottotipo(idtipoAtto: number): Observable<ListItem[]> {
+    return this.#http.post<ListItem[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/GetSottoTipologiaAttoDDL`, idtipoAtto);
+  }
+
+  getEnteUtente(): Observable<Ente> {
+    return this.#http.get<Ente>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/GetEnteUser`);
+  }
+
+  getTipologieEnti(): Observable<ListItem[]> {
+    return this.#http.get<ListItem[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/GetTipoEntiDDL`);
+  }
+
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  getEntiAutore(id_tipo_ente: number): Observable<ListItem[]> {
+    return of([]);
+    // return this.#http.post<ListItem[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/GetEnteAutoreDDL`, id_tipo_ente);
   }
 
   saveAtto(atto_request: AttoRequest, attachments: FileItem[]): Observable<ActionResult> {

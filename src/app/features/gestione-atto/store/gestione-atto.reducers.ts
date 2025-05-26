@@ -14,6 +14,12 @@ const INIT_STATE: GestioneAttoState = {
   estratto_concorso: [],
   formule: [],
   atto_id: undefined,
+  strutture: [],
+  prefisso_strutture: [],
+  sottotipo: [],
+  ente_utente: undefined,
+  tipologie_enti: [],
+  enti_autore: [],
 };
 
 export const reducer = createReducer(
@@ -31,4 +37,12 @@ export const reducer = createReducer(
   on(GestioneAttoActions.getEstrattoConcorsoSuccess, (state: GestioneAttoState, { estratto_concorso }): GestioneAttoState => ({ ...state, estratto_concorso })),
   on(GestioneAttoActions.getFormuleSuccess, (state: GestioneAttoState, { formule }): GestioneAttoState => ({ ...state, formule })),
   on(GestioneAttoActions.saveAttoSuccess, (state: GestioneAttoState, { atto_id }) => ({ ...state, atto_id })),
+  on(GestioneAttoActions.saveAttoSuccess, (state: GestioneAttoState, { atto_id }) => ({ ...state, atto_id })),
+  on(GestioneAttoActions.saveAttoSuccess, (state: GestioneAttoState, { atto_id }) => ({ ...state, atto_id })),
+  on(GestioneAttoActions.getStruttureSuccess, (state: GestioneAttoState, { strutture }) => ({ ...state, strutture })),
+  on(GestioneAttoActions.getPrefissoStruttureSuccess, (state: GestioneAttoState, { prefisso_strutture }) => ({ ...state, prefisso_strutture })),
+  on(GestioneAttoActions.getSottotipoSuccess, (state: GestioneAttoState, { sottotipo }) => ({ ...state, sottotipo })),
+  on(GestioneAttoActions.getEnteUtenteSuccess, (state: GestioneAttoState, { ente_utente }) => ({ ...state, ente_utente })),
+  on(GestioneAttoActions.getTipoligieEntiSuccess, (state: GestioneAttoState, { tipologie_enti }) => ({ ...state, tipologie_enti })),
+  on(GestioneAttoActions.getEnteAutoreSuccess, (state: GestioneAttoState, { enti_autore }) => ({ ...state, enti_autore })),
 );
