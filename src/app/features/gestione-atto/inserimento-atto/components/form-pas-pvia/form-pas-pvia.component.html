@@ -13,13 +13,12 @@
       </article>
     </section>
 
-    @let codFatt = form().controls['codice_fatturazione'].value || null;
-    @if (codFatt) {
+    @if (selectedFatt) {
       <section class="col-4">
         <article class="form-group">
-          @if (codFatt.fG_FIELD_CODUFFICIO) {
+          @if (selectedFatt.fG_FIELD_CODUFFICIO) {
             <h6 appRequiredAsterisk="cod_uni">Forzatura Codice Ufficio</h6>
-          } @else if (codFatt.fG_FIELD_CODDESTINATARIO) {
+          } @else if (selectedFatt.fG_FIELD_CODDESTINATARIO) {
             <h6 appRequiredAsterisk="cod_uni">Codice Destinatario</h6>
           }
           <input type="text" class="form-control" formControlName="cod_uni" />
@@ -27,36 +26,37 @@
       </section>
       <section class="col-4">
         <article class="form-group">
-          @if (codFatt.fG_FIELD_NOTE) {
+          @if (selectedFatt.fG_FIELD_NOTE) {
             <h6 appRequiredAsterisk="cod_uni">Note</h6>
-          } @else if (codFatt.fG_FIELD_PEC) {
+          } @else if (selectedFatt.fG_FIELD_PEC) {
             <h6 appRequiredAsterisk="cod_uni">PEC/codice univoco</h6>
           }
           <input type="text" class="form-control" formControlName="note_ou" />
         </article>
       </section>
+    } @else {
+      <section class="col-8"></section>
     }
-
-    <section class="col-6">
+    <section class="col-3">
       <article class="form-group">
         <h6 appRequiredAsterisk="cig">Cig</h6>
         <input type="text" class="form-control" formControlName="cig" />
       </article>
     </section>
-    <section class="col-6">
+    <section class="col-3">
       <article class="form-group">
         <h6 appRequiredAsterisk="cup">Cup</h6>
         <input type="text" class="form-control" formControlName="cup" />
       </article>
     </section>
 
-    <section class="col-4">
+    <section class="col-3">
       <article class="form-group">
         <h6 appRequiredAsterisk="numero_determina">Numero Determina</h6>
         <input type="text" class="form-control" formControlName="numero_determina" />
       </article>
     </section>
-    <section class="col-4">
+    <section class="col-3">
       <article class="form-group">
         <h6 appRequiredAsterisk="data_determina">Data Determina</h6>
         <input type="date" class="form-control" formControlName="data_determina" />

@@ -35,6 +35,7 @@ import { FormCircolariComponent } from './components/form-circolari/form-circola
 import { FormConcorsiComponent } from './components/form-concorsi/form-concorsi.component';
 import { FormDcrComponent } from './components/form-dcr/form-dcr.component';
 import { FormDdrOdrComponent } from './components/form-ddr-odr/form-ddr-odr.component';
+import { FormDgrComponent } from './components/form-dgr/form-dgr.component';
 import { FormDpgrOpgrComponent } from './components/form-dpgr-opgr/form-dpgr-opgr.component';
 import { FormDscrDdcrPcrComponent } from './components/form-dscr-ddcr-pcr/form-dscr-ddcr-pcr.component';
 import { FormDupcrComponent } from './components/form-dupcr/form-dupcr.component';
@@ -65,6 +66,7 @@ import { FormSorComponent } from './components/form-sor/form-sor.component';
     FormDscrDdcrPcrComponent,
     FormDupcrComponent,
     FormDcrComponent,
+    FormDgrComponent,
     FormSorComponent,
     FormPasPviaComponent,
     FormAppaltiComponent,

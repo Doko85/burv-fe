@@ -7,6 +7,7 @@ import { selectAtto_integrale, selectMateria, selectPrefisso_strutture, selectSo
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { ListItem } from '@models/types/list-item.type';
 import { Store } from '@ngrx/store';
+import { RequiredAsteriskDirective } from '@providers/directives/required-asterisk.directive';
 
 import { AsyncPipe } from '@angular/common';
 import { Component, DestroyRef, inject, input, OnInit, output } from '@angular/core';
@@ -22,7 +23,7 @@ import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-form-ddr-odr',
-  imports: [ReactiveFormsModule, ResetFieldComponent, Ckeditor4WrapperComponent, AsyncPipe, AttachmentsComponent],
+  imports: [ReactiveFormsModule, ResetFieldComponent, Ckeditor4WrapperComponent, AsyncPipe, AttachmentsComponent, RequiredAsteriskDirective],
   templateUrl: './form-ddr-odr.component.html',
   styleUrl: './form-ddr-odr.component.scss',
 })
@@ -41,6 +42,7 @@ export class FormDdrOdrComponent implements OnInit {
   materia$: Observable<ListItem[]>;
   sottoscrivente$: Observable<ListItem[]>;
   prefisso_strutture$: Observable<ListItem[]>;
+  prefisso_strutture: ListItem[] = [];
   strutture$: Observable<ListItem[]>;
 
   constructor() {
@@ -58,6 +60,10 @@ export class FormDdrOdrComponent implements OnInit {
     this.#store.dispatch(GestioneAttoActions.getPrefissoStrutture());
     this.#store.dispatch(GestioneAttoActions.getStrutture({ tipoAtto: this.tipo_atto()?.value as number }));
 
+    this.prefisso_strutture$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((prefisso_strutture) => {
+      this.prefisso_strutture = prefisso_strutture;
+    });
+
     this.form()
       .get('atto_integrale')
       ?.valueChanges.pipe(takeUntilDestroyed(this.#destroyRef))
@@ -66,7 +72,7 @@ export class FormDdrOdrComponent implements OnInit {
           if (value === 'S') {
             this.form().addControl('materia', new FormControl<number | undefined>(undefined, { nonNullable: true, validators: [Validators.required] }));
             this.form().addControl('note_trasparenza', new FormControl<string | null>(null));
-            this.form().addControl('dirigente', new FormControl<string>('Il Presidente', { nonNullable: true, validators: [Validators.required] }));
+            this.form().addControl('dirigente', new FormControl<string>('', { nonNullable: true, validators: [Validators.required] }));
             this.form().addControl('premessa', new FormControl<string | null>(null));
             this.form().addControl('azione', new FormControl<string | null>(null));
             this.form().addControl('dispositivo', new FormControl<string | null>(null));
@@ -79,5 +85,23 @@ export class FormDdrOdrComponent implements OnInit {
           }
         },
       });
+
+    this.form()
+      .get('soggetto_adottante')
+      ?.valueChanges.pipe(takeUntilDestroyed(this.#destroyRef))
+      .subscribe({
+        next: (sogg: string) => {
+          if (sogg && this.isIntegrale) {
+            const newValue = this.prefisso_strutture?.find((x) => x.value == sogg)?.description;
+            if (newValue) {
+              this.form().get('dirigente')?.setValue(newValue);
+            }
+          }
+        },
+      });
+  }
+
+  get isIntegrale() {
+    return this.form().get('atto_integrale')?.value === 'S';
   }
 }

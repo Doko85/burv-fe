@@ -7,6 +7,7 @@ import { selectAtto_integrale, selectMateria } from '@features/gestione-atto/sto
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { ListItem } from '@models/types/list-item.type';
 import { Store } from '@ngrx/store';
+import { RequiredAsteriskDirective } from '@providers/directives/required-asterisk.directive';
 
 import { AsyncPipe } from '@angular/common';
 import { Component, DestroyRef, inject, input, OnInit, output } from '@angular/core';
@@ -17,7 +18,7 @@ import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-form-dupcr',
-  imports: [ReactiveFormsModule, ResetFieldComponent, Ckeditor4WrapperComponent, AsyncPipe, AttachmentsComponent],
+  imports: [ReactiveFormsModule, ResetFieldComponent, Ckeditor4WrapperComponent, AsyncPipe, AttachmentsComponent, RequiredAsteriskDirective],
   templateUrl: './form-dupcr.component.html',
   styleUrl: './form-dupcr.component.scss',
 })

@@ -58,7 +58,7 @@
               (filesChanged)="updateAttachments($event)" />
 
             <app-form-ddr-odr
-              *showField="[tipi_atto.DECRETI_DEI_DIRIGENTI_REGIONALI]; tipoAtto: tipo_atto?.text"
+              *showField="[tipi_atto.DECRETI_DEI_DIRIGENTI_REGIONALI, tipi_atto.ORDINANZE_DIRIGENTI_REGIONALI]; tipoAtto: tipo_atto?.text"
               [tipo_atto]="tipo_atto!"
               [form]="form.controls.extra_fields"
               [fieldsToReset]="fieldsToReset()"
@@ -89,7 +89,15 @@
               (resetField)="toggleFieldToReset($event)"
               (filesChanged)="updateAttachments($event)" />
             <app-form-dcr
-              *showField="[tipi_atto.DELIBERAZIONI_UFFICIO_DI_PRESIDENZA_DEL_CONSIGLIO_REGIONALE]; tipoAtto: tipo_atto?.text"
+              *showField="[tipi_atto.DELIBERAZIONI_DEL_CONSIGLIO_REGIONALE]; tipoAtto: tipo_atto?.text"
+              [tipo_atto]="tipo_atto!"
+              [form]="form.controls.extra_fields"
+              [fieldsToReset]="fieldsToReset()"
+              [fileItems]="fileItems"
+              (resetField)="toggleFieldToReset($event)"
+              (filesChanged)="updateAttachments($event)" />
+            <app-form-dgr
+              *showField="[tipi_atto.DELIBERAZIONI_DELLA_GIUNTA_REGIONALE]; tipoAtto: tipo_atto?.text"
               [tipo_atto]="tipo_atto!"
               [form]="form.controls.extra_fields"
               [fieldsToReset]="fieldsToReset()"
@@ -97,7 +105,7 @@
               (resetField)="toggleFieldToReset($event)"
               (filesChanged)="updateAttachments($event)" />
             <app-form-sor
-              *showField="[tipi_atto.SENTEZE_ORDINANDE_RICORSI]; tipoAtto: tipo_atto?.text"
+              *showField="[tipi_atto.SENTEZE_ORDINANZE_RICORSI]; tipoAtto: tipo_atto?.text"
               [tipo_atto]="tipo_atto!"
               [form]="form.controls.extra_fields"
               [fieldsToReset]="fieldsToReset()"
@@ -105,7 +113,7 @@
               (resetField)="toggleFieldToReset($event)"
               (filesChanged)="updateAttachments($event)" />
             <app-form-pas-pvia
-              *showField="[tipi_atto.INSERIMENTI_PAS_PROCEDIMENTI_VIA]; tipoAtto: tipo_atto?.text"
+              *showField="[tipi_atto.PROCEDURA_ABILITATIVA_SEMPLIFICATA, tipi_atto.PROCEDIMENTI_VIA]; tipoAtto: tipo_atto?.text"
               [tipo_atto]="tipo_atto!"
               [form]="form.controls.extra_fields"
               [fileItems]="fileItems"
@@ -153,7 +161,7 @@
               [fieldsToReset]="fieldsToReset()"
               (resetField)="toggleFieldToReset($event)" />
             <app-form-ecar
-              *showField="[tipi_atto.ERRATA_CORRIGE, tipi_atto.AVVISI_DI_RETTIFICA]; tipoAtto: tipo_atto?.text"
+              *showField="[tipi_atto.ERRATA_CORRIGE_AVVISI_DI_RETTIFICA]; tipoAtto: tipo_atto?.text"
               [tipo_atto]="tipo_atto!"
               [form]="form.controls.extra_fields"
               [fieldsToReset]="fieldsToReset()"
@@ -166,7 +174,15 @@
           <section class="col-12">
             <app-calcola-importi
               *showField="
-                [tipi_atto.CONCORSI, tipi_atto.ATTI_DI_ENTI_VARI, tipi_atto.APPALTI, tipi_atto.ESITI_DI_GARA, tipi_atto.AVVISI];
+                [
+                  tipi_atto.CONCORSI,
+                  tipi_atto.ATTI_DI_ENTI_VARI,
+                  tipi_atto.APPALTI,
+                  tipi_atto.ESITI_DI_GARA,
+                  tipi_atto.AVVISI,
+                  tipi_atto.PROCEDURA_ABILITATIVA_SEMPLIFICATA,
+                  tipi_atto.PROCEDIMENTI_VIA,
+                ];
                 tipoAtto: tipo_atto?.text
               "
               [tariffario]="tariffario" />

@@ -7,6 +7,7 @@ import { selectSottotipo } from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { ListItem } from '@models/types/list-item.type';
 import { Store } from '@ngrx/store';
+import { RequiredAsteriskDirective } from '@providers/directives/required-asterisk.directive';
 
 import { AsyncPipe } from '@angular/common';
 import { Component, inject, input, OnInit, output } from '@angular/core';
@@ -16,7 +17,7 @@ import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-form-sor',
-  imports: [ReactiveFormsModule, ResetFieldComponent, Ckeditor4WrapperComponent, AsyncPipe, AttachmentsComponent],
+  imports: [ReactiveFormsModule, ResetFieldComponent, Ckeditor4WrapperComponent, AsyncPipe, AttachmentsComponent, RequiredAsteriskDirective],
   templateUrl: './form-sor.component.html',
   styleUrl: './form-sor.component.scss',
 })

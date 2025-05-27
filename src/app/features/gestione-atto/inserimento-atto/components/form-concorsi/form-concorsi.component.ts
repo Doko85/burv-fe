@@ -17,6 +17,7 @@ import {
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { ListItem } from '@models/types/list-item.type';
 import { Store } from '@ngrx/store';
+import { RequiredAsteriskDirective } from '@providers/directives/required-asterisk.directive';
 
 import { AsyncPipe } from '@angular/common';
 import { Component, DestroyRef, inject, input, OnInit, output } from '@angular/core';
@@ -27,7 +28,7 @@ import { distinctUntilChanged, Observable } from 'rxjs';
 
 @Component({
   selector: 'app-form-concorsi',
-  imports: [ReactiveFormsModule, ResetFieldComponent, Ckeditor4WrapperComponent, AsyncPipe, AttachmentsComponent],
+  imports: [ReactiveFormsModule, ResetFieldComponent, Ckeditor4WrapperComponent, AsyncPipe, AttachmentsComponent, RequiredAsteriskDirective],
   templateUrl: './form-concorsi.component.html',
   styleUrl: './form-concorsi.component.scss',
 })
@@ -51,6 +52,9 @@ export class FormConcorsiComponent implements OnInit {
   codice_fatturazione$: Observable<CodiceFatturazione[]>;
   tipo_pagamento$?: Observable<ListItem[]>;
   sottoscrivente$: Observable<ListItem[]>;
+
+  codice_fatturazione?: CodiceFatturazione[];
+  selectedFatt?: CodiceFatturazione;
 
   constructor() {
     this.sottotipo$ = this.#store.select(selectSottotipo);
@@ -84,7 +88,7 @@ export class FormConcorsiComponent implements OnInit {
           this.#store.dispatch(
             GestioneAttoActions.getCodiceFatturazione({
               idTipologiaAtto: this.tipo_atto().value as number,
-              idSottoTipologiaAtto: tipo_concorso.value as number,
+              idSottoTipologiaAtto: tipo_concorso as number,
             }),
           );
         },
@@ -96,6 +100,21 @@ export class FormConcorsiComponent implements OnInit {
       .subscribe({
         next: (tipo_ente: ListItem): void => {
           this.#store.dispatch(GestioneAttoActions.getEnteAutore({ id_tipo_ente: tipo_ente.value as number }));
+        },
+      });
+
+    this.codice_fatturazione$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((prefisso_strutture) => {
+      this.codice_fatturazione = prefisso_strutture;
+    });
+
+    this.form()
+      .get('codice_fatturazione')
+      ?.valueChanges.pipe(takeUntilDestroyed(this.#destroyRef))
+      .subscribe({
+        next: (value: number) => {
+          if (value != undefined) {
+            this.selectedFatt = this.codice_fatturazione?.find((x) => x.id == value);
+          }
         },
       });
   }

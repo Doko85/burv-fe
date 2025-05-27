@@ -7,6 +7,7 @@ import { selectAtto_integrale, selectMateria, selectPrefisso_strutture, selectSo
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { ListItem } from '@models/types/list-item.type';
 import { Store } from '@ngrx/store';
+import { RequiredAsteriskDirective } from '@providers/directives/required-asterisk.directive';
 
 import { AsyncPipe } from '@angular/common';
 import { Component, DestroyRef, inject, input, OnInit, output } from '@angular/core';
@@ -17,7 +18,7 @@ import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-form-dscr-ddcr-pcr',
-  imports: [ReactiveFormsModule, ResetFieldComponent, Ckeditor4WrapperComponent, AsyncPipe, AttachmentsComponent],
+  imports: [ReactiveFormsModule, ResetFieldComponent, Ckeditor4WrapperComponent, AsyncPipe, AttachmentsComponent, RequiredAsteriskDirective],
   templateUrl: './form-dscr-ddcr-pcr.component.html',
   styleUrl: './form-dscr-ddcr-pcr.component.scss',
 })
@@ -36,6 +37,7 @@ export class FormDscrDdcrPcrComponent implements OnInit {
   materia$: Observable<ListItem[]>;
   sottoscrivente$: Observable<ListItem[]>;
   prefisso_strutture$: Observable<ListItem[]>;
+  prefisso_strutture: ListItem[] = [];
   strutture$: Observable<ListItem[]>;
 
   constructor() {
@@ -65,7 +67,7 @@ export class FormDscrDdcrPcrComponent implements OnInit {
             this.form().addControl('premessa', new FormControl<string | null>(null));
             this.form().addControl('azione', new FormControl<string | null>(null));
             this.form().addControl('dispositivo', new FormControl<string | null>(null));
-            this.form().addControl('sottoscrivente', new FormControl<number | null>(null));
+            this.form().addControl('sottoscrivente', new FormControl<number | null>(null, { nonNullable: true, validators: [Validators.required] }));
             this.form().addControl('ndr', new FormControl<string | null>(null));
           } else {
             ['materia', 'note_trasparenza', 'dirigente', 'premessa', 'azione', 'dispositivo', 'sottoscrivente', 'ndr'].forEach((field) =>
@@ -74,5 +76,27 @@ export class FormDscrDdcrPcrComponent implements OnInit {
           }
         },
       });
+
+    this.prefisso_strutture$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((prefisso_strutture) => {
+      this.prefisso_strutture = prefisso_strutture;
+    });
+
+    this.form()
+      .get('soggetto_adottante')
+      ?.valueChanges.pipe(takeUntilDestroyed(this.#destroyRef))
+      .subscribe({
+        next: (sogg: string) => {
+          if (sogg && this.isIntegrale) {
+            const newValue = this.prefisso_strutture?.find((x) => x.value == sogg)?.description;
+            if (newValue) {
+              this.form().get('dirigente')?.setValue(newValue);
+            }
+          }
+        },
+      });
+  }
+
+  get isIntegrale() {
+    return this.form().get('atto_integrale')?.value === 'S';
   }
 }

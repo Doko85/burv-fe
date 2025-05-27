@@ -1,19 +1,18 @@
 @if (form()) {
   <form class="row g-3" [formGroup]="form()">
-    <div class="row">
-      <section class="col-6">
-        <article class="inserimento-atto-materia mb-3">
-          <h6 appRequiredAsterisk="tipo_Concorso">Tipo Concorso</h6>
-          <section class="select-wrapper w-100">
-            <select formControlName="tipo_Concorso">
-              @for (tipo_concorso of sottotipo$ | async; track tipo_concorso.value) {
-                <option [value]="tipo_concorso.value">{{ tipo_concorso.text }}</option>
-              }
-            </select>
-          </section>
-        </article>
-      </section>
-    </div>
+    <section class="col-6">
+      <article class="inserimento-atto-materia mb-3">
+        <h6 appRequiredAsterisk="tipo_Concorso">Tipo Concorso</h6>
+        <section class="select-wrapper w-100">
+          <select formControlName="tipo_Concorso">
+            @for (tipo_concorso of sottotipo$ | async; track tipo_concorso.value) {
+              <option [value]="tipo_concorso.value">{{ tipo_concorso.text }}</option>
+            }
+          </select>
+        </section>
+      </article>
+    </section>
+    <section class="col-6"></section>
     <section class="col-4">
       <article class="form-group">
         <h6 appRequiredAsterisk="sottoscrivente">Ente Inserzionista</h6>
@@ -45,7 +44,7 @@
       </article>
     </section>
 
-    <section class="col-6">
+    <section class="col-4">
       <article class="inserimento-atto-materia mb-3">
         <h6 appRequiredAsterisk="codice_fatturazione">Codice Fatturazione</h6>
         <section class="select-wrapper w-100">
@@ -58,53 +57,58 @@
       </article>
     </section>
 
-    @let codFatt = form().controls['codice_fatturazione'].value || null;
-    @if (codFatt) {
-      @if (codFatt.fG_FIELD_CODUFFICIO) {
-        <section class="col-6">
+    @if (selectedFatt) {
+      @if (selectedFatt.fG_FIELD_CODUFFICIO) {
+        <section class="col-4">
           <article class="form-group">
             <h6 appRequiredAsterisk="cod_uni">Codice Ufficio</h6>
             <input type="text" class="form-control" formControlName="cod_uni" />
           </article>
         </section>
+      } @else {
+        <section class="col-4"></section>
       }
-      @if (codFatt.fG_FIELD_PEC) {
-        <section class="col-6">
+      @if (selectedFatt.fG_FIELD_PEC) {
+        <section class="col-4">
           <article class="form-group">
             <h6 appRequiredAsterisk="cod_uni">Pec</h6>
             <input type="text" class="form-control" formControlName="note_ou" />
           </article>
         </section>
+      } @else {
+        <section class="col-4"></section>
       }
+    } @else {
+      <section class="col-8"></section>
     }
 
-    <section class="col-6">
+    <section class="col-2">
       <article class="form-group">
         <h6 appRequiredAsterisk="cig">Cig</h6>
         <input type="text" class="form-control" formControlName="cig" />
       </article>
     </section>
-    <section class="col-6">
+    <section class="col-2">
       <article class="form-group">
         <h6 appRequiredAsterisk="cup">Cup</h6>
         <input type="text" class="form-control" formControlName="cup" />
       </article>
     </section>
 
-    <section class="col-4">
+    <section class="col-2">
       <article class="form-group">
         <h6 appRequiredAsterisk="numero_determina">Numero Determina</h6>
         <input type="text" class="form-control" formControlName="numero_determina" />
       </article>
     </section>
-    <section class="col-4">
+    <section class="col-2">
       <article class="form-group">
         <h6 appRequiredAsterisk="data_determina">Data Determina</h6>
         <input type="date" class="form-control" formControlName="data_determina" />
       </article>
     </section>
 
-    <section class="col-6">
+    <section class="col-4">
       <article class="inserimento-atto-materia mb-3">
         <h6 appRequiredAsterisk="tipo_pagamento">Modalità di Pagamento</h6>
         <section class="select-wrapper w-100">

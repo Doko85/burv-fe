@@ -7,6 +7,7 @@ import { selectAtto_integrale, selectMateria, selectSottoscrivente } from '@feat
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { ListItem } from '@models/types/list-item.type';
 import { Store } from '@ngrx/store';
+import { RequiredAsteriskDirective } from '@providers/directives/required-asterisk.directive';
 
 import { AsyncPipe, NgTemplateOutlet } from '@angular/common';
 import { Component, DestroyRef, inject, input, OnInit, output } from '@angular/core';
@@ -22,7 +23,7 @@ import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-form-dpgr-opgr',
-  imports: [ReactiveFormsModule, ResetFieldComponent, Ckeditor4WrapperComponent, AsyncPipe, NgTemplateOutlet, AttachmentsComponent],
+  imports: [ReactiveFormsModule, ResetFieldComponent, Ckeditor4WrapperComponent, AsyncPipe, NgTemplateOutlet, AttachmentsComponent, RequiredAsteriskDirective],
   templateUrl: './form-dpgr-opgr.component.html',
   styleUrl: './form-dpgr-opgr.component.scss',
 })

@@ -62,6 +62,7 @@ export class GestioneAttoViewService {
           return this.getDPGROPGRSoloOggettoForm(data);
         }
       case TipoAtto.DECRETI_DEI_DIRIGENTI_REGIONALI:
+      case TipoAtto.ORDINANZE_DIRIGENTI_REGIONALI:
         if (data) {
           if (data?.fG_ATTO_INTEGRALE) {
             return this.getDdrOdrIntegraleForm(data);
@@ -114,9 +115,10 @@ export class GestioneAttoViewService {
         } else {
           return this.getDgrSoloOggettoForm(data);
         }
-      case TipoAtto.SENTEZE_ORDINANDE_RICORSI:
+      case TipoAtto.SENTEZE_ORDINANZE_RICORSI:
         return this.getSorForm();
-      case TipoAtto.INSERIMENTI_PAS_PROCEDIMENTI_VIA:
+      case TipoAtto.PROCEDURA_ABILITATIVA_SEMPLIFICATA:
+      case TipoAtto.PROCEDIMENTI_VIA:
         return this.getPasPviaForm();
       case TipoAtto.CONCORSI:
         return this.getConcorsiForm();
@@ -128,8 +130,7 @@ export class GestioneAttoViewService {
         return this.getAvvisiForm();
       case TipoAtto.ATTI_DI_ENTI_VARI:
         return this.getAttiEntiVariForm(data);
-      case TipoAtto.AVVISI_DI_RETTIFICA:
-      case TipoAtto.ERRATA_CORRIGE:
+      case TipoAtto.ERRATA_CORRIGE_AVVISI_DI_RETTIFICA:
         return this.getEcarForm(data);
       default:
         return this.initForm({ tipo_atto });
@@ -161,6 +162,7 @@ export class GestioneAttoViewService {
       case TipoAtto.ORDINANZE_DEL_PRESIDENTE_DELLA_GIUNTA_REGIONALE:
         return this.buildDPGROPGRFormRequest(request, form, fileItems);
       case TipoAtto.DECRETI_DEI_DIRIGENTI_REGIONALI:
+      case TipoAtto.ORDINANZE_DIRIGENTI_REGIONALI:
         return this.buildDdrOdrFormRequest(request, form, fileItems);
       case TipoAtto.DECRETI_DEL_SEGRETARIO_GENERALE_DEL_CONSIGLIO:
       case TipoAtto.DECRETI_DEI_DIRIGENTI_DEL_CONSIGLIO:
@@ -172,9 +174,10 @@ export class GestioneAttoViewService {
         return this.buildDcrFormRequest(request, form, fileItems);
       case TipoAtto.DELIBERAZIONI_DELLA_GIUNTA_REGIONALE:
         return this.buildDgrFormRequest(request, form, fileItems);
-      case TipoAtto.SENTEZE_ORDINANDE_RICORSI:
+      case TipoAtto.SENTEZE_ORDINANZE_RICORSI:
         return this.buildSorFormRequest(request, form, fileItems);
-      case TipoAtto.INSERIMENTI_PAS_PROCEDIMENTI_VIA:
+      case TipoAtto.PROCEDURA_ABILITATIVA_SEMPLIFICATA:
+      case TipoAtto.PROCEDIMENTI_VIA:
         return this.buildPasPviaFormRequest(request, form, fileItems);
       case TipoAtto.CONCORSI:
         return this.buildConcorsiFormRequest(request, form, fileItems);
@@ -186,8 +189,7 @@ export class GestioneAttoViewService {
         return this.buildAvvisisFormRequest(request, form, fileItems);
       case TipoAtto.ATTI_DI_ENTI_VARI:
         return this.buildAttiEntiVariFormRequest(request, form, fileItems);
-      case TipoAtto.AVVISI_DI_RETTIFICA:
-      case TipoAtto.ERRATA_CORRIGE:
+      case TipoAtto.ERRATA_CORRIGE_AVVISI_DI_RETTIFICA:
         return this.buildEcarFormRequest(request, form, fileItems);
       default:
         return null;
@@ -722,8 +724,8 @@ export class GestioneAttoViewService {
       sottotipo: new FormControl<number | undefined>(data?.fK_SOTTOTIPOLOGIA_ATTO, { nonNullable: true, validators: [Validators.required] }),
       numero_atto: new FormControl<string>(data?.nuM_ATTO ? data?.nuM_ATTO.toString() : '', { nonNullable: true }),
       data_atto: new FormControl<Date | null>(data?.dT_DATA_ATTO ?? null),
-      oggetto: new FormControl<string>(data?.dS_OGGETTO ?? '', { nonNullable: true }),
-      testo: new FormControl<string>('', { nonNullable: true, validators: [Validators.required] }),
+      oggetto: new FormControl<string>(data?.dS_OGGETTO ?? '', { nonNullable: true, validators: [Validators.required] }),
+      testo: new FormControl<string>('', { nonNullable: true }),
       ndr: new FormControl<string | null>(null),
     });
   }
@@ -735,7 +737,7 @@ export class GestioneAttoViewService {
       data_atto: new FormControl<Date | null>(data?.dT_DATA_ATTO ?? null, { nonNullable: true, validators: [Validators.required] }),
       oggetto: new FormControl<string>(data?.dS_OGGETTO ?? '', { nonNullable: true, validators: [Validators.required] }),
       materia: new FormControl<number | undefined>(data?.fK_MATERIA, { nonNullable: true, validators: [Validators.required] }),
-      sottoscrivente: new FormControl<number | undefined>(data?.fK_SOTTOSCRIVENTE, { nonNullable: true }),
+      sottoscrivente: new FormControl<number | undefined>(data?.fK_SOTTOSCRIVENTE, { nonNullable: true, validators: [Validators.required] }),
     });
   }
 
@@ -794,8 +796,8 @@ export class GestioneAttoViewService {
       numero_atto: new FormControl<string>(data?.nuM_ATTO?.toString() ?? '', { nonNullable: true, validators: [Validators.required] }),
       data_atto: new FormControl<Date | null>(data?.dT_DATA_ATTO ?? null, { nonNullable: true, validators: [Validators.required] }),
       oggetto: new FormControl<string>(data?.dS_OGGETTO ?? '', { nonNullable: true, validators: [Validators.required] }),
-      soggetto_adottante: new FormControl<string | null>(data?.dS_PREFISSO_STRUTTURA ?? null, { nonNullable: true, validators: [Validators.required] }),
-      struttura_ente_autore: new FormControl<number | null>(data?.fK_STRUTTURA ?? null, { nonNullable: true, validators: [Validators.required] }),
+      soggetto_adottante: new FormControl<string | null>(data?.dS_PREFISSO_STRUTTURA ?? null, { nonNullable: true }),
+      struttura_ente_autore: new FormControl<number | null>(data?.fK_STRUTTURA ?? null, { nonNullable: true }),
     });
   }
   initDscrDdcrPcrIntegraleForm(data: AttoDetail | null = null) {

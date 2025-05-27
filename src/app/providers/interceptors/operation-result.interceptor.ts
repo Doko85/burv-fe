@@ -17,7 +17,7 @@ export const operationResultInterceptor: HttpInterceptorFn = (req, next) => {
 
         if (body && 'code' in body && 'data' in body) {
           if (body.code !== 'OK') {
-            notifService.addNotification(body.value ?? 'Errore nella comunicazione con il server', 'danger');
+            notifService.addNotification(body.value ?? 'Errore nella comunicazione con il server', 'danger', 100000000);
           }
           return event.clone({ body: body.data });
         }

@@ -12,7 +12,24 @@
 
 .toast {
   min-width: 300px;
+  max-width: 90vw;                 // ⬅️ Limita la larghezza al 90% del viewport
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
   margin-bottom: 10px;
+}
+
+.toast-body span {
+  display: block;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+  max-width: 70%;
+}
+
+.fixed-top {
+  max-width: 100vw;                // ⬅️ Previene overflow orizzontale
+  overflow-x: hidden;              // ⬅️ Nasconde eventuale overflow
 }
 
 .bi-toast-success {

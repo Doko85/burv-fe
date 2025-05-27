@@ -15,25 +15,6 @@
     @let atto_integrale_value = form().controls['atto_integrale'].value || null;
     @if (atto_integrale_value) {
       <section class="col-6">
-        <article class="form-group">
-          <h6 appRequiredAsterisk="numero_atto">Numero</h6>
-          <input type="text" class="form-control" formControlName="numero_atto" />
-        </article>
-      </section>
-      <section class="col-6">
-        <article class="form-group">
-          <h6 appRequiredAsterisk="data_atto">Data</h6>
-          <input type="date" class="form-control" formControlName="data_atto" />
-        </article>
-      </section>
-      <section class="col-12">
-        <article class="form-group">
-          <h6 appRequiredAsterisk="oggetto">Oggetto</h6>
-          <app-reset-field (changed)="resetField.emit($event)" fieldName="oggetto" [fieldsToReset]="fieldsToReset()" />
-          <app-ckeditor4-wrapper [form]="form()" fieldName="oggetto" />
-        </article>
-      </section>
-      <section class="col-6">
         <article class="inserimento-atto-materia mb-3">
           <h6 appRequiredAsterisk="soggetto_adottante">Soggetto Adottante</h6>
           <section class="select-wrapper w-100">
@@ -55,6 +36,25 @@
               }
             </select>
           </section>
+        </article>
+      </section>
+      <section class="col-6">
+        <article class="form-group">
+          <h6 appRequiredAsterisk="numero_atto">Numero</h6>
+          <input type="text" class="form-control" formControlName="numero_atto" />
+        </article>
+      </section>
+      <section class="col-6">
+        <article class="form-group">
+          <h6 appRequiredAsterisk="data_atto">Data</h6>
+          <input type="date" class="form-control" formControlName="data_atto" />
+        </article>
+      </section>
+      <section class="col-12">
+        <article class="form-group">
+          <h6 appRequiredAsterisk="oggetto">Oggetto</h6>
+          <app-reset-field (changed)="resetField.emit($event)" fieldName="oggetto" [fieldsToReset]="fieldsToReset()" />
+          <app-ckeditor4-wrapper [form]="form()" fieldName="oggetto" />
         </article>
       </section>
 

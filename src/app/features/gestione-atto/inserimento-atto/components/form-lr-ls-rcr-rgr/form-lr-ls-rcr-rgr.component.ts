@@ -64,7 +64,7 @@ export class FormLrLsRcrRgrComponent implements OnInit {
             .get('formula_iniziale')!
             .setValue(formule.find((x) => x.codeField == 'FORMULA_INIZIALE')?.defaultField);
         }
-        if (!this.form().get('formula_iniziale')?.value) {
+        if (!this.form().get('formula_finale')?.value) {
           this.form()
             .get('formula_finale')!
             .setValue(formule.find((x) => x.codeField == 'FORMULA_FINALE')?.defaultField);
