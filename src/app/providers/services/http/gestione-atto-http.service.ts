@@ -53,9 +53,10 @@ export class GestioneAttoHttpService {
     // return of(TIPO_PAGAMENTO);
   }
 
-  getFormule(idtipoAtto: number): Observable<DefaultField[]> {
+  getFormule(idtipoAtto: number, codeFiled: string | null = null): Observable<DefaultField[]> {
     return this.#http.post<DefaultField[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/GetDefaultFieldByTipoAtto`, {
       idtipoAtto,
+      codeFiled,
     });
   }
 

@@ -14,6 +14,7 @@ export type GestioneAttoState = {
   tipo_pagamento: ListItem[];
   estratto_concorso: ListItem[];
   formule: DefaultField[];
+  azione: DefaultField | undefined;
   atto_id: number | undefined;
   prefisso_strutture: ListItem[];
   strutture: ListItem[];

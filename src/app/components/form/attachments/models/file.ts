@@ -1,7 +1,7 @@
 export type FileItem = {
   ordinamento: number;
   file?: File;
-  fileSize?: number;
+  dimensione?: number;
   idAllegato?: number;
   nomeFile?: string;
   nomeFileOriginale?: string;

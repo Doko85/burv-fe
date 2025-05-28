@@ -61,6 +61,14 @@
             <app-ckeditor4-wrapper [form]="form()" fieldName="premessa" />
           </article>
         </section>
+        <section class="col-4">
+          <article class="inserimento-atto-premessa mb-3">
+            <h6>Dicitura</h6>
+            @if (azione$ | async; as azione) {
+              <input type="text" disabled class="form-control" [value]="azione.defaultField" />
+            }
+          </article>
+        </section>
         <section class="col-12">
           <article class="inserimento-atto-ndr mb-3">
             <h6>Note di Redazione</h6>

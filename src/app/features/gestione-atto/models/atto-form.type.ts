@@ -33,7 +33,7 @@ export type AttoFormExtraFieldType =
 
 export type BaseExtraFieldsType = {
   numero_atto: FormControl<string>;
-  data_atto: FormControl<Date | null>;
+  data_atto: FormControl<string | null>;
   oggetto: FormControl<string>;
 };
 

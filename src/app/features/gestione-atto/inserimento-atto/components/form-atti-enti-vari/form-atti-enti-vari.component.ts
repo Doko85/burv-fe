@@ -51,6 +51,8 @@ export class FormAttiEntiVariComponent implements OnInit {
   tipologieEnti$: Observable<ListItem[]>;
   enti_autore$: Observable<ListItem[]>;
   codice_fatturazione$: Observable<CodiceFatturazione[]>;
+  codice_fatturazione?: CodiceFatturazione[];
+  selectedFatt?: CodiceFatturazione;
   tipo_pagamento$?: Observable<ListItem[]>;
   sottoscrivente$: Observable<ListItem[]>;
   materia$: Observable<ListItem[]>;
@@ -74,6 +76,7 @@ export class FormAttiEntiVariComponent implements OnInit {
     this.#store.dispatch(GestioneAttoActions.getTipoPagamento());
     this.#store.dispatch(GestioneAttoActions.getSottoscrivente());
     this.#store.dispatch(GestioneAttoActions.getEstrattoConcorso());
+    this.#store.dispatch(GestioneAttoActions.getCodiceFatturazione({ idTipologiaAtto: this.tipo_atto().value as number }));
 
     this.enteUtente$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((ente_inserzionista) => {
       if (ente_inserzionista) {
@@ -82,25 +85,26 @@ export class FormAttiEntiVariComponent implements OnInit {
     });
 
     this.form()
-      .get('ente_inserzionista')
-      ?.valueChanges.pipe(distinctUntilChanged(), takeUntilDestroyed(this.#destroyRef))
-      .subscribe({
-        next: (ente_inserzionista: ListItem): void => {
-          this.#store.dispatch(
-            GestioneAttoActions.getCodiceFatturazione({
-              idTipologiaAtto: this.tipo_atto().value as number,
-              idEnte: ente_inserzionista.value as number,
-            }),
-          );
-        },
-      });
-
-    this.form()
       .get('tipo_ente')
       ?.valueChanges.pipe(distinctUntilChanged(), takeUntilDestroyed(this.#destroyRef))
       .subscribe({
         next: (tipo_ente: ListItem): void => {
           this.#store.dispatch(GestioneAttoActions.getEnteAutore({ id_tipo_ente: tipo_ente.value as number }));
+        },
+      });
+
+    this.codice_fatturazione$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((prefisso_strutture) => {
+      this.codice_fatturazione = prefisso_strutture;
+    });
+
+    this.form()
+      .get('codice_fatturazione')
+      ?.valueChanges.pipe(takeUntilDestroyed(this.#destroyRef))
+      .subscribe({
+        next: (value: number) => {
+          if (value != undefined) {
+            this.selectedFatt = this.codice_fatturazione?.find((x) => x.id == value);
+          }
         },
       });
   }

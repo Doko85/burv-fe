@@ -67,6 +67,17 @@ export class GestioneAttoEffects {
     );
   });
 
+  azione$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(GestioneAttoActions.getAzione),
+      switchMap((request) =>
+        this.#httpService
+          .getFormule(request.tipoAtto, request.codeFiled)
+          .pipe(map((azioni) => GestioneAttoActions.getAzioneSuccess({ azione: azioni?.length > 0 ? azioni[0] : undefined }))),
+      ),
+    );
+  });
+
   salvaAtto$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(GestioneAttoActions.saveAtto),

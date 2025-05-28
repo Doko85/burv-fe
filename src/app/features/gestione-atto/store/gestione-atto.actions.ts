@@ -31,6 +31,8 @@ export const GestioneAttoActions = createActionGroup({
     SaveAttoSuccess: props<{ atto_id: number }>(),
     GetFormule: props<{ tipoAtto: number }>(),
     GetFormuleSuccess: props<{ formule: DefaultField[] }>(),
+    GetAzione: props<{ tipoAtto: number; codeFiled?: string | null }>(),
+    GetAzioneSuccess: props<{ azione: DefaultField | undefined }>(),
     GetStrutture: props<{ tipoAtto?: number; filter?: string }>(),
     GetStruttureSuccess: props<{ strutture: ListItem[] }>(),
     GetPrefissoStrutture: emptyProps(),

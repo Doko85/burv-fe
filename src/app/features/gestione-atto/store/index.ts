@@ -18,6 +18,7 @@ export const {
   selectTipo_pagamento,
   selectEstratto_concorso,
   selectFormule,
+  selectAzione,
   selectAtto_id,
   selectStrutture,
   selectPrefisso_strutture,

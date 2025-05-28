@@ -38,7 +38,7 @@ export class AttachmentsComponent implements OnInit {
     const { files } = event.target as HTMLInputElement;
     if (files) {
       Array.from(files).forEach((file) => {
-        const item = { file, nomeFile: file.name, ordinamento: 0, fileSize: file.size };
+        const item = { file, nomeFile: file.name, ordinamento: 0, dimensione: file.size };
         if (this.fileHasError(file)) {
           this.handleError(item);
         } else {
@@ -112,7 +112,7 @@ export class AttachmentsComponent implements OnInit {
 
   private handleError(file: FileItem): void {
     const max = this.maxFiles();
-    if (file.file && file.file.size > this.maxFileSize()) {
+    if (file.file && file.dimensione! > this.maxFileSize()) {
       const sizeErrors = this.errors.size || [];
       sizeErrors.push(file);
       this.errors.size = sizeErrors;

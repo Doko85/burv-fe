@@ -3,8 +3,16 @@ import { FileItem } from '@components/form/attachments/models/file';
 import { Ckeditor4WrapperComponent } from '@components/form/ckeditor4-wrapper/ckeditor4-wrapper.component';
 import { ResetFieldEvent } from '@features/gestione-atto/shared/reset-field/reset-field-event.type';
 import { ResetFieldComponent } from '@features/gestione-atto/shared/reset-field/reset-field.component';
-import { selectAtto_integrale, selectMateria, selectPrefisso_strutture, selectSottoscrivente, selectStrutture } from '@features/gestione-atto/store';
+import {
+  selectAtto_integrale,
+  selectAzione,
+  selectMateria,
+  selectPrefisso_strutture,
+  selectSottoscrivente,
+  selectStrutture,
+} from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
+import { DefaultField } from '@models/types/default-field.type';
 import { ListItem } from '@models/types/list-item.type';
 import { Store } from '@ngrx/store';
 import { RequiredAsteriskDirective } from '@providers/directives/required-asterisk.directive';
@@ -44,6 +52,7 @@ export class FormDdrOdrComponent implements OnInit {
   prefisso_strutture$: Observable<ListItem[]>;
   prefisso_strutture: ListItem[] = [];
   strutture$: Observable<ListItem[]>;
+  azione$!: Observable<DefaultField | undefined>;
 
   constructor() {
     this.integrale$ = this.#store.select(selectAtto_integrale);
@@ -51,6 +60,7 @@ export class FormDdrOdrComponent implements OnInit {
     this.sottoscrivente$ = this.#store.select(selectSottoscrivente);
     this.prefisso_strutture$ = this.#store.select(selectPrefisso_strutture);
     this.strutture$ = this.#store.select(selectStrutture);
+    this.azione$ = this.#store.select(selectAzione);
   }
 
   ngOnInit(): void {
@@ -59,6 +69,7 @@ export class FormDdrOdrComponent implements OnInit {
     this.#store.dispatch(GestioneAttoActions.getSottoscrivente());
     this.#store.dispatch(GestioneAttoActions.getPrefissoStrutture());
     this.#store.dispatch(GestioneAttoActions.getStrutture({ tipoAtto: this.tipo_atto()?.value as number }));
+    this.#store.dispatch(GestioneAttoActions.getAzione({ tipoAtto: this.tipo_atto().value as number, codeFiled: 'AZIONE' }));
 
     this.prefisso_strutture$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((prefisso_strutture) => {
       this.prefisso_strutture = prefisso_strutture;

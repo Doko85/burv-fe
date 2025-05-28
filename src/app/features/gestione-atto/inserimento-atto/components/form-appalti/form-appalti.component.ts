@@ -104,12 +104,4 @@ export class FormAppaltiComponent implements OnInit {
         },
       });
   }
-
-  get showCodUfficio() {
-    return this.form().get('codice_fatturazione')?.value == -1;
-  }
-
-  get sottotipo() {
-    return this.form().get('tipo_Concorso')?.value;
-  }
 }
