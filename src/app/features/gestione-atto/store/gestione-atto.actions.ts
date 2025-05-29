@@ -1,6 +1,7 @@
 import { FileItem } from '@components/form/attachments/models/file';
 import { DefaultField } from '@models/types/default-field.type';
 import { ListItem } from '@models/types/list-item.type';
+import { TariffarioAtto } from '@models/types/tariffario-atto.type';
 import { createActionGroup, emptyProps, props } from '@ngrx/store';
 
 import { AttoRequest } from '../models/atto-request.type';
@@ -45,5 +46,7 @@ export const GestioneAttoActions = createActionGroup({
     GetTipoligieEntiSuccess: props<{ tipologie_enti: ListItem[] }>(),
     GetEnteAutore: props<{ id_tipo_ente: number }>(),
     GetEnteAutoreSuccess: props<{ enti_autore: ListItem[] }>(),
+    GetTariffarioAtto: props<{ atto_request: AttoRequest; attachments: FileItem[] }>(),
+    GetTariffarioAttoSuccess: props<{ tariffario_atto: TariffarioAtto }>(),
   },
 });

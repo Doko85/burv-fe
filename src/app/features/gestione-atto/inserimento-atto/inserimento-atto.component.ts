@@ -4,6 +4,7 @@ import { AttoDetail } from '@features/gestione-atto/models/atto-detail.type';
 import { ValidaAssociaComponent } from '@features/ricerca-atti/components/valida-associa/valida-associa.component';
 import { ListItem } from '@models/types/list-item.type';
 import { Role } from '@models/types/role.type';
+import { TariffarioAtto } from '@models/types/tariffario-atto.type';
 import { Store } from '@ngrx/store';
 import { HasFunctionalityDirective } from '@providers/directives/has-functionality.directive';
 import { UserSessionService } from '@providers/services/user-session.service';
@@ -21,11 +22,10 @@ import { ShowFieldDirective } from '../directives/show-field.directive';
 import { AttoForm, AttoFormExtraFieldType } from '../models/atto-form.type';
 import { BaseExtraFieldsType } from '../models/atto-form.type';
 import { AttoRequest } from '../models/atto-request.type';
-import { TarifarrioAttoType } from '../models/tariffario-atto.type';
 import { TipoAtto } from '../models/tipo-atto';
 import { GestioneAttoViewService } from '../services/gestione-atto-view.service';
 import { ResetFieldEvent } from '../shared/reset-field/reset-field-event.type';
-import { selectAtto_id } from '../store';
+import { selectAtto_id, selectTariffario_atto } from '../store';
 import { GestioneAttoActions } from '../store/gestione-atto.actions';
 import { CalcolaImportiComponent } from './components/calcola-importi/calcola-importi.component';
 import { FormAppaltiComponent } from './components/form-appalti/form-appalti.component';
@@ -96,15 +96,7 @@ export default class InserimentoAttoComponent implements OnInit {
   selectedRole$?: Observable<Role | undefined>;
   idAtto?: number;
 
-  tariffario: TarifarrioAttoType = {
-    tariffa_caratteri: 0.05,
-    aliquota_caratteri: 22,
-    num_caratteri: 1000,
-    tariffa_file: 0.05,
-    aliquota_file: 22,
-    peso_file: 0,
-    importo: 0,
-  };
+  tariffario_atto$?: Observable<TariffarioAtto | undefined>;
 
   tipi_atto = TipoAtto;
 
@@ -134,6 +126,7 @@ export default class InserimentoAttoComponent implements OnInit {
 
   ngOnInit(): void {
     this.form = this.#viewService.initForm(this.data());
+    this.tariffario_atto$ = this.store.select(selectTariffario_atto);
     this.selectedRole$ = this.store.select(selectUserRole);
 
     this.store
@@ -172,26 +165,6 @@ export default class InserimentoAttoComponent implements OnInit {
       }
     }
   }
-
-  // ngAfterViewInit(): void {
-  //   const script = this.renderer2.createElement('script');
-  //   script.src = 'https://cdn.ckeditor.com/4.22.1/full/ckeditor.js';
-  //   script.onload = () => {
-  //     const title = CKEDITOR.replace('ckeditor_title', this.config);
-  //     title.setData(this.data);
-  //     title.on('change', this.onEditorChange('title', title.getData()));
-  //     const subject = CKEDITOR.replace('ckeditor_subject', this.config);
-  //     subject.setData(this.data);
-  //     subject.on('change', this.onEditorChange('subject', subject.getData()));
-  //     const body = CKEDITOR.replace('ckeditor_body', this.config);
-  //     body.setData(this.data);
-  //     body.on('change', this.onEditorChange('body', body.getData()));
-  //     const footer = CKEDITOR.replace('ckeditor_footer', this.config);
-  //     footer.setData(this.data);
-  //     footer.on('change', this.onEditorChange('footer', footer.getData()));
-  //   };
-  //   this.renderer2.appendChild(document.body, script);
-  // }
 
   test() {
     console.log(this.form?.getRawValue());
@@ -234,6 +207,8 @@ export default class InserimentoAttoComponent implements OnInit {
       this.attoDetail?.()?.iD_ATTO ?? this.idAtto,
     );
     this.store.dispatch(GestioneAttoActions.saveAtto({ atto_request: atto as AttoRequest, attachments: this.fileItems }));
+
+    window.location.href = '/';
   }
 
   validaOpen = false;
@@ -256,6 +231,13 @@ export default class InserimentoAttoComponent implements OnInit {
   }
 
   calcolaTariffario() {
-    console.log('calcola');
+    const atto = this.#viewService.buildRequest(
+      this.tipo_atto as ListItem,
+      this.form as FormGroup<AttoForm>,
+      this.fileItems,
+      this.attoDetail?.()?.fK_STATO,
+      this.attoDetail?.()?.iD_ATTO ?? this.idAtto,
+    );
+    this.store.dispatch(GestioneAttoActions.getTariffarioAtto({ atto_request: atto as AttoRequest, attachments: this.fileItems }));
   }
 }

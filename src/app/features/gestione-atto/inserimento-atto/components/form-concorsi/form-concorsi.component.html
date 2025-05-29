@@ -44,7 +44,7 @@
       </article>
     </section>
 
-    <section class="col-4">
+    <section class="col-6">
       <article class="inserimento-atto-materia mb-3">
         <h6 appRequiredAsterisk="codice_fatturazione">Codice Fatturazione</h6>
         <section class="select-wrapper w-100">
@@ -59,27 +59,23 @@
 
     @if (selectedFatt) {
       @if (selectedFatt.fG_FIELD_CODUFFICIO) {
-        <section class="col-4">
+        <section class="col-6">
           <article class="form-group">
             <h6 appRequiredAsterisk="cod_uni">Codice Ufficio</h6>
             <input type="text" class="form-control" formControlName="cod_uni" />
           </article>
         </section>
-      } @else {
-        <section class="col-4"></section>
       }
       @if (selectedFatt.fG_FIELD_PEC) {
-        <section class="col-4">
+        <section class="col-6">
           <article class="form-group">
             <h6 appRequiredAsterisk="cod_uni">Pec</h6>
             <input type="text" class="form-control" formControlName="note_ou" />
           </article>
         </section>
-      } @else {
-        <section class="col-4"></section>
       }
     } @else {
-      <section class="col-8"></section>
+      <section class="col-6"></section>
     }
 
     <section class="col-2">
