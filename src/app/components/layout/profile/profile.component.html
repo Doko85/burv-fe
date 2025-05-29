@@ -17,7 +17,7 @@
             <div class="link-list-wrapper">
               <div class="link-list-heading">Ruoli</div>
               <ul class="link-list">
-                @for (role of user.roles; track role) {
+                @for (role of user.roles; track role.code) {
                   <li (click)="selectRole(role)">
                     <a class="list-item right-icon" [ngClass]="{ active: role.code === selectedRole.code }">
                       <span>{{ role.description }}</span>
