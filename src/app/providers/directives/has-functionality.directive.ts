@@ -21,24 +21,4 @@ export class HasFunctionalityDirective implements OnInit {
       this.el.nativeElement.style.display = 'none';
     }
   }
-  // constructor(
-  //   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  //   private templateRef: TemplateRef<any>,
-  //   private viewContainer: ViewContainerRef,
-  //   private userSessionService: UserSessionService
-  // ) {}
-
-  // @Input() set appHasFunctionality(permissions: string) {
-  //   const funcs = permissions.split('|').map(f => f.trim());
-
-  //   const hasAtLeastOne = funcs.some(func =>
-  //     this.userSessionService.userHasFunctionality(func)
-  //   );
-
-  //   if (hasAtLeastOne) {
-  //     this.viewContainer.createEmbeddedView(this.templateRef);
-  //   } else {
-  //     this.viewContainer.clear();
-  //   }
-  // }
 }
