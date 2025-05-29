@@ -12,21 +12,50 @@
 
 .toast {
   min-width: 300px;
+  max-width: 90vw;                 // ⬅️ Limita la larghezza al 90% del viewport
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
   margin-bottom: 10px;
 }
 
-.bi-toast-danger {
-  background-color: indianred;
+.toast-body span {
+  display: block;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+  max-width: 70%;
 }
 
-.bi-toast-info {
-  background-color: lightblue;
+.fixed-top {
+  max-width: 100vw;                // ⬅️ Previene overflow orizzontale
+  overflow-x: hidden;              // ⬅️ Nasconde eventuale overflow
 }
 
 .bi-toast-success {
-  background-color: lightgreen;
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.bi-toast-info {
+  background-color: #bee5eb;
+  color: #0c5460;
+  border: 1px solid #abdde5;
 }
 
 .bi-toast-warning {
-  background-color: darkorange;
+  background-color: #ffeeba;
+  color: #856404;
+  border: 1px solid #ffc107;
+}
+
+.bi-toast-danger {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.toast i {
+  color: inherit !important;
 }

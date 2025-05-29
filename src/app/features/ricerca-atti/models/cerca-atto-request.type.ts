@@ -4,13 +4,15 @@ import { AttoSearchType } from './atto-search-type.enum';
 
 export type CercaAttoRequest = PagingFilter & {
   attoSearchType: AttoSearchType;
+  attoType?: number;
   numAtto?: number;
   dataAtto?: Date;
+  dataInsertAtto?: Date;
+  dataInvioAtto?: Date;
   idAtto?: number;
   idStruttura?: number;
+  idEnteInserzionista?: number;
   // MIEI
-  attoType?: number;
   oggetto?: string;
   idStato?: number;
-  dataInvioAtto?: Date;
 };

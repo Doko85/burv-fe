@@ -15,8 +15,12 @@ export class PaginatorComponent {
 
   paginatorChange = output<Paginator>();
 
+  constructor() {
+    console.log(this.paginator());
+  }
+
   get totalPages(): number {
-    return Math.ceil(this.paginator().totalItems / this.paginator().pageSize);
+    return Math.ceil(this.paginator().totalCount / this.paginator().pageSize);
   }
 
   get visiblePages(): number[] {
@@ -24,20 +28,20 @@ export class PaginatorComponent {
     if (total === 0) return [];
 
     const half = Math.floor(this.paginator().maxVisiblePages / 2);
-    let start = Math.max(this.paginator().currentPage - half, 1);
+    let start = Math.max(this.paginator().currentPage - half, 0);
     let end = start + this.paginator().maxVisiblePages - 1;
 
-    if (end > total) {
-      end = total;
-      start = Math.max(end - this.paginator().maxVisiblePages + 1, 1);
+    if (end >= total) {
+      end = total - 1;
+      start = Math.max(end - this.paginator().maxVisiblePages + 1, 0);
     }
 
-    return Array.from({ length: end - start + 1 }, (_, i) => start + i) ?? 1;
+    return Array.from({ length: end - start + 1 }, (_, i) => start + i);
   }
 
   selectPage(page: number, event: Event) {
     event.preventDefault();
-    if (page >= 1 && page <= this.totalPages && page !== this.paginator().currentPage) {
+    if (page >= 0 && page <= this.totalPages && page !== this.paginator().currentPage) {
       this.paginator().currentPage = page;
       this.paginatorChange.emit(this.paginator());
     }

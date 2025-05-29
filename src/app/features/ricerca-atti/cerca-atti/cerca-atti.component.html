@@ -6,7 +6,7 @@
         <div class="row">
           <div class="col-md-4">
             <label class="input-title">Codice interno</label>
-            <input type="text" class="form-control" formControlName="filter_codiceInterno" />
+            <input type="text" class="form-control" formControlName="filter_idAtto" />
           </div>
           <div class="col-md-4">
             <label class="input-title">Tipologia</label>
@@ -55,7 +55,7 @@
                   </div>
                   <div class="col-md-4">
                     <label class="input-title">Numero Atto</label>
-                    <input type="text" class="form-control" formControlName="filter_numeroAtto" />
+                    <input type="text" class="form-control" formControlName="filter_numAtto" />
                   </div>
                 </div>
               </div>
@@ -76,8 +76,8 @@
   @if (cercaAtto$ | async; as cercaAtto) {
     <app-table
       [columns]="columns"
-      [data]="cercaAtto.data"
-      [totalItems]="cercaAtto.totalItems"
+      [data]="cercaAtto.values"
+      [totalCount]="cercaAtto.totalCount"
       [actionsTemplate]="actionsTemplate"
       (dblClickedRow)="modifica($event)"
       (paginatorChange)="onPageChanged($event)" />
@@ -111,7 +111,13 @@
 <!-- #region validazione atti -->
 @if (validaOpen) {
   <app-modal title="Validazione/Associazione Atto" [isVisible]="validaOpen" size="xl" [showFooter]="false" (closed)="closeModal()">
-    <app-valida-associa [atto]="attoModal!" (closeSection)="closeModal()" (conferma)="confermaValidazione($event)" />
+    <app-valida-associa
+      [tipo_atto]="attoModal!.dsTipoAtto"
+      [num_atto]="attoModal!.numAtto"
+      [data_atto]="attoModal!.dtDataAtto"
+      [oggetto_atto]="attoModal!.dsOggettoTxt"
+      (closeSection)="closeModal()"
+      (conferma)="confermaValidazione($event)" />
   </app-modal>
 }
 <!-- #endregion validazione atti -->
@@ -133,7 +139,7 @@
 
 <!-- #region consulta storico -->
 @if (consultaStoricoOpen) {
-  <app-modal [title]="'Storico Atto ' + attoModal!.codiceInterno" [isVisible]="consultaStoricoOpen" size="xl" [showFooter]="false" (closed)="closeModal()">
+  <app-modal [title]="'Storico Atto ' + attoModal!.idAtto" [isVisible]="consultaStoricoOpen" size="xl" [showFooter]="false" (closed)="closeModal()">
     <app-consulta-storico [atto]="attoModal!" (closeSection)="closeModal()" />
   </app-modal>
 }
@@ -141,7 +147,7 @@
 
 <!-- #region elimina atto -->
 <app-modal
-  [title]="'Elimina Atto Numero ' + attoModal?.numeroAtto"
+  [title]="'Elimina Atto Numero ' + attoModal?.numAtto"
   [isVisible]="eliminaOpen"
   size="lg"
   confirmActionLabel="Conferma"

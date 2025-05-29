@@ -1,84 +1,30 @@
 @if (form()) {
   <form class="row g-3" [formGroup]="form()">
-    <section class="col-6">
-      <article class="inserimento-atto-materia mb-3">
-        <h6>Codice Fatturazione</h6>
-        <section class="select-wrapper w-100">
-          <select formControlName="codice_fatturazione">
-            @for (codFatturazione of codice_fatturazione$ | async; track codFatturazione.value) {
-              <option [value]="codFatturazione.value">{{ codFatturazione.description }}</option>
-            }
-          </select>
-        </section>
-      </article>
-    </section>
-    <section class="col-6">
+    <section class="col-4">
       <article class="form-group">
-        <h6>Cig</h6>
-        <input type="text" class="form-control" formControlName="cig" />
-      </article>
-    </section>
-    <section class="col-6">
-      <article class="form-group">
-        <h6>Cup</h6>
-        <input type="text" class="form-control" formControlName="cup" />
-      </article>
-    </section>
-    <section class="col-3">
-      <article class="form-group">
-        <h6>Numero Determina Impegno</h6>
-        <input type="text" class="form-control" formControlName="numero_determina" />
-      </article>
-    </section>
-    <section class="col-3">
-      <article class="form-group">
-        <h6>Data Determina Impegno</h6>
-        <input type="date" class="form-control" formControlName="data_determina" />
-      </article>
-    </section>
-    <section class="col-3">
-      <article class="inserimento-atto-materia mb-3">
-        <h6>Split Payment</h6>
-        <section class="select-wrapper w-100">
-          <select formControlName="split_payment">
-            @for (pagamento of splitPayment; track pagamento.value) {
-              <option [value]="pagamento.description">{{ pagamento.text }}</option>
-            }
-          </select>
-        </section>
-      </article>
-    </section>
-    <section class="col-3">
-      <article class="inserimento-atto-materia mb-3">
-        <h6>Tipo Pagamento</h6>
-        <section class="select-wrapper w-100">
-          <select formControlName="tipo_pagamento">
-            @for (tipoPag of tipo_pagamento$ | async; track tipoPag.value) {
-              <option [value]="tipoPag.value">{{ tipoPag.description }}</option>
-            }
-          </select>
-        </section>
-      </article>
-    </section>
-    <section class="col-6">
-      <article class="form-group">
-        <h6>Ente Inserzionista</h6>
-        <input type="text" class="form-control" formControlName="ente_inserzionista" />
-      </article>
-    </section>
-    <section class="col-6">
-      <article class="form-group">
-        <h6>Ente Autore</h6>
-        <input type="text" class="form-control" formControlName="ente_autore" />
+        <h6 appRequiredAsterisk="sottoscrivente">Ente Inserzionista</h6>
+        <input type="text" [disabled]="true" class="form-control" formControlName="ente_inserzionista" />
       </article>
     </section>
     <section class="col-4">
       <article class="inserimento-atto-materia mb-3">
-        <h6>Materia</h6>
+        <h6>Tipo Ente Autore</h6>
         <section class="select-wrapper w-100">
-          <select formControlName="materia">
-            @for (materia of materia$ | async; track materia.value) {
-              <option [value]="materia.description">{{ materia.description }}</option>
+          <select formControlName="tipo_ente">
+            @for (tipoEnte of tipologieEnti$ | async; track tipoEnte.value) {
+              <option [value]="tipoEnte.value">{{ tipoEnte.text }}</option>
+            }
+          </select>
+        </section>
+      </article>
+    </section>
+    <section class="col-4">
+      <article class="inserimento-atto-materia mb-3">
+        <h6 appRequiredAsterisk="ente_autore">Ente Autore</h6>
+        <section class="select-wrapper w-100">
+          <select formControlName="ente_autore">
+            @for (ente_autore of enti_autore$ | async; track ente_autore.value) {
+              <option [value]="ente_autore.value">{{ ente_autore.text }}</option>
             }
           </select>
         </section>
@@ -86,20 +32,110 @@
     </section>
 
     <section class="col-6">
+      <article class="inserimento-atto-materia mb-3">
+        <h6 appRequiredAsterisk="codice_fatturazione">Codice Fatturazione</h6>
+        <section class="select-wrapper w-100">
+          <select formControlName="codice_fatturazione">
+            @for (cod_fatt of codice_fatturazione$ | async; track cod_fatt.id) {
+              <option [value]="cod_fatt.id">{{ cod_fatt.descrizione }}</option>
+            }
+          </select>
+        </section>
+      </article>
+    </section>
+
+    @if (selectedFatt && (selectedFatt.fG_FIELD_CODUFFICIO || selectedFatt.fG_FIELD_PEC)) {
+      @if (selectedFatt.fG_FIELD_CODUFFICIO) {
+        <section class="col-6">
+          <article class="form-group">
+            <h6 appRequiredAsterisk="cod_uni">Codice Ufficio</h6>
+            <input type="text" class="form-control" formControlName="cod_uni" />
+          </article>
+        </section>
+      }
+      @if (selectedFatt.fG_FIELD_PEC) {
+        <section class="col-6">
+          <article class="form-group">
+            <h6 appRequiredAsterisk="cod_uni">Pec</h6>
+            <input type="text" class="form-control" formControlName="note_ou" />
+          </article>
+        </section>
+      }
+    } @else {
+      <section class="col-6"></section>
+    }
+
+    <section class="col-2">
       <article class="form-group">
-        <h6>Numero</h6>
-        <input type="text" class="form-control" formControlName="numero_atto" />
+        <h6 appRequiredAsterisk="cig">Cig</h6>
+        <input type="text" class="form-control" formControlName="cig" />
+      </article>
+    </section>
+    <section class="col-2">
+      <article class="form-group">
+        <h6 appRequiredAsterisk="cup">Cup</h6>
+        <input type="text" class="form-control" formControlName="cup" />
+      </article>
+    </section>
+
+    <section class="col-2">
+      <article class="form-group">
+        <h6 appRequiredAsterisk="numero_determina">Numero Determina</h6>
+        <input type="text" class="form-control" formControlName="numero_determina" />
+      </article>
+    </section>
+    <section class="col-2">
+      <article class="form-group">
+        <h6 appRequiredAsterisk="data_determina">Data Determina</h6>
+        <input type="date" class="form-control" formControlName="data_determina" />
+      </article>
+    </section>
+
+    <section class="col-1">
+      <article class="form-group">
+        <h6>Split Paymant</h6>
+        <input type="checkbox" class="form-control" />
+      </article>
+    </section>
+    <section class="col-3">
+      <article class="inserimento-atto-materia mb-3">
+        <h6 appRequiredAsterisk="tipo_pagamento">Modalità di Pagamento</h6>
+        <section class="select-wrapper w-100">
+          <select formControlName="tipo_pagamento">
+            @for (item of tipo_pagamento$ | async; track item.value) {
+              <option [value]="item.value">{{ item.text }}</option>
+            }
+          </select>
+        </section>
+      </article>
+    </section>
+    <section class="col-6">
+      <article class="inserimento-atto-materia mb-3">
+        <h6 appRequiredAsterisk="materia">Materia</h6>
+        <section class="select-wrapper w-100">
+          <select formControlName="materia">
+            @for (materia of materia$ | async; track materia.value) {
+              <option [value]="materia.value">{{ materia.text }}</option>
+            }
+          </select>
+        </section>
       </article>
     </section>
     <section class="col-6">
       <article class="form-group">
-        <h6>Data</h6>
+        <h6 appRequiredAsterisk="numero_atto">Numero</h6>
+        <input type="number" class="form-control" formControlName="numero_atto" />
+      </article>
+    </section>
+    <section class="col-6">
+      <article class="form-group">
+        <h6 appRequiredAsterisk="data_atto">Data</h6>
         <input type="date" class="form-control" formControlName="data_atto" />
       </article>
     </section>
     <section class="col-12">
       <article class="form-group">
-        <h6>Oggetto</h6>
+        <h6 appRequiredAsterisk="oggetto">Oggetto</h6>
         <app-reset-field (changed)="resetField.emit($event)" fieldName="oggetto" [fieldsToReset]="fieldsToReset()" />
         <app-ckeditor4-wrapper [form]="form()" fieldName="oggetto" />
       </article>
@@ -111,20 +147,18 @@
       </article>
       <app-ckeditor4-wrapper [form]="form()" fieldName="testo" />
     </section>
-
-    <section class="col-4">
+    <section class="col-6">
       <article class="inserimento-atto-materia mb-3">
-        <h6>Sottoscrivente</h6>
+        <h6 appRequiredAsterisk="sottoscrivente">Sottoscrivente</h6>
         <section class="select-wrapper w-100">
           <select formControlName="sottoscrivente">
             @for (sottoscrivente of sottoscrivente$ | async; track sottoscrivente.value) {
-              <option [value]="sottoscrivente.value">{{ sottoscrivente.description }}</option>
+              <option [value]="sottoscrivente.value">{{ sottoscrivente.text }}</option>
             }
           </select>
         </section>
       </article>
     </section>
-
     <section class="col-12">
       <article class="inserimento-atto-ndr mb-3">
         <h6>Note di Redazione</h6>
@@ -135,7 +169,26 @@
     <section class="col-12">
       <article class="inserimento-atto-attachments mb-3">
         <h6>Allegati</h6>
-        <app-attachments [maxFileSize]="83886080.04" fieldName="allegati" />
+        <app-attachments [fileItems]="fileItems()" [maxFileSize]="83886080.04" fieldName="allegati" (filesChanged)="filesChanged.emit($event)" />
+      </article>
+    </section>
+
+    <section class="col-3">
+      <article class="form-group">
+        <h6 appRequiredAsterisk="ufficio_referente">Ufficio Riferimento</h6>
+        <input type="text" class="form-control" formControlName="ufficio_referente" />
+      </article>
+    </section>
+    <section class="col-3">
+      <article class="form-group">
+        <h6 appRequiredAsterisk="numero_telefono">Numero Telefono</h6>
+        <input type="text" class="form-control" formControlName="numero_telefono" />
+      </article>
+    </section>
+    <section class="col-3">
+      <article class="form-group">
+        <h6 appRequiredAsterisk="indirizzo_email">Indirizzo Email</h6>
+        <input type="text" class="form-control" formControlName="indirizzo_email" />
       </article>
     </section>
   </form>

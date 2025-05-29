@@ -42,8 +42,8 @@
   @if (bollettiniDaFirmare$ | async; as bollettiniDaFirmare) {
     <app-table
       [columns]="columns"
-      [data]="bollettiniDaFirmare.data"
-      [totalItems]="bollettiniDaFirmare.totalItems"
+      [data]="bollettiniDaFirmare.values"
+      [totalCount]="bollettiniDaFirmare.totalCount"
       [actionsTemplate]="actionsTemplate"
       (paginatorChange)="onPageChanged($event)" />
   }

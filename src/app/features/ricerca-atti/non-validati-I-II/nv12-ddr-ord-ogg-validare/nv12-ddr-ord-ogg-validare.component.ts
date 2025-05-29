@@ -64,7 +64,7 @@ export default class Nv12DdrOrdOggValidareComponent implements AfterViewInit {
   getRequest(): CercaAttoRequest {
     return {
       attoSearchType: this.attoSearchType,
-      numAtto: this.form.get('filter_numeroAtto')?.value,
+      numAtto: this.form.get('filter_numAtto')?.value,
       dataAtto: this.form.get('filter_dataAtto')?.value,
       idStruttura: this.form.get('filter_struttura')?.value,
       ...this.pagingFilter,

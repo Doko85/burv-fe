@@ -13,14 +13,14 @@
   @if (totalPages >= 1) {
     <nav aria-label="Navigazione pagine">
       <ul class="pagination mb-0">
-        <li class="page-item" [class.disabled]="paginator().currentPage === 1">
-          <a class="page-link" href="#" (click)="selectPage(1, $event)">
+        <li class="page-item" [class.disabled]="paginator().currentPage === 0">
+          <a class="page-link" href="#" (click)="selectPage(0, $event)">
             <span aria-hidden="true">&laquo;&laquo;</span>
             <span class="visually-hidden">Prima</span>
           </a>
         </li>
 
-        <li class="page-item" [class.disabled]="paginator().currentPage === 1">
+        <li class="page-item" [class.disabled]="paginator().currentPage === 0">
           <a class="page-link" href="#" (click)="selectPage(paginator().currentPage - 1, $event)">
             <span aria-hidden="true">&laquo;</span>
             <span class="visually-hidden">Precedente</span>
@@ -30,20 +30,20 @@
         @for (page of visiblePages; track page) {
           <li class="page-item" [class.active]="page === paginator().currentPage">
             <a class="page-link" href="#" (click)="selectPage(page, $event)">
-              {{ page }}
+              {{ page + 1 }}
             </a>
           </li>
         }
 
-        <li class="page-item" [class.disabled]="paginator().currentPage === totalPages">
+        <li class="page-item" [class.disabled]="paginator().currentPage === totalPages - 1">
           <a class="page-link" href="#" (click)="selectPage(paginator().currentPage + 1, $event)">
             <span aria-hidden="true">&raquo;</span>
             <span class="visually-hidden">Successiva</span>
           </a>
         </li>
 
-        <li class="page-item" [class.disabled]="paginator().currentPage === totalPages">
-          <a class="page-link" href="#" (click)="selectPage(totalPages, $event)">
+        <li class="page-item" [class.disabled]="paginator().currentPage === totalPages - 1">
+          <a class="page-link" href="#" (click)="selectPage(totalPages - 1, $event)">
             <span aria-hidden="true">&raquo;&raquo;</span>
             <span class="visually-hidden">Ultima</span>
           </a>

@@ -1,5 +1,12 @@
+import { FileItem } from '@components/form/attachments/models/file';
+import { DefaultField } from '@models/types/default-field.type';
 import { ListItem } from '@models/types/list-item.type';
 import { createActionGroup, emptyProps, props } from '@ngrx/store';
+
+import { AttoRequest } from '../models/atto-request.type';
+import { CodiceFatturazioneFilter } from '../models/codice-fatturazione-filter.type';
+import { CodiceFatturazione } from '../models/codice-fatturazione.type';
+import { Ente } from '../models/ente.type';
 
 export const GestioneAttoActions = createActionGroup({
   source: 'Gestione Atto',
@@ -14,11 +21,29 @@ export const GestioneAttoActions = createActionGroup({
     GetSottoscriventeSuccess: props<{ sottoscrivente: ListItem[] }>(),
     GetTipoConcorso: emptyProps(),
     GetTipoConcorsoSuccess: props<{ tipo_concorso: ListItem[] }>(),
-    GetCodiceFatturazione: emptyProps(),
-    GetCodiceFatturazioneSuccess: props<{ codice_fatturazione: ListItem[] }>(),
+    GetCodiceFatturazione: props<CodiceFatturazioneFilter>(),
+    GetCodiceFatturazioneSuccess: props<{ codice_fatturazione: CodiceFatturazione[] }>(),
     GetTipoPagamento: emptyProps(),
     GetTipoPagamentoSuccess: props<{ tipo_pagamento: ListItem[] }>(),
     GetEstrattoConcorso: emptyProps(),
     GetEstrattoConcorsoSuccess: props<{ estratto_concorso: ListItem[] }>(),
+    SaveAtto: props<{ atto_request: AttoRequest; attachments: FileItem[] }>(),
+    SaveAttoSuccess: props<{ atto_id: number }>(),
+    GetFormule: props<{ tipoAtto: number }>(),
+    GetFormuleSuccess: props<{ formule: DefaultField[] }>(),
+    GetAzione: props<{ tipoAtto: number; codeFiled?: string | null }>(),
+    GetAzioneSuccess: props<{ azione: DefaultField | undefined }>(),
+    GetStrutture: props<{ tipoAtto?: number; filter?: string }>(),
+    GetStruttureSuccess: props<{ strutture: ListItem[] }>(),
+    GetPrefissoStrutture: emptyProps(),
+    GetPrefissoStruttureSuccess: props<{ prefisso_strutture: ListItem[] }>(),
+    GetSottotipo: props<{ tipoAtto: number }>(),
+    GetSottotipoSuccess: props<{ sottotipo: ListItem[] }>(),
+    GetEnteUtente: emptyProps(),
+    GetEnteUtenteSuccess: props<{ ente_utente: Ente }>(),
+    GetTipoligieEnti: emptyProps(),
+    GetTipoligieEntiSuccess: props<{ tipologie_enti: ListItem[] }>(),
+    GetEnteAutore: props<{ id_tipo_ente: number }>(),
+    GetEnteAutoreSuccess: props<{ enti_autore: ListItem[] }>(),
   },
 });

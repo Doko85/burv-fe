@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { InserimentoAttoComponent } from './inserimento-atto.component';
+import InserimentoAttoComponent from './inserimento-atto.component';
 
 describe('InserimentoAttoComponent', () => {
   let component: InserimentoAttoComponent;

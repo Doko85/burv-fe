@@ -1,5 +1,11 @@
 <section class="d-flex flex-column g-3 p-3">
-  <h3>Inserimento Atto</h3>
+  <h3>
+    @if (idAtto) {
+      Modifica Atto {{ idAtto }}
+    } @else {
+      Inserimento Atto
+    }
+  </h3>
 
   @if (form) {
     <form [formGroup]="form" (ngSubmit)="test()" class="inserimento-atto-form">
@@ -7,8 +13,8 @@
         <h6>Tipo Atto</h6>
         <section class="select-wrapper w-25">
           <select formControlName="tipo_atto">
-            @for (type of types(); track type.value) {
-              <option [value]="type.description">{{ type.description }}</option>
+            @for (type of types(); track type) {
+              <option [ngValue]="type">{{ type.text }}</option>
             }
           </select>
         </section>
@@ -25,53 +31,186 @@
                   tipi_atto.REGOLAMENTI_DELLA_GIUNTA_REGIONALE,
                   tipi_atto.REGOLAMENTI_DEL_CONSIGLIO_REGIONALE,
                 ];
-                tipoAtto: tipo_atto
+                tipoAtto: tipo_atto?.text
               "
+              [fileItems]="fileItems"
+              [tipo_atto]="tipo_atto!"
               [form]="form.controls.extra_fields"
               [fieldsToReset]="fieldsToReset()"
-              (resetField)="toggleFieldToReset($event)" />
+              (resetField)="toggleFieldToReset($event)"
+              (filesChanged)="updateAttachments($event)" />
             <app-form-circolari
-              *showField="[tipi_atto.CIRCOLARI]; tipoAtto: tipo_atto"
+              *showField="[tipi_atto.CIRCOLARI]; tipoAtto: tipo_atto?.text"
+              [fileItems]="fileItems"
               [form]="form.controls.extra_fields"
               [fieldsToReset]="fieldsToReset()"
-              (resetField)="toggleFieldToReset($event)" />
+              (resetField)="toggleFieldToReset($event)"
+              (filesChanged)="updateAttachments($event)" />
             <app-form-dpgr-opgr
               *showField="
                 [tipi_atto.DECRETO_DEL_PRESIDENTE_DELLA_GIUNTA_REGIONALE, tipi_atto.ORDINANZE_DEL_PRESIDENTE_DELLA_GIUNTA_REGIONALE];
-                tipoAtto: tipo_atto
+                tipoAtto: tipo_atto?.text
               "
               [form]="form.controls.extra_fields"
               [fieldsToReset]="fieldsToReset()"
+              [fileItems]="fileItems"
+              [tipo_atto]="tipo_atto!"
+              (resetField)="toggleFieldToReset($event)"
+              (filesChanged)="updateAttachments($event)" />
+
+            <app-form-ddr-odr
+              *showField="[tipi_atto.DECRETI_DEI_DIRIGENTI_REGIONALI, tipi_atto.ORDINANZE_DIRIGENTI_REGIONALI]; tipoAtto: tipo_atto?.text"
+              [tipo_atto]="tipo_atto!"
+              [form]="form.controls.extra_fields"
+              [fieldsToReset]="fieldsToReset()"
+              [fileItems]="fileItems"
+              (resetField)="toggleFieldToReset($event)"
+              (filesChanged)="updateAttachments($event)" />
+            <app-form-dscr-ddcr-pcr
+              *showField="
+                [
+                  tipi_atto.DECRETI_DEL_SEGRETARIO_GENERALE_DEL_CONSIGLIO,
+                  tipi_atto.DECRETI_DEI_DIRIGENTI_DEL_CONSIGLIO,
+                  tipi_atto.DECRETI_DEL_PRESIDENTE_DEL_CONSIGLIO,
+                ];
+                tipoAtto: tipo_atto?.text
+              "
+              [tipo_atto]="tipo_atto!"
+              [form]="form.controls.extra_fields"
+              [fieldsToReset]="fieldsToReset()"
+              [fileItems]="fileItems"
+              (resetField)="toggleFieldToReset($event)"
+              (filesChanged)="updateAttachments($event)" />
+            <app-form-dupcr
+              *showField="[tipi_atto.DELIBERAZIONI_UFFICIO_DI_PRESIDENZA_DEL_CONSIGLIO_REGIONALE]; tipoAtto: tipo_atto?.text"
+              [tipo_atto]="tipo_atto!"
+              [form]="form.controls.extra_fields"
+              [fieldsToReset]="fieldsToReset()"
+              [fileItems]="fileItems"
+              (resetField)="toggleFieldToReset($event)"
+              (filesChanged)="updateAttachments($event)" />
+            <app-form-dcr
+              *showField="[tipi_atto.DELIBERAZIONI_DEL_CONSIGLIO_REGIONALE]; tipoAtto: tipo_atto?.text"
+              [tipo_atto]="tipo_atto!"
+              [form]="form.controls.extra_fields"
+              [fieldsToReset]="fieldsToReset()"
+              [fileItems]="fileItems"
+              (resetField)="toggleFieldToReset($event)"
+              (filesChanged)="updateAttachments($event)" />
+            <app-form-dgr
+              *showField="[tipi_atto.DELIBERAZIONI_DELLA_GIUNTA_REGIONALE]; tipoAtto: tipo_atto?.text"
+              [tipo_atto]="tipo_atto!"
+              [form]="form.controls.extra_fields"
+              [fieldsToReset]="fieldsToReset()"
+              [fileItems]="fileItems"
+              (resetField)="toggleFieldToReset($event)"
+              (filesChanged)="updateAttachments($event)" />
+            <app-form-sor
+              *showField="[tipi_atto.SENTEZE_ORDINANZE_RICORSI]; tipoAtto: tipo_atto?.text"
+              [tipo_atto]="tipo_atto!"
+              [form]="form.controls.extra_fields"
+              [fieldsToReset]="fieldsToReset()"
+              [fileItems]="fileItems"
+              (resetField)="toggleFieldToReset($event)"
+              (filesChanged)="updateAttachments($event)" />
+            <app-form-pas-pvia
+              *showField="[tipi_atto.PROCEDURA_ABILITATIVA_SEMPLIFICATA, tipi_atto.PROCEDIMENTI_VIA]; tipoAtto: tipo_atto?.text"
+              [tipo_atto]="tipo_atto!"
+              [form]="form.controls.extra_fields"
+              [fileItems]="fileItems"
+              (resetField)="toggleFieldToReset($event)"
+              [fieldsToReset]="fieldsToReset()"
               (resetField)="toggleFieldToReset($event)" />
             <app-form-concorsi
-              *showField="[tipi_atto.CONCORSI]; tipoAtto: tipo_atto"
+              *showField="[tipi_atto.CONCORSI]; tipoAtto: tipo_atto?.text"
+              [tipo_atto]="tipo_atto!"
               [form]="form.controls.extra_fields"
+              [fileItems]="fileItems"
+              (resetField)="toggleFieldToReset($event)"
+              [fieldsToReset]="fieldsToReset()"
+              (resetField)="toggleFieldToReset($event)" />
+            <app-form-appalti
+              *showField="[tipi_atto.APPALTI]; tipoAtto: tipo_atto?.text"
+              [tipo_atto]="tipo_atto!"
+              [form]="form.controls.extra_fields"
+              [fileItems]="fileItems"
+              (resetField)="toggleFieldToReset($event)"
+              [fieldsToReset]="fieldsToReset()"
+              (resetField)="toggleFieldToReset($event)" />
+            <app-form-esiti-gara
+              *showField="[tipi_atto.ESITI_DI_GARA]; tipoAtto: tipo_atto?.text"
+              [tipo_atto]="tipo_atto!"
+              [form]="form.controls.extra_fields"
+              [fileItems]="fileItems"
+              (resetField)="toggleFieldToReset($event)"
+              [fieldsToReset]="fieldsToReset()"
+              (resetField)="toggleFieldToReset($event)" />
+            <app-form-avvisi
+              *showField="[tipi_atto.AVVISI]; tipoAtto: tipo_atto?.text"
+              [tipo_atto]="tipo_atto!"
+              [form]="form.controls.extra_fields"
+              [fileItems]="fileItems"
+              (resetField)="toggleFieldToReset($event)"
               [fieldsToReset]="fieldsToReset()"
               (resetField)="toggleFieldToReset($event)" />
             <app-form-atti-enti-vari
-              *showField="[tipi_atto.ATTI_DI_ENTI_VARI]; tipoAtto: tipo_atto"
+              *showField="[tipi_atto.ATTI_DI_ENTI_VARI]; tipoAtto: tipo_atto?.text"
               [form]="form.controls.extra_fields"
+              [tipo_atto]="tipo_atto!"
+              [fileItems]="fileItems"
+              (resetField)="toggleFieldToReset($event)"
               [fieldsToReset]="fieldsToReset()"
               (resetField)="toggleFieldToReset($event)" />
+            <app-form-ecar
+              *showField="[tipi_atto.ERRATA_CORRIGE_AVVISI_DI_RETTIFICA]; tipoAtto: tipo_atto?.text"
+              [tipo_atto]="tipo_atto!"
+              [form]="form.controls.extra_fields"
+              [fieldsToReset]="fieldsToReset()"
+              [fileItems]="fileItems"
+              (resetField)="toggleFieldToReset($event)"
+              (filesChanged)="updateAttachments($event)" />
           </section>
         </article>
         <article class="row">
           <section class="col-12">
-            <app-calcola-importi *showField="[tipi_atto.CONCORSI, tipi_atto.ATTI_DI_ENTI_VARI]; tipoAtto: tipo_atto" [tariffario]="tariffario" />
+            <app-calcola-importi
+              *showField="
+                [
+                  tipi_atto.PROCEDURA_ABILITATIVA_SEMPLIFICATA,
+                  tipi_atto.PROCEDIMENTI_VIA,
+                  tipi_atto.CONCORSI,
+                  tipi_atto.APPALTI,
+                  tipi_atto.ESITI_DI_GARA,
+                  tipi_atto.AVVISI,
+                  tipi_atto.ATTI_DI_ENTI_VARI,
+                ];
+                tipoAtto: tipo_atto?.text
+              "
+              [tariffario]="tariffario"
+              (calcolaTariffa)="calcolaTariffario()" />
           </section>
         </article>
-
         <article class="col-12">
           <div class="row">
-            <div class="col-6">
-              <button type="button" class="btn btn-warning me-3">ANTEPRIMA PDF</button>
-              <button type="button" class="btn btn-warning me-3">ANTEPRIMA HTML</button>
+            <div class="col-4">
+              <button *appHasFunctionality="'Azione_Atto_Anteprima'" type="button" class="btn btn-warning me-3">ANTEPRIMA PDF</button>
+              <button *appHasFunctionality="'Azione_Atto_Anteprima'" type="button" class="btn btn-warning me-3">ANTEPRIMA HTML</button>
             </div>
-            <div class="col-6">
-              <button type="button" class="btn btn-warning me-3" (click)="resetFields()">PULISCI CAMPI</button>
-              <button type="button" class="btn btn-secondary me-3" (click)="abort()">ANNULLA</button>
-              <button type="submit" class="btn btn-primary me-3">SALVA</button>
-              <button type="button" class="btn btn-success me-3" (click)="validate()">VALIDA</button>
+            <div class="col-8 d-flex justify-content-end">
+              <button type="button" *appHasFunctionality="'Azione_Atto_ScaricaPromulga'" disabled class="btn btn-warning me-3" (click)="downloadPromulga()">
+                SCARICA PROMULGA
+              </button>
+              <button
+                type="button"
+                *appHasFunctionality="'Azione_Atto_PulisciCampi'"
+                [disabled]="fieldsToReset().length > 1"
+                class="btn btn-warning me-3"
+                (click)="resetFields()">
+                PULISCI CAMPI
+              </button>
+              <button type="button" *appHasFunctionality="'Azione_Atto_Annulla'" class="btn btn-secondary me-3" (click)="abort()">ANNULLA</button>
+              <button type="submit" *appHasFunctionality="'Azione_Atto_Salva'" class="btn btn-primary me-3" (click)="save()">SALVA</button>
+              <button type="button" *appHasFunctionality="'Azione_Atto_Valida'" class="btn btn-success" (click)="openValida()">VALIDA</button>
             </div>
           </div>
         </article>
@@ -79,6 +218,20 @@
     </form>
   }
 </section>
+
+<!-- #region validazione atti -->
+@if (validaOpen) {
+  <app-modal title="Validazione/Associazione Atto" [isVisible]="validaOpen" size="xl" [showFooter]="false" (closed)="closeModal()">
+    <app-valida-associa
+      [num_atto]="numero_atto"
+      [data_atto]="data_atto"
+      [tipo_atto]="tipo_atto!.text!"
+      [oggetto_atto]="oggetto"
+      (closeSection)="closeModal()"
+      (conferma)="confermaValidazione($event)" />
+  </app-modal>
+}
+<!-- #endregion validazione atti -->
 
 <!-- id="formGroupExampleInputWithHelp" -->
 <!-- aria-describedby="formGroupExampleInputWithHelpDescription" -->

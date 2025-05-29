@@ -4,7 +4,7 @@
       <section class="row">
         <div class="col-4">
           <label class="title-in-line">Numero Atto</label>
-          <input type="text" class="form-control" formControlName="consultaStorico_numeroAtto" />
+          <input type="text" class="form-control" formControlName="consultaStorico_numAtto" />
         </div>
         <div class="col-4">
           <label class="title-in-line">Operazione</label>
@@ -28,9 +28,9 @@
   @if (storicoAtto$ | async; as storicoAtto) {
     <app-table
       [columns]="columns"
-      [data]="storicoAtto.data"
-      [totalItems]="storicoAtto.totalItems"
-      elementDiscriminator="codiceInterno"
+      [data]="storicoAtto.values"
+      [totalCount]="storicoAtto.totalCount"
+      elementDiscriminator="idAtto"
       (paginatorChange)="onPageChanged($event)" />
   }
 </section>

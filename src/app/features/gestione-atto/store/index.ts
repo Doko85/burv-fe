@@ -17,6 +17,16 @@ export const {
   selectCodice_fatturazione,
   selectTipo_pagamento,
   selectEstratto_concorso,
+  selectFormule,
+  selectAzione,
+  selectAtto_id,
+  selectStrutture,
+  selectPrefisso_strutture,
+  selectSottotipo,
+  selectEnte_utente,
+  selectTipologie_enti,
+  selectEnti_autore,
+  // selectTariffario
 } = feature;
 
 export const effects = [GestioneAttoEffects];

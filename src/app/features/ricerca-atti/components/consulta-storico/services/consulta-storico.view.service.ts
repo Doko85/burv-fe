@@ -7,7 +7,7 @@ import { FormControl, FormGroup } from '@angular/forms';
 export class ConsultaStoricoViewService {
   getColumns(dataAttoTpl: TemplateRef<unknown>): TableColumn[] {
     return [
-      { propName: 'codiceInterno', label: 'codice interno', template: null },
+      { propName: 'idAtto', label: 'codice interno', template: null },
       { propName: 'dataOperazione', label: 'Data e Ora', template: dataAttoTpl },
       { propName: 'operazione', label: 'operazione', template: null },
       { propName: 'statoPrecedende', label: 'stato precedente', template: null },
@@ -18,7 +18,7 @@ export class ConsultaStoricoViewService {
 
   getEmptyForm(): FormGroup {
     return new FormGroup({
-      consultaStorico_numeroAtto: new FormControl(null),
+      consultaStorico_numAtto: new FormControl(null),
       consultaStorico_operazione: new FormControl(null),
       consultaStorico_dataOperazione: new FormControl(null),
     });

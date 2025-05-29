@@ -7,27 +7,27 @@ import { FormControl, FormGroup } from '@angular/forms';
 export class Nv12VediTuttiViewService {
   getColumns(dataAttoTpl: TemplateRef<unknown>, dataInvioAttoTpl: TemplateRef<unknown>): TableColumn[] {
     return [
-      { propName: 'numeroAtto', label: 'n. atto', template: null },
-      { propName: 'dataAtto', label: 'data atto', template: dataAttoTpl },
+      { propName: 'numAtto', label: 'n. atto', template: null },
+      { propName: 'dtDataAtto', label: 'data atto', template: dataAttoTpl },
       { propName: 'dataInvioAtto', label: 'data invio atto', template: dataInvioAttoTpl },
-      { propName: 'tipologia', label: 'tipologia', template: null },
+      { propName: 'dsTipoAtto', label: 'tipologia', template: null },
       { propName: 'struttura', label: 'struttura', template: null },
-      { propName: 'oggetto', label: 'oggetto', template: null },
-      { propName: 'codiceInterno', label: 'codice interno', template: null },
+      { propName: 'dsOggettoTxt', label: 'oggetto', template: null },
+      { propName: 'idAtto', label: 'codice interno', template: null },
       { propName: 'stato', label: 'stato', template: null },
     ];
   }
 
   getEmptyForm(): FormGroup {
     return new FormGroup({
-      filter_codiceInterno: new FormControl(),
+      filter_idAtto: new FormControl(),
       filter_tipologia: new FormControl(),
       filter_stato: new FormControl(),
       filter_oggetto: new FormControl(),
       filter_dataAtto: new FormControl(),
       filter_dataInvioAtto: new FormControl(),
       filter_struttura: new FormControl(),
-      filter_numeroAtto: new FormControl(),
+      filter_numAtto: new FormControl(),
     });
   }
 }

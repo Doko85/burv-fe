@@ -1,5 +1,5 @@
 export type RifiutaAtto = {
-  codiceInterno: number;
+  idAtto: number;
   recapito: string;
   testoMail: string;
 };

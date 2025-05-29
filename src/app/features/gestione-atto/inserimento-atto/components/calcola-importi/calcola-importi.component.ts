@@ -1,7 +1,7 @@
 import { TarifarrioAttoType } from '@features/gestione-atto/models/tariffario-atto.type';
 
 import { CommonModule } from '@angular/common';
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 
 @Component({
   selector: 'app-calcola-importi',
@@ -11,6 +11,7 @@ import { Component, input } from '@angular/core';
 })
 export class CalcolaImportiComponent {
   tariffario = input<TarifarrioAttoType>();
+  calcolaTariffa = output();
 
   ricalcola() {
     this.tariffario()!.importo = 25;

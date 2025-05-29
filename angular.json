@@ -23,22 +23,13 @@
             "polyfills": ["zone.js"],
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
-            "assets": [
-              "src/assets"
-            ],
-            "styles": [
-              "node_modules/bootstrap-italia/dist/css/bootstrap-italia.min.css",
-              "src/styles.scss" 
-            ],
+            "assets": ["src/favicon.ico", "src/assets"],
+            "styles": ["node_modules/bootstrap-italia/dist/css/bootstrap-italia.min.css", "src/styles.scss"],
             "stylePreprocessorOptions": {
-              "includePaths": [
-                "src/assets/scss"
-              ]
+              "includePaths": ["src/assets/scss"]
             },
             "scripts": ["node_modules/bootstrap-italia/dist/js/bootstrap-italia.bundle.min.js"],
-            "allowedCommonJsDependencies": [
-              "deepmerge"
-            ]
+            "allowedCommonJsDependencies": ["deepmerge"]
           },
           "configurations": {
             "production": {
@@ -96,6 +87,7 @@
                 "glob": "**/*",
                 "input": "public"
               },
+              "src/favicon.ico",
               "src/assets"
             ],
             "styles": ["src/styles.scss"],
@@ -112,9 +104,7 @@
     }
   },
   "cli": {
-    "schematicCollections": [
-      "angular-eslint"
-    ],
+    "schematicCollections": ["angular-eslint"],
     "analytics": false
   }
 }

@@ -1,27 +1,34 @@
 import { AttachmentsComponent } from '@components/form/attachments/attachments.component';
+import { FileItem } from '@components/form/attachments/models/file';
 import { Ckeditor4WrapperComponent } from '@components/form/ckeditor4-wrapper/ckeditor4-wrapper.component';
+import { CodiceFatturazione } from '@features/gestione-atto/models/codice-fatturazione.type';
+import { Ente } from '@features/gestione-atto/models/ente.type';
 import { ResetFieldEvent } from '@features/gestione-atto/shared/reset-field/reset-field-event.type';
 import { ResetFieldComponent } from '@features/gestione-atto/shared/reset-field/reset-field.component';
 import {
   selectCodice_fatturazione,
-  selectEstratto_concorso,
+  selectEnte_utente,
+  selectEnti_autore,
   selectSottoscrivente,
-  selectTipo_concorso,
+  selectSottotipo,
   selectTipo_pagamento,
+  selectTipologie_enti,
 } from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { ListItem } from '@models/types/list-item.type';
 import { Store } from '@ngrx/store';
+import { RequiredAsteriskDirective } from '@providers/directives/required-asterisk.directive';
 
 import { AsyncPipe } from '@angular/common';
-import { Component, inject, input, OnInit, output } from '@angular/core';
+import { Component, DestroyRef, inject, input, OnInit, output } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
-import { Observable } from 'rxjs';
+import { distinctUntilChanged, Observable } from 'rxjs';
 
 @Component({
   selector: 'app-form-concorsi',
-  imports: [ReactiveFormsModule, ResetFieldComponent, Ckeditor4WrapperComponent, AsyncPipe, AttachmentsComponent],
+  imports: [ReactiveFormsModule, ResetFieldComponent, Ckeditor4WrapperComponent, AsyncPipe, AttachmentsComponent, RequiredAsteriskDirective],
   templateUrl: './form-concorsi.component.html',
   styleUrl: './form-concorsi.component.scss',
 })
@@ -29,40 +36,94 @@ export class FormConcorsiComponent implements OnInit {
   form = input.required<FormGroup>();
   fieldsToReset = input.required<string[]>();
   resetField = output<ResetFieldEvent>();
+  fileItems = input<FileItem[]>([]);
+  filesChanged = output<FileItem[]>();
+
+  tipo_atto = input.required<ListItem>();
 
   readonly #store = inject(Store);
 
-  tipo_concorso$: Observable<ListItem[]>;
-  codice_fatturazione$?: Observable<ListItem[]>;
+  readonly #destroyRef = inject(DestroyRef);
+
+  sottotipo$: Observable<ListItem[]>;
+  enteUtente$: Observable<Ente | undefined>;
+  tipologieEnti$: Observable<ListItem[]>;
+  enti_autore$: Observable<ListItem[]>;
+  codice_fatturazione$: Observable<CodiceFatturazione[]>;
   tipo_pagamento$?: Observable<ListItem[]>;
   sottoscrivente$: Observable<ListItem[]>;
-  estratto_concorso$: Observable<ListItem[]>;
 
-  splitPayment: ListItem[] = [
-    { value: true, text: 'Si' },
-    { value: false, text: 'No' },
-  ];
+  codice_fatturazione?: CodiceFatturazione[];
+  selectedFatt?: CodiceFatturazione;
 
   constructor() {
-    this.tipo_concorso$ = this.#store.select(selectTipo_concorso);
+    this.sottotipo$ = this.#store.select(selectSottotipo);
+    this.enteUtente$ = this.#store.select(selectEnte_utente);
+    this.tipologieEnti$ = this.#store.select(selectTipologie_enti);
+    this.enti_autore$ = this.#store.select(selectEnti_autore);
     this.codice_fatturazione$ = this.#store.select(selectCodice_fatturazione);
     this.tipo_pagamento$ = this.#store.select(selectTipo_pagamento);
     this.sottoscrivente$ = this.#store.select(selectSottoscrivente);
-    this.estratto_concorso$ = this.#store.select(selectEstratto_concorso);
   }
 
   ngOnInit(): void {
-    this.#store.dispatch(GestioneAttoActions.getTipoConcorso());
+    this.#store.dispatch(GestioneAttoActions.getSottotipo({ tipoAtto: this.tipo_atto().value as number }));
+    this.#store.dispatch(GestioneAttoActions.getEnteUtente());
+    this.#store.dispatch(GestioneAttoActions.getTipoligieEnti());
     this.#store.dispatch(GestioneAttoActions.getTipoPagamento());
     this.#store.dispatch(GestioneAttoActions.getSottoscrivente());
-    this.#store.dispatch(GestioneAttoActions.getCodiceFatturazione());
     this.#store.dispatch(GestioneAttoActions.getEstrattoConcorso());
+
+    this.enteUtente$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((ente_inserzionista) => {
+      if (ente_inserzionista) {
+        this.form().get('ente_inserzionista')!.setValue(ente_inserzionista.dsEnte);
+      }
+    });
+
+    this.form()
+      .get('tipo_Concorso')
+      ?.valueChanges.pipe(distinctUntilChanged(), takeUntilDestroyed(this.#destroyRef))
+      .subscribe({
+        next: (tipo_concorso: ListItem): void => {
+          this.#store.dispatch(
+            GestioneAttoActions.getCodiceFatturazione({
+              idTipologiaAtto: this.tipo_atto().value as number,
+              idSottoTipologiaAtto: tipo_concorso as number,
+            }),
+          );
+        },
+      });
+
+    this.form()
+      .get('tipo_ente')
+      ?.valueChanges.pipe(distinctUntilChanged(), takeUntilDestroyed(this.#destroyRef))
+      .subscribe({
+        next: (tipo_ente: ListItem): void => {
+          this.#store.dispatch(GestioneAttoActions.getEnteAutore({ id_tipo_ente: tipo_ente.value as number }));
+        },
+      });
+
+    this.codice_fatturazione$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((prefisso_strutture) => {
+      this.codice_fatturazione = prefisso_strutture;
+    });
+
+    this.form()
+      .get('codice_fatturazione')
+      ?.valueChanges.pipe(takeUntilDestroyed(this.#destroyRef))
+      .subscribe({
+        next: (value: number) => {
+          if (value != undefined) {
+            this.selectedFatt = this.codice_fatturazione?.find((x) => x.id == value);
+          }
+        },
+      });
   }
 
   get showCodUfficio() {
     return this.form().get('codice_fatturazione')?.value == -1;
   }
-  get concorsoType() {
+
+  get sottotipo() {
     return this.form().get('tipo_Concorso')?.value;
   }
 }

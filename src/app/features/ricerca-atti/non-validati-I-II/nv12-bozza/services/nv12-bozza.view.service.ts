@@ -7,11 +7,11 @@ import { FormControl, FormGroup } from '@angular/forms';
 export class Nv12BozzaViewService {
   getColumns(dataAttoTpl: TemplateRef<unknown>, bollettinoDelPersonaleTpl: TemplateRef<unknown>): TableColumn[] {
     return [
-      { propName: 'numeroAtto', label: 'n. atto', template: null },
-      { propName: 'tipologia', label: 'tipologia', template: null },
-      { propName: 'oggetto', label: 'oggetto', template: null },
-      { propName: 'codiceInterno', label: 'codice interno', template: null },
-      { propName: 'dataAtto', label: 'data atto', template: dataAttoTpl },
+      { propName: 'numAtto', label: 'n. atto', template: null },
+      { propName: 'dsTipoAtto', label: 'tipologia', template: null },
+      { propName: 'dsOggettoTxt', label: 'oggetto', template: null },
+      { propName: 'idAtto', label: 'codice interno', template: null },
+      { propName: 'dtDataAtto', label: 'data atto', template: dataAttoTpl },
       {
         propName: 'bollettinoDelPersonale',
         label: 'burv pers',
@@ -24,9 +24,9 @@ export class Nv12BozzaViewService {
 
   getEmptyForm(): FormGroup {
     return new FormGroup({
-      filter_codiceInterno: new FormControl(),
+      filter_idAtto: new FormControl(),
       filter_dataAtto: new FormControl(),
-      filter_numeroAtto: new FormControl(),
+      filter_numAtto: new FormControl(),
     });
   }
 }

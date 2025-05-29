@@ -7,12 +7,12 @@ import { FormControl, FormGroup } from '@angular/forms';
 export class Nv12DdrOrdOggValidareViewService {
   getColumns(dataAttoTpl: TemplateRef<unknown>, bollettinoDelPersonaleTpl: TemplateRef<unknown>): TableColumn[] {
     return [
-      { propName: 'codiceInterno', label: 'codice interno', template: null },
-      { propName: 'tipologia', label: 'tipologia', template: null },
+      { propName: 'idAtto', label: 'codice interno', template: null },
+      { propName: 'dsTipoAtto', label: 'tipologia', template: null },
       { propName: 'struttura', label: 'struttura', template: null },
-      { propName: 'numeroAtto', label: 'n. atto', template: null },
-      { propName: 'dataAtto', label: 'data atto', template: dataAttoTpl },
-      { propName: 'oggetto', label: 'oggetto', template: null },
+      { propName: 'numAtto', label: 'n. atto', template: null },
+      { propName: 'dtDataAtto', label: 'data atto', template: dataAttoTpl },
+      { propName: 'dsOggettoTxt', label: 'oggetto', template: null },
       { propName: 'bollettinoDelPersonale', label: 'burv pers', template: bollettinoDelPersonaleTpl, classBody: 'e-align orizontal' },
     ];
   }
@@ -21,7 +21,7 @@ export class Nv12DdrOrdOggValidareViewService {
     return new FormGroup({
       filter_struttura: new FormControl(),
       filter_dataAtto: new FormControl(),
-      filter_numeroAtto: new FormControl(),
+      filter_numAtto: new FormControl(),
     });
   }
 }

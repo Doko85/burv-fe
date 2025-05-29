@@ -24,7 +24,12 @@ export class AttoEffects {
     return this.#actions.pipe(
       ofType(AttoActions.getCercaAtto),
       switchMap((cercaAttoRequest) =>
-        this.#httpService.getCercaAtto(cercaAttoRequest).pipe(map((cercaAtto) => AttoActions.getCercaAttoSuccess({ cercaAtto }))),
+        this.#httpService.getCercaAtto(cercaAttoRequest).pipe(
+          map((cercaAtto) => {
+            console.log(cercaAtto);
+            return AttoActions.getCercaAttoSuccess({ cercaAtto });
+          }),
+        ),
       ),
     );
   });

@@ -1,0 +1,36 @@
+@if (form()) {
+  <form class="row g-3" [formGroup]="form()">
+    <section class="col-4">
+      <article class="inserimento-atto-materia mb-3">
+        <h6 appRequiredAsterisk="sottotipo">Tipologia</h6>
+        <section class="select-wrapper w-100">
+          <select formControlName="sottotipo">
+            @for (sottotipo of sottotipo$ | async; track sottotipo.value) {
+              <option [value]="sottotipo.value">{{ sottotipo.text }}</option>
+            }
+          </select>
+        </section>
+      </article>
+    </section>
+    <section class="col-12">
+      <article class="form-group">
+        <h6 appRequiredAsterisk="oggetto">Oggetto</h6>
+        <app-reset-field (changed)="resetField.emit($event)" fieldName="oggetto" [fieldsToReset]="fieldsToReset()" />
+        <app-ckeditor4-wrapper [form]="form()" fieldName="oggetto" />
+      </article>
+    </section>
+    <section class="col-12">
+      <article class="inserimento-atto-text mb-3">
+        <h6 appRequiredAsterisk="testo">Testo</h6>
+        <app-reset-field (changed)="resetField.emit($event)" fieldName="testo" [fieldsToReset]="fieldsToReset()" />
+      </article>
+      <app-ckeditor4-wrapper [form]="form()" fieldName="testo" />
+    </section>
+    <section class="col-12">
+      <article class="inserimento-atto-attachments mb-3">
+        <h6>Allegati</h6>
+        <app-attachments [fileItems]="fileItems()" [maxFileSize]="83886080.04" fieldName="allegati" (filesChanged)="filesChanged.emit($event)" />
+      </article>
+    </section>
+  </form>
+}

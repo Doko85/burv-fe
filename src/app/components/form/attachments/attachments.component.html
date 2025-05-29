@@ -37,7 +37,7 @@
           @if (type === 'size') {
             Il file <strong>{{ error.name }}</strong> supera le dimensioni consentite di {{ maxFileSize() | filesize }}
           } @else if (type === 'extension') {
-            Non è possibile caricare il file <strong>{{ error.name }}</strong> perché ha un'estensione articleersa da quelle consentite.
+            Non è possibile caricare il file <strong>{{ error.name }}</strong> perché ha un'estensione diversa da quelle consentite.
           } @else if (type === 'maxFiles') {
             Elimina il file <strong>{{ error.name }}</strong> e salva il tuo lavoro.
           }
@@ -46,23 +46,29 @@
       </article>
     }
   </ng-template>
-  @if (selectedFiles.length) {
+  @if (fileItemsInternal.length) {
     <article class="file-upload-table">
       <table>
         <thead>
           <tr>
-            <th>File</th>
+            <th class="text-start">Sposta</th>
+            <th class="text-start">File</th>
             <th>Dimensione</th>
-            <th>Elimina</th>
+            <th>Azioni</th>
           </tr>
         </thead>
-        <tbody>
-          @for (file of selectedFiles; track file) {
-            <tr>
-              <td>{{ file.name }}</td>
-              <td style="text-align: center">{{ file.size | filesize }}</td>
+        <tbody cdkDropList [cdkDropListData]="fileItemsInternal" (cdkDropListDropped)="onDrop($event)">
+          @for (item of fileItemsInternal; track item; let idx = $index) {
+            <tr cdkDrag>
+              <td cdkDragHandle>
+                <i class="pi pi-caret-up" (click)="moveUp(idx)" title="Sposta in su"></i>
+                <i class="pi pi-caret-down" (click)="moveDown(idx)" title="Sposta in giu"></i>
+              </td>
+              <td>{{ item.nomeFile }}</td>
+              <td style="text-align: center">{{ item.dimensione! | filesize }}</td>
               <td style="text-align: center">
-                <i role="button" class="pi pi-trash" style="cursor: pointer; font-size: 1.5rem" (click)="onRemoveFile($index)"></i>
+                <i class="pi pi-trash" (click)="onRemoveFile(idx)" title="Elimina"></i>
+                <i class="pi pi-download" (click)="downloadFile(item)" title="Scarica"></i>
               </td>
             </tr>
           }
