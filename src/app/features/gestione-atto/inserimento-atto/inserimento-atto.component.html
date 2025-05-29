@@ -193,24 +193,24 @@
         <article class="col-12">
           <div class="row">
             <div class="col-4">
-              <button appHasFunctionality="Azione_Atto_Anteprima" type="button" class="btn btn-warning me-3">ANTEPRIMA PDF</button>
-              <button appHasFunctionality="Azione_Atto_Anteprima" type="button" class="btn btn-warning me-3">ANTEPRIMA HTML</button>
+              <button *appHasFunctionality="'Azione_Atto_Anteprima'" type="button" class="btn btn-warning me-3">ANTEPRIMA PDF</button>
+              <button *appHasFunctionality="'Azione_Atto_Anteprima'" type="button" class="btn btn-warning me-3">ANTEPRIMA HTML</button>
             </div>
             <div class="col-8 d-flex justify-content-end">
-              <button type="button" appHasFunctionality="Azione_Atto_ScaricaPromulga" disabled class="btn btn-warning me-3" (click)="downloadPromulga()">
+              <button type="button" *appHasFunctionality="'Azione_Atto_ScaricaPromulga'" disabled class="btn btn-warning me-3" (click)="downloadPromulga()">
                 SCARICA PROMULGA
               </button>
               <button
                 type="button"
-                appHasFunctionality="Azione_Atto_PulisciCampi"
+                *appHasFunctionality="'Azione_Atto_PulisciCampi'"
                 [disabled]="fieldsToReset().length > 1"
                 class="btn btn-warning me-3"
                 (click)="resetFields()">
                 PULISCI CAMPI
               </button>
-              <button type="button" appHasFunctionality="Azione_Atto_Annulla" class="btn btn-secondary me-3" (click)="abort()">ANNULLA</button>
-              <button type="submit" appHasFunctionality="Azione_Atto_Salva" class="btn btn-primary me-3" (click)="save()">SALVA</button>
-              <button type="button" appHasFunctionality="Azione_Atto_Valida" class="btn btn-success" (click)="openValida()">VALIDA</button>
+              <button type="button" *appHasFunctionality="'Azione_Atto_Annulla'" class="btn btn-secondary me-3" (click)="abort()">ANNULLA</button>
+              <button type="submit" *appHasFunctionality="'Azione_Atto_Salva'" class="btn btn-primary me-3" (click)="save()">SALVA</button>
+              <button type="button" *appHasFunctionality="'Azione_Atto_Valida'" class="btn btn-success" (click)="openValida()">VALIDA</button>
             </div>
           </div>
         </article>

@@ -1,6 +1,6 @@
 import { UserSessionService } from '@providers/services/user-session.service';
 
-import { Directive, ElementRef, Input, OnInit } from '@angular/core';
+import { Directive, Input, OnInit, TemplateRef, ViewContainerRef } from '@angular/core';
 
 @Directive({
   selector: '[appHasFunctionality]',
@@ -10,15 +10,19 @@ export class HasFunctionalityDirective implements OnInit {
   @Input() appHasFunctionality!: string;
 
   constructor(
-    private el: ElementRef,
+    private templateRef: TemplateRef<unknown>,
+    private viewContainer: ViewContainerRef,
     private userSessionService: UserSessionService,
   ) {}
 
   ngOnInit(): void {
     const funcs = this.appHasFunctionality.split('|').map((f) => f.trim());
     const hasOne = funcs.some((f) => this.userSessionService.userHasFunctionality(f));
-    if (!hasOne) {
-      this.el.nativeElement.style.display = 'none';
+
+    if (hasOne) {
+      this.viewContainer.createEmbeddedView(this.templateRef);
+    } else {
+      this.viewContainer.clear();
     }
   }
 }
