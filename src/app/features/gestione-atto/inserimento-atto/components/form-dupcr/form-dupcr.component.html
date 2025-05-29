@@ -70,6 +70,13 @@
           </article>
         </section>
         <section class="col-12">
+          <article class="mb-3">
+            <h6>Dispositivo</h6>
+            <app-reset-field (changed)="resetField.emit($event)" fieldName="dispositivo" [fieldsToReset]="fieldsToReset()" />
+            <app-ckeditor4-wrapper [form]="form()" fieldName="dispositivo" />
+          </article>
+        </section>
+        <section class="col-12">
           <article class="inserimento-atto-ndr mb-3">
             <h6>Note di Redazione</h6>
             <app-reset-field (changed)="resetField.emit($event)" fieldName="ndr" [fieldsToReset]="fieldsToReset()" />

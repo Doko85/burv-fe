@@ -859,13 +859,15 @@ export class GestioneAttoViewService {
     });
   }
   initDupcrIntegraleForm(data: AttoDetail | null = null) {
-    return new FormGroup({
+    const form = new FormGroup({
       note_trasparenza: new FormControl<string | null>(data?.dE_FORMULAZIONE ?? null),
       premessa: new FormControl<string | null>(data?.dE_PREMESSA ?? null, { nonNullable: true, validators: [Validators.required] }),
       azione: new FormControl<string | null>(data?.dS_AZIONE ?? null, { nonNullable: true, validators: [Validators.required] }),
       dispositivo: new FormControl<string | null>(data?.dE_DISPOSITIVO ?? null),
       ndr: new FormControl<string | null>(data?.dE_NDR ?? null),
     });
+    console.log(form);
+    return form;
   }
 
   private getDupcrIntegraleForm(data: AttoDetail | null = null): FormGroup<AttoDupcrIntegraleForm> {

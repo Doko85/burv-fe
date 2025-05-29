@@ -254,4 +254,8 @@ export default class InserimentoAttoComponent implements OnInit {
   closeModal() {
     this.validaOpen = false;
   }
+
+  calcolaTariffario() {
+    console.log('calcola');
+  }
 }

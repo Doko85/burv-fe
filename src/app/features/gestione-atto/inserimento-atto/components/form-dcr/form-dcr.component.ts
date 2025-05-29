@@ -59,11 +59,12 @@ export class FormDcrComponent implements OnInit {
         next: (value: string) => {
           if (value === 'S') {
             this.form().addControl('note_trasparenza', new FormControl<string | null>(null));
+            this.form().addControl('dispositivo', new FormControl<string | null>(null));
             this.form().addControl('premessa', new FormControl<string | null>(null));
             this.form().addControl('azione', new FormControl<string | null>(null));
             this.form().addControl('ndr', new FormControl<string | null>(null));
           } else {
-            ['note_trasparenza', 'premessa', 'azione', 'ndr'].forEach((field) => this.form().removeControl(field));
+            ['note_trasparenza', 'dispositivo', 'premessa', 'azione', 'ndr'].forEach((field) => this.form().removeControl(field));
           }
         },
       });

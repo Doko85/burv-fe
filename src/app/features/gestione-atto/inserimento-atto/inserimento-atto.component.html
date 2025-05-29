@@ -176,17 +176,18 @@
             <app-calcola-importi
               *showField="
                 [
+                  tipi_atto.PROCEDURA_ABILITATIVA_SEMPLIFICATA,
+                  tipi_atto.PROCEDIMENTI_VIA,
                   tipi_atto.CONCORSI,
-                  tipi_atto.ATTI_DI_ENTI_VARI,
                   tipi_atto.APPALTI,
                   tipi_atto.ESITI_DI_GARA,
                   tipi_atto.AVVISI,
-                  tipi_atto.PROCEDURA_ABILITATIVA_SEMPLIFICATA,
-                  tipi_atto.PROCEDIMENTI_VIA,
+                  tipi_atto.ATTI_DI_ENTI_VARI,
                 ];
                 tipoAtto: tipo_atto?.text
               "
-              [tariffario]="tariffario" />
+              [tariffario]="tariffario"
+              (calcolaTariffa)="calcolaTariffario()" />
           </section>
         </article>
         <article class="col-12">
