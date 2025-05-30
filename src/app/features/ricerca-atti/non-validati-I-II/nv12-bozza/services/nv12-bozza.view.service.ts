@@ -9,15 +9,15 @@ export class Nv12BozzaViewService {
     return [
       { propName: 'numAtto', label: 'n. atto', template: null },
       { propName: 'dsTipoAtto', label: 'tipologia', template: null },
-      { propName: 'dsOggettoTxt', label: 'oggetto', template: null },
+      { propName: 'dsOggettoTxt', label: 'oggetto', template: null, isClampable: true },
       { propName: 'idAtto', label: 'codice interno', template: null },
       { propName: 'dtDataAtto', label: 'data atto', template: dataAttoTpl },
       {
         propName: 'bollettinoDelPersonale',
         label: 'burv pers',
         template: bollettinoDelPersonaleTpl,
-        classHeader: 'e-align orizontal',
-        classBody: 'e-align orizontal',
+        headerClass: 'e-align orizontal',
+        bodyClass: 'e-align orizontal',
       },
     ];
   }

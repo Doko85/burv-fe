@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Nv34ValidareP3Component } from './nv34-validare-p3.component';
+import Nv34ValidareP3Component from './nv34-validare-p3.component';
 
 describe('Nv34ValidareP3Component', () => {
   let component: Nv34ValidareP3Component;

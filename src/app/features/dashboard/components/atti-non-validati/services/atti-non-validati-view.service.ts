@@ -1,23 +1,25 @@
 import { ActionCardConfig } from '@features/dashboard/shared/action-card/models/action-card-config.type';
 import { DashboardDataItem } from '@models/types/dashboard-data.type';
 
-import { Injectable } from '@angular/core';
+import { Injectable, TemplateRef } from '@angular/core';
 
 @Injectable()
 export class DashboardAttiNonValidatiViewService {
-  getCardsInserzioni(data: DashboardDataItem): ActionCardConfig[] {
+  getCardsInserzioni(data: DashboardDataItem, footerI_II: TemplateRef<unknown>, footerIII_IV: TemplateRef<unknown>): ActionCardConfig[] {
     const cards: ActionCardConfig[] = [
       {
         key: 'ATTI_PARTE_I_II',
         title: 'atti parte I e II',
         count: data.items?.find((i) => i.key === 'ATTI_PARTE_I_II')?.count || 0,
         classes: 'bg-blue',
+        footer: footerI_II,
       },
       {
         key: 'ATTI_PARTE_III_IV',
         title: 'atti parte III e IV',
         count: data.items?.find((i) => i.key === 'ATTI_PARTE_III_IV')?.count || 0,
         classes: 'bg-green',
+        footer: footerIII_IV,
       },
     ];
     return cards;
@@ -80,9 +82,15 @@ export class DashboardAttiNonValidatiViewService {
         classes: 'bg-dark-green',
       },
       {
-        key: 'DA_VALIDARE',
-        title: 'atti da validare',
-        count: data?.items.find((i) => i.key === 'DA_VALIDARE')?.count || 0,
+        key: 'DA_VALIDARE_PARTE_III',
+        title: 'atti da validare parte III',
+        count: data?.items.find((i) => i.key === 'DA_VALIDARE_PARTE_III')?.count || 0,
+        classes: 'bg-dark-green',
+      },
+      {
+        key: 'DA_VALIDARE_PARTE_IV',
+        title: 'atti da validare parte IV',
+        count: data?.items.find((i) => i.key === 'DA_VALIDARE_PARTE_IV')?.count || 0,
         classes: 'bg-dark-green',
       },
       {

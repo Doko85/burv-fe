@@ -1,9 +1,116 @@
-import { Component } from '@angular/core';
+import { createPaginator, Paginator } from '@components/layout/paginator/models/paginator.view';
+import { TableColumn } from '@components/layout/table/models/table-column.type';
+import { TableComponent } from '@components/layout/table/table.component';
+import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
+import { AttoSearchType } from '@features/ricerca-atti/models/atto-search-type.enum';
+import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
+import { GridData } from '@models/types/grid-data.type';
+import { PagingFilter } from '@models/types/pagin-filter.type';
+import { Store } from '@ngrx/store';
+import { HasFunctionalityDirective } from '@providers/directives/has-functionality.directive';
+import { UserSessionService } from '@providers/services/user-session.service';
+import { AttoActions } from '@store/actions/atto.actions';
+import { selectCercaAtto } from '@store/selectors/atto.selector';
+
+import { CommonModule, DatePipe } from '@angular/common';
+import { AfterViewInit, Component, inject, TemplateRef, viewChild } from '@angular/core';
+import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+
+import { Observable } from 'rxjs';
+
+import { Nv34BozzaViewService } from './services/nv34-bozza.view.service';
+import { NV34BozzaForm } from './types/nv34-bozza-form.type';
 
 @Component({
   selector: 'app-nv34-bozza',
-  imports: [],
+  imports: [TableComponent, ReactiveFormsModule, DatePipe, CommonModule, HasFunctionalityDirective],
   templateUrl: './nv34-bozza.component.html',
   styleUrl: './nv34-bozza.component.scss',
+  providers: [Nv34BozzaViewService, UserSessionService],
 })
-export default class Nv34BozzaComponent {}
+export default class Nv34BozzaComponent implements AfterViewInit {
+  readonly #viewService = inject(Nv34BozzaViewService);
+  readonly #router = inject(Router);
+  readonly store = inject(Store);
+  readonly userSessionService = inject(UserSessionService);
+
+  dataAttoTpl = viewChild('dataAttoTpl', { read: TemplateRef });
+
+  cercaAtto$!: Observable<GridData<AttoResponse> | undefined>;
+  columns?: TableColumn[];
+  pagingFilter?: PagingFilter;
+  form!: FormGroup<NV34BozzaForm>;
+  attoSearchType: AttoSearchType = AttoSearchType.NONVALIDATI_III_IV_BOZZA;
+
+  constructor() {
+    this.form = this.#viewService.getEmptyForm();
+  }
+
+  ngAfterViewInit(): void {
+    this.columns = this.#viewService.getColumns(this.dataAttoTpl()!);
+    this.cercaAtto$ = this.store.select(selectCercaAtto);
+    this.onPageChanged(createPaginator());
+  }
+
+  onPageChanged(paginator: Paginator) {
+    if (!this.pagingFilter) {
+      this.pagingFilter = {};
+    }
+
+    this.pagingFilter.pageIndex = paginator.currentPage;
+    this.pagingFilter.pageSize = paginator.pageSize;
+    this.cerca();
+  }
+
+  getRequest(): CercaAttoRequest {
+    const { filter_enteInserzionista: idEnteInserzionista, filter_idAtto: idAtto, filter_tipologia: attoType } = this.form.getRawValue();
+    return {
+      attoSearchType: this.attoSearchType,
+      attoType: attoType ?? undefined,
+      idEnteInserzionista: idEnteInserzionista ?? undefined,
+      idAtto: idAtto ?? undefined,
+      ...this.pagingFilter,
+    };
+  }
+
+  cerca() {
+    this.store.dispatch(AttoActions.getCercaAtto(this.getRequest()));
+  }
+
+  resetta() {
+    this.form = this.#viewService.getEmptyForm();
+  }
+
+  associaAlPersonale() {
+    console.log('associaAlPersonale');
+  }
+
+  modifica(row: AttoResponse): void {
+    this.#router.navigateByUrl('/modifica-atto/' + row.idAtto);
+    console.log('modifica', row);
+  }
+  valida(row: AttoResponse): void {
+    console.log('valida', row);
+  }
+  elimina(row: AttoResponse): void {
+    console.log('elimina', row);
+  }
+  anteprimaPdf(row: AttoResponse): void {
+    console.log('anteprimaPdf', row);
+  }
+  anteprimaHtml(row: AttoResponse): void {
+    console.log('anteprimaHtml', row);
+  }
+  consultaStorico(row: AttoResponse): void {
+    console.log('consultaStorico', row);
+  }
+
+  validaSelezionati() {
+    console.log('validaSelezionati');
+  }
+
+  rifiutaSelezionati() {
+    console.log('rifiutaSelezionati');
+  }
+}

@@ -2,14 +2,14 @@ import { ActionCardConfig } from '@features/dashboard/shared/action-card/models/
 import { DashboardInserzioniComponent } from '@features/dashboard/shared/dashboard-inserzioni/dashboard-inserzioni.component';
 import { DashboardDataItem, DashboardDataItemKey } from '@models/types/dashboard-data.type';
 
-import { Component, inject, Input, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, inject, Input, OnInit, TemplateRef, viewChild } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 
 import { DashboardAttiNonValidatiViewService } from './services/atti-non-validati-view.service';
 
 @Component({
   selector: 'app-atti-non-validati',
-  imports: [DashboardInserzioniComponent],
+  imports: [DashboardInserzioniComponent, RouterLink],
   templateUrl: './atti-non-validati.component.html',
   styleUrl: './atti-non-validati.component.scss',
   providers: [DashboardAttiNonValidatiViewService],
@@ -19,12 +19,16 @@ export default class AttiNonValidatiComponent implements OnInit {
 
   readonly #viewService = inject(DashboardAttiNonValidatiViewService);
   readonly #router = inject(Router);
+
   cards_inserzioni: ActionCardConfig[] | undefined;
   cards_parte_I_II: ActionCardConfig[] | undefined;
   cards_parte_III_IV: ActionCardConfig[] | undefined;
 
+  footerI_II = viewChild('footerI_IITpl', { read: TemplateRef });
+  footerIII_IV = viewChild('footerIII_IVTpl', { read: TemplateRef });
+
   ngOnInit(): void {
-    this.cards_inserzioni = this.#viewService.getCardsInserzioni(this.data);
+    this.cards_inserzioni = this.#viewService.getCardsInserzioni(this.data, this.footerI_II()!, this.footerIII_IV()!);
   }
 
   handleClick(key: DashboardDataItemKey | string): void {
@@ -67,6 +71,14 @@ export default class AttiNonValidatiComponent implements OnInit {
       }
       case 'DPGR_OPGR_143_OGGETTO_DA_VALIDARE': {
         this.#router.navigateByUrl('/non-validati-I-II/dpgr-opgr-143-solo-oggetto-da-validare');
+        break;
+      }
+      case 'DA_VALIDARE_PARTE_III': {
+        this.#router.navigateByUrl('non-validati-III-IV/atti-da-validare-parte-3');
+        break;
+      }
+      case 'DA_VALIDARE_PARTE_IV': {
+        this.#router.navigateByUrl('non-validati-III-IV/atti-da-validare-parte-4');
         break;
       }
     }

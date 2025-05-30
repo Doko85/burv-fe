@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Nv34BozzaComponent } from './nv34-bozza.component';
+import Nv34BozzaComponent from './nv34-bozza.component';
 
 describe('Nv34BozzaComponent', () => {
   let component: Nv34BozzaComponent;

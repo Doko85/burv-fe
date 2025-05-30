@@ -12,7 +12,7 @@ export class Nv12DdrOrdInt143ViewService {
       { propName: 'struttura', label: 'struttura', template: null },
       { propName: 'numAtto', label: 'n. atto', template: null },
       { propName: 'dtDataAtto', label: 'data atto', template: dataAttoTpl },
-      { propName: 'dsOggettoTxt', label: 'oggetto', template: null },
+      { propName: 'dsOggettoTxt', label: 'oggetto', template: null, isClampable: true },
     ];
   }
 

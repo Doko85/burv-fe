@@ -58,7 +58,12 @@ export const DASHBOARD_CONFIG: Record<string, DashboardData> = {
                 items: [],
               },
               {
-                key: 'DA_VALIDARE',
+                key: 'DA_VALIDARE_PARTE_III',
+                count: 15,
+                items: [],
+              },
+              {
+                key: 'DA_VALIDARE_PARTE_IV',
                 count: 15,
                 items: [],
               },

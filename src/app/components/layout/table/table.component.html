@@ -10,7 +10,7 @@
             <th><input type="checkbox" [defaultChecked]="false" (input)="selectAll($event)" /></th>
           }
           @for (col of columns(); track col) {
-            <th [class]="col.classHeader">{{ col.label | uppercase }}</th>
+            <th [class]="col.headerClass">{{ col.label | uppercase }}</th>
           }
           @if (actionsTemplate()) {
             <th class="e-align orizontal">{{ labelOperazioni() }}</th>
@@ -58,8 +58,15 @@
   @for (column of columns(); track column) {
     @let propName = column.propName;
     @let element = row[propName];
-    <td [class]="column.classBody">
-      <ng-container *ngTemplateOutlet="column.template || defaultTemplate; context: { $implicit: row }"></ng-container>
+    <td [class]="column.bodyClass ?? ''">
+      @if (column.isClampable) {
+        <div class="multiline-ellipsis">
+          <ng-container *ngTemplateOutlet="column.template || defaultTemplate; context: { $implicit: row }"></ng-container>
+        </div>
+      } @else {
+        <ng-container *ngTemplateOutlet="column.template || defaultTemplate; context: { $implicit: row }"></ng-container>
+      }
+
       <ng-template #defaultTemplate let-row>{{ element }}</ng-template>
     </td>
   }
