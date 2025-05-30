@@ -13,7 +13,6 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterOutlet } from '@angular/router';
 
 import { OidcSecurityService } from 'angular-auth-oidc-client';
-import { environment } from 'environments/environment';
 import { Observable } from 'rxjs';
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -34,7 +33,6 @@ export class AppComponent {
   menu$?: Observable<MenuItem[]>;
 
   constructor() {
-    console.log(environment);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     (window as any)['env'] = undefined;
 
@@ -44,8 +42,6 @@ export class AppComponent {
       .pipe(takeUntilDestroyed())
       .subscribe(({ isAuthenticated, accessToken }) => {
         if (isAuthenticated) {
-          // const savedToken = sessionStorage.getItem('access_token');
-          // console.log(savedToken);
           sessionStorage.setItem('access_token', accessToken);
           this.store.dispatch(AccountActions.getProfile());
         } else {

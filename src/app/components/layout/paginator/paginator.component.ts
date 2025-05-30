@@ -15,10 +15,6 @@ export class PaginatorComponent {
 
   paginatorChange = output<Paginator>();
 
-  constructor() {
-    console.log(this.paginator());
-  }
-
   get totalPages(): number {
     return Math.ceil(this.paginator().totalCount / this.paginator().pageSize);
   }

@@ -13,8 +13,6 @@ export const authorizedRolesGuard = (route: ActivatedRouteSnapshot) => {
     filter((role: Role | undefined): role is Role => !!role),
     map((role: Role): boolean => {
       const authorizedRoles = route.data['authorizedRoles'] as string[];
-      console.log('authorizedRoles', authorizedRoles);
-      console.log('roles', role);
       return authorizedRoles.includes(role.code.toUpperCase());
     }),
   );

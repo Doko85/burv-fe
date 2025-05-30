@@ -28,7 +28,6 @@ export default class DashboardInserzionistiComponent implements AfterViewInit {
   }
 
   handleClick(key: DashboardDataItemKey | string) {
-    console.log(key);
     if (key === 'VALIDATI') {
       this.#router.navigateByUrl('/atti-validati');
     }

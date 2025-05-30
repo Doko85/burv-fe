@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { NgTemplateOutlet, UpperCasePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, input, OnInit, output, TemplateRef } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output, TemplateRef } from '@angular/core';
 
 import { Paginator } from '../paginator/models/paginator.view';
 import { PaginatorComponent } from '../paginator/paginator.component';
@@ -16,7 +16,7 @@ import { TableViewService } from './providers/table-view.service';
   providers: [TableViewService],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TableComponent implements OnInit {
+export class TableComponent {
   columns = input.required<TableColumn[] | undefined>();
   data = input.required<any[]>();
   totalCount = input.required<number>();
@@ -39,10 +39,6 @@ export class TableComponent implements OnInit {
   selectedItems: any[] = [];
   //#endregion
   sorting?: string;
-
-  ngOnInit(): void {
-    console.log(this.data());
-  }
 
   isSelected(row: any): boolean {
     return this.selectedItems.some((item) => item[this.elementDiscriminator()] === row[this.elementDiscriminator()]);

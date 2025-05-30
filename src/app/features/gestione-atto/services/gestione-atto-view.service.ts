@@ -743,7 +743,6 @@ export class GestioneAttoViewService {
       testo: new FormControl<string>('', { nonNullable: true }),
       ndr: new FormControl<string | null>(null),
     });
-    console.log(result);
     return result;
   }
 
@@ -866,7 +865,6 @@ export class GestioneAttoViewService {
       dispositivo: new FormControl<string | null>(data?.dE_DISPOSITIVO ?? null),
       ndr: new FormControl<string | null>(data?.dE_NDR ?? null),
     });
-    console.log(form);
     return form;
   }
 

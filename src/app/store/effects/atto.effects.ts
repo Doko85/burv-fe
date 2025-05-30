@@ -26,7 +26,6 @@ export class AttoEffects {
       switchMap((cercaAttoRequest) =>
         this.#httpService.getCercaAtto(cercaAttoRequest).pipe(
           map((cercaAtto) => {
-            console.log(cercaAtto);
             return AttoActions.getCercaAttoSuccess({ cercaAtto });
           }),
         ),
