@@ -1,11 +1,46 @@
-import { DashboardData } from '@models/types/dashboard-data.type';
+import { DashboardCounterFilter } from '@models/types/dashboard-counter-filter.type';
+import { DashboardDataItem, DashboardDataKey } from '@models/types/dashboard-data.type';
 import { DashboardHttpService } from '@providers/services/http/dashboard-http.service';
 
 import { inject } from '@angular/core';
 import { ActivatedRouteSnapshot, ResolveFn } from '@angular/router';
 
-export const dashboardDataReolver: ResolveFn<DashboardData> = (route: ActivatedRouteSnapshot) => {
-  const httpService = inject(DashboardHttpService);
-  const mode = route.data['mode'] as number;
-  return httpService.data(mode);
+import { map, Observable, of } from 'rxjs';
+
+// export const dashboardDataReolver: ResolveFn<DashboardData> = (route: ActivatedRouteSnapshot) => {
+//   const httpService = inject(DashboardHttpService);
+//   const mode = route.data['mode'] as number;
+//   return httpService.data(mode);
+// };
+
+export const dashboardMainDataResolver: ResolveFn<Observable<Partial<Record<DashboardDataKey, DashboardDataItem[]>>>> = (route: ActivatedRouteSnapshot) => {
+  const http = inject(DashboardHttpService);
+  const filter = route.data['filter'] as DashboardCounterFilter;
+
+  if (!filter) {
+    return of({ inserzioni: [], bollettini: [] }); // Return an empty array if no filter is provided
+  }
+
+  return http.dashboardData(route.data['filter'] as DashboardCounterFilter).pipe(map((inserzioni) => ({ inserzioni, bollettini: [] })));
+};
+
+export const dashboardDataResolver: ResolveFn<Observable<DashboardDataItem | undefined>> = (route: ActivatedRouteSnapshot) => {
+  const http = inject(DashboardHttpService);
+  const filter = route.data['filter'] as DashboardCounterFilter;
+
+  if (!filter) {
+    throw new Error('Filter is required for dashboard data resolution');
+  }
+
+  const data = http.dashboardData(route.data['filter'] as DashboardCounterFilter);
+
+  let response: Observable<DashboardDataItem | undefined>;
+
+  if (filter.key) {
+    response = data.pipe(map((items) => items.find((item) => item.key === filter.key)));
+  } else {
+    response = data.pipe(map((items) => items[0]));
+  }
+
+  return response;
 };

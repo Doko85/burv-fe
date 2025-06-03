@@ -8,16 +8,16 @@ export class DashboardAttiNonValidatiViewService {
   getCardsInserzioni(data: DashboardDataItem, footerI_II: TemplateRef<unknown>, footerIII_IV: TemplateRef<unknown>): ActionCardConfig[] {
     const cards: ActionCardConfig[] = [
       {
-        key: 'ATTI_PARTE_I_II',
+        key: 'ATTI_PARTE_I_E_II',
         title: 'atti parte I e II',
-        count: data.items?.find((i) => i.key === 'ATTI_PARTE_I_II')?.count || 0,
+        count: data.items?.find((i) => i.key === 'ATTI_PARTE_I_E_II')?.count || 0,
         classes: 'bg-blue',
         footer: footerI_II,
       },
       {
-        key: 'ATTI_PARTE_III_IV',
+        key: 'ATTI_PARTE_III_E_IV',
         title: 'atti parte III e IV',
-        count: data.items?.find((i) => i.key === 'ATTI_PARTE_III_IV')?.count || 0,
+        count: data.items?.find((i) => i.key === 'ATTI_PARTE_III_E_IV')?.count || 0,
         classes: 'bg-green',
         footer: footerIII_IV,
       },
@@ -78,7 +78,7 @@ export class DashboardAttiNonValidatiViewService {
       {
         key: 'BOZZA',
         title: 'atti in bozza',
-        count: data?.items.find((i) => i.key === 'BOZZA')?.count || 0,
+        count: data?.items.find((i) => i.key.toUpperCase() === 'BOZZA')?.count || 0,
         classes: 'bg-dark-green',
       },
       {

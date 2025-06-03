@@ -8,15 +8,15 @@ export class DashboardAttiValidatiViewService {
   getCardsInserzioni(data: DashboardDataItem): ActionCardConfig[] {
     const cards: ActionCardConfig[] = [
       {
-        key: 'ATTI_PARTE_I_II',
+        key: 'ATTI_PARTE_I_E_II',
         title: 'atti parte I e II',
-        count: data.items?.find((i) => i.key === 'ATTI_PARTE_I_II')?.count || 0,
+        count: data.items?.find((i) => i.key === 'ATTI_PARTE_I_E_II')?.count || 0,
         classes: 'bg-blue',
       },
       {
-        key: 'ATTI_PARTE_III_IV',
+        key: 'ATTI_PARTE_III_E_IV',
         title: 'atti parte III e IV',
-        count: data.items?.find((i) => i.key === 'ATTI_PARTE_III_IV')?.count || 0,
+        count: data.items?.find((i) => i.key === 'ATTI_PARTE_III_E_IV')?.count || 0,
         classes: 'bg-green',
       },
     ];

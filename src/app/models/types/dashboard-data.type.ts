@@ -19,7 +19,7 @@ export type DashboardDataItemKey =
 
 export type InserzioniBurvType = 'NON_VALIDATI' | 'VALIDATI' | 'CERCA_ATTI';
 export type InserzioniInserzionistiType = 'BOZZA' | 'INVIATI' | 'RIFIUTATI';
-export type InserzioniBurvValidatiType = 'ATTI_PARTE_I_II' | 'ATTI_PARTE_III_IV';
+export type InserzioniBurvValidatiType = 'ATTI_PARTE_I_E_II' | 'ATTI_PARTE_III_E_IV';
 export type InserzioniBurvValidatiI_II_Type = 'ATTI_VALIDATI' | 'ATTI_ASSOCIATI';
 export type InserzioniBurvValidatiIII_IV_Type = InserzioniBurvNonValidatiI_II_Type;
 export type InserzioniBurvNonValidatiType = InserzioniBurvValidatiType;

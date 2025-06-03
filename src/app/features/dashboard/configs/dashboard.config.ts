@@ -8,7 +8,7 @@ export const DASHBOARD_CONFIG: Record<string, DashboardData> = {
         count: 35,
         items: [
           {
-            key: 'ATTI_PARTE_I_II',
+            key: 'ATTI_PARTE_I_E_II',
             count: 15,
             items: [
               {
@@ -49,7 +49,7 @@ export const DASHBOARD_CONFIG: Record<string, DashboardData> = {
             ],
           },
           {
-            key: 'ATTI_PARTE_III_IV',
+            key: 'ATTI_PARTE_III_E_IV',
             count: 20,
             items: [
               {
@@ -81,7 +81,7 @@ export const DASHBOARD_CONFIG: Record<string, DashboardData> = {
         count: 75,
         items: [
           {
-            key: 'ATTI_PARTE_I_II',
+            key: 'ATTI_PARTE_I_E_II',
             count: 35,
             items: [
               {
@@ -97,7 +97,7 @@ export const DASHBOARD_CONFIG: Record<string, DashboardData> = {
             ],
           },
           {
-            key: 'ATTI_PARTE_III_IV',
+            key: 'ATTI_PARTE_III_E_IV',
             count: 40,
             items: [
               {
