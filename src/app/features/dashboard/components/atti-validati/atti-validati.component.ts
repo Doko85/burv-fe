@@ -5,6 +5,7 @@ import { DashboardHttpService } from '@providers/services/http/dashboard-http.se
 
 import { Component, DestroyRef, inject, Input, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Router } from '@angular/router';
 
 import { map } from 'rxjs';
 
@@ -23,6 +24,7 @@ export default class AttiValidatiComponent implements OnInit {
   readonly #viewService = inject(DashboardAttiValidatiViewService);
   readonly #destroyRef = inject(DestroyRef);
   readonly #httpService = inject(DashboardHttpService);
+  readonly #router = inject(Router);
 
   cards_inserzioni: ActionCardConfig[] | undefined;
   cards_parte_I_II: ActionCardConfig[] | undefined;
@@ -51,6 +53,14 @@ export default class AttiValidatiComponent implements OnInit {
               this.cards_parte_I_II = undefined;
             }
           });
+        break;
+      }
+      case 'ATTI_VALIDATI': {
+        this.#router.navigateByUrl('validati-I-II/validati');
+        break;
+      }
+      case 'ATTI_ASSOCIATI': {
+        this.#router.navigateByUrl('validati-I-II/associati');
         break;
       }
     }
