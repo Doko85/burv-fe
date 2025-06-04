@@ -302,3 +302,16 @@ footer {
   min-height: 2rem;
   padding: .375rem .5rem
 }
+
+.burv-accordion {
+  border: none;
+
+  .accordion-button {
+    border: none;
+    padding: 1rem 0rem 0rem 0rem;
+  }
+  
+  .accordion-body {
+    padding: 0rem 0rem 2rem 0rem;
+  }
+}
