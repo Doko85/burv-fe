@@ -11,11 +11,12 @@ import { AttoRequest } from '@features/gestione-atto/models/atto-request.type';
 import { CodiceFatturazioneFilter } from '@features/gestione-atto/models/codice-fatturazione-filter.type';
 import { CodiceFatturazione } from '@features/gestione-atto/models/codice-fatturazione.type';
 import { Ente } from '@features/gestione-atto/models/ente.type';
+import { AttoSearchType } from '@features/ricerca-atti/models/atto-search-type.enum';
 import { ActionResult } from '@models/types/action-result.type';
 import { DefaultField } from '@models/types/default-field.type';
 import { ListItem } from '@models/types/list-item.type';
 
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 
 import { environment } from 'environments/environment';
@@ -26,6 +27,12 @@ import { Observable, of } from 'rxjs';
 })
 export class GestioneAttoHttpService {
   readonly #http: HttpClient = inject(HttpClient);
+
+  getStates(attoSearchType: AttoSearchType): Observable<ListItem[]> {
+    const params = new HttpParams().append('attoSearchType', attoSearchType);
+    return this.#http.get<ListItem[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/GetStatiAttoDDL`, { params });
+  }
+
   getTypes(): Observable<ListItem[]> {
     // return of(TIPI_ATTO.sort((a, b) => +(a?.code ?? 0) - +(b?.code ?? 0)));
     return this.#http.post<ListItem[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/GetTipologiaAttoDDL`, null);

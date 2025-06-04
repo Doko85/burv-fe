@@ -26,6 +26,7 @@ export const {
   selectEnte_utente,
   selectTipologie_enti,
   selectEnti_autore,
+  selectStati_atto,
   // selectTariffario
 } = feature;
 

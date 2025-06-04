@@ -139,4 +139,13 @@ export class GestioneAttoEffects {
       ),
     );
   });
+
+  statiAtto$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(GestioneAttoActions.getStatiAtto),
+      switchMap(({ attoSearchType }) =>
+        this.#httpService.getStates(attoSearchType).pipe(map((stati_atto) => GestioneAttoActions.getStatiAttoSuccess({ stati_atto }))),
+      ),
+    );
+  });
 }

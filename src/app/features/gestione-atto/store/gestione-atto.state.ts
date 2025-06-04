@@ -22,5 +22,6 @@ export type GestioneAttoState = {
   ente_utente: Ente | undefined;
   tipologie_enti: ListItem[];
   enti_autore: ListItem[];
+  stati_atto: ListItem[];
   // selectTariffario: ListItem[];
 };

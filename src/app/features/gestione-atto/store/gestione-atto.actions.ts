@@ -1,4 +1,5 @@
 import { FileItem } from '@components/form/attachments/models/file';
+import { AttoSearchType } from '@features/ricerca-atti/models/atto-search-type.enum';
 import { DefaultField } from '@models/types/default-field.type';
 import { ListItem } from '@models/types/list-item.type';
 import { createActionGroup, emptyProps, props } from '@ngrx/store';
@@ -45,5 +46,7 @@ export const GestioneAttoActions = createActionGroup({
     GetTipoligieEntiSuccess: props<{ tipologie_enti: ListItem[] }>(),
     GetEnteAutore: props<{ id_tipo_ente: number }>(),
     GetEnteAutoreSuccess: props<{ enti_autore: ListItem[] }>(),
+    GetStatiAtto: props<{ attoSearchType: AttoSearchType }>(),
+    GetStatiAttoSuccess: props<{ stati_atto: ListItem[] }>(),
   },
 });
