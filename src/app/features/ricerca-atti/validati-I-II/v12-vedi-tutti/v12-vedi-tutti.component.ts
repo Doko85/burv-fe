@@ -45,7 +45,7 @@ export default class V12VediTuttiComponent implements AfterViewInit, OnInit {
   columns?: TableColumn[];
   pagingFilter?: PagingFilter;
   form!: FormGroup<V12VediTuttiForm>;
-  attoSearchType: AttoSearchType = AttoSearchType.VALIDATI_I_II_ATTI_VALIDATI;
+  attoSearchType: AttoSearchType = AttoSearchType.VALIDATI_I_II_TUTTI;
 
   strutture$: Observable<ListItem[]>;
   attoTypes$: Observable<ListItem[]>;

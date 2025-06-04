@@ -45,7 +45,7 @@ export default class V12AssociatiComponent implements AfterViewInit, OnInit {
   columns?: TableColumn[];
   pagingFilter?: PagingFilter;
   form!: FormGroup<V12AssociatiForm>;
-  attoSearchType: AttoSearchType = AttoSearchType.VALIDATI_I_II_ATTI_VALIDATI;
+  attoSearchType: AttoSearchType = AttoSearchType.VALIDATI_I_II_ATTI_ASSOCIATI;
 
   strutture$: Observable<ListItem[]>;
   attoTypes$: Observable<ListItem[]>;
