@@ -56,7 +56,7 @@ export default class Nv34ValidareP3Component implements AfterViewInit, OnInit {
   }
 
   ngOnInit(): void {
-    this.store.dispatch(GestioneAttoActions.getTipoligieEnti());
+    this.store.dispatch(GestioneAttoActions.getTipologieEnti());
     this.store.dispatch(GestioneAttoActions.getTypes());
   }
 

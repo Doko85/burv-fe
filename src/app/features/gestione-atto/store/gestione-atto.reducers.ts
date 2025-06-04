@@ -44,7 +44,7 @@ export const reducer = createReducer(
   on(GestioneAttoActions.getPrefissoStruttureSuccess, (state: GestioneAttoState, { prefisso_strutture }) => ({ ...state, prefisso_strutture })),
   on(GestioneAttoActions.getSottotipoSuccess, (state: GestioneAttoState, { sottotipo }) => ({ ...state, sottotipo })),
   on(GestioneAttoActions.getEnteUtenteSuccess, (state: GestioneAttoState, { ente_utente }) => ({ ...state, ente_utente })),
-  on(GestioneAttoActions.getTipoligieEntiSuccess, (state: GestioneAttoState, { tipologie_enti }) => ({ ...state, tipologie_enti })),
+  on(GestioneAttoActions.getTipologieEntiSuccess, (state: GestioneAttoState, { tipologie_enti }) => ({ ...state, tipologie_enti })),
   on(GestioneAttoActions.getEnteAutoreSuccess, (state: GestioneAttoState, { enti_autore }) => ({ ...state, enti_autore })),
   on(GestioneAttoActions.getStatiAttoSuccess, (state: GestioneAttoState, { stati_atto }) => ({ ...state, stati_atto })),
 );

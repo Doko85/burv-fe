@@ -126,8 +126,8 @@ export class GestioneAttoEffects {
 
   tipologie_enti$ = createEffect(() => {
     return this.#actions.pipe(
-      ofType(GestioneAttoActions.getTipoligieEnti),
-      switchMap(() => this.#httpService.getTipologieEnti().pipe(map((tipologie_enti) => GestioneAttoActions.getTipoligieEntiSuccess({ tipologie_enti })))),
+      ofType(GestioneAttoActions.getTipologieEnti),
+      switchMap(() => this.#httpService.getTipologieEnti().pipe(map((tipologie_enti) => GestioneAttoActions.getTipologieEntiSuccess({ tipologie_enti })))),
     );
   });
 
