@@ -1,7 +1,7 @@
 import { Paginator } from '@components/layout/paginator/models/paginator.view';
 import { TableColumn } from '@components/layout/table/models/table-column.type';
 import { TableComponent } from '@components/layout/table/table.component';
-import { selectTypes } from '@features/gestione-atto/store';
+import { selectStati_atto, selectTypes } from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { AttoSearchType } from '@features/ricerca-atti/models/atto-search-type.enum';
@@ -43,14 +43,17 @@ export default class Nv34VediTuttiComponent implements OnInit, AfterViewInit {
   attoSearchType: AttoSearchType = AttoSearchType.NONVALIDATI_III_IV_TUTTI;
 
   attoTypes$: Observable<ListItem[]>;
+  attoStates$: Observable<ListItem[]>;
 
   constructor() {
     this.form = this.#viewService.getEmptyForm();
     this.attoTypes$ = this.store.select(selectTypes);
+    this.attoStates$ = this.store.select(selectStati_atto);
   }
 
   ngOnInit(): void {
     this.store.dispatch(GestioneAttoActions.getTypes());
+    this.store.dispatch(GestioneAttoActions.getStatiAtto({ attoSearchType: this.attoSearchType }));
   }
 
   ngAfterViewInit(): void {

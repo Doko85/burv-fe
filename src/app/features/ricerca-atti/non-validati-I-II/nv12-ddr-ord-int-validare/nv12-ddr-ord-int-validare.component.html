@@ -7,7 +7,11 @@
         <div class="row">
           <div class="col-md-4">
             <label class="input-title">Struttura</label>
-            <input type="text" class="form-control" formControlName="filter_struttura" />
+            <select formControlName="filter_idStruttura" class="form-select burv-filter-select">
+              @for (struttura of strutture$ | async; track struttura.code) {
+                <option [ngValue]="struttura.value">{{ struttura.text }}</option>
+              }
+            </select>
           </div>
           <div class="col-md-4">
             <label class="input-title">Numero Atto</label>

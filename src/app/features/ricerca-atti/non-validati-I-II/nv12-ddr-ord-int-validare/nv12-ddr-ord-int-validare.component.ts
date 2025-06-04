@@ -1,17 +1,20 @@
 import { Paginator } from '@components/layout/paginator/models/paginator.view';
 import { TableColumn } from '@components/layout/table/models/table-column.type';
 import { TableComponent } from '@components/layout/table/table.component';
+import { selectStrutture } from '@features/gestione-atto/store';
+import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { AttoSearchType } from '@features/ricerca-atti/models/atto-search-type.enum';
 import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
 import { GridData } from '@models/types/grid-data.type';
+import { ListItem } from '@models/types/list-item.type';
 import { PagingFilter } from '@models/types/pagin-filter.type';
 import { Store } from '@ngrx/store';
 import { AttoActions } from '@store/actions/atto.actions';
 import { selectCercaAtto } from '@store/selectors/atto.selector';
 
 import { CommonModule, DatePipe } from '@angular/common';
-import { AfterViewInit, Component, inject, TemplateRef, viewChild } from '@angular/core';
+import { AfterViewInit, Component, inject, OnInit, TemplateRef, viewChild } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 import { Observable } from 'rxjs';
@@ -25,7 +28,7 @@ import { Nv12DdrOrdIntValidareViewService } from './services/nv12-ddr-ord-int-va
   styleUrl: './nv12-ddr-ord-int-validare.component.scss',
   providers: [Nv12DdrOrdIntValidareViewService],
 })
-export default class Nv12DdrOrdIntValidareComponent implements AfterViewInit {
+export default class Nv12DdrOrdIntValidareComponent implements OnInit, AfterViewInit {
   readonly #viewService = inject(Nv12DdrOrdIntValidareViewService);
 
   dataAttoTpl = viewChild('dataAttoTpl', { read: TemplateRef });
@@ -42,8 +45,15 @@ export default class Nv12DdrOrdIntValidareComponent implements AfterViewInit {
 
   attoSearchType: AttoSearchType = AttoSearchType.NONVALIDATI_I_II_DDR_ODR_INTEGRALI_DA_VALIDARE;
 
+  strutture$: Observable<ListItem[]>;
+
   constructor() {
     this.form = this.#viewService.getEmptyForm();
+    this.strutture$ = this.store.select(selectStrutture);
+  }
+
+  ngOnInit(): void {
+    this.store.dispatch(GestioneAttoActions.getStrutture({}));
   }
 
   ngAfterViewInit(): void {
@@ -51,6 +61,7 @@ export default class Nv12DdrOrdIntValidareComponent implements AfterViewInit {
     this.cercaAtto$ = this.store.select(selectCercaAtto);
     this.cerca();
   }
+
   onPageChanged(paginator: Paginator) {
     if (!this.pagingFilter) {
       this.pagingFilter = {};

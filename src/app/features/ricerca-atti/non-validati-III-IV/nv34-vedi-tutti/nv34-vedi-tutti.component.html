@@ -21,25 +21,34 @@
             <label class="input-title">Ente Inserzionista</label>
             <input type="text" class="form-control" formControlName="filter_enteInserzionista" />
           </div>
-          <div class="col-md-3">
+          <div class="col-md-4">
             <label class="input-title">Stato Atto</label>
-            <input type="text" class="form-control" formControlName="filter_stato" />
+            <select formControlName="filter_stato" class="form-select burv-filter-select">
+              @for (stato of attoStates$ | async; track stato.value) {
+                <option [ngValue]="stato.value">{{ stato.text }}</option>
+              }
+            </select>
           </div>
         </div>
-        <div class="accordion" id="accordionExample1">
+        <div class="accordion" id="advancedSearchAccordion">
           <div class="accordion-item">
-            <h2 class="accordion-header" id="heading1">
+            <h2 class="accordion-header" id="advancedSearchHeading">
               <button
                 class="accordion-button"
                 type="button"
                 data-bs-toggle="collapse"
-                data-bs-target="#collapse1"
+                data-bs-target="#advancedSearchCollapse"
                 aria-expanded="false"
-                aria-controls="collapse1">
+                aria-controls="advancedSearchCollapse">
                 Ricerca Avanzata
               </button>
             </h2>
-            <div id="collapse1" class="accordion-collapse collapse" data-bs-parent="#accordionExample1" role="region" aria-labelledby="heading1">
+            <div
+              id="advancedSearchCollapse"
+              class="accordion-collapse collapse"
+              data-bs-parent="#advancedSearchAccordion"
+              role="region"
+              aria-labelledby="advancedSearchHeading">
               <div class="accordion-body">
                 <div class="row p-0-5">
                   <div class="col-md-3">

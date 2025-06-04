@@ -2,9 +2,12 @@ import { ModalComponent } from '@components/layout/modal/modal.component';
 import { Paginator } from '@components/layout/paginator/models/paginator.view';
 import { TableColumn } from '@components/layout/table/models/table-column.type';
 import { TableComponent } from '@components/layout/table/table.component';
+import { selectStati_atto, selectStrutture, selectTypes } from '@features/gestione-atto/store';
+import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { CercaAttiViewService } from '@features/ricerca-atti/cerca-atti/services/cerca-atti.view.service';
 import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { GridData } from '@models/types/grid-data.type';
+import { ListItem } from '@models/types/list-item.type';
 import { PagingFilter } from '@models/types/pagin-filter.type';
 import { Store } from '@ngrx/store';
 import { CustomDatePipe } from '@providers/pipes/custom-date.pipe';
@@ -12,7 +15,7 @@ import { AttoActions } from '@store/actions/atto.actions';
 import { selectCercaAtto } from '@store/selectors/atto.selector';
 
 import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component, inject, TemplateRef, viewChild } from '@angular/core';
+import { AfterViewInit, Component, inject, OnInit, TemplateRef, viewChild } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 import { Observable } from 'rxjs';
@@ -40,7 +43,7 @@ import { RifiutaAtto } from '../models/rifiuta-atto-request';
   styleUrl: './cerca-atti.component.scss',
   providers: [CercaAttiViewService],
 })
-export default class CercaAttiComponent implements AfterViewInit {
+export default class CercaAttiComponent implements OnInit, AfterViewInit {
   readonly #viewService = inject(CercaAttiViewService);
   readonly store = inject(Store);
 
@@ -65,8 +68,21 @@ export default class CercaAttiComponent implements AfterViewInit {
 
   attoSearchType: AttoSearchType = AttoSearchType.CERCA_ATTO;
 
+  attoStates$: Observable<ListItem[]>;
+  attoTypes$: Observable<ListItem[]>;
+  strutture$: Observable<ListItem[]>;
+
   constructor() {
     this.form = this.#viewService.getEmptyForm();
+    this.attoStates$ = this.store.select(selectStati_atto);
+    this.attoTypes$ = this.store.select(selectTypes);
+    this.strutture$ = this.store.select(selectStrutture);
+  }
+
+  ngOnInit(): void {
+    this.store.dispatch(GestioneAttoActions.getStrutture({}));
+    this.store.dispatch(GestioneAttoActions.getTypes());
+    this.store.dispatch(GestioneAttoActions.getStatiAtto({ attoSearchType: this.attoSearchType }));
   }
 
   ngAfterViewInit(): void {

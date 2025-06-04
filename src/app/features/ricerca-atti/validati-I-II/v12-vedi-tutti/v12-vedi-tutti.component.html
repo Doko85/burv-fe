@@ -18,7 +18,7 @@
             </select>
           </div>
           <div class="col-md-4">
-            <label class="input-title">Stato</label>
+            <label class="input-title">Stato Atto</label>
             <select formControlName="filter_stato" class="form-select burv-filter-select">
               @for (stato of attoStates$ | async; track stato.value) {
                 <option [ngValue]="stato.value">{{ stato.text }}</option>
