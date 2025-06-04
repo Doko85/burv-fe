@@ -24,40 +24,4 @@ export class DashboardAttiValidatiViewService {
     ];
     return cards;
   }
-
-  getCardsParteI_II(data: DashboardDataItem): ActionCardConfig[] {
-    const cards: ActionCardConfig[] = [
-      {
-        key: 'ATTI_VALIDATI',
-        title: 'atti validati',
-        count: data?.items.find((i) => i.key === 'ATTI_VALIDATI')?.count || 0,
-        classes: 'bg-blue',
-      },
-      {
-        key: 'ATTI_ASSOCIATI',
-        title: 'atti associati',
-        count: data?.items.find((i) => i.key === 'ATTI_ASSOCIATI')?.count || 0,
-        classes: 'bg-blue',
-      },
-    ];
-    return cards;
-  }
-
-  getCardsParteIII_IV(data: DashboardDataItem): ActionCardConfig[] {
-    const cards: ActionCardConfig[] = [
-      {
-        key: 'ATTI_VALIDATI',
-        title: 'atti validati',
-        count: data?.items.find((i) => i.key === 'ATTI_VALIDATI')?.count || 0,
-        classes: 'bg-green',
-      },
-      {
-        key: 'ATTI_ASSOCIATI',
-        title: 'atti associati',
-        count: data?.items.find((i) => i.key === 'ATTI_ASSOCIATI')?.count || 0,
-        classes: 'bg-green',
-      },
-    ];
-    return cards;
-  }
 }

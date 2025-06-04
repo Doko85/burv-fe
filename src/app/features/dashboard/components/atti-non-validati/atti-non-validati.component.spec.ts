@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { AttiNonValidatiComponent } from './atti-non-validati.component';
+import AttiNonValidatiComponent from './atti-non-validati.component';
 
 describe('AttiNonValidatiComponent', () => {
   let component: AttiNonValidatiComponent;

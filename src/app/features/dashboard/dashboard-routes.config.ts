@@ -50,11 +50,38 @@ export const DASHBOARD_ROUTES: Routes = [
       data: dashboardDataResolver,
       // (): DashboardDataItem | undefined => DASHBOARD_CONFIG['dashboard_burv'].inserzioni?.find((i) => i.key === 'VALIDATI'),
     },
+    children: [
+      {
+        path: 'atti-parte-I-II',
+        loadComponent: () => import('./components/atti-validati-12/atti-validati-12.component'),
+        title: `${environment.app.title} - Gestione Inserzioni Ufficio BURV - Atti Validati - Parte I e II`,
+        data: {
+          authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_AMM_FIRMA],
+          filter: { firstLevelKey: 2, secondLevelKey: 1, key: 'VALIDATI' },
+        },
+        canActivate: [authorizedRolesGuard, AutoLoginPartialRoutesGuard],
+        resolve: {
+          data: dashboardDataResolver,
+        },
+      },
+      {
+        path: 'atti-parte-III-IV',
+        loadComponent: () => import('./components/atti-validati-34/atti-validati-34.component'),
+        title: `${environment.app.title} - Gestione Inserzioni Ufficio BURV - Atti Validati - Parte III e IV`,
+        data: {
+          authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_AMM_FIRMA],
+          filter: { firstLevelKey: 2, secondLevelKey: 2, key: 'VALIDATI' },
+        },
+        canActivate: [authorizedRolesGuard, AutoLoginPartialRoutesGuard],
+        resolve: {
+          data: dashboardDataResolver,
+        },
+      },
+    ],
   },
   {
     path: 'atti-non-validati',
     loadComponent: () => import('./components/atti-non-validati/atti-non-validati.component'),
-    title: `${environment.app.title} - Gestione Inserzioni Ufficio BURV - Atti Non Validati`,
     data: {
       authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_AMM_FIRMA],
       filter: { firstLevelKey: 1, secondLevelKey: null, key: 'NON_VALIDATI' },
@@ -62,8 +89,35 @@ export const DASHBOARD_ROUTES: Routes = [
     canActivate: [authorizedRolesGuard, AutoLoginPartialRoutesGuard],
     resolve: {
       data: dashboardDataResolver,
-      // (): DashboardDataItem | undefined => DASHBOARD_CONFIG['dashboard_burv'].inserzioni?.find((i) => i.key === 'NON_VALIDATI'),
     },
+    children: [
+      {
+        path: 'atti-parte-I-II',
+        loadComponent: () => import('./components/atti-non-validati-12/atti-non-validati-12.component'),
+        title: `${environment.app.title} - Gestione Inserzioni Ufficio BURV - Atti non Validati - Parte I e II`,
+        data: {
+          authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_AMM_FIRMA],
+          filter: { firstLevelKey: 1, secondLevelKey: 1, key: 'NON_VALIDATI' },
+        },
+        canActivate: [authorizedRolesGuard, AutoLoginPartialRoutesGuard],
+        resolve: {
+          data: dashboardDataResolver,
+        },
+      },
+      {
+        path: 'atti-parte-III-IV',
+        loadComponent: () => import('./components/atti-non-validati-34/atti-non-validati-34.component'),
+        title: `${environment.app.title} - Gestione Inserzioni Ufficio BURV - Atti non Validati - Parte III e IV`,
+        data: {
+          authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_AMM_FIRMA],
+          filter: { firstLevelKey: 1, secondLevelKey: 2, key: 'NON_VALIDATI' },
+        },
+        canActivate: [authorizedRolesGuard, AutoLoginPartialRoutesGuard],
+        resolve: {
+          data: dashboardDataResolver,
+        },
+      },
+    ],
   },
   {
     path: 'gestione-inserzioni',
