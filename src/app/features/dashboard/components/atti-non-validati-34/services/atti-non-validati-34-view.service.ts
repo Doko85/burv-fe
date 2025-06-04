@@ -11,17 +11,17 @@ export class AttiNonValidati34ViewService {
         key: 'BOZZA',
         title: 'atti in bozza',
         count: data?.items.find((i) => i.key.toUpperCase() === 'BOZZA')?.count || 0,
-        classes: 'bg-dark-green',
+        classes: 'bg-olive-green',
       },
       {
         key: 'DA_VALIDARE_PARTE_III',
-        title: 'atti da validare parte III',
+        title: 'atti parte III',
         count: data?.items.find((i) => i.key === 'DA_VALIDARE_PARTE_III')?.count || 0,
         classes: 'bg-dark-green',
       },
       {
         key: 'DA_VALIDARE_PARTE_IV',
-        title: 'atti da validare parte IV',
+        title: 'atti parte IV',
         count: data?.items.find((i) => i.key === 'DA_VALIDARE_PARTE_IV')?.count || 0,
         classes: 'bg-dark-green',
       },
@@ -29,7 +29,7 @@ export class AttiNonValidati34ViewService {
         key: 'PRESIDENTE_DA_VALIDARE',
         title: 'avvisi del presidente',
         count: data?.items.find((i) => i.key === 'PRESIDENTE_DA_VALIDARE')?.count || 0,
-        classes: 'bg-dark-green',
+        classes: 'bg-green-yellow',
       },
     ];
     return cards;

@@ -1,5 +1,4 @@
 import { Roles } from '@models/roles';
-import { DashboardData, DashboardDataItem } from '@models/types/dashboard-data.type';
 import { authorizedRolesGuard } from '@providers/guards/authorized-roles.guard';
 import { dashboardDataResolver, dashboardMainDataResolver } from '@providers/resolvers/dashboard-data.resolver';
 
@@ -8,10 +7,6 @@ import { Routes } from '@angular/router';
 import { AutoLoginPartialRoutesGuard } from 'angular-auth-oidc-client';
 import { environment } from 'environments/environment';
 
-import { DASHBOARD_CONFIG } from './configs/dashboard.config';
-
-// import { authGuard } from '@providers/guards/auth.guard';
-
 export const DASHBOARD_ROUTES: Routes = [
   {
     path: 'dashboard-burv',
@@ -19,22 +14,21 @@ export const DASHBOARD_ROUTES: Routes = [
     title: `${environment.app.title} - Gestione Inserzioni Ufficio BURV`,
     data: {
       authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_AMM_FIRMA],
-      filter: { firstLevelKey: null, secondLevelKey: null }, // Default filter for the dashboard
+      filter: { firstLevelKey: null, secondLevelKey: null },
     },
     canActivate: [authorizedRolesGuard],
     resolve: {
       data: dashboardMainDataResolver,
-      // (): DashboardData => DASHBOARD_CONFIG['dashboard_burv'],
     },
   },
   {
     path: 'dashboard-inserzionisti',
     loadComponent: () => import('./components/dashboard-inserzionisti/dashboard-inserzionisti.component'),
     title: `${environment.app.title} - Gestione Inserzioni per Inserzionisti`,
-    data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_INSERZIONISTA] },
+    data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_INSERZIONISTA], filter: { firstLevelKey: null, secondLevelKey: null } },
     canActivate: [authorizedRolesGuard],
     resolve: {
-      data: (): DashboardData => DASHBOARD_CONFIG['dashboard_inserzionisti'],
+      data: dashboardMainDataResolver,
     },
   },
   {
@@ -48,7 +42,6 @@ export const DASHBOARD_ROUTES: Routes = [
     canActivate: [authorizedRolesGuard, AutoLoginPartialRoutesGuard],
     resolve: {
       data: dashboardDataResolver,
-      // (): DashboardDataItem | undefined => DASHBOARD_CONFIG['dashboard_burv'].inserzioni?.find((i) => i.key === 'VALIDATI'),
     },
     children: [
       {
@@ -123,20 +116,23 @@ export const DASHBOARD_ROUTES: Routes = [
     path: 'gestione-inserzioni',
     loadComponent: () => import('./components/gestione-inserzioni/gestione-inserzioni.component'),
     title: `${environment.app.title} - Gestione Inserzioni`,
-    data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_AMM_FIRMA, Roles.NEW_INSERZIONISTA] },
+    data: {
+      authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_AMM_FIRMA, Roles.NEW_INSERZIONISTA],
+      filter: { firstLevelKey: null, secondLevelKey: null },
+    },
     canActivate: [authorizedRolesGuard, AutoLoginPartialRoutesGuard],
     resolve: {
-      data: (): DashboardDataItem[] => DASHBOARD_CONFIG['dashboard_burv'].inserzioni || [],
+      data: dashboardMainDataResolver,
     },
   },
   {
     path: 'gestione-bollettini',
     loadComponent: () => import('./components/gestione-bollettini/gestione-bollettini.component'),
     title: `${environment.app.title} - Gestione Bollettini`,
-    data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_AMM_FIRMA] },
+    data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_AMM_FIRMA], filter: { firstLevelKey: null, secondLevelKey: null } },
     canActivate: [authorizedRolesGuard, AutoLoginPartialRoutesGuard],
     resolve: {
-      data: (): DashboardDataItem[] => DASHBOARD_CONFIG['dashboard_burv'].bollettini || [],
+      data: dashboardMainDataResolver,
     },
   },
 ];

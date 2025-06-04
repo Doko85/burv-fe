@@ -47,7 +47,7 @@ export default class AttiNonValidati12Component implements OnInit {
         this.#router.navigateByUrl('/non-validati-I-II/ddr-odr-integrali-da-validare');
         break;
       }
-      case 'DDR_ORD_OGGETTO_DA_VALIDARE': {
+      case 'DDR_ODR_OGGETTO_DA_VALIDARE': {
         this.#router.navigateByUrl('/non-validati-I-II/ddr-ord-in-solo-oggetto-da-validare');
         break;
       }

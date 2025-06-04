@@ -37,7 +37,7 @@ export const DASHBOARD_CONFIG: Record<string, DashboardData> = {
                 items: [],
               },
               {
-                key: 'DDR_ORD_OGGETTO_DA_VALIDARE',
+                key: 'DDR_ODR_OGGETTO_DA_VALIDARE',
                 count: 3,
                 items: [],
               },

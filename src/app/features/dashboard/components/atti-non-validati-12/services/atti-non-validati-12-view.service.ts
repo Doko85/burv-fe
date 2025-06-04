@@ -15,39 +15,39 @@ export class AttiNonValidati12ViewService {
       },
       {
         key: 'DGR_DA_VALIDARE',
-        title: 'dgr da validare',
+        title: 'dgr',
         count: data?.items.find((i) => i.key === 'DGR_DA_VALIDARE')?.count || 0,
-        classes: 'bg-blue',
+        classes: 'bg-light-blue',
       },
       {
         key: 'DPGR_OPGR_143_DA_VALIDARE',
-        title: 'dpgr/opgr integrali da 143 da validare',
+        title: 'dpgr/opgr integrali da 143',
         count: data?.items.find((i) => i.key === 'DPGR_OPGR_143_DA_VALIDARE')?.count || 0,
         classes: 'bg-blue',
       },
       {
         key: 'DDR_ODR_143',
-        title: 'ddr/ord integrali da 143 da validare',
+        title: 'ddr/odr integrali da 143',
         count: data?.items.find((i) => i.key === 'DDR_ODR_143')?.count || 0,
         classes: 'bg-light-blue',
       },
       {
         key: 'DDR_ODR_INTEGRALI_DA_VALIDARE',
-        title: 'ddr/odr integrali da validare',
+        title: 'ddr/odr integrali',
         count: data?.items.find((i) => i.key === 'DDR_ODR_INTEGRALI_DA_VALIDARE')?.count || 0,
         classes: 'bg-light-blue',
       },
       {
-        key: 'DDR_ORD_OGGETTO_DA_VALIDARE',
-        title: 'ddr/odr solo oggetto da validare',
-        count: data?.items.find((i) => i.key === 'DDR_ORD_OGGETTO_DA_VALIDARE')?.count || 0,
-        classes: 'bg-light-blue',
-      },
-      {
         key: 'DPGR_OPGR_143_OGGETTO_DA_VALIDARE',
-        title: 'dpgr/opgr da 143 solo oggetto da validare',
+        title: 'dpgr/opgr da 143 solo oggetto',
         count: data?.items.find((i) => i.key === 'DPGR_OPGR_143_OGGETTO_DA_VALIDARE')?.count || 0,
         classes: 'bg-blue',
+      },
+      {
+        key: 'DDR_ODR_OGGETTO_DA_VALIDARE',
+        title: 'ddr/odr solo oggetto',
+        count: data?.items.find((i) => i.key === 'DDR_ODR_OGGETTO_DA_VALIDARE')?.count || 0,
+        classes: 'bg-light-blue',
       },
     ];
     return cards;
