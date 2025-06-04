@@ -1,17 +1,20 @@
 import { Paginator } from '@components/layout/paginator/models/paginator.view';
 import { TableColumn } from '@components/layout/table/models/table-column.type';
 import { TableComponent } from '@components/layout/table/table.component';
+import { selectTypes } from '@features/gestione-atto/store';
+import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { AttoSearchType } from '@features/ricerca-atti/models/atto-search-type.enum';
 import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
 import { GridData } from '@models/types/grid-data.type';
+import { ListItem } from '@models/types/list-item.type';
 import { PagingFilter } from '@models/types/pagin-filter.type';
 import { Store } from '@ngrx/store';
 import { AttoActions } from '@store/actions/atto.actions';
 import { selectCercaAtto } from '@store/selectors/atto.selector';
 
 import { CommonModule, DatePipe } from '@angular/common';
-import { AfterViewInit, Component, inject, TemplateRef, viewChild } from '@angular/core';
+import { AfterViewInit, Component, inject, OnInit, TemplateRef, viewChild } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 import { Observable } from 'rxjs';
@@ -26,7 +29,7 @@ import { NV34VediTuttiForm } from './types/nv34-vedi-tutti-form.type';
   styleUrl: './nv34-vedi-tutti.component.scss',
   providers: [NV34VediTuttiViewService],
 })
-export default class Nv34VediTuttiComponent implements AfterViewInit {
+export default class Nv34VediTuttiComponent implements OnInit, AfterViewInit {
   readonly #viewService = inject(NV34VediTuttiViewService);
   readonly store = inject(Store);
 
@@ -39,8 +42,15 @@ export default class Nv34VediTuttiComponent implements AfterViewInit {
   pagingFilter?: PagingFilter;
   attoSearchType: AttoSearchType = AttoSearchType.NONVALIDATI_III_IV_TUTTI;
 
+  attoTypes$: Observable<ListItem[]>;
+
   constructor() {
     this.form = this.#viewService.getEmptyForm();
+    this.attoTypes$ = this.store.select(selectTypes);
+  }
+
+  ngOnInit(): void {
+    this.store.dispatch(GestioneAttoActions.getTypes());
   }
 
   ngAfterViewInit(): void {

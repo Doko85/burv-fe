@@ -1,10 +1,13 @@
 import { createPaginator, Paginator } from '@components/layout/paginator/models/paginator.view';
 import { TableColumn } from '@components/layout/table/models/table-column.type';
 import { TableComponent } from '@components/layout/table/table.component';
+import { selectTypes } from '@features/gestione-atto/store';
+import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { AttoSearchType } from '@features/ricerca-atti/models/atto-search-type.enum';
 import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
 import { GridData } from '@models/types/grid-data.type';
+import { ListItem } from '@models/types/list-item.type';
 import { PagingFilter } from '@models/types/pagin-filter.type';
 import { Store } from '@ngrx/store';
 import { HasFunctionalityDirective } from '@providers/directives/has-functionality.directive';
@@ -13,7 +16,7 @@ import { AttoActions } from '@store/actions/atto.actions';
 import { selectCercaAtto } from '@store/selectors/atto.selector';
 
 import { CommonModule, DatePipe } from '@angular/common';
-import { AfterViewInit, Component, inject, TemplateRef, viewChild } from '@angular/core';
+import { AfterViewInit, Component, inject, OnInit, TemplateRef, viewChild } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 
@@ -29,7 +32,7 @@ import { NV34BozzaForm } from './types/nv34-bozza-form.type';
   styleUrl: './nv34-bozza.component.scss',
   providers: [Nv34BozzaViewService, UserSessionService],
 })
-export default class Nv34BozzaComponent implements AfterViewInit {
+export default class Nv34BozzaComponent implements OnInit, AfterViewInit {
   readonly #viewService = inject(Nv34BozzaViewService);
   readonly #router = inject(Router);
   readonly store = inject(Store);
@@ -43,8 +46,15 @@ export default class Nv34BozzaComponent implements AfterViewInit {
   form!: FormGroup<NV34BozzaForm>;
   attoSearchType: AttoSearchType = AttoSearchType.NONVALIDATI_III_IV_BOZZA;
 
+  attoTypes$: Observable<ListItem[]>;
+
   constructor() {
     this.form = this.#viewService.getEmptyForm();
+    this.attoTypes$ = this.store.select(selectTypes);
+  }
+
+  ngOnInit(): void {
+    this.store.dispatch(GestioneAttoActions.getTypes());
   }
 
   ngAfterViewInit(): void {

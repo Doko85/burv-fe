@@ -1,7 +1,7 @@
 import { createPaginator, Paginator } from '@components/layout/paginator/models/paginator.view';
 import { TableColumn } from '@components/layout/table/models/table-column.type';
 import { TableComponent } from '@components/layout/table/table.component';
-import { selectTipologie_enti } from '@features/gestione-atto/store';
+import { selectTipologie_enti, selectTypes } from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { AttoSearchType } from '@features/ricerca-atti/models/atto-search-type.enum';
@@ -47,14 +47,17 @@ export default class Nv34ValidareP3Component implements AfterViewInit, OnInit {
   attoSearchType: AttoSearchType = AttoSearchType.NONVALIDATI_III_IV_ATTI_PARTE_III_DA_VALIDARE;
 
   tipologiaEntiInserzionista$: Observable<ListItem[]>;
+  attoTypes$: Observable<ListItem[]>;
 
   constructor() {
     this.form = this.#viewService.getEmptyForm();
     this.tipologiaEntiInserzionista$ = this.store.select(selectTipologie_enti);
+    this.attoTypes$ = this.store.select(selectTypes);
   }
 
   ngOnInit(): void {
     this.store.dispatch(GestioneAttoActions.getTipoligieEnti());
+    this.store.dispatch(GestioneAttoActions.getTypes());
   }
 
   ngAfterViewInit(): void {
