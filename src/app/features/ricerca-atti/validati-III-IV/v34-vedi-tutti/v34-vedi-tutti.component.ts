@@ -1,9 +1,135 @@
-import { Component } from '@angular/core';
+import { Paginator } from '@components/layout/paginator/models/paginator.view';
+import { TableColumn } from '@components/layout/table/models/table-column.type';
+import { TableComponent } from '@components/layout/table/table.component';
+import { selectStati_atto, selectTypes } from '@features/gestione-atto/store';
+import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
+import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
+import { AttoSearchType } from '@features/ricerca-atti/models/atto-search-type.enum';
+import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
+import { GridData } from '@models/types/grid-data.type';
+import { ListItem } from '@models/types/list-item.type';
+import { PagingFilter } from '@models/types/pagin-filter.type';
+import { Store } from '@ngrx/store';
+import { AttoActions } from '@store/actions/atto.actions';
+import { selectCercaAtto } from '@store/selectors/atto.selector';
+
+import { CommonModule, DatePipe } from '@angular/common';
+import { AfterViewInit, Component, inject, OnInit, TemplateRef, viewChild } from '@angular/core';
+import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+
+import { Observable } from 'rxjs';
+
+import { V34VediTuttiViewService } from './services/v34-vedi-tutti.view.service';
+import { V34VediTuttiForm } from './types/v34-vedi-tutti-form.type';
 
 @Component({
   selector: 'app-v34-vedi-tutti',
-  imports: [],
+  imports: [TableComponent, ReactiveFormsModule, DatePipe, CommonModule],
   templateUrl: './v34-vedi-tutti.component.html',
   styleUrl: './v34-vedi-tutti.component.scss',
+  providers: [V34VediTuttiViewService],
 })
-export default class V34VediTuttiComponent {}
+export default class V34VediTuttiComponent implements OnInit, AfterViewInit {
+  readonly #viewService = inject(V34VediTuttiViewService);
+  readonly store = inject(Store);
+
+  dataAttoTpl = viewChild('dataAttoTpl', { read: TemplateRef });
+  dataInvioAttoTpl = viewChild('dataInvioAttoTpl', { read: TemplateRef });
+
+  columns?: TableColumn[];
+  form!: FormGroup<V34VediTuttiForm>;
+  cercaAtto$!: Observable<GridData<AttoResponse> | undefined>;
+  pagingFilter?: PagingFilter;
+  attoSearchType: AttoSearchType = AttoSearchType.VALIDATI_III_IV_TUTTI;
+
+  attoTypes$: Observable<ListItem[]>;
+  attoStates$: Observable<ListItem[]>;
+
+  constructor() {
+    this.form = this.#viewService.getEmptyForm();
+    this.attoTypes$ = this.store.select(selectTypes);
+    this.attoStates$ = this.store.select(selectStati_atto);
+  }
+
+  ngOnInit(): void {
+    this.store.dispatch(GestioneAttoActions.getTypes());
+    this.store.dispatch(GestioneAttoActions.getStatiAtto({ attoSearchType: this.attoSearchType }));
+  }
+
+  ngAfterViewInit(): void {
+    this.columns = this.#viewService.getColumns(this.dataAttoTpl()!, this.dataInvioAttoTpl()!);
+    this.cercaAtto$ = this.store.select(selectCercaAtto);
+    this.cerca();
+  }
+
+  onPageChanged(paginator: Paginator) {
+    if (!this.pagingFilter) {
+      this.pagingFilter = {};
+    }
+    this.pagingFilter.pageIndex = paginator.currentPage;
+    this.pagingFilter.pageSize = paginator.pageSize;
+    this.cerca();
+  }
+
+  getRequest(): CercaAttoRequest {
+    const {
+      filter_idAtto: idAtto,
+      filter_tipologia: attoType,
+      filter_idEnteInserzionista: idEnteInserzionista,
+      filter_idStato: idStato,
+      filter_oggetto: oggetto,
+      filter_dataAtto: dataAtto,
+      filter_numAtto: numAtto,
+      filter_dataInvioAtto: dataInvioAtto,
+    } = this.form.getRawValue();
+
+    return {
+      attoSearchType: this.attoSearchType,
+      idAtto: idAtto ?? undefined,
+      idEnteInserzionista: idEnteInserzionista ?? undefined,
+      idStato: idStato ?? undefined,
+      attoType: attoType ?? undefined,
+      oggetto: oggetto ?? undefined,
+      dataAtto: dataAtto ?? undefined,
+      dataInvioAtto: dataInvioAtto ?? undefined,
+      numAtto: numAtto ?? undefined,
+      ...this.pagingFilter,
+    };
+  }
+
+  cerca() {
+    this.store.dispatch(AttoActions.getCercaAtto(this.getRequest()));
+  }
+
+  resetta() {
+    this.form = this.#viewService.getEmptyForm();
+  }
+
+  modifica(row: AttoResponse): void {
+    console.log('modifica', row);
+  }
+  valida(row: AttoResponse): void {
+    console.log('valida', row);
+  }
+  rifiuta(row: AttoResponse): void {
+    console.log('rifiuta', row);
+  }
+  elimina(row: AttoResponse): void {
+    console.log('elimina', row);
+  }
+  anteprimaPdf(row: AttoResponse): void {
+    console.log('anteprimaPdf', row);
+  }
+  anteprimaHtml(row: AttoResponse): void {
+    console.log('anteprimaHtml', row);
+  }
+  consultaStorico(row: AttoResponse): void {
+    console.log('consultaStorico', row);
+  }
+  validaSelezionati() {
+    console.log('validaSelezionati');
+  }
+  rifiutaSelezionati() {
+    console.log('rifiutaSelezionati');
+  }
+}

@@ -3,9 +3,9 @@ import { DashboardInserzioniComponent } from '@features/dashboard/shared/dashboa
 import { DashboardDataItem, DashboardDataItemKey } from '@models/types/dashboard-data.type';
 import { DashboardHttpService } from '@providers/services/http/dashboard-http.service';
 
-import { Component, DestroyRef, inject, Input, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, Input, OnInit, TemplateRef, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 import { map } from 'rxjs';
 
@@ -13,7 +13,7 @@ import { DashboardAttiValidatiViewService } from './services/atti-validati-view.
 
 @Component({
   selector: 'app-atti-validati',
-  imports: [DashboardInserzioniComponent],
+  imports: [DashboardInserzioniComponent, RouterLink],
   templateUrl: './atti-validati.component.html',
   styleUrl: './atti-validati.component.scss',
   providers: [DashboardAttiValidatiViewService],
@@ -30,8 +30,11 @@ export default class AttiValidatiComponent implements OnInit {
   cards_parte_I_II: ActionCardConfig[] | undefined;
   cards_parte_III_IV: ActionCardConfig[] | undefined;
 
+  footerI_II = viewChild('footerI_IITpl', { read: TemplateRef });
+  footerIII_IV = viewChild('footerIII_IVTpl', { read: TemplateRef });
+
   ngOnInit(): void {
-    this.cards_inserzioni = this.#viewService.getCardsInserzioni(this.data);
+    this.cards_inserzioni = this.#viewService.getCardsInserzioni(this.data, this.footerI_II()!, this.footerIII_IV()!);
   }
 
   handleClick(key: DashboardDataItemKey | string): void {
