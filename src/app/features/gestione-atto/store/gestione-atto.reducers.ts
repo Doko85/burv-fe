@@ -22,6 +22,7 @@ const INIT_STATE: GestioneAttoState = {
   tipologie_enti: [],
   enti_autore: [],
   stati_atto: [],
+  enti_inserzionista: {},
 };
 
 export const reducer = createReducer(
@@ -47,4 +48,5 @@ export const reducer = createReducer(
   on(GestioneAttoActions.getTipologieEntiSuccess, (state: GestioneAttoState, { tipologie_enti }) => ({ ...state, tipologie_enti })),
   on(GestioneAttoActions.getEnteAutoreSuccess, (state: GestioneAttoState, { enti_autore }) => ({ ...state, enti_autore })),
   on(GestioneAttoActions.getStatiAttoSuccess, (state: GestioneAttoState, { stati_atto }) => ({ ...state, stati_atto })),
+  on(GestioneAttoActions.getAllEntiInserzionistaSuccess, (state: GestioneAttoState, { enti_inserzionista }) => ({ ...state, enti_inserzionista })),
 );

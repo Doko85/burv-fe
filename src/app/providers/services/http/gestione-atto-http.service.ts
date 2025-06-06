@@ -120,4 +120,9 @@ export class GestioneAttoHttpService {
     }
     return this.#http.post<ActionResult>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/SaveActAsync`, form_data);
   }
+
+  getAllEntiInserzionista(query = ''): Observable<Record<string, ListItem[]>> {
+    const params = new HttpParams().append('query', query);
+    return this.#http.get<Record<string, ListItem[]>>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/GetAllEntiAsync`, { params });
+  }
 }

@@ -148,4 +148,15 @@ export class GestioneAttoEffects {
       ),
     );
   });
+
+  allEntiinserzionista$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(GestioneAttoActions.getAllEntiInserzionista),
+      switchMap(({ query }) =>
+        this.#httpService
+          .getAllEntiInserzionista(query)
+          .pipe(map((enti_inserzionista) => GestioneAttoActions.getAllEntiInserzionistaSuccess({ enti_inserzionista }))),
+      ),
+    );
+  });
 }

@@ -23,5 +23,6 @@ export type GestioneAttoState = {
   tipologie_enti: ListItem[];
   enti_autore: ListItem[];
   stati_atto: ListItem[];
+  enti_inserzionista: Record<string, ListItem[]>;
   // selectTariffario: ListItem[];
 };

@@ -48,5 +48,7 @@ export const GestioneAttoActions = createActionGroup({
     GetEnteAutoreSuccess: props<{ enti_autore: ListItem[] }>(),
     GetStatiAtto: props<{ attoSearchType: AttoSearchType }>(),
     GetStatiAttoSuccess: props<{ stati_atto: ListItem[] }>(),
+    GetAllEntiInserzionista: props<{ query?: string }>(),
+    GetAllEntiInserzionistaSuccess: props<{ enti_inserzionista: Record<string, ListItem[]> }>(),
   },
 });
