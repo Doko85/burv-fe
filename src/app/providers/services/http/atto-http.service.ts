@@ -4,6 +4,7 @@ import { AttoSearchType } from '@features/ricerca-atti/models/atto-search-type.e
 import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
 import { GridData } from '@models/types/grid-data.type';
 import { StoricoAtto } from '@models/types/storico-atto.type';
+import { TariffarioGenericoAtto } from '@models/types/tariffario-generico-atto.type';
 
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
@@ -25,12 +26,16 @@ export class AttoHttpService {
   //     return this.#http.post<GridData<AttoResponse>>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atto/CercaAtto`, cercaAttoRequest);
   // }
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   getStoricoAtto(consultaStoricoRequest: ConsultaStoricoRequest): Observable<GridData<StoricoAtto>> {
-    console.log(consultaStoricoRequest);
     return of({
       totalCount: this.storicoAtti.length,
       values: this.storicoAtti,
     });
+  }
+
+  getTariffario(): Observable<TariffarioGenericoAtto> {
+    return this.#http.get<TariffarioGenericoAtto>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/GetTariffario`);
   }
 
   getCercaAtto(cercaAttoRequest: CercaAttoRequest): Observable<GridData<AttoResponse>> {

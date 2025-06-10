@@ -120,6 +120,7 @@
               [fileItems]="fileItems"
               (resetField)="toggleFieldToReset($event)"
               [fieldsToReset]="fieldsToReset()"
+              (filesChanged)="updateAttachments($event)"
               (resetField)="toggleFieldToReset($event)" />
             <app-form-concorsi
               *showField="[tipi_atto.CONCORSI]; tipoAtto: tipo_atto?.text"
@@ -128,6 +129,7 @@
               [fileItems]="fileItems"
               (resetField)="toggleFieldToReset($event)"
               [fieldsToReset]="fieldsToReset()"
+              (filesChanged)="updateAttachments($event)"
               (resetField)="toggleFieldToReset($event)" />
             <app-form-appalti
               *showField="[tipi_atto.APPALTI]; tipoAtto: tipo_atto?.text"
@@ -136,6 +138,7 @@
               [fileItems]="fileItems"
               (resetField)="toggleFieldToReset($event)"
               [fieldsToReset]="fieldsToReset()"
+              (filesChanged)="updateAttachments($event)"
               (resetField)="toggleFieldToReset($event)" />
             <app-form-esiti-gara
               *showField="[tipi_atto.ESITI_DI_GARA]; tipoAtto: tipo_atto?.text"
@@ -144,6 +147,7 @@
               [fileItems]="fileItems"
               (resetField)="toggleFieldToReset($event)"
               [fieldsToReset]="fieldsToReset()"
+              (filesChanged)="updateAttachments($event)"
               (resetField)="toggleFieldToReset($event)" />
             <app-form-avvisi
               *showField="[tipi_atto.AVVISI]; tipoAtto: tipo_atto?.text"
@@ -152,6 +156,7 @@
               [fileItems]="fileItems"
               (resetField)="toggleFieldToReset($event)"
               [fieldsToReset]="fieldsToReset()"
+              (filesChanged)="updateAttachments($event)"
               (resetField)="toggleFieldToReset($event)" />
             <app-form-atti-enti-vari
               *showField="[tipi_atto.ATTI_DI_ENTI_VARI]; tipoAtto: tipo_atto?.text"
@@ -160,6 +165,7 @@
               [fileItems]="fileItems"
               (resetField)="toggleFieldToReset($event)"
               [fieldsToReset]="fieldsToReset()"
+              (filesChanged)="updateAttachments($event)"
               (resetField)="toggleFieldToReset($event)" />
             <app-form-ecar
               *showField="[tipi_atto.ERRATA_CORRIGE_AVVISI_DI_RETTIFICA]; tipoAtto: tipo_atto?.text"
@@ -186,7 +192,7 @@
                 ];
                 tipoAtto: tipo_atto?.text
               "
-              [tariffario]="tariffario"
+              [tariffarioAtto]="tariffario_atto$ | async"
               (calcolaTariffa)="calcolaTariffario()" />
           </section>
         </article>

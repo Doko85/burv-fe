@@ -21,6 +21,7 @@ const INIT_STATE: GestioneAttoState = {
   ente_utente: undefined,
   tipologie_enti: [],
   enti_autore: [],
+  tariffario_atto: undefined,
 };
 
 export const reducer = createReducer(
@@ -48,4 +49,5 @@ export const reducer = createReducer(
   on(GestioneAttoActions.getTipoligieEntiSuccess, (state: GestioneAttoState, { tipologie_enti }) => ({ ...state, tipologie_enti })),
   on(GestioneAttoActions.getEnteAutoreSuccess, (state: GestioneAttoState, { enti_autore }) => ({ ...state, enti_autore })),
   on(GestioneAttoActions.getEnteAutoreSuccess, (state: GestioneAttoState, { enti_autore }) => ({ ...state, enti_autore })),
+  on(GestioneAttoActions.getTariffarioAttoSuccess, (state: GestioneAttoState, { tariffario_atto }) => ({ ...state, tariffario_atto })),
 );

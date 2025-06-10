@@ -14,6 +14,7 @@ import { Ente } from '@features/gestione-atto/models/ente.type';
 import { ActionResult } from '@models/types/action-result.type';
 import { DefaultField } from '@models/types/default-field.type';
 import { ListItem } from '@models/types/list-item.type';
+import { TariffarioAtto } from '@models/types/tariffario-atto.type';
 
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
@@ -112,5 +113,26 @@ export class GestioneAttoHttpService {
       }
     }
     return this.#http.post<ActionResult>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/SaveActAsync`, form_data);
+  }
+
+  getTariffarioAtto(atto_request: AttoRequest, attachments: FileItem[]): Observable<TariffarioAtto> {
+    const form_data = new FormData();
+
+    attachments.forEach((item) => {
+      if (item.file) form_data.append('files', item.file, item.file.name);
+    });
+
+    for (const [key, value] of Object.entries(atto_request)) {
+      if (Array.isArray(value)) {
+        value.forEach((item) => {
+          form_data.append(key, JSON.stringify(item));
+        });
+      } else if (typeof value === 'object' && value !== null) {
+        form_data.append(key, JSON.stringify(value));
+      } else {
+        form_data.append(key, value !== null && value !== undefined ? value.toString() : '');
+      }
+    }
+    return this.#http.post<TariffarioAtto>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/CalcoloTariffe`, form_data);
   }
 }
