@@ -29,7 +29,7 @@ export class NV34VediTuttiViewService {
       filter_dataAtto: new FormControl<Date | null>(null),
       filter_dataInvioAtto: new FormControl<Date | null>(null),
       filter_numAtto: new FormControl<number | null>(null),
-      filter_enteInserzionista: new FormControl<number | null>(null),
+      filter_idEnteInserzionista: new FormControl<number | null>(null),
     });
   }
 }

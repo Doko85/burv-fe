@@ -1,10 +1,14 @@
 import { createPaginator, Paginator } from '@components/layout/paginator/models/paginator.view';
 import { TableColumn } from '@components/layout/table/models/table-column.type';
 import { TableComponent } from '@components/layout/table/table.component';
+import { selectEnti_inserzionista } from '@features/gestione-atto/store';
+import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { AttoSearchType } from '@features/ricerca-atti/models/atto-search-type.enum';
 import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
+import { EnteInserzionistaAutocompleteComponent } from '@features/ricerca-atti/shared/ente-inserzionista-autocomplete/ente-inserzionista-autocomplete.component';
 import { GridData } from '@models/types/grid-data.type';
+import { ListItem } from '@models/types/list-item.type';
 import { PagingFilter } from '@models/types/pagin-filter.type';
 import { Store } from '@ngrx/store';
 import { HasFunctionalityDirective } from '@providers/directives/has-functionality.directive';
@@ -13,7 +17,7 @@ import { AttoActions } from '@store/actions/atto.actions';
 import { selectCercaAtto } from '@store/selectors/atto.selector';
 
 import { CommonModule, DatePipe } from '@angular/common';
-import { AfterViewInit, Component, inject, TemplateRef, viewChild } from '@angular/core';
+import { AfterViewInit, Component, inject, OnInit, TemplateRef, viewChild } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 
@@ -24,12 +28,12 @@ import { NV34ValidareP4Form } from './types/nv34-validare-p4-form.type';
 
 @Component({
   selector: 'app-nv34-validare-p4',
-  imports: [TableComponent, ReactiveFormsModule, DatePipe, CommonModule, HasFunctionalityDirective],
+  imports: [TableComponent, ReactiveFormsModule, DatePipe, CommonModule, HasFunctionalityDirective, EnteInserzionistaAutocompleteComponent],
   templateUrl: './nv34-validare-p4.component.html',
   styleUrl: './nv34-validare-p4.component.scss',
   providers: [Nv34ValidareP4ViewService, UserSessionService],
 })
-export default class Nv34ValidareP4Component implements AfterViewInit {
+export default class Nv34ValidareP4Component implements OnInit, AfterViewInit {
   readonly #viewService = inject(Nv34ValidareP4ViewService);
   readonly #router = inject(Router);
   readonly store = inject(Store);
@@ -43,9 +47,15 @@ export default class Nv34ValidareP4Component implements AfterViewInit {
   pagingFilter?: PagingFilter;
   form!: FormGroup<NV34ValidareP4Form>;
   attoSearchType: AttoSearchType = AttoSearchType.NONVALIDATI_III_IV_ATTI_PARTE_IV_DA_VALIDARE;
+  entiInserzionista$: Observable<Record<string, ListItem[]>>;
 
   constructor() {
     this.form = this.#viewService.getEmptyForm();
+    this.entiInserzionista$ = this.store.select(selectEnti_inserzionista);
+  }
+
+  ngOnInit(): void {
+    this.store.dispatch(GestioneAttoActions.getAllEntiInserzionista({ query: '' }));
   }
 
   ngAfterViewInit(): void {
@@ -66,7 +76,7 @@ export default class Nv34ValidareP4Component implements AfterViewInit {
 
   getRequest(): CercaAttoRequest {
     const {
-      filter_enteInserzionista: idEnteInserzionista,
+      filter_idEnteInserzionista: idEnteInserzionista,
       filter_idAtto: idAtto,
       filter_numAtto: numAtto,
       filter_dataAtto: dataAtto,

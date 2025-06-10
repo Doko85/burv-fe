@@ -1,11 +1,12 @@
 import { createPaginator, Paginator } from '@components/layout/paginator/models/paginator.view';
 import { TableColumn } from '@components/layout/table/models/table-column.type';
 import { TableComponent } from '@components/layout/table/table.component';
-import { selectTypes } from '@features/gestione-atto/store';
+import { selectEnti_inserzionista, selectTypes } from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { AttoSearchType } from '@features/ricerca-atti/models/atto-search-type.enum';
 import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
+import { EnteInserzionistaAutocompleteComponent } from '@features/ricerca-atti/shared/ente-inserzionista-autocomplete/ente-inserzionista-autocomplete.component';
 import { GridData } from '@models/types/grid-data.type';
 import { ListItem } from '@models/types/list-item.type';
 import { PagingFilter } from '@models/types/pagin-filter.type';
@@ -15,7 +16,7 @@ import { UserSessionService } from '@providers/services/user-session.service';
 import { AttoActions } from '@store/actions/atto.actions';
 import { selectCercaAtto } from '@store/selectors/atto.selector';
 
-import { CommonModule, DatePipe } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, inject, OnInit, TemplateRef, viewChild } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -27,7 +28,7 @@ import { NV34BozzaForm } from './types/nv34-bozza-form.type';
 
 @Component({
   selector: 'app-nv34-bozza',
-  imports: [TableComponent, ReactiveFormsModule, DatePipe, CommonModule, HasFunctionalityDirective],
+  imports: [TableComponent, ReactiveFormsModule, CommonModule, HasFunctionalityDirective, EnteInserzionistaAutocompleteComponent],
   templateUrl: './nv34-bozza.component.html',
   styleUrl: './nv34-bozza.component.scss',
   providers: [Nv34BozzaViewService, UserSessionService],
@@ -47,14 +48,17 @@ export default class Nv34BozzaComponent implements OnInit, AfterViewInit {
   attoSearchType: AttoSearchType = AttoSearchType.NONVALIDATI_III_IV_BOZZA;
 
   attoTypes$: Observable<ListItem[]>;
+  entiInserzionista$: Observable<Record<string, ListItem[]>>;
 
   constructor() {
     this.form = this.#viewService.getEmptyForm();
     this.attoTypes$ = this.store.select(selectTypes);
+    this.entiInserzionista$ = this.store.select(selectEnti_inserzionista);
   }
 
   ngOnInit(): void {
     this.store.dispatch(GestioneAttoActions.getTypes());
+    this.store.dispatch(GestioneAttoActions.getAllEntiInserzionista({ query: '' }));
   }
 
   ngAfterViewInit(): void {
@@ -74,7 +78,7 @@ export default class Nv34BozzaComponent implements OnInit, AfterViewInit {
   }
 
   getRequest(): CercaAttoRequest {
-    const { filter_enteInserzionista: idEnteInserzionista, filter_idAtto: idAtto, filter_tipologia: attoType } = this.form.getRawValue();
+    const { filter_idEnteInserzionista: idEnteInserzionista, filter_idAtto: idAtto, filter_tipologia: attoType } = this.form.getRawValue();
     return {
       attoSearchType: this.attoSearchType,
       attoType: attoType ?? undefined,

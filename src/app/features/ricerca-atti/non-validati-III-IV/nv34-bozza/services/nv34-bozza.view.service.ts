@@ -21,7 +21,7 @@ export class Nv34BozzaViewService {
   getEmptyForm(): FormGroup<NV34BozzaForm> {
     return new FormGroup<NV34BozzaForm>({
       filter_idAtto: new FormControl<number | null>(null),
-      filter_enteInserzionista: new FormControl<number | null>(null),
+      filter_idEnteInserzionista: new FormControl<number | null>(null),
       filter_tipologia: new FormControl<number | null>(null),
     });
   }

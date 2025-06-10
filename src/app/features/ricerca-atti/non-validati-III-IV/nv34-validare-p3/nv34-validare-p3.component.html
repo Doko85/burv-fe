@@ -10,12 +10,7 @@
             <input type="text" class="form-control" formControlName="filter_idAtto" />
           </div>
           <div class="col-md-4">
-            <label class="input-title">Ente Inserzionista</label>
-            <select formControlName="filter_enteInserzionista" class="form-control">
-              @for (ente of tipologiaEntiInserzionista$ | async; track ente) {
-                <option [ngValue]="ente.value">{{ ente.text }}</option>
-              }
-            </select>
+            <app-ente-inserzionista-autocomplete [suggestions]="entiInserzionista$ | async" formControlName="filter_idEnteInserzionista" />
           </div>
           <div class="col-md-4">
             <label class="input-title">Tipologia di Atto</label>

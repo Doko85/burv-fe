@@ -28,7 +28,7 @@ export class CercaAttiViewService {
       filter_dataAtto: new FormControl(),
       filter_dataInvioAtto: new FormControl(),
       filter_struttura: new FormControl(),
-      filter_enteInserzionista: new FormControl(),
+      filter_idEnteInserzionista: new FormControl(),
       filter_numAtto: new FormControl(),
     });
   }

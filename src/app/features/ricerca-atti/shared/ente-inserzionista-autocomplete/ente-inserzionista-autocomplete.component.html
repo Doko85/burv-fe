@@ -1,0 +1,31 @@
+<label class="input-title" for="entiInserzionista">Ente Inserzionista</label>
+<p-autocomplete
+  [ngModel]="displayValue"
+  (ngModelChange)="onValueChange($event)"
+  inputId="entiInserzionista"
+  styleClass="d-block"
+  size="small"
+  [group]="true"
+  [suggestions]="suggestions()"
+  optionLabel="label"
+  (completeMethod)="searchEntiInserzionista($event)"
+  [minLength]="3"
+  [delay]="500"
+  [showClear]="true"
+  [forceSelection]="true"
+  [disabled]="disabled"
+  placeholder="Scrivi almeno tre caratteri per cercare"
+  [virtualScroll]="true"
+  virtualScrollItemSize="34"
+  inputStyleClass="form-control">
+  <ng-template let-group #group>
+    <div class="flex items-center">
+      <p class="mb-0" style="font-size: 1.25rem !important; border-bottom: 1px solid lightgrey">{{ group.label }}</p>
+    </div>
+  </ng-template>
+  <ng-template let-item #item>
+    <div class="flex items-center ms-2 gap-2">
+      <p class="mb-0" style="font-size: 1rem !important">{{ item.label }}</p>
+    </div>
+  </ng-template>
+</p-autocomplete>

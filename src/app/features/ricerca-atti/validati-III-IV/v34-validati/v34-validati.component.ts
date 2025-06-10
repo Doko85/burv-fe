@@ -1,11 +1,12 @@
 import { Paginator } from '@components/layout/paginator/models/paginator.view';
 import { TableColumn } from '@components/layout/table/models/table-column.type';
 import { TableComponent } from '@components/layout/table/table.component';
-import { selectTypes } from '@features/gestione-atto/store';
+import { selectEnti_inserzionista, selectTypes } from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { AttoSearchType } from '@features/ricerca-atti/models/atto-search-type.enum';
 import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
+import { EnteInserzionistaAutocompleteComponent } from '@features/ricerca-atti/shared/ente-inserzionista-autocomplete/ente-inserzionista-autocomplete.component';
 import { GridData } from '@models/types/grid-data.type';
 import { ListItem } from '@models/types/list-item.type';
 import { PagingFilter } from '@models/types/pagin-filter.type';
@@ -13,7 +14,7 @@ import { Store } from '@ngrx/store';
 import { AttoActions } from '@store/actions/atto.actions';
 import { selectCercaAtto } from '@store/selectors/atto.selector';
 
-import { CommonModule, DatePipe } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, inject, OnInit, TemplateRef, viewChild } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
@@ -24,7 +25,7 @@ import { V34ValidatiForm } from './types/v34-validati-form.type';
 
 @Component({
   selector: 'app-v34-validati',
-  imports: [TableComponent, ReactiveFormsModule, DatePipe, CommonModule],
+  imports: [TableComponent, ReactiveFormsModule, CommonModule, EnteInserzionistaAutocompleteComponent],
   templateUrl: './v34-validati.component.html',
   styleUrl: './v34-validati.component.scss',
   providers: [V34ValidatiViewService],
@@ -43,14 +44,17 @@ export default class V34ValidatiComponent implements OnInit, AfterViewInit {
   attoSearchType: AttoSearchType = AttoSearchType.VALIDATI_III_IV_ATTI_ASSOCIATI;
 
   attoTypes$: Observable<ListItem[]>;
+  entiInserzionista$: Observable<Record<string, ListItem[]>>;
 
   constructor() {
     this.form = this.#viewService.getEmptyForm();
     this.attoTypes$ = this.store.select(selectTypes);
+    this.entiInserzionista$ = this.store.select(selectEnti_inserzionista);
   }
 
   ngOnInit(): void {
     this.store.dispatch(GestioneAttoActions.getTypes());
+    this.store.dispatch(GestioneAttoActions.getAllEntiInserzionista({ query: '' }));
   }
 
   ngAfterViewInit(): void {

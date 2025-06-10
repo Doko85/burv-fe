@@ -11,7 +11,6 @@ import { ListItem } from '@models/types/list-item.type';
 import { PagingFilter } from '@models/types/pagin-filter.type';
 import { Store } from '@ngrx/store';
 import { CustomDatePipe } from '@providers/pipes/custom-date.pipe';
-// import { SliceListPipe } from '@providers/pipes/slice-list.pipe';
 import { AttoActions } from '@store/actions/atto.actions';
 import { selectCercaAtto } from '@store/selectors/atto.selector';
 
@@ -19,9 +18,7 @@ import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, inject, OnInit, TemplateRef, viewChild } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
-import { SelectItem, SelectItemGroup } from 'primeng/api';
-import { AutoCompleteCompleteEvent, AutoCompleteModule } from 'primeng/autocomplete';
-import { map, Observable, tap } from 'rxjs';
+import { Observable } from 'rxjs';
 
 import { ConsultaStoricoComponent } from '../components/consulta-storico/consulta-storico.component';
 import { RifiutaAttoComponent } from '../components/rifiuta-atto/rifiuta-atto.component';
@@ -29,6 +26,7 @@ import { ValidaAssociaComponent } from '../components/valida-associa/valida-asso
 import { AttoSearchType } from '../models/atto-search-type.enum';
 import { CercaAttoRequest } from '../models/cerca-atto-request.type';
 import { RifiutaAtto } from '../models/rifiuta-atto-request';
+import { EnteInserzionistaAutocompleteComponent } from '../shared/ente-inserzionista-autocomplete/ente-inserzionista-autocomplete.component';
 
 @Component({
   selector: 'app-cerca-atti',
@@ -41,8 +39,7 @@ import { RifiutaAtto } from '../models/rifiuta-atto-request';
     ConsultaStoricoComponent,
     CommonModule,
     ValidaAssociaComponent,
-    // SliceListPipe,
-    AutoCompleteModule,
+    EnteInserzionistaAutocompleteComponent,
   ],
   templateUrl: './cerca-atti.component.html',
   styleUrl: './cerca-atti.component.scss',
@@ -51,7 +48,6 @@ import { RifiutaAtto } from '../models/rifiuta-atto-request';
 export default class CercaAttiComponent implements OnInit, AfterViewInit {
   readonly #viewService = inject(CercaAttiViewService);
   readonly store = inject(Store);
-  // readonly #destroyRef = inject(DestroyRef);
 
   dataAttoTpl = viewChild('dataAttoTpl', { read: TemplateRef });
   dataInvioAttoTpl = viewChild('dataInvioAttoTpl', { read: TemplateRef });
@@ -71,34 +67,14 @@ export default class CercaAttiComponent implements OnInit, AfterViewInit {
   attoStates$: Observable<ListItem[]>;
   attoTypes$: Observable<ListItem[]>;
   strutture$: Observable<ListItem[]>;
-  // entiInserzionista$: Observable<Record<string, ListItem[]>>;
-  entiInserzionista$: Observable<SelectItemGroup[]>;
+  entiInserzionista$: Observable<Record<string, ListItem[]>>;
 
   constructor() {
     this.form = this.#viewService.getEmptyForm();
     this.attoStates$ = this.store.select(selectStati_atto);
     this.attoTypes$ = this.store.select(selectTypes);
     this.strutture$ = this.store.select(selectStrutture);
-    this.entiInserzionista$ = this.store.select(selectEnti_inserzionista).pipe(
-      map((dictionary) =>
-        Object.entries(dictionary).reduce((acc, [key, value]) => {
-          let items = [...value].map((item) => ({ value: item.code, label: item.description }) as SelectItem<ListItem>);
-          // .sort((a, b) => a.label!.localeCompare(b.label!));
-
-          if (items.length > 200) {
-            items = items.slice(0, 200);
-          }
-
-          if (!items.length) {
-            return acc;
-          }
-
-          acc.push({ label: key, items });
-          return acc;
-        }, new Array<SelectItemGroup<ListItem>>()),
-      ),
-      tap((items) => console.log(items)),
-    );
+    this.entiInserzionista$ = this.store.select(selectEnti_inserzionista);
   }
 
   ngOnInit(): void {
@@ -106,15 +82,6 @@ export default class CercaAttiComponent implements OnInit, AfterViewInit {
     this.store.dispatch(GestioneAttoActions.getTypes());
     this.store.dispatch(GestioneAttoActions.getStatiAtto({ attoSearchType: this.attoSearchType }));
     this.store.dispatch(GestioneAttoActions.getAllEntiInserzionista({ query: '' }));
-
-    // this.form.get('filter_enteInserzionista')?.valueChanges
-    // .pipe(
-    //   filter(value => !value || value.length >= 3),
-    //   debounceTime(500),
-    //   distinctUntilChanged(),
-    //   takeUntilDestroyed(this.#destroyRef)
-    // )
-    // .subscribe((query: string) => this.store.dispatch(GestioneAttoActions.getAllEntiInserzionista({ query })));
   }
 
   ngAfterViewInit(): void {
@@ -208,9 +175,5 @@ export default class CercaAttiComponent implements OnInit, AfterViewInit {
   }
   anteprimaHtml(row: AttoResponse): void {
     console.log('anteprimaHtml', row);
-  }
-
-  searchEntiInserzionista(event: AutoCompleteCompleteEvent): void {
-    this.store.dispatch(GestioneAttoActions.getAllEntiInserzionista({ query: event.query }));
   }
 }
