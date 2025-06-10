@@ -1,6 +1,7 @@
 import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { GridData } from '@models/types/grid-data.type';
 import { StoricoAtto } from '@models/types/storico-atto.type';
+import { TariffarioGenericoAtto } from '@models/types/tariffario-generico-atto.type';
 import { createSelector } from '@ngrx/store';
 import { AppState } from '@store/states/app.state';
 import { AttoState } from '@store/states/atto.state';
@@ -8,3 +9,4 @@ import { AttoState } from '@store/states/atto.state';
 const attoState = (state: AppState): AttoState => state.atto;
 export const selectStoricoAtto = createSelector(attoState, (state: AttoState): GridData<StoricoAtto> | undefined => state.storicoAtto);
 export const selectCercaAtto = createSelector(attoState, (state: AttoState): GridData<AttoResponse> | undefined => state.cercaAtto);
+export const selectTariffario = createSelector(attoState, (state: AttoState): TariffarioGenericoAtto | undefined => state.tariffario);

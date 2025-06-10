@@ -184,6 +184,7 @@ export type PasPviaForm = {
   testo: FormControl<string>;
   sottoscrivente: FormControl<number | undefined>;
   ndr: FormControl<string | null>;
+  // importo_con_iva: FormControl<number | undefined>;
 } & BaseExtraFieldsType;
 
 export type ConcorsoForm = {
@@ -211,6 +212,7 @@ export type ConcorsoForm = {
   ufficio_referente: FormControl<string | null>;
   numero_telefono: FormControl<string | null>;
   indirizzo_email: FormControl<string | null>;
+  // importo_con_iva: FormControl<number | undefined>;
   // allegati
 };
 
@@ -235,6 +237,7 @@ export type AppaltiForm = {
   ufficio_referente: FormControl<string | null>;
   numero_telefono: FormControl<string | null>;
   indirizzo_email: FormControl<string | null>;
+  // importo_con_iva: FormControl<number | undefined>;
 };
 
 export type EsitiGaraForm = {
@@ -258,6 +261,7 @@ export type EsitiGaraForm = {
   ufficio_referente: FormControl<string | null>;
   numero_telefono: FormControl<string | null>;
   indirizzo_email: FormControl<string | null>;
+  // importo_con_iva: FormControl<number | undefined>;
 };
 
 export type AvvisiForm = {
@@ -282,6 +286,7 @@ export type AvvisiForm = {
   ufficio_referente: FormControl<string | null>;
   numero_telefono: FormControl<string | null>;
   indirizzo_email: FormControl<string | null>;
+  // importo_con_iva: FormControl<number | undefined>;
 } & BaseExtraFieldsType;
 
 export type AttiEntiVariForm = {
@@ -305,6 +310,7 @@ export type AttiEntiVariForm = {
   ufficio_referente: FormControl<string | null>;
   numero_telefono: FormControl<string | null>;
   indirizzo_email: FormControl<string | null>;
+  // importo_con_iva: FormControl<number | undefined>;
 } & BaseExtraFieldsType;
 
 export type EcarForm = {

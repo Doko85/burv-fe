@@ -3,6 +3,7 @@ import { GestioneAttoHttpService } from '@providers/services/http/gestione-atto-
 import { NotifService } from '@providers/services/notif.service';
 
 import { inject, Injectable } from '@angular/core';
+import { Router } from '@angular/router';
 
 import { map, switchMap } from 'rxjs';
 
@@ -12,6 +13,7 @@ import { GestioneAttoActions } from './gestione-atto.actions';
 export class GestioneAttoEffects {
   readonly #actions = inject(Actions);
   readonly #httpService = inject(GestioneAttoHttpService);
+  readonly #router = inject(Router);
   readonly #notifService = inject(NotifService);
 
   types$ = createEffect(() => {
@@ -85,6 +87,7 @@ export class GestioneAttoEffects {
         this.#httpService.saveAtto(request.atto_request, request.attachments).pipe(
           map((atto_response) => {
             this.#notifService.addNotification('Atto salvato con successo e visibile all\'interno della sezione "Gestione Inserzioni"');
+            this.#router.navigateByUrl('/');
             return GestioneAttoActions.saveAttoSuccess({ atto_id: atto_response.ret_value as number });
           }),
         ),
@@ -136,6 +139,19 @@ export class GestioneAttoEffects {
       ofType(GestioneAttoActions.getEnteAutore),
       switchMap((request) =>
         this.#httpService.getEntiAutore(request.id_tipo_ente).pipe(map((enti_autore) => GestioneAttoActions.getEnteAutoreSuccess({ enti_autore }))),
+      ),
+    );
+  });
+
+  tariffario_atto$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(GestioneAttoActions.getTariffarioAtto),
+      switchMap((request) =>
+        this.#httpService.getTariffarioAtto(request.atto_request, request.attachments).pipe(
+          map((tariffario_atto) => {
+            return GestioneAttoActions.getTariffarioAttoSuccess({ tariffario_atto });
+          }),
+        ),
       ),
     );
   });

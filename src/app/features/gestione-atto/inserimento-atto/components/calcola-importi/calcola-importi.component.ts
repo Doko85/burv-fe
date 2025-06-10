@@ -1,7 +1,13 @@
-import { TarifarrioAttoType } from '@features/gestione-atto/models/tariffario-atto.type';
+import { TariffarioAtto } from '@models/types/tariffario-atto.type';
+import { TariffarioGenericoAtto } from '@models/types/tariffario-generico-atto.type';
+import { Store } from '@ngrx/store';
+import { AttoActions } from '@store/actions/atto.actions';
+import { selectTariffario } from '@store/selectors/atto.selector';
 
 import { CommonModule } from '@angular/common';
-import { Component, input, output } from '@angular/core';
+import { Component, inject, input, OnInit, output } from '@angular/core';
+
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-calcola-importi',
@@ -9,11 +15,19 @@ import { Component, input, output } from '@angular/core';
   templateUrl: './calcola-importi.component.html',
   styleUrl: './calcola-importi.component.scss',
 })
-export class CalcolaImportiComponent {
-  tariffario = input<TarifarrioAttoType>();
+export class CalcolaImportiComponent implements OnInit {
+  tariffarioAtto = input<TariffarioAtto | undefined | null>();
   calcolaTariffa = output();
 
-  ricalcola() {
-    this.tariffario()!.importo = 25;
+  readonly store = inject(Store);
+
+  tariffario$: Observable<TariffarioGenericoAtto | undefined>;
+
+  constructor() {
+    this.tariffario$ = this.store.select(selectTariffario);
+  }
+
+  ngOnInit(): void {
+    this.store.dispatch(AttoActions.getTariffario());
   }
 }

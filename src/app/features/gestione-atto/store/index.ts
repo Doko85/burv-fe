@@ -26,7 +26,7 @@ export const {
   selectEnte_utente,
   selectTipologie_enti,
   selectEnti_autore,
-  // selectTariffario
+  selectTariffario_atto,
 } = feature;
 
 export const effects = [GestioneAttoEffects];
