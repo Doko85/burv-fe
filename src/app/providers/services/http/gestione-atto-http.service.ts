@@ -1,11 +1,5 @@
 import { FileItem } from '@components/form/attachments/models/file';
 import { ATTO_INTEGRALE } from '@data/atto-integrale';
-// import { CODICE_FATTURAZIONE } from '@data/codice-fatturazione';
-// import { MATERIA } from '@data/materia';
-// import { SOTTOSCRIVENTE } from '@data/sottoscrivente';
-// import { TIPI_ATTO } from '@data/tipi-atto';
-// import { TIPO_CONCORSO } from '@data/tipo-concorso';
-// import { TIPO_PAGAMENTO } from '@data/tipo-pagamento';
 import { AttoDetail } from '@features/gestione-atto/models/atto-detail.type';
 import { AttoRequest } from '@features/gestione-atto/models/atto-request.type';
 import { CodiceFatturazioneFilter } from '@features/gestione-atto/models/codice-fatturazione-filter.type';
@@ -15,6 +9,7 @@ import { AttoSearchType } from '@features/ricerca-atti/models/atto-search-type.e
 import { ActionResult } from '@models/types/action-result.type';
 import { DefaultField } from '@models/types/default-field.type';
 import { ListItem } from '@models/types/list-item.type';
+import { TariffarioAtto } from '@models/types/tariffario-atto.type';
 
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
@@ -48,7 +43,6 @@ export class GestioneAttoHttpService {
 
   getSottoscrivente(): Observable<ListItem[]> {
     return this.#http.get<ListItem[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/GetSottoscriventeDDL`);
-    // return of(SOTTOSCRIVENTE);
   }
 
   getCodiceFatturazione(filter: CodiceFatturazioneFilter): Observable<CodiceFatturazione[]> {
@@ -57,7 +51,6 @@ export class GestioneAttoHttpService {
 
   getTipoPagamento(): Observable<ListItem[]> {
     return this.#http.get<ListItem[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/GetModalitaPagamentoDDL`);
-    // return of(TIPO_PAGAMENTO);
   }
 
   getFormule(idtipoAtto: number, codeFiled: string | null = null): Observable<DefaultField[]> {
@@ -124,5 +117,26 @@ export class GestioneAttoHttpService {
   getAllEntiInserzionista(query = ''): Observable<Record<string, ListItem[]>> {
     const params = new HttpParams().append('query', query);
     return this.#http.get<Record<string, ListItem[]>>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/GetAllEntiAsync`, { params });
+  }
+
+  getTariffarioAtto(atto_request: AttoRequest, attachments: FileItem[]): Observable<TariffarioAtto> {
+    const form_data = new FormData();
+
+    attachments.forEach((item) => {
+      if (item.file) form_data.append('files', item.file, item.file.name);
+    });
+
+    for (const [key, value] of Object.entries(atto_request)) {
+      if (Array.isArray(value)) {
+        value.forEach((item) => {
+          form_data.append(key, JSON.stringify(item));
+        });
+      } else if (typeof value === 'object' && value !== null) {
+        form_data.append(key, JSON.stringify(value));
+      } else {
+        form_data.append(key, value !== null && value !== undefined ? value.toString() : '');
+      }
+    }
+    return this.#http.post<TariffarioAtto>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/CalcoloTariffe`, form_data);
   }
 }

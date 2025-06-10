@@ -28,7 +28,7 @@ export const {
   selectEnti_autore,
   selectStati_atto,
   selectEnti_inserzionista,
-  // selectTariffario
+  selectTariffario_atto,
 } = feature;
 
 export const effects = [GestioneAttoEffects];

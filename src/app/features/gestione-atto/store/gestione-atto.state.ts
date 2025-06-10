@@ -1,5 +1,6 @@
 import { DefaultField } from '@models/types/default-field.type';
 import { ListItem } from '@models/types/list-item.type';
+import { TariffarioAtto } from '@models/types/tariffario-atto.type';
 
 import { CodiceFatturazione } from '../models/codice-fatturazione.type';
 import { Ente } from '../models/ente.type';
@@ -24,5 +25,5 @@ export type GestioneAttoState = {
   enti_autore: ListItem[];
   stati_atto: ListItem[];
   enti_inserzionista: Record<string, ListItem[]>;
-  // selectTariffario: ListItem[];
+  tariffario_atto: TariffarioAtto | undefined;
 };

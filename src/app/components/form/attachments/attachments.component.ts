@@ -20,6 +20,8 @@ export class AttachmentsComponent implements OnInit {
     }
     if (this.fileItemsInternal && this.fileItemsInternal.length > 0) {
       this.sortByPosition();
+    } else {
+      this.fileItemsInternal = [];
     }
   }
   fileItems = input<FileItem[]>([]);

@@ -32,4 +32,17 @@ export class AttoEffects {
       ),
     );
   });
+
+  tariffario$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(AttoActions.getTariffario),
+      switchMap(() =>
+        this.#httpService.getTariffario().pipe(
+          map((tariffario) => {
+            return AttoActions.getTariffarioSuccess({ tariffario });
+          }),
+        ),
+      ),
+    );
+  });
 }
