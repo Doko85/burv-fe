@@ -26,4 +26,8 @@ export const environment = {
   api: {
     api_url: ENV_VARS.api_url,
   },
+  hubs: {
+    hubs_url: ENV_VARS.hubs_url as string,
+    gestione_atti_autosave_interval: ENV_VARS.gestione_atti_autosave_interval as number,
+  },
 };
