@@ -1,6 +1,6 @@
 @let atti = data?.atti;
 @if (atti) {
-  @if (atti.length === 0) {
+  @if (atti.length === 1) {
     <div class="area-info">
       @let atto = atti[0];
       <div><label class="title-in-line">Tipologia Atto:</label> {{ atto.dsTipoAtto }}</div>

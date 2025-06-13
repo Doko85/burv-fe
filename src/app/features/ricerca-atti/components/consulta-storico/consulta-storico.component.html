@@ -2,17 +2,13 @@
   <form [formGroup]="form">
     <div>
       <section class="row">
-        <div class="col-4">
-          <label class="title-in-line">Numero Atto</label>
-          <input type="text" class="form-control" formControlName="consultaStorico_numAtto" />
-        </div>
-        <div class="col-4">
+        <div class="col-3">
           <label class="title-in-line">Operazione</label>
-          <input type="text" class="form-control" formControlName="consultaStorico_operazione" />
+          <input type="text" class="form-control" formControlName="operation" />
         </div>
-        <div class="col-4">
+        <div class="col-3">
           <label class="input-title">Data Atto</label>
-          <input type="date" class="form-control" formControlName="consultaStorico_dataOperazione" />
+          <input type="date" class="form-control" formControlName="operationDate" />
         </div>
       </section>
     </div>

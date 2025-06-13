@@ -14,17 +14,17 @@ import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { DialogService } from 'primeng/dynamicdialog';
 import { Observable } from 'rxjs';
 
-import { Nv12DdrOrdInt143ViewService } from './services/nv12-ddr-ord-int-143.view.service';
+import { Nv12DdrOdrInt143ViewService } from './services/nv12-ddr-odr-int-143.view.service';
 
 @Component({
-  selector: 'app-nv12-ddr-ord-int-143',
+  selector: 'app-nv12-ddr-odr-int-143',
   imports: [TableComponent, ReactiveFormsModule, DatePipe, CommonModule],
-  templateUrl: './nv12-ddr-ord-int-143.component.html',
-  styleUrl: './nv12-ddr-ord-int-143.component.scss',
-  providers: [Nv12DdrOrdInt143ViewService, DialogService],
+  templateUrl: './nv12-ddr-odr-int-143.component.html',
+  styleUrl: './nv12-ddr-odr-int-143.component.scss',
+  providers: [Nv12DdrOdrInt143ViewService, DialogService],
 })
-export default class Nv12DdrOrdInt143Component extends BaseRicercaComponent implements OnInit, AfterViewInit {
-  readonly #viewService = inject(Nv12DdrOrdInt143ViewService);
+export default class Nv12DdrOdrInt143Component extends BaseRicercaComponent implements OnInit, AfterViewInit {
+  readonly #viewService = inject(Nv12DdrOdrInt143ViewService);
 
   dataAttoTpl = viewChild('dataAttoTpl', { read: TemplateRef });
 
@@ -49,7 +49,7 @@ export default class Nv12DdrOrdInt143Component extends BaseRicercaComponent impl
     this.cerca();
   }
 
-  setRequest(): CercaAttoRequest {
+  override setRequest(): CercaAttoRequest {
     const { idAtto, idStruttura, tipologia: attoType, oggetto, dataAtto, numAtto } = this.form.getRawValue();
     this.attoRequest = {
       attoSearchType: this.attoSearchType,
@@ -67,13 +67,5 @@ export default class Nv12DdrOrdInt143Component extends BaseRicercaComponent impl
 
   resetta() {
     this.form = this.#viewService.getEmptyForm();
-  }
-
-  validaSelezionati() {
-    console.log('validaSelezionati');
-  }
-
-  rifiutaSelezionati() {
-    console.log('rifiutaSelezionati');
   }
 }

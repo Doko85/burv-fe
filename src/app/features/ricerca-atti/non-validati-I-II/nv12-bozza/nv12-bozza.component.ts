@@ -40,7 +40,7 @@ export default class Nv12BozzaComponent extends BaseRicercaComponent implements 
     this.onPageChanged(createPaginator());
   }
 
-  setRequest(): CercaAttoRequest {
+  override setRequest(): CercaAttoRequest {
     this.attoRequest = {
       attoSearchType: this.attoSearchType,
       numAtto: this.form.get('numAtto')?.value,

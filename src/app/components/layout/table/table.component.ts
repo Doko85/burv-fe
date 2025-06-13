@@ -63,4 +63,12 @@ export class TableComponent {
       }
     }
   }
+
+  getSelectedItems(): any[] {
+    return this.selectedItems;
+  }
+
+  resetSelection(): void {
+    this.selectedItems = [];
+  }
 }
