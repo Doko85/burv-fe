@@ -78,15 +78,7 @@ export default class V12ValidatiComponent implements AfterViewInit, OnInit {
   }
 
   getRequest(): CercaAttoRequest {
-    const {
-      filter_idStruttura: idStruttura,
-      filter_idAtto: idAtto,
-      filter_tipologia: attoType,
-      filter_dataAtto: dataAtto,
-      filter_dataInvioAtto: dataInvioAtto,
-      filter_oggetto: oggetto,
-      filter_numAtto: numAtto,
-    } = this.form.getRawValue();
+    const { idStruttura, idAtto, tipologia: attoType, dataAtto, dataInvioAtto, oggetto, numAtto } = this.form.getRawValue();
     return {
       attoSearchType: this.attoSearchType,
       attoType: attoType ?? undefined,
@@ -101,7 +93,7 @@ export default class V12ValidatiComponent implements AfterViewInit, OnInit {
   }
 
   cerca() {
-    this.store.dispatch(AttoActions.getCercaAtto(this.getRequest()));
+    this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
   }
 
   resetta() {

@@ -1,27 +1,32 @@
-@if (num_atto()) {
-  <div class="area-info">
-    <div><label class="title-in-line">Tipologia Atto:</label> {{ tipo_atto() }}</div>
-    <div class="grid-container r2">
-      <div><label class="title-in-line">Data Decreto:</label> {{ data_atto() | customDate }}</div>
-      <div><label class="title-in-line">Numero:</label> {{ num_atto() }}</div>
+@let atti = data?.atti;
+@if (atti) {
+  @if (atti.length === 0) {
+    <div class="area-info">
+      @let atto = atti[0];
+      <div><label class="title-in-line">Tipologia Atto:</label> {{ atto.dsTipoAtto }}</div>
+      <div class="grid-container r2">
+        <div><label class="title-in-line">Data Decreto:</label> {{ atto.dtDataAtto | customDate }}</div>
+        <div><label class="title-in-line">Numero:</label> {{ atto.numAtto }}</div>
+      </div>
+      <div><label class="title-in-line">Oggetto:</label> {{ atto.dsOggettoTxt }}</div>
     </div>
-    <div><label class="title-in-line">Oggetto:</label> {{ oggetto_atto() }}</div>
-    <div class="m-t-20">
-      <label class="title-in-line">Seleziona bollettino </label>
-      <select [(ngModel)]="bollettinoSelezionato">
-        <option></option>
-        @for (bollettino of bollettiniList; track bollettino) {
-          <option [value]="bollettino.value">{{ bollettino.text }}</option>
-        }
-      </select>
-    </div>
-    <p class="nota-campo">Se non viene selezionato nessun bollettino, la conferma andrà solo a validare l'atto senza associarlo ad un bollettino</p>
-  </div>
-
-  <footer>
-    <section class="action-groups">
-      <button type="button" class="btn btn-custom btn-outline-secondary" (click)="closeSection.emit()">Annulla</button>
-      <button type="button" class="btn btn-custom btn-action" (click)="conferma.emit(bollettinoSelezionato)" title="Cerca">Conferma</button>
-    </section>
-  </footer>
+  } @else {
+    <p>Sono stati selezionati {{ atti.length }} atti, procedere con l'assegnazione massiva al bollettino.</p>
+  }
 }
+<div class="m-t-20">
+  <label class="title-in-line">Seleziona bollettino </label>
+  <select [(ngModel)]="bollettinoSelezionato">
+    <option></option>
+    @for (bollettino of bollettiniList; track bollettino) {
+      <option [value]="bollettino.value">{{ bollettino.text }}</option>
+    }
+  </select>
+</div>
+<p class="nota-campo">Se non viene selezionato nessun bollettino, la conferma andrà solo a validare l'atto senza associarlo ad un bollettino</p>
+<footer>
+  <section class="action-groups">
+    <button type="button" class="btn btn-custom btn-outline-secondary" (click)="dialogRef.close()">Annulla</button>
+    <button type="button" class="btn btn-custom btn-action" (click)="conferma()" title="Cerca">Conferma</button>
+  </section>
+</footer>

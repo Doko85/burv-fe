@@ -1,5 +1,5 @@
 import { ModalComponent } from '@components/layout/modal/modal.component';
-import { Paginator } from '@components/layout/paginator/models/paginator.view';
+import { createPaginator, Paginator } from '@components/layout/paginator/models/paginator.view';
 import { TableColumn } from '@components/layout/table/models/table-column.type';
 import { TableComponent } from '@components/layout/table/table.component';
 import { selectEnti_inserzionista, selectStati_atto, selectStrutture, selectTypes } from '@features/gestione-atto/store';
@@ -22,7 +22,6 @@ import { Observable } from 'rxjs';
 
 import { ConsultaStoricoComponent } from '../components/consulta-storico/consulta-storico.component';
 import { RifiutaAttoComponent } from '../components/rifiuta-atto/rifiuta-atto.component';
-import { ValidaAssociaComponent } from '../components/valida-associa/valida-associa.component';
 import { AttoSearchType } from '../models/atto-search-type.enum';
 import { CercaAttoRequest } from '../models/cerca-atto-request.type';
 import { RifiutaAtto } from '../models/rifiuta-atto-request';
@@ -38,7 +37,6 @@ import { EnteInserzionistaAutocompleteComponent } from '../shared/ente-inserzion
     RifiutaAttoComponent,
     ConsultaStoricoComponent,
     CommonModule,
-    ValidaAssociaComponent,
     EnteInserzionistaAutocompleteComponent,
   ],
   templateUrl: './cerca-atti.component.html',
@@ -87,6 +85,7 @@ export default class CercaAttiComponent implements OnInit, AfterViewInit {
   ngAfterViewInit(): void {
     this.columns = this.#viewService.getColumns(this.dataAttoTpl()!, this.dataInvioAttoTpl()!);
     this.cercaAtto$ = this.store.select(selectCercaAtto);
+    this.onPageChanged(createPaginator());
   }
 
   onPageChanged(paginator: Paginator) {
@@ -101,10 +100,10 @@ export default class CercaAttiComponent implements OnInit, AfterViewInit {
   getRequest(): CercaAttoRequest {
     return {
       attoSearchType: this.attoSearchType,
-      numAtto: this.form.get('filter_numAtto')?.value,
-      dataAtto: this.form.get('filter_dataAtto')?.value,
-      idAtto: this.form.get('filter_idAtto')?.value,
-      idStruttura: this.form.get('filter_struttura')?.value,
+      numAtto: this.form.get('numAtto')?.value,
+      dataAtto: this.form.get('dataAtto')?.value,
+      idAtto: this.form.get('idAtto')?.value,
+      idStruttura: this.form.get('struttura')?.value,
       ...this.pagingFilter,
     };
   }
@@ -159,7 +158,7 @@ export default class CercaAttiComponent implements OnInit, AfterViewInit {
   }
 
   cerca() {
-    this.store.dispatch(AttoActions.getCercaAtto(this.getRequest()));
+    this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
   }
 
   resetta() {

@@ -82,10 +82,10 @@ export default class BollettiniDaFirmareComponent implements OnInit, AfterViewIn
 
   getRequest(): BollettinoDaFirmareRequest {
     return {
-      numero: this.form.get('filter_numero')?.value,
-      descrizione: this.form.get('filter_descrizione')?.value,
-      tipologia_id: this.form.get('filter_tipologia')?.value,
-      data_pubblicazione: this.form.get('filter_dataPubblicazione')?.value,
+      numero: this.form.get('numero')?.value,
+      descrizione: this.form.get('descrizione')?.value,
+      tipologia_id: this.form.get('tipologia')?.value,
+      data_pubblicazione: this.form.get('dataPubblicazione')?.value,
       ...this.pagingFilter,
     };
   }

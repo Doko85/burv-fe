@@ -79,7 +79,7 @@ export default class Nv34ValidareP3Component implements AfterViewInit, OnInit {
   }
 
   getRequest(): CercaAttoRequest {
-    const { filter_idEnteInserzionista: idEnteInserzionista, filter_idAtto: idAtto, filter_tipologia: attoType } = this.form.getRawValue();
+    const { idEnteInserzionista, idAtto, tipologia: attoType } = this.form.getRawValue();
     return {
       attoSearchType: this.attoSearchType,
       attoType: attoType ?? undefined,
@@ -90,7 +90,7 @@ export default class Nv34ValidareP3Component implements AfterViewInit, OnInit {
   }
 
   cerca() {
-    this.store.dispatch(AttoActions.getCercaAtto(this.getRequest()));
+    this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
   }
 
   resetta() {

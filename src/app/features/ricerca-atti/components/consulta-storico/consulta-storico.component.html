@@ -36,8 +36,8 @@
 </section>
 <footer>
   <section class="action-groups">
-    <button type="button" class="btn btn-custom btn-outline-secondary" (click)="closeSection.emit()">Chiudi</button>
-    <button type="button" [disabled]="!form.valid" class="btn btn-custom btn-danger" (click)="esportExcel()" title="Cerca">Esport in formato excel</button>
+    <button type="button" class="btn btn-custom btn-outline-secondary" (click)="dialogRef.close()">Chiudi</button>
+    <button type="button" [disabled]="!form.valid" class="btn btn-custom btn-danger" (click)="exportExcel()" title="Cerca">Export Excel</button>
   </section>
 </footer>
 

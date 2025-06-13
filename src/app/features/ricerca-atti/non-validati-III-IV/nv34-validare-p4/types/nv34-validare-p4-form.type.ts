@@ -1,8 +1,8 @@
 import { FormControl } from '@angular/forms';
 
 export type NV34ValidareP4Form = {
-  filter_idAtto: FormControl<number | null>;
-  filter_idEnteInserzionista: FormControl<number | null>;
-  filter_numAtto: FormControl<number | null>;
-  filter_dataAtto: FormControl<Date | null>;
+  idAtto: FormControl<number | null>;
+  idEnteInserzionista: FormControl<number | null>;
+  numAtto: FormControl<number | null>;
+  dataAtto: FormControl<Date | null>;
 };

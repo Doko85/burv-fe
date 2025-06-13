@@ -19,9 +19,9 @@ export class Nv12DdrOrdOggValidareViewService {
 
   getEmptyForm(): FormGroup {
     return new FormGroup({
-      filter_struttura: new FormControl(),
-      filter_dataAtto: new FormControl(),
-      filter_numAtto: new FormControl(),
+      struttura: new FormControl(),
+      dataAtto: new FormControl(),
+      numAtto: new FormControl(),
     });
   }
 }

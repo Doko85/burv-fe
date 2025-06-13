@@ -4,7 +4,8 @@ import { StoricoAtto } from '@models/types/storico-atto.type';
 import { TariffarioGenericoAtto } from '@models/types/tariffario-generico-atto.type';
 
 export type AttoState = {
-  storicoAtto?: GridData<StoricoAtto> | undefined;
+  history?: GridData<StoricoAtto> | undefined;
   cercaAtto?: GridData<AttoResponse> | undefined;
   tariffario?: TariffarioGenericoAtto | undefined;
+  actionExecuted?: boolean;
 };

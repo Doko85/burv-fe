@@ -1,12 +1,12 @@
 import { FormControl } from '@angular/forms';
 
 export type NV34VediTuttiForm = {
-  filter_idAtto: FormControl<number | null>;
-  filter_tipologia: FormControl<number | null>;
-  filter_idEnteInserzionista: FormControl<number | null>;
-  filter_stato: FormControl<number | null>;
-  filter_oggetto: FormControl<string | null>;
-  filter_dataAtto: FormControl<Date | null>;
-  filter_dataInvioAtto: FormControl<Date | null>;
-  filter_numAtto: FormControl<number | null>;
+  idAtto: FormControl<number | null>;
+  tipologia: FormControl<number | null>;
+  idEnteInserzionista: FormControl<number | null>;
+  stato: FormControl<number | null>;
+  oggetto: FormControl<string | null>;
+  dataAtto: FormControl<Date | null>;
+  dataInvioAtto: FormControl<Date | null>;
+  numAtto: FormControl<number | null>;
 };

@@ -22,14 +22,14 @@ export class NV34VediTuttiViewService {
 
   getEmptyForm(): FormGroup<NV34VediTuttiForm> {
     return new FormGroup<NV34VediTuttiForm>({
-      filter_idAtto: new FormControl<number | null>(null),
-      filter_tipologia: new FormControl<number | null>(null),
-      filter_stato: new FormControl<number | null>(null),
-      filter_oggetto: new FormControl<string | null>(null),
-      filter_dataAtto: new FormControl<Date | null>(null),
-      filter_dataInvioAtto: new FormControl<Date | null>(null),
-      filter_numAtto: new FormControl<number | null>(null),
-      filter_idEnteInserzionista: new FormControl<number | null>(null),
+      idAtto: new FormControl<number | null>(null),
+      tipologia: new FormControl<number | null>(null),
+      stato: new FormControl<number | null>(null),
+      oggetto: new FormControl<string | null>(null),
+      dataAtto: new FormControl<Date | null>(null),
+      dataInvioAtto: new FormControl<Date | null>(null),
+      numAtto: new FormControl<number | null>(null),
+      idEnteInserzionista: new FormControl<number | null>(null),
     });
   }
 }

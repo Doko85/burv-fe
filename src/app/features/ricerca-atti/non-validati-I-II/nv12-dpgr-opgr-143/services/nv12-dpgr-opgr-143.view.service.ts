@@ -17,11 +17,11 @@ export class Nv12DpgrOpgr143ViewService {
 
   getEmptyForm(): FormGroup {
     return new FormGroup({
-      filter_idAtto: new FormControl(),
-      filter_tipologia: new FormControl(),
-      filter_oggetto: new FormControl(),
-      filter_dataAtto: new FormControl(),
-      filter_numAtto: new FormControl(),
+      idAtto: new FormControl(),
+      tipologia: new FormControl(),
+      oggetto: new FormControl(),
+      dataAtto: new FormControl(),
+      numAtto: new FormControl(),
     });
   }
 }

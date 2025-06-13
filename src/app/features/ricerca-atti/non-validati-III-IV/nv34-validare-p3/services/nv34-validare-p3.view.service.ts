@@ -19,9 +19,9 @@ export class Nv34ValidareP3ViewService {
 
   getEmptyForm(): FormGroup<NV34ValidareP3Form> {
     return new FormGroup<NV34ValidareP3Form>({
-      filter_idAtto: new FormControl<number | null>(null),
-      filter_idEnteInserzionista: new FormControl<number | null>(null),
-      filter_tipologia: new FormControl<number | null>(null),
+      idAtto: new FormControl<number | null>(null),
+      idEnteInserzionista: new FormControl<number | null>(null),
+      tipologia: new FormControl<number | null>(null),
     });
   }
 }

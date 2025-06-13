@@ -7,14 +7,14 @@
         <div class="row">
           <div class="col-md-4">
             <label class="input-title">Codice Interno</label>
-            <input type="text" class="form-control" formControlName="filter_idAtto" />
+            <input type="text" class="form-control" formControlName="idAtto" />
           </div>
           <div class="col-md-4">
-            <app-ente-inserzionista-autocomplete [suggestions]="entiInserzionista$ | async" formControlName="filter_idEnteInserzionista" />
+            <app-ente-inserzionista-autocomplete [suggestions]="entiInserzionista$ | async" formControlName="idEnteInserzionista" />
           </div>
           <div class="col-md-4">
             <label class="input-title">Tipologia di Atto</label>
-            <select formControlName="filter_tipologia" class="form-select burv-filter-select">
+            <select formControlName="tipologia" class="form-select burv-filter-select">
               @for (tipologia of attoTypes$ | async; track tipologia.value) {
                 <option [ngValue]="tipologia.value">{{ tipologia.text }}</option>
               }

@@ -6,26 +6,26 @@
         <div class="row">
           <div class="col-md-3">
             <label class="input-title">Numero</label>
-            <input type="text" class="form-control" formControlName="filter_numero" />
+            <input type="text" class="form-control" formControlName="numero" />
           </div>
           <div class="col-md-3">
             <label class="input-title">Descrizione</label>
-            <input type="text" class="form-control" formControlName="filter_descrizione" />
+            <input type="text" class="form-control" formControlName="descrizione" />
           </div>
           <div class="col-md-3">
             <label class="input-title">Tipologia</label>
             <section class="select-wrapper w-100">
-              <select formControlName="filter_tipologia">
+              <select formControlName="tipologia">
                 @for (tipologiaBollettino of tipologiaBollettino$ | async; track tipologiaBollettino.value) {
                   <option [value]="tipologiaBollettino.description">{{ tipologiaBollettino.description }}</option>
                 }
               </select>
             </section>
-            <!-- <input type="text" class="form-control" formControlName="filter_tipologia" /> -->
+            <!-- <input type="text" class="form-control" formControlName="tipologia" /> -->
           </div>
           <div class="col-md-3">
             <label class="input-title">Data di pubblicazione</label>
-            <input type="date" class="form-control" formControlName="filter_dataPubblicazione" />
+            <input type="date" class="form-control" formControlName="dataPubblicazione" />
           </div>
         </div>
       </div>

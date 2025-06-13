@@ -20,10 +20,10 @@ export class Nv34ValidareP4ViewService {
 
   getEmptyForm(): FormGroup<NV34ValidareP4Form> {
     return new FormGroup<NV34ValidareP4Form>({
-      filter_idAtto: new FormControl<number | null>(null),
-      filter_idEnteInserzionista: new FormControl<number | null>(null),
-      filter_numAtto: new FormControl<number | null>(null),
-      filter_dataAtto: new FormControl<Date | null>(null),
+      idAtto: new FormControl<number | null>(null),
+      idEnteInserzionista: new FormControl<number | null>(null),
+      numAtto: new FormControl<number | null>(null),
+      dataAtto: new FormControl<Date | null>(null),
     });
   }
 }

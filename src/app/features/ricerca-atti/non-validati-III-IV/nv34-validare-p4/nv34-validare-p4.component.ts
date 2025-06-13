@@ -75,12 +75,7 @@ export default class Nv34ValidareP4Component implements OnInit, AfterViewInit {
   }
 
   getRequest(): CercaAttoRequest {
-    const {
-      filter_idEnteInserzionista: idEnteInserzionista,
-      filter_idAtto: idAtto,
-      filter_numAtto: numAtto,
-      filter_dataAtto: dataAtto,
-    } = this.form.getRawValue();
+    const { idEnteInserzionista, idAtto, numAtto, dataAtto } = this.form.getRawValue();
 
     return {
       attoSearchType: this.attoSearchType,
@@ -93,7 +88,7 @@ export default class Nv34ValidareP4Component implements OnInit, AfterViewInit {
   }
 
   cerca() {
-    this.store.dispatch(AttoActions.getCercaAtto(this.getRequest()));
+    this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
   }
 
   resetta() {

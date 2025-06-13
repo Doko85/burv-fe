@@ -21,13 +21,13 @@ export class V12ValidatiViewService {
 
   getEmptyForm(): FormGroup<V12ValidatiForm> {
     return new FormGroup<V12ValidatiForm>({
-      filter_idAtto: new FormControl<number | null>(null),
-      filter_idStruttura: new FormControl<number | null>(null),
-      filter_tipologia: new FormControl<number | null>(null),
-      filter_oggetto: new FormControl<string | null>(null),
-      filter_dataAtto: new FormControl<Date | null>(null),
-      filter_dataInvioAtto: new FormControl<Date | null>(null),
-      filter_numAtto: new FormControl<number | null>(null),
+      idAtto: new FormControl<number | null>(null),
+      idStruttura: new FormControl<number | null>(null),
+      tipologia: new FormControl<number | null>(null),
+      oggetto: new FormControl<string | null>(null),
+      dataAtto: new FormControl<Date | null>(null),
+      dataInvioAtto: new FormControl<Date | null>(null),
+      numAtto: new FormControl<number | null>(null),
     });
   }
 }

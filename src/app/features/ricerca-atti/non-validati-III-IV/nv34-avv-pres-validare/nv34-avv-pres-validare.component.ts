@@ -65,7 +65,7 @@ export default class Nv34AvvPresValidareComponent implements AfterViewInit {
   }
 
   getRequest(): CercaAttoRequest {
-    const { filter_idAtto: idAtto, filter_numAtto: numAtto, filter_dataAtto: dataAtto } = this.form.getRawValue();
+    const { idAtto, numAtto, dataAtto } = this.form.getRawValue();
 
     return {
       attoSearchType: this.attoSearchType,
@@ -77,7 +77,7 @@ export default class Nv34AvvPresValidareComponent implements AfterViewInit {
   }
 
   cerca() {
-    this.store.dispatch(AttoActions.getCercaAtto(this.getRequest()));
+    this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
   }
 
   resetta() {

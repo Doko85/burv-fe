@@ -16,10 +16,10 @@ export class BollettiniDaFirmareViewService {
 
   getEmptyForm(): FormGroup {
     return new FormGroup({
-      filter_numero: new FormControl(),
-      filter_descrizione: new FormControl(),
-      filter_tipologia: new FormControl(),
-      filter_dataPubblicazione: new FormControl(),
+      numero: new FormControl(),
+      descrizione: new FormControl(),
+      tipologia: new FormControl(),
+      dataPubblicazione: new FormControl(),
     });
   }
 }

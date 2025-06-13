@@ -81,20 +81,20 @@ export default class Nv12VediTuttiComponent implements OnInit, AfterViewInit {
   getRequest(): CercaAttoRequest {
     return {
       attoSearchType: this.attoSearchType,
-      idAtto: this.form.get('filter_idAtto')?.value,
-      attoType: this.form.get('filter_tipologia')?.value,
-      idStato: this.form.get('filter_stato')?.value,
-      oggetto: this.form.get('filter_oggetto')?.value,
-      dataAtto: this.form.get('filter_dataAtto')?.value,
-      dataInvioAtto: this.form.get('filter_dataInvioAtto')?.value,
-      idStruttura: this.form.get('filter_struttura')?.value,
-      numAtto: this.form.get('filter_numAtto')?.value,
+      idAtto: this.form.get('idAtto')?.value,
+      attoType: this.form.get('tipologia')?.value,
+      idStato: this.form.get('stato')?.value,
+      oggetto: this.form.get('oggetto')?.value,
+      dataAtto: this.form.get('dataAtto')?.value,
+      dataInvioAtto: this.form.get('dataInvioAtto')?.value,
+      idStruttura: this.form.get('struttura')?.value,
+      numAtto: this.form.get('numAtto')?.value,
       ...this.pagingFilter,
     };
   }
 
   cerca() {
-    this.store.dispatch(AttoActions.getCercaAtto(this.getRequest()));
+    this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
   }
 
   resetta() {

@@ -76,16 +76,7 @@ export default class Nv34VediTuttiComponent implements OnInit, AfterViewInit {
   }
 
   getRequest(): CercaAttoRequest {
-    const {
-      filter_idAtto: idAtto,
-      filter_tipologia: attoType,
-      filter_stato: idStato,
-      filter_dataAtto: dataAtto,
-      filter_dataInvioAtto: dataInvioAtto,
-      filter_oggetto: oggetto,
-      filter_idEnteInserzionista: idEnteInserzionista,
-      filter_numAtto: numAtto,
-    } = this.form.getRawValue();
+    const { idAtto, tipologia: attoType, stato: idStato, dataAtto, dataInvioAtto, oggetto, idEnteInserzionista, numAtto } = this.form.getRawValue();
 
     return {
       attoSearchType: this.attoSearchType,
@@ -102,7 +93,7 @@ export default class Nv34VediTuttiComponent implements OnInit, AfterViewInit {
   }
 
   cerca() {
-    this.store.dispatch(AttoActions.getCercaAtto(this.getRequest()));
+    this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
   }
 
   resetta() {

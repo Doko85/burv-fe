@@ -7,6 +7,7 @@ import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { AttoSearchType } from '@features/ricerca-atti/models/atto-search-type.enum';
 import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
 import { EnteInserzionistaAutocompleteComponent } from '@features/ricerca-atti/shared/ente-inserzionista-autocomplete/ente-inserzionista-autocomplete.component';
+import { Roles } from '@models/roles';
 import { GridData } from '@models/types/grid-data.type';
 import { ListItem } from '@models/types/list-item.type';
 import { PagingFilter } from '@models/types/pagin-filter.type';
@@ -45,20 +46,31 @@ export default class Nv34BozzaComponent implements OnInit, AfterViewInit {
   columns?: TableColumn[];
   pagingFilter?: PagingFilter;
   form!: FormGroup<NV34BozzaForm>;
-  attoSearchType: AttoSearchType = AttoSearchType.NONVALIDATI_III_IV_BOZZA;
+  attoSearchType: AttoSearchType;
 
   attoTypes$: Observable<ListItem[]>;
   entiInserzionista$: Observable<Record<string, ListItem[]>>;
+
+  get isAdmin(): boolean {
+    return this.userSessionService.selectedRole()?.description === Roles.NEW_AMMINISTRATORE;
+  }
+
+  get isInserzionista(): boolean {
+    return this.userSessionService.selectedRole()?.description === Roles.NEW_INSERZIONISTA;
+  }
 
   constructor() {
     this.form = this.#viewService.getEmptyForm();
     this.attoTypes$ = this.store.select(selectTypes);
     this.entiInserzionista$ = this.store.select(selectEnti_inserzionista);
+    this.attoSearchType = this.isAdmin ? AttoSearchType.NONVALIDATI_III_IV_BOZZA : AttoSearchType.INSERZIONISTI_BOZZA;
   }
 
   ngOnInit(): void {
     this.store.dispatch(GestioneAttoActions.getTypes());
-    this.store.dispatch(GestioneAttoActions.getAllEntiInserzionista({ query: '' }));
+    if (this.isAdmin) {
+      this.store.dispatch(GestioneAttoActions.getAllEntiInserzionista({ query: '' }));
+    }
   }
 
   ngAfterViewInit(): void {
@@ -78,18 +90,26 @@ export default class Nv34BozzaComponent implements OnInit, AfterViewInit {
   }
 
   getRequest(): CercaAttoRequest {
-    const { filter_idEnteInserzionista: idEnteInserzionista, filter_idAtto: idAtto, filter_tipologia: attoType } = this.form.getRawValue();
-    return {
+    const { idEnteInserzionista, idAtto, tipologia: attoType, dataAtto, numAtto } = this.form.getRawValue();
+
+    const request = {
       attoSearchType: this.attoSearchType,
       attoType: attoType ?? undefined,
-      idEnteInserzionista: idEnteInserzionista ?? undefined,
       idAtto: idAtto ?? undefined,
       ...this.pagingFilter,
     };
+
+    if (this.isInserzionista) {
+      return { ...request, numAtto: numAtto ?? undefined, dataAtto: dataAtto ?? undefined };
+    } else if (this.isAdmin) {
+      return { ...request, idEnteInserzionista: idEnteInserzionista ?? undefined };
+    } else {
+      return request;
+    }
   }
 
   cerca() {
-    this.store.dispatch(AttoActions.getCercaAtto(this.getRequest()));
+    this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
   }
 
   resetta() {

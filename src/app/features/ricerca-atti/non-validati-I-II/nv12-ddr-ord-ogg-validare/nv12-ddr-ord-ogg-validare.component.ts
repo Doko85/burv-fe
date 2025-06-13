@@ -74,15 +74,15 @@ export default class Nv12DdrOrdOggValidareComponent implements OnInit, AfterView
   getRequest(): CercaAttoRequest {
     return {
       attoSearchType: this.attoSearchType,
-      numAtto: this.form.get('filter_numAtto')?.value,
-      dataAtto: this.form.get('filter_dataAtto')?.value,
-      idStruttura: this.form.get('filter_struttura')?.value,
+      numAtto: this.form.get('numAtto')?.value,
+      dataAtto: this.form.get('dataAtto')?.value,
+      idStruttura: this.form.get('struttura')?.value,
       ...this.pagingFilter,
     };
   }
 
   cerca() {
-    this.store.dispatch(AttoActions.getCercaAtto(this.getRequest()));
+    this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
   }
 
   resetta() {

@@ -26,10 +26,10 @@ export const environment = {
     },
   },
   api: {
-    api_url: ENV_VARS.api_url ?? 'http://localhost:7242/api/',
+    api_url: ENV_VARS.api_url ?? 'https://localhost:7242/api/',
   },
   hubs: {
-    hubs_url: ENV_VARS.hubs_url ?? 'http://localhost:7242/hubs/',
+    hubs_url: ENV_VARS.hubs_url ?? 'https://localhost:7242/hubs/',
     gestione_atti_autosave_interval: ENV_VARS.gestione_atti_autosave_interval ?? 300_000,
   },
 };

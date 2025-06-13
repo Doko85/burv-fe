@@ -21,15 +21,15 @@ export class CercaAttiViewService {
 
   getEmptyForm(): FormGroup {
     return new FormGroup({
-      filter_idAtto: new FormControl(),
-      filter_tipologia: new FormControl(),
-      filter_stato: new FormControl(),
-      filter_oggetto: new FormControl(),
-      filter_dataAtto: new FormControl(),
-      filter_dataInvioAtto: new FormControl(),
-      filter_struttura: new FormControl(),
-      filter_idEnteInserzionista: new FormControl(),
-      filter_numAtto: new FormControl(),
+      idAtto: new FormControl(),
+      tipologia: new FormControl(),
+      stato: new FormControl(),
+      oggetto: new FormControl(),
+      dataAtto: new FormControl(),
+      dataInvioAtto: new FormControl(),
+      struttura: new FormControl(),
+      idEnteInserzionista: new FormControl(),
+      numAtto: new FormControl(),
     });
   }
 }

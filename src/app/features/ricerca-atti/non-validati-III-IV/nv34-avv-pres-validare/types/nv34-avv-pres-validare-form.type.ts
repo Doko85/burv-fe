@@ -1,7 +1,7 @@
 import { FormControl } from '@angular/forms';
 
 export type NV34AvvPresValidareForm = {
-  filter_idAtto: FormControl<number | null>;
-  filter_numAtto: FormControl<number | null>;
-  filter_dataAtto: FormControl<Date | null>;
+  idAtto: FormControl<number | null>;
+  numAtto: FormControl<number | null>;
+  dataAtto: FormControl<Date | null>;
 };

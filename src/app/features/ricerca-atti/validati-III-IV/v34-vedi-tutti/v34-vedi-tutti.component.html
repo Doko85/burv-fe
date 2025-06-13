@@ -7,22 +7,22 @@
         <div class="row">
           <div class="col-md-3">
             <label class="input-title">Codice interno</label>
-            <input type="text" class="form-control" formControlName="filter_idAtto" />
+            <input type="text" class="form-control" formControlName="idAtto" />
           </div>
           <div class="col-md-3">
             <label class="input-title">Tipologia</label>
-            <select formControlName="filter_tipologia" class="form-select burv-filter-select">
+            <select formControlName="tipologia" class="form-select burv-filter-select">
               @for (tipologia of attoTypes$ | async; track tipologia.value) {
                 <option [ngValue]="tipologia.value">{{ tipologia.text }}</option>
               }
             </select>
           </div>
           <div class="col-md-3">
-            <app-ente-inserzionista-autocomplete [suggestions]="entiInserzionista$ | async" formControlName="filter_idEnteInserzionista" />
+            <app-ente-inserzionista-autocomplete [suggestions]="entiInserzionista$ | async" formControlName="idEnteInserzionista" />
           </div>
           <div class="col-md-3">
             <label class="input-title">Stato Atto</label>
-            <select formControlName="filter_stato" class="form-select burv-filter-select">
+            <select formControlName="stato" class="form-select burv-filter-select">
               @for (stato of attoStates$ | async; track stato.value) {
                 <option [ngValue]="stato.value">{{ stato.text }}</option>
               }
@@ -53,19 +53,19 @@
                 <div class="row p-0-5">
                   <div class="col-md-3">
                     <label class="input-title">Oggetto</label>
-                    <input type="text" class="form-control" formControlName="filter_oggetto" />
+                    <input type="text" class="form-control" formControlName="oggetto" />
                   </div>
                   <div class="col-md-3">
                     <label class="input-title">Data Atto</label>
-                    <input type="date" class="form-control" formControlName="filter_dataAtto" />
+                    <input type="date" class="form-control" formControlName="dataAtto" />
                   </div>
                   <div class="col-md-3">
                     <label class="input-title">Numero Atto</label>
-                    <input type="text" class="form-control" formControlName="filter_numAtto" />
+                    <input type="text" class="form-control" formControlName="numAtto" />
                   </div>
                   <div class="col-md-3">
                     <label class="input-title">Data invio Atto</label>
-                    <input type="date" class="form-control" formControlName="filter_dataInvioAtto" />
+                    <input type="date" class="form-control" formControlName="dataInvioAtto" />
                   </div>
                 </div>
               </div>

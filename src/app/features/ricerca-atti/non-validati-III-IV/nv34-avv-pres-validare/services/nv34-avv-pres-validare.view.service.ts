@@ -19,9 +19,9 @@ export class Nv34AvvPresValidareViewService {
 
   getEmptyForm(): FormGroup<NV34AvvPresValidareForm> {
     return new FormGroup<NV34AvvPresValidareForm>({
-      filter_idAtto: new FormControl<number | null>(null),
-      filter_numAtto: new FormControl<number | null>(null),
-      filter_dataAtto: new FormControl<Date | null>(null),
+      idAtto: new FormControl<number | null>(null),
+      numAtto: new FormControl<number | null>(null),
+      dataAtto: new FormControl<Date | null>(null),
     });
   }
 }

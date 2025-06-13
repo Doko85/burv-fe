@@ -2,47 +2,133 @@ import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { AttoHttpService } from '@providers/services/http/atto-http.service';
 import { AttoActions } from '@store/actions/atto.actions';
 
+import { HttpResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 
-import { map, switchMap } from 'rxjs';
+import { exhaustMap, map, switchMap, tap } from 'rxjs';
 
 @Injectable()
 export class AttoEffects {
   readonly #actions = inject(Actions);
   readonly #httpService = inject(AttoHttpService);
 
-  storicoAtto$ = createEffect(() => {
+  actHistory$ = createEffect(() => {
     return this.#actions.pipe(
-      ofType(AttoActions.getStoricoAtto),
-      switchMap((consultaStoricoRequest) =>
-        this.#httpService.getStoricoAtto(consultaStoricoRequest).pipe(map((storicoAtto) => AttoActions.getStoricoAttoSuccess({ storicoAtto }))),
-      ),
+      ofType(AttoActions.viewActHistory),
+      switchMap(({ request }) => this.#httpService.viewHistory(request).pipe(map((history) => AttoActions.viewActHistorySuccess({ history })))),
     );
   });
 
   cercaAtto$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(AttoActions.getCercaAtto),
-      switchMap((cercaAttoRequest) =>
-        this.#httpService.getCercaAtto(cercaAttoRequest).pipe(
-          map((cercaAtto) => {
-            return AttoActions.getCercaAttoSuccess({ cercaAtto });
-          }),
-        ),
-      ),
+      switchMap(({ request }) => this.#httpService.getCercaAtto(request).pipe(map((cercaAtto) => AttoActions.getCercaAttoSuccess({ cercaAtto })))),
     );
   });
 
   tariffario$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(AttoActions.getTariffario),
-      switchMap(() =>
-        this.#httpService.getTariffario().pipe(
-          map((tariffario) => {
-            return AttoActions.getTariffarioSuccess({ tariffario });
-          }),
-        ),
+      switchMap(() => this.#httpService.getTariffario().pipe(map((tariffario) => AttoActions.getTariffarioSuccess({ tariffario })))),
+    );
+  });
+
+  validateActs$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(AttoActions.validateActsAsync),
+      exhaustMap(({ ids, numBollettino }) =>
+        this.#httpService.validateActsAsync(ids, numBollettino).pipe(map(() => AttoActions.setActionExecuted({ actionExecuted: true }))),
       ),
     );
   });
+
+  rejectActs$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(AttoActions.rejectActsAsync),
+      exhaustMap(({ ids }) => this.#httpService.rejectActsAsync(ids).pipe(map(() => AttoActions.setActionExecuted({ actionExecuted: true })))),
+    );
+  });
+
+  deleteActs$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(AttoActions.deleteActsAsync),
+      exhaustMap(({ ids }) => this.#httpService.deleteActsAsync(ids).pipe(map(() => AttoActions.setActionExecuted({ actionExecuted: true })))),
+    );
+  });
+
+  attachActs$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(AttoActions.toggleAttachableStatusActsAsync),
+      exhaustMap(({ ids }) => this.#httpService.toggleAttachableStatusActsAsync(ids).pipe(map(() => AttoActions.setActionExecuted({ actionExecuted: true })))),
+    );
+  });
+
+  rejectAct$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(AttoActions.rejectAct),
+      exhaustMap(({ id }) => this.#httpService.rejectActAsync(id).pipe(map(() => AttoActions.setActionExecuted({ actionExecuted: true })))),
+    );
+  });
+
+  deleteAct$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(AttoActions.deleteAct),
+      exhaustMap(({ id }) => this.#httpService.deleteActAsync(id).pipe(map(() => AttoActions.setActionExecuted({ actionExecuted: true })))),
+    );
+  });
+
+  pdfPreview$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(AttoActions.pDFPreview),
+      switchMap(({ atto }) =>
+        this.#httpService.downloadPDFPreview(atto).pipe(map((response: HttpResponse<Blob>) => AttoActions.pDFPreviewSuccess({ response }))),
+      ),
+    );
+  });
+
+  htmlPreview$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(AttoActions.hTMLPreview),
+      switchMap(({ atto }) =>
+        this.#httpService.downloadHTMLPreview(atto).pipe(map((response: HttpResponse<Blob>) => AttoActions.hTMLPreviewSuccess({ response }))),
+      ),
+    );
+  });
+
+  downloadPromulga$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(AttoActions.downloadPromulga),
+      switchMap(({ atto }) =>
+        this.#httpService.downloadPromulga(atto).pipe(map((response: HttpResponse<Blob>) => AttoActions.downloadPromulgaSuccess({ response }))),
+      ),
+    );
+  });
+
+  exportActHistoryExcel$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(AttoActions.exportActHistoryExcel),
+      switchMap(({ request }) =>
+        this.#httpService.exportActHistoryExcel(request).pipe(map((response: HttpResponse<Blob>) => AttoActions.exportActHistoryExcelSuccess({ response }))),
+      ),
+    );
+  });
+
+  download$ = createEffect(
+    () => {
+      return this.#actions.pipe(
+        ofType(AttoActions.downloadPromulgaSuccess, AttoActions.hTMLPreviewSuccess, AttoActions.pDFPreviewSuccess, AttoActions.exportActHistoryExcelSuccess),
+        tap(({ response }) => triggerDownload(response)),
+      );
+    },
+    { dispatch: false },
+  );
+}
+
+function triggerDownload(response: HttpResponse<Blob>): void {
+  const a = document.createElement('a');
+  const objectUrl = URL.createObjectURL(response.body as Blob);
+  a.href = objectUrl;
+  a.download = response.headers.get('content-disposition')?.split(';')[1].split('=')[1] ?? `downloaded_file.${response.body?.type.split('/')[1]}`;
+  a.click();
+  URL.revokeObjectURL(objectUrl);
 }
