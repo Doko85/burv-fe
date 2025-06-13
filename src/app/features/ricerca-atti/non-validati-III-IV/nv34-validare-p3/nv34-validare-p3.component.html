@@ -1,1 +1,87 @@
-<p>nv34-validare-p3 works!</p>
+<section class="d-flex flex-column g-3 p-3">
+  <h2>Atti non Validati - Gestione Inserzioni</h2>
+  <p>Atti non Validati parte III e IV - Atti da Validare parte III</p>
+  @if (form) {
+    <form [formGroup]="form">
+      <div>
+        <div class="row">
+          <div class="col-md-4">
+            <label class="input-title">Codice Interno</label>
+            <input type="text" class="form-control" formControlName="idAtto" />
+          </div>
+          <div class="col-md-4">
+            <app-ente-inserzionista-autocomplete [suggestions]="entiInserzionista$ | async" formControlName="idEnteInserzionista" />
+          </div>
+          <div class="col-md-4">
+            <label class="input-title">Tipologia di Atto</label>
+            <select formControlName="tipologia" class="form-select burv-filter-select">
+              @for (tipologia of attoTypes$ | async; track tipologia.value) {
+                <option [ngValue]="tipologia.value">{{ tipologia.text }}</option>
+              }
+            </select>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <div class="filter-actions">
+      <button type="button" class="btn btn-custom btn-action" (click)="cerca()" title="Cerca">Filtra</button>
+      <button type="button" class="btn btn-custom btn-outline-secondary" (click)="resetta()">Reset</button>
+    </div>
+  }
+</section>
+
+<section>
+  @if (cercaAtto$ | async; as cercaAtto) {
+    <app-table
+      [columns]="columns"
+      [data]="cercaAtto.values"
+      [totalCount]="cercaAtto.totalCount"
+      [actionsTemplate]="actionsTemplate"
+      [selectable]="userSessionService.userHasFunctionalities(['Azione_Atto_Valida_Massivo', 'Azione_Atto_Rifiuta_Massivo'])"
+      elementDiscriminator="idAtto"
+      [dblClickableRows]="true"
+      (dblClickedRow)="modifica($event)"
+      (paginatorChange)="onPageChanged($event)" />
+  }
+</section>
+
+<footer>
+  <section class="action-groups">
+    <button type="button" *appHasFunctionality="'Azione_Atto_Valida_Massivo'" class="btn btn-custom btn-action" (click)="validaSelezionati()" title="Cerca">
+      Valida
+    </button>
+    <button type="button" *appHasFunctionality="'Azione_Atto_Rifiuta_Massivo'" class="btn btn-custom btn-outline-secondary" (click)="rifiutaSelezionati()">
+      Rifiuta
+    </button>
+  </section>
+</footer>
+
+<!-- #region templates -->
+<ng-template #dataInvioAttoTpl let-row>
+  {{ row.dataInvioAtto | date }}
+</ng-template>
+
+<ng-template #actionsTemplate let-row>
+  <ul class="list-unstyled d-flex justify-content-center align-items-center mb-0">
+    <li class="p-1" *appHasFunctionality="'Azione_Atto_Modifica'">
+      <i class="pi pi-pencil" title="Modifica" (click)="$event.stopPropagation(); modifica(row)"></i>
+    </li>
+    <li class="p-1" *appHasFunctionality="'Azione_Atto_Valida'">
+      <i class="pi pi-file-check" title="Valida" (click)="$event.stopPropagation(); valida(row)"></i>
+    </li>
+    <li class="p-1" *appHasFunctionality="'Azione_Atto_Rifiuta'">
+      <i class="pi pi-times-circle" title="Rifiuta" (click)="$event.stopPropagation(); rifiuta(row)"></i>
+    </li>
+    <li class="p-1" *appHasFunctionality="'Azione_Atto_Anteprima'">
+      <i class="pi pi-file-pdf" title="Anteprima Pdf" (click)="$event.stopPropagation(); anteprimaPdf(row)"></i>
+    </li>
+    <li class="p-1" *appHasFunctionality="'Azione_Atto_Anteprima'">
+      <i class="pi pi-file" title="Anteprima Html" (click)="$event.stopPropagation(); anteprimaHtml(row)"></i>
+    </li>
+    <li class="p-1" *appHasFunctionality="'Azione_Atto_Storico'">
+      <i class="pi pi-book" title="Consulta Storico" (click)="$event.stopPropagation(); consultaStorico(row)"></i>
+    </li>
+  </ul>
+</ng-template>
+<!-- #endregion templates -->

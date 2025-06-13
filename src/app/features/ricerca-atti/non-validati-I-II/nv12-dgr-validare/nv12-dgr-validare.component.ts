@@ -63,15 +63,15 @@ export default class Nv12DgrValidareComponent implements AfterViewInit {
   getRequest(): CercaAttoRequest {
     return {
       attoSearchType: this.attoSearchType,
-      numAtto: this.form.get('filter_numAtto')?.value,
-      dataAtto: this.form.get('filter_dataAtto')?.value,
-      idAtto: this.form.get('filter_idAtto')?.value,
+      numAtto: this.form.get('numAtto')?.value,
+      dataAtto: this.form.get('dataAtto')?.value,
+      idAtto: this.form.get('idAtto')?.value,
       ...this.pagingFilter,
     };
   }
 
   cerca() {
-    this.store.dispatch(AttoActions.getCercaAtto(this.getRequest()));
+    this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
   }
 
   resetta() {

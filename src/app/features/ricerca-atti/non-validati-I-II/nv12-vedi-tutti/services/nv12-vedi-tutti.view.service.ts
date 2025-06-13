@@ -12,7 +12,7 @@ export class Nv12VediTuttiViewService {
       { propName: 'dataInvioAtto', label: 'data invio atto', template: dataInvioAttoTpl },
       { propName: 'dsTipoAtto', label: 'tipologia', template: null },
       { propName: 'struttura', label: 'struttura', template: null },
-      { propName: 'dsOggettoTxt', label: 'oggetto', template: null },
+      { propName: 'dsOggettoTxt', label: 'oggetto', template: null, isClampable: true },
       { propName: 'idAtto', label: 'codice interno', template: null },
       { propName: 'stato', label: 'stato', template: null },
     ];
@@ -20,14 +20,14 @@ export class Nv12VediTuttiViewService {
 
   getEmptyForm(): FormGroup {
     return new FormGroup({
-      filter_idAtto: new FormControl(),
-      filter_tipologia: new FormControl(),
-      filter_stato: new FormControl(),
-      filter_oggetto: new FormControl(),
-      filter_dataAtto: new FormControl(),
-      filter_dataInvioAtto: new FormControl(),
-      filter_struttura: new FormControl(),
-      filter_numAtto: new FormControl(),
+      idAtto: new FormControl(),
+      tipologia: new FormControl(),
+      stato: new FormControl(),
+      oggetto: new FormControl(),
+      dataAtto: new FormControl(),
+      dataInvioAtto: new FormControl(),
+      struttura: new FormControl(),
+      numAtto: new FormControl(),
     });
   }
 }

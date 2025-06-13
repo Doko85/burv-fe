@@ -1,6 +1,6 @@
 import { ActionCardConfig } from '@features/dashboard/shared/action-card/models/action-card-config.type';
 import { DashboardBollettiniComponent } from '@features/dashboard/shared/dashboard-bollettini/dashboard-bollettini.component';
-import { DashboardDataItem, DashboardDataItemKey } from '@models/types/dashboard-data.type';
+import { DashboardDataItem, DashboardDataItemKey, DashboardDataKey } from '@models/types/dashboard-data.type';
 
 import { AfterViewInit, Component, inject, Input, TemplateRef, ViewChild } from '@angular/core';
 
@@ -14,7 +14,7 @@ import { GestioneBollettiniViewService } from './services/gestione-bollettini-vi
   providers: [GestioneBollettiniViewService],
 })
 export default class GestioneBollettiniComponent implements AfterViewInit {
-  @Input() data!: DashboardDataItem[];
+  @Input({ transform: (value: Partial<Record<DashboardDataKey, DashboardDataItem[]>>) => value.bollettini }) data!: DashboardDataItem[];
   @ViewChild('searchTpl', { read: TemplateRef }) searchTpl!: TemplateRef<unknown>;
   @ViewChild('addTpl', { read: TemplateRef }) addTpl!: TemplateRef<unknown>;
 

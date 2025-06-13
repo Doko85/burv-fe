@@ -1,17 +1,20 @@
 import { Paginator } from '@components/layout/paginator/models/paginator.view';
 import { TableColumn } from '@components/layout/table/models/table-column.type';
 import { TableComponent } from '@components/layout/table/table.component';
+import { selectStati_atto, selectStrutture, selectTypes } from '@features/gestione-atto/store';
+import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { AttoSearchType } from '@features/ricerca-atti/models/atto-search-type.enum';
 import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
 import { GridData } from '@models/types/grid-data.type';
+import { ListItem } from '@models/types/list-item.type';
 import { PagingFilter } from '@models/types/pagin-filter.type';
 import { Store } from '@ngrx/store';
 import { AttoActions } from '@store/actions/atto.actions';
 import { selectCercaAtto } from '@store/selectors/atto.selector';
 
 import { CommonModule, DatePipe } from '@angular/common';
-import { AfterViewInit, Component, inject, TemplateRef, viewChild } from '@angular/core';
+import { AfterViewInit, Component, inject, OnInit, TemplateRef, viewChild } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 import { Observable } from 'rxjs';
@@ -25,7 +28,7 @@ import { Nv12VediTuttiViewService } from './services/nv12-vedi-tutti.view.servic
   styleUrl: './nv12-vedi-tutti.component.scss',
   providers: [Nv12VediTuttiViewService],
 })
-export default class Nv12VediTuttiComponent implements AfterViewInit {
+export default class Nv12VediTuttiComponent implements OnInit, AfterViewInit {
   readonly #viewService = inject(Nv12VediTuttiViewService);
 
   dataAttoTpl = viewChild('dataAttoTpl', { read: TemplateRef });
@@ -43,8 +46,21 @@ export default class Nv12VediTuttiComponent implements AfterViewInit {
 
   attoSearchType: AttoSearchType = AttoSearchType.NONVALIDATI_I_II_TUTTI;
 
+  attoStates$: Observable<ListItem[]>;
+  attoTypes$: Observable<ListItem[]>;
+  strutture$: Observable<ListItem[]>;
+
   constructor() {
     this.form = this.#viewService.getEmptyForm();
+    this.attoStates$ = this.store.select(selectStati_atto);
+    this.attoTypes$ = this.store.select(selectTypes);
+    this.strutture$ = this.store.select(selectStrutture);
+  }
+
+  ngOnInit(): void {
+    this.store.dispatch(GestioneAttoActions.getStrutture({}));
+    this.store.dispatch(GestioneAttoActions.getTypes());
+    this.store.dispatch(GestioneAttoActions.getStatiAtto({ attoSearchType: this.attoSearchType }));
   }
 
   ngAfterViewInit(): void {
@@ -52,6 +68,7 @@ export default class Nv12VediTuttiComponent implements AfterViewInit {
     this.cercaAtto$ = this.store.select(selectCercaAtto);
     this.cerca();
   }
+
   onPageChanged(paginator: Paginator) {
     if (!this.pagingFilter) {
       this.pagingFilter = {};
@@ -64,20 +81,20 @@ export default class Nv12VediTuttiComponent implements AfterViewInit {
   getRequest(): CercaAttoRequest {
     return {
       attoSearchType: this.attoSearchType,
-      idAtto: this.form.get('filter_idAtto')?.value,
-      attoType: this.form.get('filter_tipologia')?.value,
-      idStato: this.form.get('filter_stato')?.value,
-      oggetto: this.form.get('filter_oggetto')?.value,
-      dataAtto: this.form.get('filter_dataAtto')?.value,
-      dataInvioAtto: this.form.get('filter_dataInvioAtto')?.value,
-      idStruttura: this.form.get('filter_struttura')?.value,
-      numAtto: this.form.get('filter_numAtto')?.value,
+      idAtto: this.form.get('idAtto')?.value,
+      attoType: this.form.get('tipologia')?.value,
+      idStato: this.form.get('stato')?.value,
+      oggetto: this.form.get('oggetto')?.value,
+      dataAtto: this.form.get('dataAtto')?.value,
+      dataInvioAtto: this.form.get('dataInvioAtto')?.value,
+      idStruttura: this.form.get('struttura')?.value,
+      numAtto: this.form.get('numAtto')?.value,
       ...this.pagingFilter,
     };
   }
 
   cerca() {
-    this.store.dispatch(AttoActions.getCercaAtto(this.getRequest()));
+    this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
   }
 
   resetta() {

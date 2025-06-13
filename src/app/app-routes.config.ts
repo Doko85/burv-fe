@@ -16,6 +16,7 @@ export const ROUTES: Routes = [
     pathMatch: 'full',
     component: EmptyComponent,
     canActivate: [redirectBasedOnRoleGuard],
+    title: `${environment.app.title}`,
   },
   ...DASHBOARD_ROUTES,
   ...GESTIONE_ATTI_ROUTES,

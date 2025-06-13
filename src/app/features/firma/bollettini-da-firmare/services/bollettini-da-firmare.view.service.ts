@@ -9,17 +9,17 @@ export class BollettiniDaFirmareViewService {
     return [
       { propName: 'numero_bollettino', label: 'N. Burv', template: null },
       { propName: 'tipologia_bollettino_desc', label: 'Tipologia Burv', template: null },
-      { propName: 'data_pubblicazione', label: 'Data Pubblicazione', template: dataAttoTpl, classHeader: 'e-align orizontal', classBody: 'e-align orizontal' },
+      { propName: 'data_pubblicazione', label: 'Data Pubblicazione', template: dataAttoTpl, headerClass: 'e-align orizontal', bodyClass: 'e-align orizontal' },
       { propName: 'descrizione_bollettino', label: 'Descrizione Burv', template: null },
     ];
   }
 
   getEmptyForm(): FormGroup {
     return new FormGroup({
-      filter_numero: new FormControl(),
-      filter_descrizione: new FormControl(),
-      filter_tipologia: new FormControl(),
-      filter_dataPubblicazione: new FormControl(),
+      numero: new FormControl(),
+      descrizione: new FormControl(),
+      tipologia: new FormControl(),
+      dataPubblicazione: new FormControl(),
     });
   }
 }

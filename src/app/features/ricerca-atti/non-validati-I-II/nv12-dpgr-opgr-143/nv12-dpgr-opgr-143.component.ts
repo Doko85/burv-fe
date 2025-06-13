@@ -63,17 +63,17 @@ export default class Nv12DpgrOpgr143Component implements AfterViewInit {
   getRequest(): CercaAttoRequest {
     return {
       attoSearchType: this.attoSearchType,
-      idAtto: this.form.get('filter_idAtto')?.value,
-      attoType: this.form.get('filter_tipologia')?.value,
-      oggetto: this.form.get('filter_oggetto')?.value,
-      numAtto: this.form.get('filter_numAtto')?.value,
-      dataAtto: this.form.get('filter_dataAtto')?.value,
+      idAtto: this.form.get('idAtto')?.value,
+      attoType: this.form.get('tipologia')?.value,
+      oggetto: this.form.get('oggetto')?.value,
+      numAtto: this.form.get('numAtto')?.value,
+      dataAtto: this.form.get('dataAtto')?.value,
       ...this.pagingFilter,
     };
   }
 
   cerca() {
-    this.store.dispatch(AttoActions.getCercaAtto(this.getRequest()));
+    this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
   }
 
   resetta() {

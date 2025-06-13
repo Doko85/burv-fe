@@ -4,8 +4,13 @@
   </div>
   <div class="custom-card-action">
     <div class="custom-card-action-circle button">
-      <ng-container *ngTemplateOutlet="card.content || defaultTpl"></ng-container>
+      <ng-container *ngTemplateOutlet="card.content || defaultTpl; context: { $implicit: card }"></ng-container>
       <ng-template #defaultTpl>{{ card.count }}</ng-template>
     </div>
   </div>
+  @if (card.footer) {
+    <div class="custom-card-footer">
+      <ng-container *ngTemplateOutlet="card.footer; context: { $implicit: card }"></ng-container>
+    </div>
+  }
 </div>

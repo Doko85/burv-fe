@@ -4,6 +4,8 @@ import { AppState } from '@store/states/app.state';
 
 import { Type } from '@angular/core';
 
+import { localStorageSync } from 'ngrx-store-localstorage';
+
 import { AccountEffects } from './effects/account.effects';
 import { AttoEffects } from './effects/atto.effects';
 import { BollettinoEffects } from './effects/bollettino.effects';
@@ -24,3 +26,18 @@ export const effects: Type<unknown>[] = [AccountEffects, AttoEffects, Bollettino
 export const devtoolsConfig: StoreDevtoolsConfig = {
   maxAge: 25,
 };
+
+export const metaReducers = [
+  localStorageSync({
+    keys: [
+      {
+        account: ['user', 'selectedRole', 'menu'],
+      },
+      {
+        bollettino: ['tipologiaBollettino'],
+      },
+    ],
+    storage: window.sessionStorage,
+    rehydrate: true,
+  }),
+];

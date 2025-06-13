@@ -12,16 +12,16 @@ export class Nv12DdrOrdOggValidareViewService {
       { propName: 'struttura', label: 'struttura', template: null },
       { propName: 'numAtto', label: 'n. atto', template: null },
       { propName: 'dtDataAtto', label: 'data atto', template: dataAttoTpl },
-      { propName: 'dsOggettoTxt', label: 'oggetto', template: null },
-      { propName: 'bollettinoDelPersonale', label: 'burv pers', template: bollettinoDelPersonaleTpl, classBody: 'e-align orizontal' },
+      { propName: 'dsOggettoTxt', label: 'oggetto', template: null, isClampable: true },
+      { propName: 'bollettinoDelPersonale', label: 'burv pers', template: bollettinoDelPersonaleTpl, bodyClass: 'e-align orizontal' },
     ];
   }
 
   getEmptyForm(): FormGroup {
     return new FormGroup({
-      filter_struttura: new FormControl(),
-      filter_dataAtto: new FormControl(),
-      filter_numAtto: new FormControl(),
+      struttura: new FormControl(),
+      dataAtto: new FormControl(),
+      numAtto: new FormControl(),
     });
   }
 }

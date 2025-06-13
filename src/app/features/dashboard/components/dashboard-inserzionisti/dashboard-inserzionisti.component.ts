@@ -28,11 +28,19 @@ export default class DashboardInserzionistiComponent implements AfterViewInit {
   }
 
   handleClick(key: DashboardDataItemKey | string) {
-    if (key === 'VALIDATI') {
-      this.#router.navigateByUrl('/atti-validati');
-    }
-    if (key === 'NON_VALIDATI') {
-      this.#router.navigateByUrl('/atti-non-validati');
+    switch (key) {
+      case 'BOZZA':
+        this.#router.navigateByUrl('/non-validati-III-IV/atti-in-bozza');
+        break;
+      case 'INVIATI':
+        this.#router.navigateByUrl('/inserzionista-inviati');
+        break;
+      case 'RIFIUTATI':
+        this.#router.navigateByUrl('/inserzionista-rifiutati');
+        break;
+      default:
+        this.#router.navigateByUrl('/inserzionista-cerca-atti');
+        break;
     }
   }
 }

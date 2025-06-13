@@ -200,7 +200,7 @@
           <div class="row">
             <div class="col-4">
               <button *appHasFunctionality="'Azione_Atto_Anteprima'" type="button" class="btn btn-warning me-3">ANTEPRIMA PDF</button>
-              <button *appHasFunctionality="'Azione_Atto_Anteprima'" type="button" class="btn btn-warning me-3">ANTEPRIMA HTML</button>
+              <button *appHasFunctionality="'Azione_Atto_Anteprima'" type="button" class="btn btn-warning me-3">ANTEPRIMA WEB</button>
             </div>
             <div class="col-8 d-flex justify-content-end">
               <button type="button" *appHasFunctionality="'Azione_Atto_ScaricaPromulga'" disabled class="btn btn-warning me-3" (click)="downloadPromulga()">
@@ -226,7 +226,7 @@
 </section>
 
 <!-- #region validazione atti -->
-@if (validaOpen) {
+<!-- @if (validaOpen) {
   <app-modal title="Validazione/Associazione Atto" [isVisible]="validaOpen" size="xl" [showFooter]="false" (closed)="closeModal()">
     <app-valida-associa
       [num_atto]="numero_atto"
@@ -236,7 +236,7 @@
       (closeSection)="closeModal()"
       (conferma)="confermaValidazione($event)" />
   </app-modal>
-}
+} -->
 <!-- #endregion validazione atti -->
 
 <!-- id="formGroupExampleInputWithHelp" -->

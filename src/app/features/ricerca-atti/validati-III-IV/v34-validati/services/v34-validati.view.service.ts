@@ -1,0 +1,33 @@
+import { TableColumn } from '@components/layout/table/models/table-column.type';
+
+import { Injectable, TemplateRef } from '@angular/core';
+import { FormControl, FormGroup } from '@angular/forms';
+
+import { V34ValidatiForm } from '../types/v34-validati-form.type';
+
+@Injectable()
+export class V34ValidatiViewService {
+  getColumns(dataAttoTpl: TemplateRef<unknown>, dataInvioAttoTpl: TemplateRef<unknown>): TableColumn[] {
+    return [
+      { propName: 'idAtto', label: 'codice interno', template: null },
+      { propName: 'enteInserzionista', label: 'ente inserzionista', template: null },
+      { propName: 'dsTipoAtto', label: 'tipologia', template: null },
+      { propName: 'dsOggettoTxt', label: 'oggetto', template: null, isClampable: true },
+      { propName: 'numAtto', label: 'n. atto', template: null },
+      { propName: 'dataAtto', label: 'data atto', template: dataAttoTpl },
+      { propName: 'dataInvioAtto', label: 'data invio atto', template: dataInvioAttoTpl },
+    ];
+  }
+
+  getEmptyForm(): FormGroup<V34ValidatiForm> {
+    return new FormGroup<V34ValidatiForm>({
+      idAtto: new FormControl<number | null>(null),
+      tipologia: new FormControl<number | null>(null),
+      idEnteInserzionista: new FormControl<number | null>(null),
+      oggetto: new FormControl<string | null>(null),
+      dataAtto: new FormControl<Date | null>(null),
+      dataInvioAtto: new FormControl<Date | null>(null),
+      numAtto: new FormControl<number | null>(null),
+    });
+  }
+}

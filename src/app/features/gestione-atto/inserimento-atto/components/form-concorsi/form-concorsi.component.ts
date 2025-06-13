@@ -69,7 +69,7 @@ export class FormConcorsiComponent implements OnInit {
   ngOnInit(): void {
     this.#store.dispatch(GestioneAttoActions.getSottotipo({ tipoAtto: this.tipo_atto().value as number }));
     this.#store.dispatch(GestioneAttoActions.getEnteUtente());
-    this.#store.dispatch(GestioneAttoActions.getTipoligieEnti());
+    this.#store.dispatch(GestioneAttoActions.getTipologieEnti());
     this.#store.dispatch(GestioneAttoActions.getTipoPagamento());
     this.#store.dispatch(GestioneAttoActions.getSottoscrivente());
     this.#store.dispatch(GestioneAttoActions.getEstrattoConcorso());

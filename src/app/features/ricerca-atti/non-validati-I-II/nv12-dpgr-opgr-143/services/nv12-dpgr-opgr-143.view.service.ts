@@ -10,18 +10,18 @@ export class Nv12DpgrOpgr143ViewService {
       { propName: 'numAtto', label: 'n. atto', template: null },
       { propName: 'dtDataAtto', label: 'data atto', template: dataAttoTpl },
       { propName: 'dsTipoAtto', label: 'tipologia', template: null },
-      { propName: 'dsOggettoTxt', label: 'oggetto', template: null },
+      { propName: 'dsOggettoTxt', label: 'oggetto', template: null, isClampable: true },
       { propName: 'idAtto', label: 'codice interno', template: null },
     ];
   }
 
   getEmptyForm(): FormGroup {
     return new FormGroup({
-      filter_idAtto: new FormControl(),
-      filter_tipologia: new FormControl(),
-      filter_oggetto: new FormControl(),
-      filter_dataAtto: new FormControl(),
-      filter_numAtto: new FormControl(),
+      idAtto: new FormControl(),
+      tipologia: new FormControl(),
+      oggetto: new FormControl(),
+      dataAtto: new FormControl(),
+      numAtto: new FormControl(),
     });
   }
 }

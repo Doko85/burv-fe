@@ -8,7 +8,7 @@ export const DASHBOARD_CONFIG: Record<string, DashboardData> = {
         count: 35,
         items: [
           {
-            key: 'ATTI_PARTE_I_II',
+            key: 'ATTI_PARTE_I_E_II',
             count: 15,
             items: [
               {
@@ -37,7 +37,7 @@ export const DASHBOARD_CONFIG: Record<string, DashboardData> = {
                 items: [],
               },
               {
-                key: 'DDR_ORD_OGGETTO_DA_VALIDARE',
+                key: 'DDR_ODR_OGGETTO_DA_VALIDARE',
                 count: 3,
                 items: [],
               },
@@ -49,7 +49,7 @@ export const DASHBOARD_CONFIG: Record<string, DashboardData> = {
             ],
           },
           {
-            key: 'ATTI_PARTE_III_IV',
+            key: 'ATTI_PARTE_III_E_IV',
             count: 20,
             items: [
               {
@@ -58,7 +58,12 @@ export const DASHBOARD_CONFIG: Record<string, DashboardData> = {
                 items: [],
               },
               {
-                key: 'DA_VALIDARE',
+                key: 'DA_VALIDARE_PARTE_III',
+                count: 15,
+                items: [],
+              },
+              {
+                key: 'DA_VALIDARE_PARTE_IV',
                 count: 15,
                 items: [],
               },
@@ -76,7 +81,7 @@ export const DASHBOARD_CONFIG: Record<string, DashboardData> = {
         count: 75,
         items: [
           {
-            key: 'ATTI_PARTE_I_II',
+            key: 'ATTI_PARTE_I_E_II',
             count: 35,
             items: [
               {
@@ -92,7 +97,7 @@ export const DASHBOARD_CONFIG: Record<string, DashboardData> = {
             ],
           },
           {
-            key: 'ATTI_PARTE_III_IV',
+            key: 'ATTI_PARTE_III_E_IV',
             count: 40,
             items: [
               {

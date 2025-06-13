@@ -7,15 +7,19 @@
         <div class="row">
           <div class="col-md-4">
             <label class="input-title">Struttura</label>
-            <input type="text" class="form-control" formControlName="filter_struttura" />
+            <select formControlName="idStruttura" class="form-select burv-filter-select">
+              @for (struttura of strutture$ | async; track struttura.code) {
+                <option [ngValue]="struttura.value">{{ struttura.text }}</option>
+              }
+            </select>
           </div>
           <div class="col-md-4">
             <label class="input-title">Numero Atto</label>
-            <input type="text" class="form-control" formControlName="filter_numAtto" />
+            <input type="text" class="form-control" formControlName="numAtto" />
           </div>
           <div class="col-md-4">
             <label class="input-title">Data Atto</label>
-            <input type="date" class="form-control" formControlName="filter_dataAtto" />
+            <input type="date" class="form-control" formControlName="dataAtto" />
           </div>
         </div>
       </div>
@@ -38,15 +42,15 @@
       [selectable]="true"
       elementDiscriminator="idAtto"
       [dblClickableRows]="true"
-      (dblClickedRow)="modifica($event)"
+      (dblClickedRow)="edit($event)"
       (paginatorChange)="onPageChanged($event)" />
   }
 </section>
 
 <footer>
   <section class="action-groups">
-    <button type="button" class="btn btn-custom btn-action" (click)="validaSelezionati()" title="Cerca">Valida</button>
-    <button type="button" class="btn btn-custom btn-outline-secondary" (click)="rifiutaSelezionati()">Rifiuta</button>
+    <button type="button" class="btn btn-custom btn-action" (click)="validate([])" title="Cerca">Valida</button>
+    <button type="button" class="btn btn-custom btn-outline-secondary" (click)="reject([])">Rifiuta</button>
   </section>
 </footer>
 
@@ -57,12 +61,12 @@
 
 <ng-template #actionsTemplate let-row>
   <ul class="list-unstyled d-flex justify-content-center align-items-center mb-0">
-    <li class="p-1"><i class="pi pi-pencil" title="Modifica" (click)="$event.stopPropagation(); modifica(row)"></i></li>
-    <li class="p-1"><i class="pi pi-file-check" title="Valida" (click)="$event.stopPropagation(); valida(row)"></i></li>
-    <li class="p-1"><i class="pi pi-times-circle" title="Rifiuta" (click)="$event.stopPropagation(); rifiuta(row)"></i></li>
-    <li class="p-1"><i class="pi pi-file-pdf" title="Anteprima Pdf" (click)="$event.stopPropagation(); anteprimaPdf(row)"></i></li>
-    <li class="p-1"><i class="pi pi-file" title="Anteprima Html" (click)="$event.stopPropagation(); anteprimaHtml(row)"></i></li>
-    <li class="p-1"><i class="pi pi-book" title="Consulta Storico" (click)="$event.stopPropagation(); consultaStorico(row)"></i></li>
+    <li class="p-1"><i class="pi pi-pencil" title="Modifica" (click)="$event.stopPropagation(); edit(row)"></i></li>
+    <li class="p-1"><i class="pi pi-file-check" title="Valida" (click)="$event.stopPropagation(); validate([row])"></i></li>
+    <li class="p-1"><i class="pi pi-times-circle" title="Rifiuta" (click)="$event.stopPropagation(); reject([row])"></i></li>
+    <li class="p-1"><i class="pi pi-file-pdf" title="Anteprima Pdf" (click)="$event.stopPropagation(); pdfPreview(row)"></i></li>
+    <li class="p-1"><i class="pi pi-file" title="Anteprima Html" (click)="$event.stopPropagation(); htmlPreview(row)"></i></li>
+    <li class="p-1"><i class="pi pi-book" title="Consulta Storico" (click)="$event.stopPropagation(); viewHistory(row)"></i></li>
   </ul>
 </ng-template>
 <!-- #endregion templates -->

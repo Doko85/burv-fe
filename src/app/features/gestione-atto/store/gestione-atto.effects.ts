@@ -129,8 +129,8 @@ export class GestioneAttoEffects {
 
   tipologie_enti$ = createEffect(() => {
     return this.#actions.pipe(
-      ofType(GestioneAttoActions.getTipoligieEnti),
-      switchMap(() => this.#httpService.getTipologieEnti().pipe(map((tipologie_enti) => GestioneAttoActions.getTipoligieEntiSuccess({ tipologie_enti })))),
+      ofType(GestioneAttoActions.getTipologieEnti),
+      switchMap(() => this.#httpService.getTipologieEnti().pipe(map((tipologie_enti) => GestioneAttoActions.getTipologieEntiSuccess({ tipologie_enti })))),
     );
   });
 
@@ -139,6 +139,26 @@ export class GestioneAttoEffects {
       ofType(GestioneAttoActions.getEnteAutore),
       switchMap((request) =>
         this.#httpService.getEntiAutore(request.id_tipo_ente).pipe(map((enti_autore) => GestioneAttoActions.getEnteAutoreSuccess({ enti_autore }))),
+      ),
+    );
+  });
+
+  statiAtto$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(GestioneAttoActions.getStatiAtto),
+      switchMap(({ attoSearchType }) =>
+        this.#httpService.getStates(attoSearchType).pipe(map((stati_atto) => GestioneAttoActions.getStatiAttoSuccess({ stati_atto }))),
+      ),
+    );
+  });
+
+  allEntiinserzionista$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(GestioneAttoActions.getAllEntiInserzionista),
+      switchMap(({ query }) =>
+        this.#httpService
+          .getAllEntiInserzionista(query)
+          .pipe(map((enti_inserzionista) => GestioneAttoActions.getAllEntiInserzionistaSuccess({ enti_inserzionista }))),
       ),
     );
   });

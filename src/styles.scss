@@ -295,3 +295,27 @@ footer {
     padding-right: 0 !important;
   }
 }
+
+.burv-filter-select {
+  border-radius: 8px;
+  border: 1px solid lightgray;
+  min-height: 2rem;
+  padding: .375rem .5rem
+}
+
+.burv-accordion {
+  border: none;
+
+  .accordion-button {
+    border: none;
+    padding: 1rem 0rem 0rem 0rem;
+  }
+  
+  .accordion-body {
+    padding: 0rem 0rem 2rem 0rem;
+  }
+}
+
+.p-dialog-mask {
+  background-color: rgba(0,0,0,0.2);
+}

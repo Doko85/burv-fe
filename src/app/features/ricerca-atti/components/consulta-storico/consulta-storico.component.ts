@@ -7,15 +7,16 @@ import { PagingFilter } from '@models/types/pagin-filter.type';
 import { StoricoAtto } from '@models/types/storico-atto.type';
 import { Store } from '@ngrx/store';
 import { AttoActions } from '@store/actions/atto.actions';
-import { selectStoricoAtto } from '@store/selectors/atto.selector';
+import { selectActHistory } from '@store/selectors/atto.selector';
 
 import { CommonModule, DatePipe } from '@angular/common';
-import { AfterViewInit, Component, inject, input, output, TemplateRef, viewChild } from '@angular/core';
+import { AfterViewInit, Component, inject, input, TemplateRef, viewChild } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
+import { DynamicDialogRef } from 'primeng/dynamicdialog';
 import { Observable } from 'rxjs';
 
-import { ConsultaStoricoRequest } from './models/consulta-storico-request.type';
+import { ActHistoryRequest } from './models/act-history-request.type';
 import { ConsultaStoricoViewService } from './services/consulta-storico.view.service';
 
 @Component({
@@ -27,10 +28,10 @@ import { ConsultaStoricoViewService } from './services/consulta-storico.view.ser
 })
 export class ConsultaStoricoComponent implements AfterViewInit {
   atto = input.required<AttoResponse>();
-  closeSection = output();
 
   readonly #viewService = inject(ConsultaStoricoViewService);
   readonly store = inject(Store);
+  readonly dialogRef = inject(DynamicDialogRef);
 
   storicoAtto$!: Observable<GridData<StoricoAtto> | undefined>;
   form: FormGroup;
@@ -44,21 +45,22 @@ export class ConsultaStoricoComponent implements AfterViewInit {
     this.form = this.#viewService.getEmptyForm();
     this.columns = this.#viewService.getColumns(this.dataAttoTpl()!);
   }
+
   ngAfterViewInit(): void {
-    this.storicoAtto$ = this.store.select(selectStoricoAtto);
-    this.store.dispatch(AttoActions.getStoricoAtto(this.getRequest()));
+    this.storicoAtto$ = this.store.select(selectActHistory);
+    this.store.dispatch(AttoActions.viewActHistory({ request: this.getRequest() }));
   }
 
-  esportExcel() {
-    console.log('Esporta Excel');
+  exportExcel() {
+    this.store.dispatch(AttoActions.exportActHistoryExcel({ request: this.getRequest() }));
   }
 
-  getRequest(): ConsultaStoricoRequest {
+  getRequest(): ActHistoryRequest {
     return {
       idAtto: this.atto().idAtto,
       numAtto: this.form.get('consultaStorico_numAtto')?.value,
-      operazione: this.form.get('consultaStorico_operazione')?.value,
-      dataOperazine: this.form.get('consultaStorico_dataOperazione')?.value,
+      operation: this.form.get('consultaStorico_operazione')?.value,
+      operationDate: this.form.get('consultaStorico_dataOperazione')?.value,
       ...this.pagingFilter,
     };
   }
@@ -72,7 +74,7 @@ export class ConsultaStoricoComponent implements AfterViewInit {
   }
 
   cerca() {
-    this.store.dispatch(AttoActions.getStoricoAtto(this.getRequest()));
+    this.store.dispatch(AttoActions.viewActHistory({ request: this.getRequest() }));
   }
 
   resetta() {

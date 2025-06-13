@@ -1,3 +1,15 @@
 .table-container {
   padding: 1rem;
 }
+
+.multiline-ellipsis {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  line-clamp: 3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: normal;
+  word-break: break-all;
+  max-height: calc(var(--bs-body-line-height) * 3); /* fallback per evitare che superi le 3 righe */
+}

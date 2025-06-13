@@ -16,8 +16,9 @@
   }
 
   .custom-card-header {
+    margin-bottom: .5rem;
     font-weight: bold;
-    font-size: 12px;
+    font-size: 16px;
   }
 
   .custom-card-action {
@@ -41,8 +42,13 @@
       }
     }
   }
+
+  .custom-card-footer {
+    font-size: 12px !important;
+  }
 }
 
+// #region blue
 .bg-blue {
   background-color: #0a58ca;
 }
@@ -55,17 +61,33 @@
   background-color: #087990;
 }
 
+// #endregion
+
+// #region green
 .bg-green {
-  background-color: #198754;
+  background-color: #008000;
 }
 
 .bg-dark-green {
-  background-color: #146c43;
+  background-color: #006400;
 }
 
 .bg-light-green {
   background-color: #1aa179;
 }
+
+.bg-olive-green {
+  background-color: #556b2f;
+}
+
+.bg-dark-green-olive {
+  background-color: #26572c;
+}
+
+.bg-green-yellow {
+  background-color: #4a843a;
+}
+// #endregion
 
 .bg-red {
   background-color: #b02a37;
@@ -81,4 +103,8 @@
 
 .bg-orange {
   background-color: #ff7c29;
+}
+
+.bg-dimgrey {
+  background-color: #696969;
 }

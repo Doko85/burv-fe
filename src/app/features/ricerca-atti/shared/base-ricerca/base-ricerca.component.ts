@@ -1,0 +1,198 @@
+import { ConfirmDialogComponent } from '@components/layout/confirm-dialog/confirm-dialog.component';
+import { ConfirmDialogConfig } from '@components/layout/confirm-dialog/types/confirm-dialog-config.type';
+import { Paginator } from '@components/layout/paginator/models/paginator.view';
+import { TableColumn } from '@components/layout/table/models/table-column.type';
+import { ConsultaStoricoComponent } from '@features/ricerca-atti/components/consulta-storico/consulta-storico.component';
+import { ValidaAssociaComponent } from '@features/ricerca-atti/components/valida-associa/valida-associa.component';
+import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
+import { AttoSearchType } from '@features/ricerca-atti/models/atto-search-type.enum';
+import { AttoUserActions, AttoUserActionsType } from '@features/ricerca-atti/models/atto-user-actions.type';
+import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
+import { GridData } from '@models/types/grid-data.type';
+import { PagingFilter } from '@models/types/pagin-filter.type';
+import { Store } from '@ngrx/store';
+import { UserSessionService } from '@providers/services/user-session.service';
+import { AttoActions } from '@store/actions/atto.actions';
+import { selectActionExecuted } from '@store/selectors/atto.selector';
+import { AppState } from '@store/states/app.state';
+
+import { Component, DestroyRef, inject } from '@angular/core';
+import { Router } from '@angular/router';
+
+import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
+import { filter, Observable } from 'rxjs';
+
+@Component({
+  selector: 'app-base-ricerca',
+  templateUrl: './base-ricerca.component.html',
+  styleUrl: './base-ricerca.component.scss',
+})
+export class BaseRicercaComponent {
+  protected dialogRef?: DynamicDialogRef;
+
+  columns?: TableColumn[];
+  pagingFilter?: PagingFilter;
+  cercaAtto$!: Observable<GridData<AttoResponse> | undefined>;
+  attoRequest: CercaAttoRequest | undefined;
+  actions: AttoUserActionsType[] = [];
+  attoSearchType!: AttoSearchType;
+
+  readonly router = inject(Router);
+  readonly store: Store<AppState> = inject(Store);
+  readonly destroyRef = inject(DestroyRef);
+  readonly userSessionService = inject(UserSessionService);
+
+  constructor(protected dialogService: DialogService) {
+    this.store
+      .select(selectActionExecuted)
+      .pipe(filter((actionExecuted) => !!actionExecuted))
+      .subscribe({
+        next: () => {
+          this.dialogRef?.close();
+          this.dialogRef = undefined;
+          this.cerca();
+          this.store.dispatch(AttoActions.setActionExecuted({ actionExecuted: false }));
+        },
+        error: (error) => console.error('Error fetching action executed state:', error),
+      });
+
+    this.actions = [...(this.userSessionService.selectedRole()?.functionalities as AttoUserActionsType[])];
+  }
+
+  onPageChanged(paginator: Paginator) {
+    if (!this.pagingFilter) {
+      this.pagingFilter = {};
+    }
+    this.pagingFilter.pageIndex = paginator.currentPage;
+    this.pagingFilter.pageSize = paginator.pageSize;
+    this.cerca();
+  }
+
+  cerca() {
+    this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
+  }
+
+  getRequest(): CercaAttoRequest {
+    if (!this.attoRequest) {
+      this.attoRequest = {
+        attoSearchType: this.attoSearchType,
+        ...this.pagingFilter,
+      };
+    }
+    return this.attoRequest;
+  }
+
+  // #region Massive Actions
+  validate(atti: AttoResponse[]) {
+    if (this.actions.includes(AttoUserActions.ValidaMassivo)) {
+      if (atti.length === 0) {
+        return;
+      }
+
+      this.dialogRef = this.dialogService.open(ValidaAssociaComponent, {
+        data: {
+          atti,
+          onConfirm: (numBollettino: number) => {
+            console.log(numBollettino);
+            this.store.dispatch(AttoActions.validateActsAsync({ ids: atti.map((atto) => atto.idAtto), numBollettino, request: this.getRequest() }));
+          },
+          onClose: () => {
+            this.dialogRef?.close();
+            this.cerca();
+          },
+        },
+        header: 'Valida Atto',
+        width: '70%',
+      });
+    }
+  }
+
+  reject(atti: AttoResponse[]) {
+    if (this.actions.includes(AttoUserActions.RifiutaMassivo)) {
+      const data: ConfirmDialogConfig = {
+        message: 'Sei sicuro di voler rifiutare gli atti selezionati?',
+        confirmLabel: 'Conferma',
+        rejectLabel: 'Annulla',
+        confirm: () => {
+          this.store.dispatch(AttoActions.rejectActsAsync({ ids: atti.map((atto) => atto.idAtto), request: this.getRequest() }));
+        },
+      };
+
+      this.dialogRef = this.dialogService.open(ConfirmDialogComponent, {
+        data,
+        header: 'Conferma rifiuto atti selezionati',
+        width: '30%',
+      });
+    }
+  }
+
+  removeMany(atti: AttoResponse[]) {
+    if (this.actions.includes(AttoUserActions.EliminaMassivo)) {
+      const data: ConfirmDialogConfig = {
+        message: 'Sei sicuro di voler eliminare gli atti selezionati?',
+        confirmLabel: 'Conferma',
+        rejectLabel: 'Annulla',
+        confirm: () => {
+          this.store.dispatch(AttoActions.deleteActsAsync({ ids: atti.map((atto) => atto.idAtto), request: this.getRequest() }));
+        },
+      };
+
+      this.dialogRef = this.dialogService.open(ConfirmDialogComponent, {
+        data,
+        header: 'Conferma eliminazione atti selezionati',
+        width: '30%',
+      });
+    }
+  }
+  // #endregion
+
+  // #region Single Actions
+  edit(atto: AttoResponse) {
+    if (this.actions.includes(AttoUserActions.Modifica)) {
+      this.router.navigateByUrl('/modifica-atto/' + atto.idAtto);
+    }
+  }
+
+  viewHistory(atto: AttoResponse) {
+    if (this.actions.includes(AttoUserActions.Storico)) {
+      this.dialogRef = this.dialogService.open(ConsultaStoricoComponent, {
+        inputValues: { atto },
+        header: 'Consulta Storico Atto',
+        width: '70%',
+      });
+    }
+  }
+
+  pdfPreview(atto: AttoResponse) {
+    if (this.actions.includes(AttoUserActions.Anteprima)) {
+      this.store.dispatch(AttoActions.pDFPreview({ atto }));
+    }
+  }
+
+  htmlPreview(atto: AttoResponse) {
+    if (this.actions.includes(AttoUserActions.Anteprima)) {
+      this.store.dispatch(AttoActions.hTMLPreview({ atto }));
+    }
+  }
+
+  remove(atto: AttoResponse) {
+    if (this.actions.includes(AttoUserActions.Elimina)) {
+      const data: ConfirmDialogConfig = {
+        message: "Sei sicuro di voler eliminare l'atto selezionato?",
+        confirmLabel: 'Conferma',
+        rejectLabel: 'Annulla',
+        confirm: () => {
+          this.store.dispatch(AttoActions.deleteAct({ id: atto.idAtto }));
+        },
+      };
+      this.dialogRef = this.dialogService.open(ConfirmDialogComponent, { data, header: `Conferma eliminazione atto ${atto.numAtto}`, width: '30%' });
+    }
+  }
+
+  toggleAttachableStatus(atti: AttoResponse[]) {
+    if (this.actions.includes(AttoUserActions.AssociaAlPersonale)) {
+      this.store.dispatch(AttoActions.toggleAttachableStatusActsAsync({ ids: atti.map((atto) => atto.idAtto), request: this.getRequest() }));
+    }
+  }
+  // #endregion
+}

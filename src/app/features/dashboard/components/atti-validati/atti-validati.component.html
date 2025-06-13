@@ -4,15 +4,17 @@
     <app-dashboard-inserzioni [cards]="cards_inserzioni" title="atti validati" (clicked)="handleClick($event)" />
   </article>
 
-  @if (cards_parte_I_II) {
-    <article class="dashboard">
-      <app-dashboard-inserzioni [cards]="cards_parte_I_II" title="atti parte I e II" (clicked)="handleClick($event)" />
-    </article>
-  }
-
-  @if (cards_parte_III_IV) {
-    <article class="dashboard">
-      <app-dashboard-inserzioni [cards]="cards_parte_III_IV" title="atti parte III e IV" (clicked)="handleClick($event)" />
-    </article>
-  }
+  <router-outlet></router-outlet>
 </section>
+
+<ng-template #footerI_IITpl let-card>
+  <div class="d-flex w-100 align-items-center justify-content-end">
+    <span class="m-0 text-white text-decoration-underline" [routerLink]="['/validati-I-II/vedi-tutti']">VEDI TUTTI</span>
+  </div>
+</ng-template>
+
+<ng-template #footerIII_IVTpl let-card>
+  <div class="d-flex w-100 align-items-center justify-content-end">
+    <span class="m-0 text-white text-decoration-underline" [routerLink]="['/validati-III-IV/vedi-tutti']">VEDI TUTTI</span>
+  </div>
+</ng-template>
