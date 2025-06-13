@@ -27,8 +27,6 @@ type WindowEnv = Window & typeof globalThis & { env: unknown };
   providers: [AutosaveAttiService, OidcSecurityService],
 })
 export class AppComponent implements OnInit {
-  title = 'EOS_880Burv_FE';
-
   readonly #oidcSecurityService = inject(OidcSecurityService);
   readonly #store = inject(Store);
   menu$?: Observable<MenuItem[]>;
