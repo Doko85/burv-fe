@@ -69,7 +69,7 @@ export default class BollettiniDaFirmareComponent implements OnInit, AfterViewIn
     }
     this.pagingFilter.pageIndex = paginator.currentPage;
     this.pagingFilter.pageSize = paginator.pageSize;
-    this.cerca();
+    this.search();
   }
 
   firma(row: BollettinoDaFirmare) {

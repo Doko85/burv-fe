@@ -46,7 +46,7 @@ export default class Nv12DdrOdrInt143Component extends BaseRicercaComponent impl
   ngAfterViewInit(): void {
     this.columns = this.#viewService.getColumns(this.dataAttoTpl()!);
     this.cercaAtto$ = this.store.select(selectCercaAtto);
-    this.cerca();
+    this.search();
   }
 
   override setRequest(): CercaAttoRequest {

@@ -59,7 +59,7 @@ export default class V34AssociatiComponent implements OnInit, AfterViewInit {
   ngAfterViewInit(): void {
     this.columns = this.#viewService.getColumns(this.dataAttoTpl()!, this.dataInvioAttoTpl()!);
     this.cercaAtto$ = this.store.select(selectCercaAtto);
-    this.cerca();
+    this.search();
   }
 
   onPageChanged(paginator: Paginator) {
@@ -68,7 +68,7 @@ export default class V34AssociatiComponent implements OnInit, AfterViewInit {
     }
     this.pagingFilter.pageIndex = paginator.currentPage;
     this.pagingFilter.pageSize = paginator.pageSize;
-    this.cerca();
+    this.search();
   }
 
   getRequest(): CercaAttoRequest {

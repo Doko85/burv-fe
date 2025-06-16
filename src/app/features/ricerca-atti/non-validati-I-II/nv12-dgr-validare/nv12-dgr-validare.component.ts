@@ -35,7 +35,7 @@ export default class Nv12DgrValidareComponent extends BaseRicercaComponent imple
   ngAfterViewInit(): void {
     this.columns = this.#viewService.getColumns(this.dataAttoTpl()!);
     this.cercaAtto$ = this.store.select(selectCercaAtto);
-    this.cerca();
+    this.search();
   }
 
   override setRequest(): CercaAttoRequest {

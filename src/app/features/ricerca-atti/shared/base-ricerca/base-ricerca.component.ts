@@ -53,7 +53,7 @@ export class BaseRicercaComponent {
         next: () => {
           this.dialogRef?.close();
           this.dialogRef = undefined;
-          this.cerca();
+          this.search();
           this.store.dispatch(AttoActions.setActionExecuted({ actionExecuted: false }));
         },
         error: (error) => console.error('Error fetching action executed state:', error),
@@ -68,10 +68,10 @@ export class BaseRicercaComponent {
     }
     this.pagingFilter.pageIndex = paginator.currentPage;
     this.pagingFilter.pageSize = paginator.pageSize;
-    this.cerca();
+    this.search();
   }
 
-  cerca() {
+  search() {
     this.setRequest();
     this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
     this.tableRef()?.resetSelection();
@@ -112,7 +112,7 @@ export class BaseRicercaComponent {
           },
           onClose: () => {
             this.dialogRef?.close();
-            this.cerca();
+            this.search();
           },
         },
         header: 'Valida Atto',

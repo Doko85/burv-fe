@@ -94,7 +94,7 @@ export default class CercaAttiComponent implements OnInit, AfterViewInit {
     }
     this.pagingFilter.pageIndex = paginator.currentPage;
     this.pagingFilter.pageSize = paginator.pageSize;
-    this.cerca();
+    this.search();
   }
 
   getRequest(): CercaAttoRequest {

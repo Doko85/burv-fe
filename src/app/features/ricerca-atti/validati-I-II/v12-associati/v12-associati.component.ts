@@ -74,7 +74,7 @@ export default class V12AssociatiComponent implements AfterViewInit, OnInit {
 
     this.pagingFilter.pageIndex = paginator.currentPage;
     this.pagingFilter.pageSize = paginator.pageSize;
-    this.cerca();
+    this.search();
   }
 
   getRequest(): CercaAttoRequest {

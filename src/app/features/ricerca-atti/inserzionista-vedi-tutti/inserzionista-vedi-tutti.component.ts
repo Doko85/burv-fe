@@ -76,7 +76,7 @@ export default class InserzionistaVediTuttiComponent implements OnInit, AfterVie
     }
     this.pagingFilter.pageIndex = paginator.currentPage;
     this.pagingFilter.pageSize = paginator.pageSize;
-    this.cerca();
+    this.search();
   }
 
   getRequest(): CercaAttoRequest {

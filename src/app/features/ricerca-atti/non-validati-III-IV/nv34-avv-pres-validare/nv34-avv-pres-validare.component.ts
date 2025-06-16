@@ -61,7 +61,7 @@ export default class Nv34AvvPresValidareComponent implements AfterViewInit {
 
     this.pagingFilter.pageIndex = paginator.currentPage;
     this.pagingFilter.pageSize = paginator.pageSize;
-    this.cerca();
+    this.search();
   }
 
   getRequest(): CercaAttoRequest {

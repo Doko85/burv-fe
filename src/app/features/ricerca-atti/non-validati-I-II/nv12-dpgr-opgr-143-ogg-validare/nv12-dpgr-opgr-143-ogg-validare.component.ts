@@ -49,7 +49,7 @@ export default class Nv12DpgrOpgr143OggValidareComponent implements AfterViewIni
   ngAfterViewInit(): void {
     this.columns = this.#viewService.getColumns(this.dataAttoTpl()!);
     this.cercaAtto$ = this.store.select(selectCercaAtto);
-    this.cerca();
+    this.search();
   }
   onPageChanged(paginator: Paginator) {
     if (!this.pagingFilter) {
@@ -57,7 +57,7 @@ export default class Nv12DpgrOpgr143OggValidareComponent implements AfterViewIni
     }
     this.pagingFilter.pageIndex = paginator.currentPage;
     this.pagingFilter.pageSize = paginator.pageSize;
-    this.cerca();
+    this.search();
   }
 
   getRequest(): CercaAttoRequest {

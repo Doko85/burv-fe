@@ -75,7 +75,7 @@ export default class Nv34ValidareP3Component implements AfterViewInit, OnInit {
 
     this.pagingFilter.pageIndex = paginator.currentPage;
     this.pagingFilter.pageSize = paginator.pageSize;
-    this.cerca();
+    this.search();
   }
 
   getRequest(): CercaAttoRequest {
