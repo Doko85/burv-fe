@@ -96,7 +96,7 @@ export default class V12VediTuttiComponent implements AfterViewInit, OnInit {
     };
   }
 
-  cerca() {
+  search() {
     this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
   }
 

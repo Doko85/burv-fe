@@ -108,7 +108,7 @@ export default class Nv34BozzaComponent implements OnInit, AfterViewInit {
     }
   }
 
-  cerca() {
+  search() {
     this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
   }
 

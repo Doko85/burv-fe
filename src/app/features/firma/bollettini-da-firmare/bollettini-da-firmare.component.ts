@@ -59,7 +59,7 @@ export default class BollettiniDaFirmareComponent implements OnInit, AfterViewIn
     this.form = this.#viewService.getEmptyForm();
   }
 
-  cerca() {
+  search() {
     this.#store.dispatch(BollettinoActions.getBollettiniDaFirmare(this.getRequest()));
   }
 

@@ -92,7 +92,7 @@ export default class V12ValidatiComponent implements AfterViewInit, OnInit {
     };
   }
 
-  cerca() {
+  search() {
     this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
   }
 

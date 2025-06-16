@@ -86,7 +86,7 @@ export default class InserzionistaInviatiComponent implements AfterViewInit, OnI
     };
   }
 
-  cerca() {
+  search() {
     this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
   }
 

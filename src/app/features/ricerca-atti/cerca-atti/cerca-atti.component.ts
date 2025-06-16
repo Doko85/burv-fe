@@ -157,7 +157,7 @@ export default class CercaAttiComponent implements OnInit, AfterViewInit {
     this.attoModal = undefined;
   }
 
-  cerca() {
+  search() {
     this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
   }
 

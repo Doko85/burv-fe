@@ -76,7 +76,7 @@ export default class Nv34AvvPresValidareComponent implements AfterViewInit {
     };
   }
 
-  cerca() {
+  search() {
     this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
   }
 

@@ -92,7 +92,7 @@ export default class V34VediTuttiComponent implements OnInit, AfterViewInit {
     };
   }
 
-  cerca() {
+  search() {
     this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
   }
 

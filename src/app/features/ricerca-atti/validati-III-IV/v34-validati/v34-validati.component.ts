@@ -88,7 +88,7 @@ export default class V34ValidatiComponent implements OnInit, AfterViewInit {
     };
   }
 
-  cerca() {
+  search() {
     this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
   }
 

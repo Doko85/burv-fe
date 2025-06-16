@@ -89,7 +89,7 @@ export default class Nv34ValidareP3Component implements AfterViewInit, OnInit {
     };
   }
 
-  cerca() {
+  search() {
     this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
   }
 

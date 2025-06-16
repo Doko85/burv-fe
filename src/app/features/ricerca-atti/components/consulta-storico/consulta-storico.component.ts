@@ -73,7 +73,7 @@ export class ConsultaStoricoComponent implements AfterViewInit {
     this.pagingFilter.pageSize = paginator.pageSize;
   }
 
-  cerca() {
+  search() {
     this.store.dispatch(AttoActions.viewActHistory({ request: this.getRequest() }));
   }
 

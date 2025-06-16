@@ -126,7 +126,7 @@ export default class InserzionistaVediTuttiComponent implements OnInit, AfterVie
     this.attoModal = undefined;
   }
 
-  cerca() {
+  search() {
     this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
   }
 

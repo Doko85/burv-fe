@@ -70,7 +70,7 @@ export default class Nv12DpgrOpgr143OggValidareComponent implements AfterViewIni
     };
   }
 
-  cerca() {
+  search() {
     this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
   }
 

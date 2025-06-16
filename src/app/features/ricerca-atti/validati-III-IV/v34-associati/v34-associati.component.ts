@@ -87,7 +87,7 @@ export default class V34AssociatiComponent implements OnInit, AfterViewInit {
     };
   }
 
-  cerca() {
+  search() {
     this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
   }
 
