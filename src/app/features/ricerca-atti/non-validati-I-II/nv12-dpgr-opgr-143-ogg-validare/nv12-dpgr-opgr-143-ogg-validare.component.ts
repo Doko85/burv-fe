@@ -74,7 +74,7 @@ export default class Nv12DpgrOpgr143OggValidareComponent implements AfterViewIni
     this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
   }
 
-  resetta() {
+  reset() {
     this.form = this.#viewService.getEmptyForm();
   }
 

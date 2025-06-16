@@ -76,7 +76,7 @@ export default class Nv12DpgrOpgr143Component implements AfterViewInit {
     this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
   }
 
-  resetta() {
+  reset() {
     this.form = this.#viewService.getEmptyForm();
   }
   modifica(row: AttoResponse): void {

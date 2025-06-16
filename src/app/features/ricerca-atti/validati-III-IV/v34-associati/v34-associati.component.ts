@@ -91,7 +91,7 @@ export default class V34AssociatiComponent implements OnInit, AfterViewInit {
     this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
   }
 
-  resetta() {
+  reset() {
     this.form = this.#viewService.getEmptyForm();
   }
 

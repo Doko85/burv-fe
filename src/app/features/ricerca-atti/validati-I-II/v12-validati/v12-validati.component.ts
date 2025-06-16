@@ -96,7 +96,7 @@ export default class V12ValidatiComponent implements AfterViewInit, OnInit {
     this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
   }
 
-  resetta() {
+  reset() {
     this.form = this.#viewService.getEmptyForm();
   }
 

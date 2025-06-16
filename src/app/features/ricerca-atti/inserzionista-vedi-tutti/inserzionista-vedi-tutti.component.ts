@@ -130,7 +130,7 @@ export default class InserzionistaVediTuttiComponent implements OnInit, AfterVie
     this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
   }
 
-  resetta() {
+  reset() {
     this.form = this.#viewService.getEmptyForm();
   }
 

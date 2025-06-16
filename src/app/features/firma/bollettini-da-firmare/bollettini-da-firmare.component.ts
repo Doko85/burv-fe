@@ -55,7 +55,7 @@ export default class BollettiniDaFirmareComponent implements OnInit, AfterViewIn
     this.#store.dispatch(BollettinoActions.getTipologiaBollettino());
   }
 
-  resetta() {
+  reset() {
     this.form = this.#viewService.getEmptyForm();
   }
 

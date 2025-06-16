@@ -77,7 +77,7 @@ export class ConsultaStoricoComponent implements AfterViewInit {
     this.store.dispatch(AttoActions.viewActHistory({ request: this.getRequest() }));
   }
 
-  resetta() {
+  reset() {
     this.form = this.#viewService.getEmptyForm();
   }
 }

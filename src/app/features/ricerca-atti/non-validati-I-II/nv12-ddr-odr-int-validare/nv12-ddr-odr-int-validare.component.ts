@@ -61,7 +61,7 @@ export default class Nv12DdrOdrIntValidareComponent extends BaseRicercaComponent
     return this.getRequest();
   }
 
-  resetta() {
+  reset() {
     this.form = this.#viewService.getEmptyForm();
   }
 }

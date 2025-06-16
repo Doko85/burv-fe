@@ -112,7 +112,7 @@ export default class Nv34BozzaComponent implements OnInit, AfterViewInit {
     this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
   }
 
-  resetta() {
+  reset() {
     this.form = this.#viewService.getEmptyForm();
   }
 

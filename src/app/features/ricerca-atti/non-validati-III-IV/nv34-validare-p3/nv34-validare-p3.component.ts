@@ -93,7 +93,7 @@ export default class Nv34ValidareP3Component implements AfterViewInit, OnInit {
     this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
   }
 
-  resetta() {
+  reset() {
     this.form = this.#viewService.getEmptyForm();
   }
 

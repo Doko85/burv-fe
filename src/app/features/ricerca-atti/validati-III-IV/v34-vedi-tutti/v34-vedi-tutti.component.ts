@@ -96,7 +96,7 @@ export default class V34VediTuttiComponent implements OnInit, AfterViewInit {
     this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
   }
 
-  resetta() {
+  reset() {
     this.form = this.#viewService.getEmptyForm();
   }
 
