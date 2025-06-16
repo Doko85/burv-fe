@@ -220,5 +220,11 @@ export class BaseRicercaComponent {
       this.store.dispatch(AttoActions.toggleAttachableStatusActsAsync({ ids: atti.map((atto) => atto.idAtto) }));
     }
   }
+
+  send(atto: AttoResponse): void {
+    if (this.actions.includes(AttoUserActions.Invia)) {
+      console.log('Invio atto:', atto);
+    }
+  }
   // #endregion
 }

@@ -1,23 +1,18 @@
-import { Paginator } from '@components/layout/paginator/models/paginator.view';
-import { TableColumn } from '@components/layout/table/models/table-column.type';
 import { TableComponent } from '@components/layout/table/table.component';
 import { selectEnti_inserzionista, selectTypes } from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
-import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { AttoSearchType } from '@features/ricerca-atti/models/atto-search-type.enum';
 import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
+import { BaseRicercaComponent } from '@features/ricerca-atti/shared/base-ricerca/base-ricerca.component';
 import { EnteInserzionistaAutocompleteComponent } from '@features/ricerca-atti/shared/ente-inserzionista-autocomplete/ente-inserzionista-autocomplete.component';
-import { GridData } from '@models/types/grid-data.type';
 import { ListItem } from '@models/types/list-item.type';
-import { PagingFilter } from '@models/types/pagin-filter.type';
-import { Store } from '@ngrx/store';
-import { AttoActions } from '@store/actions/atto.actions';
 import { selectCercaAtto } from '@store/selectors/atto.selector';
 
 import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, inject, OnInit, TemplateRef, viewChild } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
+import { DialogService } from 'primeng/dynamicdialog';
 import { Observable } from 'rxjs';
 
 import { V34AssociatiViewService } from './services/v34-associati.view.service';
@@ -28,24 +23,22 @@ import { V34AssociatiForm } from './types/v34-associati-form.type';
   imports: [TableComponent, ReactiveFormsModule, CommonModule, EnteInserzionistaAutocompleteComponent],
   templateUrl: './v34-associati.component.html',
   styleUrl: './v34-associati.component.scss',
-  providers: [V34AssociatiViewService],
+  providers: [V34AssociatiViewService, DialogService],
 })
-export default class V34AssociatiComponent implements OnInit, AfterViewInit {
+export default class V34AssociatiComponent extends BaseRicercaComponent implements OnInit, AfterViewInit {
   readonly #viewService = inject(V34AssociatiViewService);
-  readonly store = inject(Store);
 
   dataAttoTpl = viewChild('dataAttoTpl', { read: TemplateRef });
   dataInvioAttoTpl = viewChild('dataInvioAttoTpl', { read: TemplateRef });
 
-  columns?: TableColumn[];
   form!: FormGroup<V34AssociatiForm>;
-  cercaAtto$!: Observable<GridData<AttoResponse> | undefined>;
-  pagingFilter?: PagingFilter;
-  attoSearchType: AttoSearchType = AttoSearchType.VALIDATI_III_IV_ATTI_ASSOCIATI;
 
   attoTypes$: Observable<ListItem[]>;
   entiInserzionista$: Observable<Record<string, ListItem[]>>;
-  constructor() {
+
+  constructor(dialogService: DialogService) {
+    super(dialogService);
+    this.attoSearchType = AttoSearchType.VALIDATI_III_IV_ATTI_ASSOCIATI;
     this.form = this.#viewService.getEmptyForm();
     this.attoTypes$ = this.store.select(selectTypes);
     this.entiInserzionista$ = this.store.select(selectEnti_inserzionista);
@@ -62,19 +55,10 @@ export default class V34AssociatiComponent implements OnInit, AfterViewInit {
     this.search();
   }
 
-  onPageChanged(paginator: Paginator) {
-    if (!this.pagingFilter) {
-      this.pagingFilter = {};
-    }
-    this.pagingFilter.pageIndex = paginator.currentPage;
-    this.pagingFilter.pageSize = paginator.pageSize;
-    this.search();
-  }
-
-  getRequest(): CercaAttoRequest {
+  override setRequest(): CercaAttoRequest {
     const { idAtto, tipologia: attoType, idEnteInserzionista, oggetto, dataAtto, numAtto, dataInvioAtto } = this.form.getRawValue();
 
-    return {
+    this.attoRequest = {
       attoSearchType: this.attoSearchType,
       idAtto: idAtto ?? undefined,
       idEnteInserzionista: idEnteInserzionista ?? undefined,
@@ -85,41 +69,11 @@ export default class V34AssociatiComponent implements OnInit, AfterViewInit {
       numAtto: numAtto ?? undefined,
       ...this.pagingFilter,
     };
-  }
 
-  search() {
-    this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
+    return this.getRequest();
   }
 
   reset() {
     this.form = this.#viewService.getEmptyForm();
-  }
-
-  modifica(row: AttoResponse): void {
-    console.log('modifica', row);
-  }
-  valida(row: AttoResponse): void {
-    console.log('valida', row);
-  }
-  rifiuta(row: AttoResponse): void {
-    console.log('rifiuta', row);
-  }
-  elimina(row: AttoResponse): void {
-    console.log('elimina', row);
-  }
-  anteprimaPdf(row: AttoResponse): void {
-    console.log('anteprimaPdf', row);
-  }
-  anteprimaHtml(row: AttoResponse): void {
-    console.log('anteprimaHtml', row);
-  }
-  consultaStorico(row: AttoResponse): void {
-    console.log('consultaStorico', row);
-  }
-  validaSelezionati() {
-    console.log('validaSelezionati');
-  }
-  rifiutaSelezionati() {
-    console.log('rifiutaSelezionati');
   }
 }

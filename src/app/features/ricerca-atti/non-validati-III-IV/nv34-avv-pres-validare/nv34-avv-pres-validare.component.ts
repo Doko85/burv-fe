@@ -1,23 +1,16 @@
-import { createPaginator, Paginator } from '@components/layout/paginator/models/paginator.view';
-import { TableColumn } from '@components/layout/table/models/table-column.type';
+import { createPaginator } from '@components/layout/paginator/models/paginator.view';
 import { TableComponent } from '@components/layout/table/table.component';
-import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { AttoSearchType } from '@features/ricerca-atti/models/atto-search-type.enum';
 import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
-import { GridData } from '@models/types/grid-data.type';
-import { PagingFilter } from '@models/types/pagin-filter.type';
-import { Store } from '@ngrx/store';
+import { BaseRicercaComponent } from '@features/ricerca-atti/shared/base-ricerca/base-ricerca.component';
 import { HasFunctionalityDirective } from '@providers/directives/has-functionality.directive';
-import { UserSessionService } from '@providers/services/user-session.service';
-import { AttoActions } from '@store/actions/atto.actions';
 import { selectCercaAtto } from '@store/selectors/atto.selector';
 
 import { CommonModule, DatePipe } from '@angular/common';
 import { AfterViewInit, Component, inject, TemplateRef, viewChild } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
 
-import { Observable } from 'rxjs';
+import { DialogService } from 'primeng/dynamicdialog';
 
 import { Nv34AvvPresValidareViewService } from './services/nv34-avv-pres-validare.view.service';
 import { NV34AvvPresValidareForm } from './types/nv34-avv-pres-validare-form.type';
@@ -27,24 +20,19 @@ import { NV34AvvPresValidareForm } from './types/nv34-avv-pres-validare-form.typ
   imports: [TableComponent, ReactiveFormsModule, DatePipe, CommonModule, HasFunctionalityDirective],
   templateUrl: './nv34-avv-pres-validare.component.html',
   styleUrl: './nv34-avv-pres-validare.component.scss',
-  providers: [Nv34AvvPresValidareViewService, UserSessionService],
+  providers: [Nv34AvvPresValidareViewService, DialogService],
 })
-export default class Nv34AvvPresValidareComponent implements AfterViewInit {
+export default class Nv34AvvPresValidareComponent extends BaseRicercaComponent implements AfterViewInit {
   readonly #viewService = inject(Nv34AvvPresValidareViewService);
-  readonly #router = inject(Router);
-  readonly store = inject(Store);
-  readonly userSessionService = inject(UserSessionService);
 
   dataAttoTpl = viewChild('dataAttoTpl', { read: TemplateRef });
   dataInvioAttoTpl = viewChild('dataInvioAttoTpl', { read: TemplateRef });
 
-  cercaAtto$!: Observable<GridData<AttoResponse> | undefined>;
-  columns?: TableColumn[];
-  pagingFilter?: PagingFilter;
   form!: FormGroup<NV34AvvPresValidareForm>;
-  attoSearchType: AttoSearchType = AttoSearchType.NONVALIDATI_III_IV_AVVISI_PRESIDENTE_DA_VALIDARE;
 
-  constructor() {
+  constructor(dialogService: DialogService) {
+    super(dialogService);
+    this.attoSearchType = AttoSearchType.NONVALIDATI_III_IV_AVVISI_PRESIDENTE_DA_VALIDARE;
     this.form = this.#viewService.getEmptyForm();
   }
 
@@ -54,70 +42,21 @@ export default class Nv34AvvPresValidareComponent implements AfterViewInit {
     this.onPageChanged(createPaginator());
   }
 
-  onPageChanged(paginator: Paginator) {
-    if (!this.pagingFilter) {
-      this.pagingFilter = {};
-    }
-
-    this.pagingFilter.pageIndex = paginator.currentPage;
-    this.pagingFilter.pageSize = paginator.pageSize;
-    this.search();
-  }
-
-  getRequest(): CercaAttoRequest {
+  override setRequest(): CercaAttoRequest {
     const { idAtto, numAtto, dataAtto } = this.form.getRawValue();
 
-    return {
+    this.attoRequest = {
       attoSearchType: this.attoSearchType,
       numAtto: numAtto ?? undefined,
       dataAtto: dataAtto ?? undefined,
       idAtto: idAtto ?? undefined,
       ...this.pagingFilter,
     };
-  }
 
-  search() {
-    this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
+    return this.getRequest();
   }
 
   reset() {
     this.form = this.#viewService.getEmptyForm();
-  }
-
-  associaAlPersonale() {
-    console.log('associaAlPersonale');
-  }
-
-  modifica(row: AttoResponse): void {
-    this.#router.navigateByUrl('/modifica-atto/' + row.idAtto);
-    console.log('modifica', row);
-  }
-
-  valida(row: AttoResponse): void {
-    console.log('valida', row);
-  }
-
-  rifiuta(row: AttoResponse): void {
-    console.log('elimina', row);
-  }
-
-  anteprimaPdf(row: AttoResponse): void {
-    console.log('anteprimaPdf', row);
-  }
-
-  anteprimaHtml(row: AttoResponse): void {
-    console.log('anteprimaHtml', row);
-  }
-
-  consultaStorico(row: AttoResponse): void {
-    console.log('consultaStorico', row);
-  }
-
-  validaSelezionati() {
-    console.log('validaSelezionati');
-  }
-
-  rifiutaSelezionati() {
-    console.log('rifiutaSelezionati');
   }
 }
