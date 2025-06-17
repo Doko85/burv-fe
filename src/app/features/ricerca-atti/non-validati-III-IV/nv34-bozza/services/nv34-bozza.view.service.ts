@@ -38,11 +38,11 @@ export class Nv34BozzaViewService {
 
     const role = this.userSessionService.selectedRole();
 
-    if (role?.description === Roles.NEW_AMMINISTRATORE) {
+    if (role?.code.toLocaleLowerCase() === Roles.NEW_AMMINISTRATORE.toLocaleLowerCase()) {
       form.addControl('idEnteInserzionista', new FormControl<number | null>(null));
     }
 
-    if (role?.description === Roles.NEW_INSERZIONISTA) {
+    if (role?.code.toLocaleLowerCase() === Roles.NEW_INSERZIONISTA.toLocaleLowerCase()) {
       form.addControl('numAtto', new FormControl<number | null>(null));
       form.addControl('dataAtto', new FormControl<Date | null>(null));
     }

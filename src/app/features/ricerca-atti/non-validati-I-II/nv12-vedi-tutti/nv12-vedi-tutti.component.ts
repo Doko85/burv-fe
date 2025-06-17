@@ -1,22 +1,17 @@
-import { Paginator } from '@components/layout/paginator/models/paginator.view';
-import { TableColumn } from '@components/layout/table/models/table-column.type';
 import { TableComponent } from '@components/layout/table/table.component';
 import { selectStati_atto, selectStrutture, selectTypes } from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
-import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { AttoSearchType } from '@features/ricerca-atti/models/atto-search-type.enum';
 import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
-import { GridData } from '@models/types/grid-data.type';
+import { BaseRicercaComponent } from '@features/ricerca-atti/shared/base-ricerca/base-ricerca.component';
 import { ListItem } from '@models/types/list-item.type';
-import { PagingFilter } from '@models/types/pagin-filter.type';
-import { Store } from '@ngrx/store';
-import { AttoActions } from '@store/actions/atto.actions';
 import { selectCercaAtto } from '@store/selectors/atto.selector';
 
 import { CommonModule, DatePipe } from '@angular/common';
 import { AfterViewInit, Component, inject, OnInit, TemplateRef, viewChild } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
+import { DialogService } from 'primeng/dynamicdialog';
 import { Observable } from 'rxjs';
 
 import { Nv12VediTuttiViewService } from './services/nv12-vedi-tutti.view.service';
@@ -28,29 +23,21 @@ import { Nv12VediTuttiViewService } from './services/nv12-vedi-tutti.view.servic
   styleUrl: './nv12-vedi-tutti.component.scss',
   providers: [Nv12VediTuttiViewService],
 })
-export default class Nv12VediTuttiComponent implements OnInit, AfterViewInit {
+export default class Nv12VediTuttiComponent extends BaseRicercaComponent implements OnInit, AfterViewInit {
   readonly #viewService = inject(Nv12VediTuttiViewService);
 
   dataAttoTpl = viewChild('dataAttoTpl', { read: TemplateRef });
   dataInvioAttoTpl = viewChild('dataInvioAttoTpl', { read: TemplateRef });
 
-  columns?: TableColumn[];
-
   form!: FormGroup;
-
-  readonly store = inject(Store);
-
-  cercaAtto$!: Observable<GridData<AttoResponse> | undefined>;
-
-  pagingFilter?: PagingFilter;
-
-  attoSearchType: AttoSearchType = AttoSearchType.NONVALIDATI_I_II_TUTTI;
 
   attoStates$: Observable<ListItem[]>;
   attoTypes$: Observable<ListItem[]>;
   strutture$: Observable<ListItem[]>;
 
-  constructor() {
+  constructor(dialogService: DialogService) {
+    super(dialogService);
+    this.attoSearchType = AttoSearchType.NONVALIDATI_I_II_TUTTI;
     this.form = this.#viewService.getEmptyForm();
     this.attoStates$ = this.store.select(selectStati_atto);
     this.attoTypes$ = this.store.select(selectTypes);
@@ -66,66 +53,28 @@ export default class Nv12VediTuttiComponent implements OnInit, AfterViewInit {
   ngAfterViewInit(): void {
     this.columns = this.#viewService.getColumns(this.dataAttoTpl()!, this.dataInvioAttoTpl()!);
     this.cercaAtto$ = this.store.select(selectCercaAtto);
-    this.cerca();
+    this.search();
   }
 
-  onPageChanged(paginator: Paginator) {
-    if (!this.pagingFilter) {
-      this.pagingFilter = {};
-    }
-    this.pagingFilter.pageIndex = paginator.currentPage;
-    this.pagingFilter.pageSize = paginator.pageSize;
-    this.cerca();
-  }
-
-  getRequest(): CercaAttoRequest {
-    return {
+  override setRequest(): CercaAttoRequest {
+    const { idAtto, tipologia: attoType, oggetto, numAtto, dataAtto, dataInvioAtto, stato: idStato, struttura: idStruttura } = this.form.getRawValue();
+    this.attoRequest = {
       attoSearchType: this.attoSearchType,
-      idAtto: this.form.get('idAtto')?.value,
-      attoType: this.form.get('tipologia')?.value,
-      idStato: this.form.get('stato')?.value,
-      oggetto: this.form.get('oggetto')?.value,
-      dataAtto: this.form.get('dataAtto')?.value,
-      dataInvioAtto: this.form.get('dataInvioAtto')?.value,
-      idStruttura: this.form.get('struttura')?.value,
-      numAtto: this.form.get('numAtto')?.value,
+      idAtto,
+      attoType,
+      idStato,
+      oggetto,
+      dataAtto,
+      dataInvioAtto,
+      idStruttura,
+      numAtto,
       ...this.pagingFilter,
     };
+
+    return this.getRequest();
   }
 
-  cerca() {
-    this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
-  }
-
-  resetta() {
+  reset() {
     this.form = this.#viewService.getEmptyForm();
-  }
-
-  modifica(row: AttoResponse): void {
-    console.log('modifica', row);
-  }
-  valida(row: AttoResponse): void {
-    console.log('valida', row);
-  }
-  rifiuta(row: AttoResponse): void {
-    console.log('rifiuta', row);
-  }
-  elimina(row: AttoResponse): void {
-    console.log('elimina', row);
-  }
-  anteprimaPdf(row: AttoResponse): void {
-    console.log('anteprimaPdf', row);
-  }
-  anteprimaHtml(row: AttoResponse): void {
-    console.log('anteprimaHtml', row);
-  }
-  consultaStorico(row: AttoResponse): void {
-    console.log('consultaStorico', row);
-  }
-  validaSelezionati() {
-    console.log('validaSelezionati');
-  }
-  rifiutaSelezionati() {
-    console.log('rifiutaSelezionati');
   }
 }

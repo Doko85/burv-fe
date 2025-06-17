@@ -56,11 +56,11 @@ export class ConsultaStoricoComponent implements AfterViewInit {
   }
 
   getRequest(): ActHistoryRequest {
+    const { operation, operationDate } = this.form.getRawValue();
     return {
       idAtto: this.atto().idAtto,
-      numAtto: this.form.get('consultaStorico_numAtto')?.value,
-      operation: this.form.get('consultaStorico_operazione')?.value,
-      operationDate: this.form.get('consultaStorico_dataOperazione')?.value,
+      operation,
+      operationDate,
       ...this.pagingFilter,
     };
   }
@@ -73,11 +73,11 @@ export class ConsultaStoricoComponent implements AfterViewInit {
     this.pagingFilter.pageSize = paginator.pageSize;
   }
 
-  cerca() {
+  search() {
     this.store.dispatch(AttoActions.viewActHistory({ request: this.getRequest() }));
   }
 
-  resetta() {
+  reset() {
     this.form = this.#viewService.getEmptyForm();
   }
 }

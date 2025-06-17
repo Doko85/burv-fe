@@ -1,20 +1,14 @@
-import { Paginator } from '@components/layout/paginator/models/paginator.view';
-import { TableColumn } from '@components/layout/table/models/table-column.type';
 import { TableComponent } from '@components/layout/table/table.component';
-import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { AttoSearchType } from '@features/ricerca-atti/models/atto-search-type.enum';
 import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
-import { GridData } from '@models/types/grid-data.type';
-import { PagingFilter } from '@models/types/pagin-filter.type';
-import { Store } from '@ngrx/store';
-import { AttoActions } from '@store/actions/atto.actions';
+import { BaseRicercaComponent } from '@features/ricerca-atti/shared/base-ricerca/base-ricerca.component';
 import { selectCercaAtto } from '@store/selectors/atto.selector';
 
 import { CommonModule, DatePipe } from '@angular/common';
 import { AfterViewInit, Component, inject, TemplateRef, viewChild } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
-import { Observable } from 'rxjs';
+import { DialogService } from 'primeng/dynamicdialog';
 
 import { Nv12DpgrOpgr143ViewService } from './services/nv12-dpgr-opgr-143.view.service';
 
@@ -23,86 +17,43 @@ import { Nv12DpgrOpgr143ViewService } from './services/nv12-dpgr-opgr-143.view.s
   imports: [TableComponent, ReactiveFormsModule, DatePipe, CommonModule],
   templateUrl: './nv12-dpgr-opgr-143.component.html',
   styleUrl: './nv12-dpgr-opgr-143.component.scss',
-  providers: [Nv12DpgrOpgr143ViewService],
+  providers: [Nv12DpgrOpgr143ViewService, DialogService],
 })
-export default class Nv12DpgrOpgr143Component implements AfterViewInit {
+export default class Nv12DpgrOpgr143Component extends BaseRicercaComponent implements AfterViewInit {
   readonly #viewService = inject(Nv12DpgrOpgr143ViewService);
 
   dataAttoTpl = viewChild('dataAttoTpl', { read: TemplateRef });
 
-  columns?: TableColumn[];
-
   form!: FormGroup;
 
-  readonly store = inject(Store);
-
-  cercaAtto$!: Observable<GridData<AttoResponse> | undefined>;
-
-  pagingFilter?: PagingFilter;
-
-  attoSearchType: AttoSearchType = AttoSearchType.NONVALIDATI_I_II_DPGR_OPGR_143_DA_VALIDARE;
-
-  constructor() {
+  constructor(dialogService: DialogService) {
+    super(dialogService);
     this.form = this.#viewService.getEmptyForm();
+    this.attoSearchType = AttoSearchType.NONVALIDATI_I_II_DPGR_OPGR_143_DA_VALIDARE;
   }
 
   ngAfterViewInit(): void {
     this.columns = this.#viewService.getColumns(this.dataAttoTpl()!);
     this.cercaAtto$ = this.store.select(selectCercaAtto);
-    this.cerca();
-  }
-  onPageChanged(paginator: Paginator) {
-    if (!this.pagingFilter) {
-      this.pagingFilter = {};
-    }
-    this.pagingFilter.pageIndex = paginator.currentPage;
-    this.pagingFilter.pageSize = paginator.pageSize;
-    this.cerca();
+    this.search();
   }
 
-  getRequest(): CercaAttoRequest {
-    return {
+  override setRequest(): CercaAttoRequest {
+    const { idAtto, tipologia: attoType, oggetto, numAtto, dataAtto } = this.form.getRawValue();
+    this.attoRequest = {
       attoSearchType: this.attoSearchType,
-      idAtto: this.form.get('idAtto')?.value,
-      attoType: this.form.get('tipologia')?.value,
-      oggetto: this.form.get('oggetto')?.value,
-      numAtto: this.form.get('numAtto')?.value,
-      dataAtto: this.form.get('dataAtto')?.value,
+      idAtto,
+      attoType,
+      oggetto,
+      numAtto,
+      dataAtto,
       ...this.pagingFilter,
     };
+
+    return this.getRequest();
   }
 
-  cerca() {
-    this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
-  }
-
-  resetta() {
+  reset() {
     this.form = this.#viewService.getEmptyForm();
-  }
-  modifica(row: AttoResponse): void {
-    console.log('modifica', row);
-  }
-  valida(row: AttoResponse): void {
-    console.log('valida', row);
-  }
-  elimina(row: AttoResponse): void {
-    console.log('elimina', row);
-  }
-  anteprimaPdf(row: AttoResponse): void {
-    console.log('anteprimaPdf', row);
-  }
-  anteprimaHtml(row: AttoResponse): void {
-    console.log('anteprimaHtml', row);
-  }
-  consultaSotrico(row: AttoResponse): void {
-    console.log('consultaSotrico', row);
-  }
-
-  validaSelezionati() {
-    console.log('valida');
-  }
-
-  rifiutaSelezionati() {
-    console.log('rifiuta');
   }
 }

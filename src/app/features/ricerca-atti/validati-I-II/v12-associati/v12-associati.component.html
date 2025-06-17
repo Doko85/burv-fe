@@ -72,8 +72,8 @@
     </form>
 
     <div class="filter-actions">
-      <button type="button" class="btn btn-custom btn-action" (click)="cerca()" title="Cerca">Filtra</button>
-      <button type="button" class="btn btn-custom btn-outline-secondary" (click)="resetta()">Reset</button>
+      <button type="button" class="btn btn-custom btn-action" (click)="search()" title="Cerca">Filtra</button>
+      <button type="button" class="btn btn-custom btn-outline-secondary" (click)="reset()">Reset</button>
     </div>
   }
 </section>
@@ -88,17 +88,17 @@
       [selectable]="userSessionService.userHasFunctionalities(['Azione_Atto_Valida_Massivo', 'Azione_Atto_Rifiuta_Massivo'])"
       elementDiscriminator="idAtto"
       [dblClickableRows]="true"
-      (dblClickedRow)="modifica($event)"
+      (dblClickedRow)="edit($event)"
       (paginatorChange)="onPageChanged($event)" />
   }
 </section>
 
 <footer>
   <section class="action-groups">
-    <button type="button" *appHasFunctionality="'Azione_Atto_Valida_Massivo'" class="btn btn-custom btn-action" (click)="validaSelezionati()" title="Cerca">
+    <button type="button" *appHasFunctionality="'Azione_Atto_Valida_Massivo'" class="btn btn-custom btn-action" (click)="validateMany()" title="Cerca">
       Valida
     </button>
-    <button type="button" *appHasFunctionality="'Azione_Atto_Rifiuta_Massivo'" class="btn btn-custom btn-outline-secondary" (click)="rifiutaSelezionati()">
+    <button type="button" *appHasFunctionality="'Azione_Atto_Rifiuta_Massivo'" class="btn btn-custom btn-outline-secondary" (click)="rejectMany()">
       Rifiuta
     </button>
   </section>
@@ -116,22 +116,22 @@
 <ng-template #actionsTemplate let-row>
   <ul class="list-unstyled d-flex justify-content-center align-items-center mb-0">
     <li class="p-1" *appHasFunctionality="'Azione_Atto_Modifica'">
-      <i class="pi pi-pencil" title="Modifica" (click)="$event.stopPropagation(); modifica(row)"></i>
+      <i class="pi pi-pencil" title="Modifica" (click)="$event.stopPropagation(); edit(row)"></i>
     </li>
     <li class="p-1" *appHasFunctionality="'Azione_Atto_Valida'">
-      <i class="pi pi-file-check" title="Valida" (click)="$event.stopPropagation(); valida(row)"></i>
+      <i class="pi pi-file-check" title="Valida" (click)="$event.stopPropagation(); validateMany(row)"></i>
     </li>
     <li class="p-1" *appHasFunctionality="'Azione_Atto_Rifiuta'">
-      <i class="pi pi-times-circle" title="Rifiuta" (click)="$event.stopPropagation(); rifiuta(row)"></i>
+      <i class="pi pi-times-circle" title="Rifiuta" (click)="$event.stopPropagation(); rejectMany(row)"></i>
     </li>
     <li class="p-1" *appHasFunctionality="'Azione_Atto_Anteprima'">
-      <i class="pi pi-file-pdf" title="Anteprima Pdf" (click)="$event.stopPropagation(); anteprimaPdf(row)"></i>
+      <i class="pi pi-file-pdf" title="Anteprima PDF" (click)="$event.stopPropagation(); pdfPreview(row)"></i>
     </li>
     <li class="p-1" *appHasFunctionality="'Azione_Atto_Anteprima'">
-      <i class="pi pi-file" title="Anteprima Html" (click)="$event.stopPropagation(); anteprimaHtml(row)"></i>
+      <i class="pi pi-file" title="Anteprima HTML" (click)="$event.stopPropagation(); htmlPreview(row)"></i>
     </li>
     <li class="p-1" *appHasFunctionality="'Azione_Atto_Storico'">
-      <i class="pi pi-book" title="Consulta Storico" (click)="$event.stopPropagation(); consultaStorico(row)"></i>
+      <i class="pi pi-book" title="Consulta Storico" (click)="$event.stopPropagation(); viewHistory(row)"></i>
     </li>
   </ul>
 </ng-template>

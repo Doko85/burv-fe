@@ -55,11 +55,11 @@ export default class BollettiniDaFirmareComponent implements OnInit, AfterViewIn
     this.#store.dispatch(BollettinoActions.getTipologiaBollettino());
   }
 
-  resetta() {
+  reset() {
     this.form = this.#viewService.getEmptyForm();
   }
 
-  cerca() {
+  search() {
     this.#store.dispatch(BollettinoActions.getBollettiniDaFirmare(this.getRequest()));
   }
 
@@ -69,7 +69,7 @@ export default class BollettiniDaFirmareComponent implements OnInit, AfterViewIn
     }
     this.pagingFilter.pageIndex = paginator.currentPage;
     this.pagingFilter.pageSize = paginator.pageSize;
-    this.cerca();
+    this.search();
   }
 
   firma(row: BollettinoDaFirmare) {

@@ -4,7 +4,7 @@ import { Injectable, TemplateRef } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 
 @Injectable()
-export class Nv12DdrOrdInt143ViewService {
+export class Nv12DdrOdrInt143ViewService {
   getColumns(dataAttoTpl: TemplateRef<unknown>): TableColumn[] {
     return [
       { propName: 'idAtto', label: 'codice interno', template: null },

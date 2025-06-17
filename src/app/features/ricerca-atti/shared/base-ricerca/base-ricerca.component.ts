@@ -2,12 +2,16 @@ import { ConfirmDialogComponent } from '@components/layout/confirm-dialog/confir
 import { ConfirmDialogConfig } from '@components/layout/confirm-dialog/types/confirm-dialog-config.type';
 import { Paginator } from '@components/layout/paginator/models/paginator.view';
 import { TableColumn } from '@components/layout/table/models/table-column.type';
+import { TableComponent } from '@components/layout/table/table.component';
 import { ConsultaStoricoComponent } from '@features/ricerca-atti/components/consulta-storico/consulta-storico.component';
+import { SendActModalComponent } from '@features/ricerca-atti/components/send-act-modal/send-act-modal.component';
+import { SendActModalData } from '@features/ricerca-atti/components/send-act-modal/types/send-act-data.type';
 import { ValidaAssociaComponent } from '@features/ricerca-atti/components/valida-associa/valida-associa.component';
 import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { AttoSearchType } from '@features/ricerca-atti/models/atto-search-type.enum';
 import { AttoUserActions, AttoUserActionsType } from '@features/ricerca-atti/models/atto-user-actions.type';
 import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
+import { AttoStates } from '@models/enums/atto-states.enum';
 import { GridData } from '@models/types/grid-data.type';
 import { PagingFilter } from '@models/types/pagin-filter.type';
 import { Store } from '@ngrx/store';
@@ -16,7 +20,7 @@ import { AttoActions } from '@store/actions/atto.actions';
 import { selectActionExecuted } from '@store/selectors/atto.selector';
 import { AppState } from '@store/states/app.state';
 
-import { Component, DestroyRef, inject } from '@angular/core';
+import { Component, DestroyRef, inject, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
 
 import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
@@ -42,6 +46,8 @@ export class BaseRicercaComponent {
   readonly destroyRef = inject(DestroyRef);
   readonly userSessionService = inject(UserSessionService);
 
+  tableRef = viewChild(TableComponent, { read: TableComponent });
+
   constructor(protected dialogService: DialogService) {
     this.store
       .select(selectActionExecuted)
@@ -50,7 +56,7 @@ export class BaseRicercaComponent {
         next: () => {
           this.dialogRef?.close();
           this.dialogRef = undefined;
-          this.cerca();
+          this.search();
           this.store.dispatch(AttoActions.setActionExecuted({ actionExecuted: false }));
         },
         error: (error) => console.error('Error fetching action executed state:', error),
@@ -65,11 +71,17 @@ export class BaseRicercaComponent {
     }
     this.pagingFilter.pageIndex = paginator.currentPage;
     this.pagingFilter.pageSize = paginator.pageSize;
-    this.cerca();
+    this.search();
   }
 
-  cerca() {
+  search() {
+    this.setRequest();
     this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
+    this.tableRef()?.resetSelection();
+  }
+
+  setRequest(): CercaAttoRequest | undefined {
+    return undefined;
   }
 
   getRequest(): CercaAttoRequest {
@@ -83,10 +95,15 @@ export class BaseRicercaComponent {
   }
 
   // #region Massive Actions
-  validate(atti: AttoResponse[]) {
+  validateMany(atto?: AttoResponse) {
     if (this.actions.includes(AttoUserActions.ValidaMassivo)) {
+      const atti = structuredClone(this.tableRef()?.getSelectedItems()) || [];
       if (atti.length === 0) {
-        return;
+        if (atto) {
+          atti.push(atto);
+        } else {
+          return;
+        }
       }
 
       this.dialogRef = this.dialogService.open(ValidaAssociaComponent, {
@@ -94,11 +111,11 @@ export class BaseRicercaComponent {
           atti,
           onConfirm: (numBollettino: number) => {
             console.log(numBollettino);
-            this.store.dispatch(AttoActions.validateActsAsync({ ids: atti.map((atto) => atto.idAtto), numBollettino, request: this.getRequest() }));
+            this.store.dispatch(AttoActions.validateActsAsync({ ids: atti.map((atto) => atto.idAtto), numBollettino }));
           },
           onClose: () => {
             this.dialogRef?.close();
-            this.cerca();
+            this.search();
           },
         },
         header: 'Valida Atto',
@@ -107,14 +124,24 @@ export class BaseRicercaComponent {
     }
   }
 
-  reject(atti: AttoResponse[]) {
+  rejectMany(atto?: AttoResponse) {
     if (this.actions.includes(AttoUserActions.RifiutaMassivo)) {
+      const atti = structuredClone(this.tableRef()?.getSelectedItems()) || [];
+
+      if (atti.length === 0) {
+        if (atto) {
+          atti.push(atto);
+        } else {
+          return;
+        }
+      }
+
       const data: ConfirmDialogConfig = {
-        message: 'Sei sicuro di voler rifiutare gli atti selezionati?',
+        message: `Sei sicuro di voler rifiutare ${atti.length > 1 ? 'gli atti selezionati' : "l'atto selezionato"}?`,
         confirmLabel: 'Conferma',
         rejectLabel: 'Annulla',
         confirm: () => {
-          this.store.dispatch(AttoActions.rejectActsAsync({ ids: atti.map((atto) => atto.idAtto), request: this.getRequest() }));
+          this.store.dispatch(AttoActions.rejectActsAsync({ ids: atti.map((atto) => atto.idAtto) }));
         },
       };
 
@@ -126,14 +153,15 @@ export class BaseRicercaComponent {
     }
   }
 
-  removeMany(atti: AttoResponse[]) {
+  removeMany() {
+    const atti = structuredClone(this.tableRef()?.getSelectedItems()) || [];
     if (this.actions.includes(AttoUserActions.EliminaMassivo)) {
       const data: ConfirmDialogConfig = {
         message: 'Sei sicuro di voler eliminare gli atti selezionati?',
         confirmLabel: 'Conferma',
         rejectLabel: 'Annulla',
         confirm: () => {
-          this.store.dispatch(AttoActions.deleteActsAsync({ ids: atti.map((atto) => atto.idAtto), request: this.getRequest() }));
+          this.store.dispatch(AttoActions.deleteActsAsync({ ids: atti.map((atto) => atto.idAtto) }));
         },
       };
 
@@ -158,20 +186,41 @@ export class BaseRicercaComponent {
       this.dialogRef = this.dialogService.open(ConsultaStoricoComponent, {
         inputValues: { atto },
         header: 'Consulta Storico Atto',
-        width: '70%',
+        width: '80%',
+        height: '80%',
       });
     }
   }
 
   pdfPreview(atto: AttoResponse) {
     if (this.actions.includes(AttoUserActions.Anteprima)) {
-      this.store.dispatch(AttoActions.pDFPreview({ atto }));
+      const data: ConfirmDialogConfig = {
+        message: "Scaricare l'anteprima in PDF dell'atto selezionato?",
+        selectable: true,
+        selectionLabel: 'Scarica anche gli allegati',
+        confirmLabel: 'Conferma',
+        rejectLabel: 'Annulla',
+        confirm: (selected: boolean | undefined) => {
+          this.store.dispatch(AttoActions.pDFPreview({ atto, attachments: selected ?? false }));
+        },
+      };
+      this.dialogRef = this.dialogService.open(ConfirmDialogComponent, { data, header: `Download anteprima PDF atto n°${atto.numAtto}`, width: '30%' });
     }
   }
 
   htmlPreview(atto: AttoResponse) {
     if (this.actions.includes(AttoUserActions.Anteprima)) {
-      this.store.dispatch(AttoActions.hTMLPreview({ atto }));
+      const data: ConfirmDialogConfig = {
+        message: "Scaricare l'anteprima in HTML dell'atto selezionato?",
+        selectable: true,
+        selectionLabel: 'Scarica anche gli allegati',
+        confirmLabel: 'Conferma',
+        rejectLabel: 'Annulla',
+        confirm: (selected: boolean | undefined) => {
+          this.store.dispatch(AttoActions.hTMLPreview({ atto, attachments: selected ?? false }));
+        },
+      };
+      this.dialogRef = this.dialogService.open(ConfirmDialogComponent, { data, header: `Download anteprima HTML atto n°${atto.numAtto}`, width: '30%' });
     }
   }
 
@@ -189,9 +238,25 @@ export class BaseRicercaComponent {
     }
   }
 
-  toggleAttachableStatus(atti: AttoResponse[]) {
+  toggleAttachableStatus() {
     if (this.actions.includes(AttoUserActions.AssociaAlPersonale)) {
-      this.store.dispatch(AttoActions.toggleAttachableStatusActsAsync({ ids: atti.map((atto) => atto.idAtto), request: this.getRequest() }));
+      const atti = structuredClone(this.tableRef()?.getSelectedItems()) || [];
+      this.store.dispatch(AttoActions.toggleAttachableStatusActsAsync({ ids: atti.map((atto) => atto.idAtto) }));
+    }
+  }
+
+  send(atto: AttoResponse): void {
+    if (this.actions.includes(AttoUserActions.Invia)) {
+      const attoToSend = structuredClone(atto);
+      attoToSend.fkStato = AttoStates.DaValidare;
+
+      const data: SendActModalData = {
+        atto: attoToSend,
+        confirm: () => {
+          this.store.dispatch(AttoActions.saveAct({ atto: attoToSend }));
+        },
+      };
+      this.dialogRef = this.dialogService.open(SendActModalComponent, { data, header: `Invio Atto in Validazione`, width: '50%' });
     }
   }
   // #endregion

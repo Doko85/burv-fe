@@ -1,73 +1,46 @@
-import { ModalComponent } from '@components/layout/modal/modal.component';
-import { createPaginator, Paginator } from '@components/layout/paginator/models/paginator.view';
-import { TableColumn } from '@components/layout/table/models/table-column.type';
+import { createPaginator } from '@components/layout/paginator/models/paginator.view';
 import { TableComponent } from '@components/layout/table/table.component';
 import { selectEnti_inserzionista, selectStati_atto, selectStrutture, selectTypes } from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { CercaAttiViewService } from '@features/ricerca-atti/cerca-atti/services/cerca-atti.view.service';
-import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
-import { GridData } from '@models/types/grid-data.type';
 import { ListItem } from '@models/types/list-item.type';
-import { PagingFilter } from '@models/types/pagin-filter.type';
-import { Store } from '@ngrx/store';
 import { CustomDatePipe } from '@providers/pipes/custom-date.pipe';
-import { AttoActions } from '@store/actions/atto.actions';
 import { selectCercaAtto } from '@store/selectors/atto.selector';
 
 import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, inject, OnInit, TemplateRef, viewChild } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
+import { DialogService } from 'primeng/dynamicdialog';
 import { Observable } from 'rxjs';
 
-import { ConsultaStoricoComponent } from '../components/consulta-storico/consulta-storico.component';
-import { RifiutaAttoComponent } from '../components/rifiuta-atto/rifiuta-atto.component';
 import { AttoSearchType } from '../models/atto-search-type.enum';
 import { CercaAttoRequest } from '../models/cerca-atto-request.type';
-import { RifiutaAtto } from '../models/rifiuta-atto-request';
+import { BaseRicercaComponent } from '../shared/base-ricerca/base-ricerca.component';
 import { EnteInserzionistaAutocompleteComponent } from '../shared/ente-inserzionista-autocomplete/ente-inserzionista-autocomplete.component';
 
 @Component({
   selector: 'app-cerca-atti',
-  imports: [
-    TableComponent,
-    ReactiveFormsModule,
-    CustomDatePipe,
-    ModalComponent,
-    RifiutaAttoComponent,
-    ConsultaStoricoComponent,
-    CommonModule,
-    EnteInserzionistaAutocompleteComponent,
-  ],
+  imports: [TableComponent, ReactiveFormsModule, CustomDatePipe, CommonModule, EnteInserzionistaAutocompleteComponent],
   templateUrl: './cerca-atti.component.html',
   styleUrl: './cerca-atti.component.scss',
-  providers: [CercaAttiViewService],
+  providers: [CercaAttiViewService, DialogService],
 })
-export default class CercaAttiComponent implements OnInit, AfterViewInit {
+export default class CercaAttiComponent extends BaseRicercaComponent implements OnInit, AfterViewInit {
   readonly #viewService = inject(CercaAttiViewService);
-  readonly store = inject(Store);
 
   dataAttoTpl = viewChild('dataAttoTpl', { read: TemplateRef });
   dataInvioAttoTpl = viewChild('dataInvioAttoTpl', { read: TemplateRef });
 
-  attoSearchType: AttoSearchType = AttoSearchType.CERCA_ATTO;
-
-  cercaAtto$!: Observable<GridData<AttoResponse> | undefined>;
-  columns?: TableColumn[];
-  pagingFilter?: PagingFilter;
   form!: FormGroup;
-  attoModal?: AttoResponse;
-  validaOpen = false;
-  eliminaOpen = false;
-  rifiutaOpen = false;
-  consultaStoricoOpen = false;
-
   attoStates$: Observable<ListItem[]>;
   attoTypes$: Observable<ListItem[]>;
   strutture$: Observable<ListItem[]>;
   entiInserzionista$: Observable<Record<string, ListItem[]>>;
 
-  constructor() {
+  constructor(dialogService: DialogService) {
+    super(dialogService);
+    this.attoSearchType = AttoSearchType.CERCA_ATTO;
     this.form = this.#viewService.getEmptyForm();
     this.attoStates$ = this.store.select(selectStati_atto);
     this.attoTypes$ = this.store.select(selectTypes);
@@ -88,17 +61,8 @@ export default class CercaAttiComponent implements OnInit, AfterViewInit {
     this.onPageChanged(createPaginator());
   }
 
-  onPageChanged(paginator: Paginator) {
-    if (!this.pagingFilter) {
-      this.pagingFilter = {};
-    }
-    this.pagingFilter.pageIndex = paginator.currentPage;
-    this.pagingFilter.pageSize = paginator.pageSize;
-    this.cerca();
-  }
-
-  getRequest(): CercaAttoRequest {
-    return {
+  override setRequest(): CercaAttoRequest {
+    this.attoRequest = {
       attoSearchType: this.attoSearchType,
       numAtto: this.form.get('numAtto')?.value,
       dataAtto: this.form.get('dataAtto')?.value,
@@ -106,73 +70,11 @@ export default class CercaAttiComponent implements OnInit, AfterViewInit {
       idStruttura: this.form.get('struttura')?.value,
       ...this.pagingFilter,
     };
+
+    return this.getRequest();
   }
 
-  openValida(row: AttoResponse): void {
-    this.attoModal = row;
-    this.validaOpen = true;
-  }
-
-  confermaValidazione(idBollettino: number | undefined) {
-    if (idBollettino) {
-      console.log('Valida e Associa atto al bollettino', idBollettino);
-    } else {
-      console.log('Valida atto');
-    }
-    // logica di eliminazione dell'atto
-    this.closeModal();
-  }
-
-  openElimina(row: AttoResponse): void {
-    console.log('elimina', row);
-    this.attoModal = row;
-    this.eliminaOpen = true;
-  }
-
-  confermaEliminazione() {
-    // logica di eliminazione dell'atto
-    this.closeModal();
-  }
-
-  openRifiuta(row: AttoResponse): void {
-    this.attoModal = row;
-    this.rifiutaOpen = true;
-  }
-
-  confermaRifiuta(rifiutaAtto: RifiutaAtto) {
-    console.log('confermaRifiuta', rifiutaAtto);
-    this.closeModal();
-  }
-
-  openConsultaStorico(row: AttoResponse): void {
-    this.attoModal = row;
-    this.consultaStoricoOpen = true;
-  }
-
-  closeModal() {
-    this.validaOpen = false;
-    this.rifiutaOpen = false;
-    this.eliminaOpen = false;
-    this.consultaStoricoOpen = false;
-    this.attoModal = undefined;
-  }
-
-  cerca() {
-    this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
-  }
-
-  resetta() {
+  reset() {
     this.form = this.#viewService.getEmptyForm();
-  }
-
-  modifica(row: AttoResponse): void {
-    console.log('modifica', row);
-  }
-
-  anteprimaPdf(row: AttoResponse): void {
-    console.log('anteprimaPdf', row);
-  }
-  anteprimaHtml(row: AttoResponse): void {
-    console.log('anteprimaHtml', row);
   }
 }

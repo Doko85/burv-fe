@@ -30,8 +30,8 @@
     </form>
 
     <div class="filter-actions">
-      <button type="button" class="btn btn-custom btn-action" (click)="cerca()" title="Cerca">Filtra</button>
-      <button type="button" class="btn btn-custom btn-outline-secondary" (click)="resetta()">Reset</button>
+      <button type="button" class="btn btn-custom btn-action" (click)="search()" title="Cerca">Filtra</button>
+      <button type="button" class="btn btn-custom btn-outline-secondary" (click)="reset()">Reset</button>
     </div>
   }
 </section>
@@ -45,33 +45,30 @@
       [actionsTemplate]="actionsTemplate"
       elementDiscriminator="idAtto"
       [dblClickableRows]="true"
-      (dblClickedRow)="modifica($event)"
+      (dblClickedRow)="edit($event)"
       (paginatorChange)="onPageChanged($event)" />
   }
 </section>
 
 <!-- #region templates -->
 <ng-template #dataAttoTpl let-row>
-  {{ row.dataAtto | date }}
+  {{ row.dtDataAtto | date }}
 </ng-template>
 
 <ng-template #dataInvioAttoTpl let-row>
-  {{ row.dataInvioAtto | date }}
+  {{ row.dtInvio | date }}
 </ng-template>
 
 <ng-template #actionsTemplate let-row>
   <ul class="list-unstyled d-flex justify-content-center align-items-center mb-0">
     <li class="p-1" *appHasFunctionality="'Azione_Atto_Modifica'">
-      <i class="pi pi-pencil" title="Modifica" (click)="$event.stopPropagation(); modifica(row)"></i>
+      <i class="pi pi-pencil" title="Modifica" (click)="$event.stopPropagation(); edit(row)"></i>
     </li>
     <li class="p-1" *appHasFunctionality="'Azione_Atto_Invia'">
-      <i class="pi pi-send" title="Invia" (click)="$event.stopPropagation(); invia(row)"></i>
+      <i class="pi pi-send" title="Invia" (click)="$event.stopPropagation(); send(row)"></i>
     </li>
     <li class="p-1" *appHasFunctionality="'Azione_Atto_Anteprima'">
-      <i class="pi pi-file-pdf" title="Anteprima Pdf" (click)="$event.stopPropagation(); anteprimaPdf(row)"></i>
-    </li>
-    <li class="p-1" *appHasFunctionality="'Azione_Atto_Anteprima'">
-      <i class="pi pi-file" title="Anteprima Html" (click)="$event.stopPropagation(); anteprimaHtml(row)"></i>
+      <i class="pi pi-file-pdf" title="Anteprima PDF" (click)="$event.stopPropagation(); pdfPreview(row)"></i>
     </li>
   </ul>
 </ng-template>

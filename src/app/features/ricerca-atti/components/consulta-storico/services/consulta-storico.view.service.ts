@@ -18,9 +18,8 @@ export class ConsultaStoricoViewService {
 
   getEmptyForm(): FormGroup {
     return new FormGroup({
-      consultaStorico_numAtto: new FormControl(null),
-      consultaStorico_operazione: new FormControl(null),
-      consultaStorico_dataOperazione: new FormControl(null),
+      operation: new FormControl(null),
+      operationDate: new FormControl(null),
     });
   }
 }

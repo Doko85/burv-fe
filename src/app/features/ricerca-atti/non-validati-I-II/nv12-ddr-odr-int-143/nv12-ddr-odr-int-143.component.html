@@ -1,6 +1,6 @@
 <section class="d-flex flex-column g-3 p-3">
   <h2>Atti non Validati - Gestione Inserzioni</h2>
-  <p>Atti non Validati parte I e II - DDR/ODR INTEGRALI DA VALIDARE</p>
+  <p>Atti non Validati parte I e II - DDR/ODR integrali da 143 da Validare</p>
   @if (form) {
     <form [formGroup]="form">
       <div>
@@ -26,8 +26,8 @@
     </form>
 
     <div class="filter-actions">
-      <button type="button" class="btn btn-custom btn-action" (click)="cerca()" title="Cerca">Filtra</button>
-      <button type="button" class="btn btn-custom btn-outline-secondary" (click)="resetta()">Reset</button>
+      <button type="button" class="btn btn-custom btn-action" (click)="search()" title="Cerca">Filtra</button>
+      <button type="button" class="btn btn-custom btn-outline-secondary" (click)="reset()">Reset</button>
     </div>
   }
 </section>
@@ -42,31 +42,31 @@
       [selectable]="true"
       elementDiscriminator="idAtto"
       [dblClickableRows]="true"
-      (dblClickedRow)="modifica($event)"
+      (dblClickedRow)="edit($event)"
       (paginatorChange)="onPageChanged($event)" />
   }
 </section>
 
 <footer>
   <section class="action-groups">
-    <button type="button" class="btn btn-custom btn-action" (click)="validaSelezionati()" title="Cerca">Valida</button>
-    <button type="button" class="btn btn-custom btn-outline-secondary" (click)="rifiutaSelezionati()">Rifiuta</button>
+    <button type="button" class="btn btn-custom btn-action" (click)="validateMany()" title="Cerca">Valida</button>
+    <button type="button" class="btn btn-custom btn-outline-secondary" (click)="rejectMany()">Rifiuta</button>
   </section>
 </footer>
 
 <!-- #region templates -->
 <ng-template #dataAttoTpl let-row>
-  {{ row.dataAtto | date }}
+  {{ row.dtDataAtto | date }}
 </ng-template>
 
 <ng-template #actionsTemplate let-row>
   <ul class="list-unstyled d-flex justify-content-center align-items-center mb-0">
-    <li class="p-1"><i class="pi pi-pencil" title="Modifica" (click)="$event.stopPropagation(); modifica(row)"></i></li>
-    <li class="p-1"><i class="pi pi-file-check" title="Valida" (click)="$event.stopPropagation(); valida(row)"></i></li>
-    <li class="p-1"><i class="pi pi-trash" title="Elimina" (click)="$event.stopPropagation(); elimina(row)"></i></li>
-    <li class="p-1"><i class="pi pi-file-pdf" title="Anteprima Pdf" (click)="$event.stopPropagation(); anteprimaPdf(row)"></i></li>
-    <li class="p-1"><i class="pi pi-file" title="Anteprima Html" (click)="$event.stopPropagation(); anteprimaHtml(row)"></i></li>
-    <li class="p-1"><i class="pi pi-book" title="Consulta Storico" (click)="$event.stopPropagation(); consultaSotrico(row)"></i></li>
+    <li class="p-1"><i class="pi pi-pencil" title="Modifica" (click)="$event.stopPropagation(); edit(row)"></i></li>
+    <li class="p-1"><i class="pi pi-file-check" title="Valida" (click)="$event.stopPropagation(); validateMany(row)"></i></li>
+    <li class="p-1"><i class="pi pi-times-circle" title="Rifiuta" (click)="$event.stopPropagation(); rejectMany(row)"></i></li>
+    <li class="p-1"><i class="pi pi-file-pdf" title="Anteprima PDF" (click)="$event.stopPropagation(); pdfPreview(row)"></i></li>
+    <li class="p-1"><i class="pi pi-file" title="Anteprima HTML" (click)="$event.stopPropagation(); htmlPreview(row)"></i></li>
+    <li class="p-1"><i class="pi pi-book" title="Consulta Storico" (click)="$event.stopPropagation(); viewHistory(row)"></i></li>
   </ul>
 </ng-template>
 <!-- #endregion templates -->

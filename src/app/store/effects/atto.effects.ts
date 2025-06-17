@@ -80,8 +80,8 @@ export class AttoEffects {
   pdfPreview$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(AttoActions.pDFPreview),
-      switchMap(({ atto }) =>
-        this.#httpService.downloadPDFPreview(atto).pipe(map((response: HttpResponse<Blob>) => AttoActions.pDFPreviewSuccess({ response }))),
+      switchMap(({ atto, attachments }) =>
+        this.#httpService.downloadPDFPreview(atto, attachments).pipe(map((response: HttpResponse<Blob>) => AttoActions.pDFPreviewSuccess({ response }))),
       ),
     );
   });
@@ -89,8 +89,8 @@ export class AttoEffects {
   htmlPreview$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(AttoActions.hTMLPreview),
-      switchMap(({ atto }) =>
-        this.#httpService.downloadHTMLPreview(atto).pipe(map((response: HttpResponse<Blob>) => AttoActions.hTMLPreviewSuccess({ response }))),
+      switchMap(({ atto, attachments }) =>
+        this.#httpService.downloadHTMLPreview(atto, attachments).pipe(map((response: HttpResponse<Blob>) => AttoActions.hTMLPreviewSuccess({ response }))),
       ),
     );
   });

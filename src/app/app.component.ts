@@ -49,12 +49,11 @@ export class AppComponent implements OnInit {
           this.#oidcSecurityService.authorize();
         }
       });
-    this.#store.dispatch(AccountActions.getMenu());
-    this.menu$ = this.#store.select(selectUserMenu);
     // this.connection = this.#autoSaveService.startConnection();
   }
 
   ngOnInit(): void {
+    this.#store.dispatch(AccountActions.getMenu());
     console.log();
     //   this.connection.then(() => {
     //     timer(0, environment.hubs.gestione_atti_autosave_interval)

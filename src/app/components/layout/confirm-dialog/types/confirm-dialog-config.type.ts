@@ -1,6 +1,8 @@
 export type ConfirmDialogConfig = {
   message: string;
-  confirm: () => void;
+  selectable?: boolean;
+  selectionLabel?: string;
+  confirm: (selected?: boolean) => void;
   confirmLabel?: string;
   reject?: () => void;
   rejectLabel?: string;

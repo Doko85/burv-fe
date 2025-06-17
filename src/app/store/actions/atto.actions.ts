@@ -17,13 +17,13 @@ export const AttoActions = createActionGroup({
     GetTariffarioSuccess: props<{ tariffario: TariffarioGenericoAtto }>(),
 
     // #region Massive Actions
-    ValidateActsAsync: props<{ ids: number[]; numBollettino: number; request: CercaAttoRequest }>(),
+    ValidateActsAsync: props<{ ids: number[]; numBollettino: number }>(),
     ValidateActsAsyncSuccess: emptyProps(),
-    RejectActsAsync: props<{ ids: number[]; request: CercaAttoRequest }>(),
+    RejectActsAsync: props<{ ids: number[] }>(),
     RejectActsAsyncSuccess: emptyProps(),
-    DeleteActsAsync: props<{ ids: number[]; request: CercaAttoRequest }>(),
+    DeleteActsAsync: props<{ ids: number[] }>(),
     DeleteActsAsyncSuccess: emptyProps(),
-    ToggleAttachableStatusActsAsync: props<{ ids: number[]; request: CercaAttoRequest }>(),
+    ToggleAttachableStatusActsAsync: props<{ ids: number[] }>(),
     ToggleAttachableStatusActsAsyncSuccess: emptyProps(),
     // #endregion
 
@@ -34,9 +34,9 @@ export const AttoActions = createActionGroup({
     RejectActSuccess: emptyProps(),
     DeleteAct: props<{ id: number }>(),
     DeleteActSuccess: emptyProps(),
-    HTMLPreview: props<{ atto: AttoResponse }>(),
+    HTMLPreview: props<{ atto: AttoResponse; attachments: boolean }>(),
     HTMLPreviewSuccess: props<{ response: HttpResponse<Blob> }>(),
-    PDFPreview: props<{ atto: AttoResponse }>(),
+    PDFPreview: props<{ atto: AttoResponse; attachments: boolean }>(),
     PDFPreviewSuccess: props<{ response: HttpResponse<Blob> }>(),
     DownloadPromulga: props<{ atto: AttoResponse }>(),
     DownloadPromulgaSuccess: props<{ response: HttpResponse<Blob> }>(),

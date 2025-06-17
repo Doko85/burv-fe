@@ -5,7 +5,7 @@ import { GridData } from '@models/types/grid-data.type';
 import { StoricoAtto } from '@models/types/storico-atto.type';
 import { TariffarioGenericoAtto } from '@models/types/tariffario-generico-atto.type';
 
-import { HttpClient, HttpResponse } from '@angular/common/http';
+import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 
 import { environment } from 'environments/environment';
@@ -68,27 +68,23 @@ export class AttoHttpService {
   }
 
   // Per questo metodo non è presente il parametro idAtto perché l'azione può essere eseguita anche se l'atto non è ancora stato salvato
-  downloadHTMLPreview(atto: AttoResponse): Observable<HttpResponse<Blob>> {
-    return this.#http.post(
-      `${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/htmlPreview`,
-      { atto },
-      {
-        observe: 'response',
-        responseType: 'blob',
-      },
-    );
+  downloadHTMLPreview(atto: AttoResponse, attachments = false): Observable<HttpResponse<Blob>> {
+    const params: HttpParams = new HttpParams().set('attachments', attachments);
+    return this.#http.get(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/${atto.idAtto}/htmlPreview`, {
+      params,
+      observe: 'response',
+      responseType: 'blob',
+    });
   }
 
   // Per questo metodo non è presente il parametro idAtto perché l'azione può essere eseguita anche se l'atto non è ancora stato salvato
-  downloadPDFPreview(atto: AttoResponse): Observable<HttpResponse<Blob>> {
-    return this.#http.post(
-      `${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/pdfPreview`,
-      { atto },
-      {
-        observe: 'response',
-        responseType: 'blob',
-      },
-    );
+  downloadPDFPreview(atto: AttoResponse, attachments = false): Observable<HttpResponse<Blob>> {
+    const params: HttpParams = new HttpParams().set('attachments', attachments);
+    return this.#http.get(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/${atto.idAtto}/pdfPreview`, {
+      params,
+      observe: 'response',
+      responseType: 'blob',
+    });
   }
 
   exportActHistoryExcel(request: ActHistoryRequest): Observable<HttpResponse<Blob>> {

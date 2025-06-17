@@ -14,29 +14,27 @@ import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { DialogService } from 'primeng/dynamicdialog';
 import { Observable } from 'rxjs';
 
-import { Nv12DdrOrdInt143ViewService } from './services/nv12-ddr-ord-int-143.view.service';
+import { Nv12DdrOdrIntValidareViewService } from './services/nv12-ddr-odr-int-validare.view.service';
 
 @Component({
-  selector: 'app-nv12-ddr-ord-int-143',
+  selector: 'app-nv12-ddr-odr-int-validare',
   imports: [TableComponent, ReactiveFormsModule, DatePipe, CommonModule],
-  templateUrl: './nv12-ddr-ord-int-143.component.html',
-  styleUrl: './nv12-ddr-ord-int-143.component.scss',
-  providers: [Nv12DdrOrdInt143ViewService, DialogService],
+  templateUrl: './nv12-ddr-odr-int-validare.component.html',
+  styleUrl: './nv12-ddr-odr-int-validare.component.scss',
+  providers: [Nv12DdrOdrIntValidareViewService, DialogService],
 })
-export default class Nv12DdrOrdInt143Component extends BaseRicercaComponent implements OnInit, AfterViewInit {
-  readonly #viewService = inject(Nv12DdrOrdInt143ViewService);
+export default class Nv12DdrOdrIntValidareComponent extends BaseRicercaComponent implements OnInit, AfterViewInit {
+  readonly #viewService = inject(Nv12DdrOdrIntValidareViewService);
 
   dataAttoTpl = viewChild('dataAttoTpl', { read: TemplateRef });
-
   form!: FormGroup;
   strutture$: Observable<ListItem[]>;
 
   constructor(dialogService: DialogService) {
     super(dialogService);
-
     this.form = this.#viewService.getEmptyForm();
     this.strutture$ = this.store.select(selectStrutture);
-    this.attoSearchType = AttoSearchType.NONVALIDATI_I_II_DDR_ODR_143;
+    this.attoSearchType = AttoSearchType.NONVALIDATI_I_II_DDR_ODR_INTEGRALI_DA_VALIDARE;
   }
 
   ngOnInit(): void {
@@ -46,34 +44,24 @@ export default class Nv12DdrOrdInt143Component extends BaseRicercaComponent impl
   ngAfterViewInit(): void {
     this.columns = this.#viewService.getColumns(this.dataAttoTpl()!);
     this.cercaAtto$ = this.store.select(selectCercaAtto);
-    this.cerca();
+    this.search();
   }
 
-  setRequest(): CercaAttoRequest {
-    const { idAtto, idStruttura, tipologia: attoType, oggetto, dataAtto, numAtto } = this.form.getRawValue();
+  override setRequest(): CercaAttoRequest {
+    const { numAtto, dataAtto, idStruttura } = this.form.getRawValue();
+
     this.attoRequest = {
       attoSearchType: this.attoSearchType,
-      idAtto: idAtto ?? undefined,
-      idStruttura: idStruttura ?? undefined,
-      attoType: attoType ?? undefined,
-      oggetto: oggetto ?? undefined,
-      dataAtto: dataAtto ?? undefined,
-      numAtto: numAtto ?? undefined,
+      numAtto,
+      dataAtto,
+      idStruttura,
       ...this.pagingFilter,
     };
 
     return this.getRequest();
   }
 
-  resetta() {
+  reset() {
     this.form = this.#viewService.getEmptyForm();
-  }
-
-  validaSelezionati() {
-    console.log('validaSelezionati');
-  }
-
-  rifiutaSelezionati() {
-    console.log('rifiutaSelezionati');
   }
 }

@@ -16,16 +16,5 @@ export type AttoResponse = {
   enteInserzionistaName?: string;
   dtInvio?: Date;
   numBurv?: string;
-
-  // idAtto: number;
-  // struttura?: string;
-  // enteInserzionista?: string;
-  // tipologia?: string;
-  // oggetto: string;
-  // dataAtto: Date;
-  // dataInvioAtto?: Date;
-  // numAtto: string;
-  // stato: string;
-  // bollettinoDelPersonale?: boolean;
-  // tipologiaPubblicazione?: string;
+  fkStato?: number;
 };

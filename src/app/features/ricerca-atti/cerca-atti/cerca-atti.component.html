@@ -82,8 +82,8 @@
     </form>
 
     <div class="filter-actions">
-      <button type="button" class="btn btn-custom btn-action" (click)="cerca()" title="Cerca">Filtra</button>
-      <button type="button" class="btn btn-custom btn-outline-secondary" (click)="resetta()">Reset</button>
+      <button type="button" class="btn btn-custom btn-action" (click)="search()" title="Cerca">Filtra</button>
+      <button type="button" class="btn btn-custom btn-outline-secondary" (click)="reset()">Reset</button>
     </div>
   }
 </section>
@@ -95,84 +95,29 @@
       [data]="cercaAtto.values"
       [totalCount]="cercaAtto.totalCount"
       [actionsTemplate]="actionsTemplate"
-      (dblClickedRow)="modifica($event)"
+      (dblClickedRow)="edit($event)"
       (paginatorChange)="onPageChanged($event)" />
   }
 </section>
 
 <!-- #region templates -->
 <ng-template #dataAttoTpl let-row>
-  {{ row.dataAtto | customDate }}
+  {{ row.dtDataAtto | customDate }}
 </ng-template>
 
 <ng-template #dataInvioAttoTpl let-row>
-  {{ row.dataInvioAtto | customDate }}
+  {{ row.dtInvio | customDate }}
 </ng-template>
 
 <ng-template #actionsTemplate let-row>
   <ul class="list-unstyled d-flex justify-content-center align-items-center mb-0">
-    <li class="p-1"><i class="pi pi-pencil" title="Modifica" (click)="$event.stopPropagation(); modifica(row)"></i></li>
-    <li class="p-1"><i class="pi pi-file-check" title="Valida" (click)="$event.stopPropagation(); openValida(row)"></i></li>
-    <li class="p-1"><i class="pi pi-times-circle" title="Rifiuta" (click)="$event.stopPropagation(); openRifiuta(row)"></i></li>
-    <li class="p-1"><i class="pi pi-trash" title="Elimina" (click)="$event.stopPropagation(); openElimina(row)"></i></li>
-    <li class="p-1"><i class="pi pi-file-pdf" title="Anteprima Pdf" (click)="$event.stopPropagation(); anteprimaPdf(row)"></i></li>
-    <li class="p-1"><i class="pi pi-file" title="Anteprima Html" (click)="$event.stopPropagation(); anteprimaHtml(row)"></i></li>
-    <li class="p-1"><i class="pi pi-book" title="Consulta Storico" (click)="$event.stopPropagation(); openConsultaStorico(row)"></i></li>
+    <li class="p-1"><i class="pi pi-pencil" title="Modifica" (click)="$event.stopPropagation(); edit(row)"></i></li>
+    <li class="p-1"><i class="pi pi-file-check" title="Valida" (click)="$event.stopPropagation(); validateMany(row)"></i></li>
+    <li class="p-1"><i class="pi pi-times-circle" title="Rifiuta" (click)="$event.stopPropagation(); rejectMany(row)"></i></li>
+    <li class="p-1"><i class="pi pi-trash" title="Elimina" (click)="$event.stopPropagation(); remove(row)"></i></li>
+    <li class="p-1"><i class="pi pi-file-pdf" title="Anteprima PDF" (click)="$event.stopPropagation(); pdfPreview(row)"></i></li>
+    <li class="p-1"><i class="pi pi-file" title="Anteprima HTML" (click)="$event.stopPropagation(); htmlPreview(row)"></i></li>
+    <li class="p-1"><i class="pi pi-book" title="Consulta Storico" (click)="$event.stopPropagation(); viewHistory(row)"></i></li>
   </ul>
 </ng-template>
 <!-- #endregion templates -->
-
-<!-- #regione modali -->
-
-<!-- #region validazione atti -->
-<!-- @if (validaOpen) {
-  <app-modal title="Validazione/Associazione Atto" [isVisible]="validaOpen" size="xl" [showFooter]="false" (closed)="closeModal()">
-    <app-valida-associa
-      [tipo_atto]="attoModal!.dsTipoAtto"
-      [num_atto]="attoModal!.numAtto"
-      [data_atto]="attoModal!.dtDataAtto"
-      [oggetto_atto]="attoModal!.dsOggettoTxt"
-      (closeSection)="closeModal()"
-      (conferma)="confermaValidazione($event)" />
-  </app-modal>
-} -->
-<!-- #endregion validazione atti -->
-
-<!-- #region rifiuta atto -->
-@if (rifiutaOpen) {
-  <app-modal
-    title="Rifiuta Atto"
-    [isVisible]="rifiutaOpen"
-    size="lg"
-    [showFooter]="false"
-    confirmActionLabel="Conferma"
-    (closed)="closeModal()"
-    (confirm)="confermaEliminazione()">
-    <app-rifiuta-atto [atto]="attoModal!" (rifiutaAtto)="confermaRifiuta($event)" (closeSection)="closeModal()" />
-  </app-modal>
-}
-<!-- #endregion rifiuta atto -->
-
-<!-- #region consulta storico -->
-@if (consultaStoricoOpen) {
-  <app-modal [title]="'Storico Atto ' + attoModal!.idAtto" [isVisible]="consultaStoricoOpen" size="xl" [showFooter]="false" (closed)="closeModal()">
-    <app-consulta-storico [atto]="attoModal!" (closeSection)="closeModal()" />
-  </app-modal>
-}
-<!-- #endregion consulta storico -->
-
-<!-- #region elimina atto -->
-<app-modal
-  [title]="'Elimina Atto Numero ' + attoModal?.numAtto"
-  [isVisible]="eliminaOpen"
-  size="lg"
-  confirmActionLabel="Conferma"
-  (closed)="closeModal()"
-  (confirm)="confermaEliminazione()">
-  <section>
-    <p>Sei sicuro di voler eliminare questo atto? Questa azione è irreversibile.</p>
-  </section>
-</app-modal>
-<!-- #endregion elimina atto -->
-
-<!-- #endregione modali -->
