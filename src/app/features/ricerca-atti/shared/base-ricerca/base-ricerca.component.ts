@@ -4,6 +4,7 @@ import { Paginator } from '@components/layout/paginator/models/paginator.view';
 import { TableColumn } from '@components/layout/table/models/table-column.type';
 import { TableComponent } from '@components/layout/table/table.component';
 import { ConsultaStoricoComponent } from '@features/ricerca-atti/components/consulta-storico/consulta-storico.component';
+import { SendActModalComponent } from '@features/ricerca-atti/components/send-act-modal/send-act-modal.component';
 import { SendActModalData } from '@features/ricerca-atti/components/send-act-modal/types/send-act-data.type';
 import { ValidaAssociaComponent } from '@features/ricerca-atti/components/valida-associa/valida-associa.component';
 import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
@@ -255,7 +256,7 @@ export class BaseRicercaComponent {
           this.store.dispatch(AttoActions.saveAct({ atto: attoToSend }));
         },
       };
-      this.dialogRef = this.dialogService.open(ConfirmDialogComponent, { data, header: `Invio Atto in Validazione`, width: '30%' });
+      this.dialogRef = this.dialogService.open(SendActModalComponent, { data, header: `Invio Atto in Validazione`, width: '50%' });
     }
   }
   // #endregion

@@ -39,11 +39,11 @@ export default class Nv34BozzaComponent extends BaseRicercaComponent implements 
   entiInserzionista$: Observable<Record<string, ListItem[]>>;
 
   get isAdmin(): boolean {
-    return this.userSessionService.selectedRole()?.description === Roles.NEW_AMMINISTRATORE;
+    return this.userSessionService.selectedRole()?.code.toLocaleLowerCase() === Roles.NEW_AMMINISTRATORE.toLocaleLowerCase();
   }
 
   get isInserzionista(): boolean {
-    return this.userSessionService.selectedRole()?.description === Roles.NEW_INSERZIONISTA;
+    return this.userSessionService.selectedRole()?.code.toLocaleLowerCase() === Roles.NEW_INSERZIONISTA.toLocaleLowerCase();
   }
 
   constructor(dialogService: DialogService) {

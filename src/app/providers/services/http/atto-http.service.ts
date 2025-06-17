@@ -70,29 +70,21 @@ export class AttoHttpService {
   // Per questo metodo non è presente il parametro idAtto perché l'azione può essere eseguita anche se l'atto non è ancora stato salvato
   downloadHTMLPreview(atto: AttoResponse, attachments = false): Observable<HttpResponse<Blob>> {
     const params: HttpParams = new HttpParams().set('attachments', attachments);
-    return this.#http.post(
-      `${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/htmlPreview`,
-      { atto },
-      {
-        params,
-        observe: 'response',
-        responseType: 'blob',
-      },
-    );
+    return this.#http.get(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/${atto.idAtto}/htmlPreview`, {
+      params,
+      observe: 'response',
+      responseType: 'blob',
+    });
   }
 
   // Per questo metodo non è presente il parametro idAtto perché l'azione può essere eseguita anche se l'atto non è ancora stato salvato
   downloadPDFPreview(atto: AttoResponse, attachments = false): Observable<HttpResponse<Blob>> {
     const params: HttpParams = new HttpParams().set('attachments', attachments);
-    return this.#http.post(
-      `${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/pdfPreview`,
-      { atto },
-      {
-        params,
-        observe: 'response',
-        responseType: 'blob',
-      },
-    );
+    return this.#http.get(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/${atto.idAtto}/pdfPreview`, {
+      params,
+      observe: 'response',
+      responseType: 'blob',
+    });
   }
 
   exportActHistoryExcel(request: ActHistoryRequest): Observable<HttpResponse<Blob>> {

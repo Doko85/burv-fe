@@ -1,11 +1,12 @@
-@if (data && data.atto) {
+@if (data) {
+  @let atto = data.atto;
   <div class="row g-3">
-    <div class="col-6"><label class="title-in-line">Tipologia Atto:</label> {{ data.atto.dsTipoAtto }}</div>
-    <div class="col-6"><label class="title-in-line">Data Atto:</label> {{ data.atto.dtDataAtto | customDate }}</div>
-    <div class="col-6"><label class="title-in-line">Numero:</label> {{ data.atto.numAtto }}</div>
-    <div class="col-6"><label class="title-in-line">Oggetto:</label> {{ data.atto.dsOggettoTxt }}</div>
+    <div class="col-6"><label class="title-in-line">Tipologia Atto:</label> {{ atto.dsTipoAtto }}</div>
+    <div class="col-6"><label class="title-in-line">Data Atto:</label> {{ atto.dtDataAtto | customDate }}</div>
+    <div class="col-6"><label class="title-in-line">Numero:</label> {{ atto.numAtto }}</div>
+    <div class="col-6"><label class="title-in-line">Oggetto:</label> {{ atto.dsOggettoTxt }}</div>
   </div>
-  <p class="mb-4">Procedere con l'invio di questo atto all'Ufficio Burv per validazione?</p>
+  <p class="my-4">Procedere con l'invio di questo atto all'Ufficio Burv per validazione?</p>
   <footer>
     <section class="action-groups">
       <button type="button" class="btn btn-custom btn-outline-secondary" (click)="ref.close()">Annulla</button>
