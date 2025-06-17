@@ -1,6 +1,5 @@
 import { CustomDatePipe } from '@providers/pipes/custom-date.pipe';
 
-import { JsonPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 
 import { DynamicDialogConfig, DynamicDialogRef } from 'primeng/dynamicdialog';
@@ -9,7 +8,7 @@ import { SendActModalData } from './types/send-act-data.type';
 
 @Component({
   selector: 'app-send-act-modal',
-  imports: [CustomDatePipe, JsonPipe],
+  imports: [CustomDatePipe],
   templateUrl: './send-act-modal.component.html',
   styleUrl: './send-act-modal.component.scss',
 })
