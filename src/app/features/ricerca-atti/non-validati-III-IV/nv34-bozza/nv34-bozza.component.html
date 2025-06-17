@@ -63,7 +63,7 @@
       [actionsTemplate]="actionsTemplate"
       [selectable]="userSessionService.userHasFunctionalities(['Azione_Atto_Valida_Massivo', 'Azione_Atto_Rifiuta_Massivo'])"
       elementDiscriminator="idAtto"
-      [dblClickableRows]="true"
+      [dblClickableRows]="userSessionService.userHasFunctionalities(['Azione_Atto_Modifica'])"
       (dblClickedRow)="edit($event)"
       (paginatorChange)="onPageChanged($event)" />
   }

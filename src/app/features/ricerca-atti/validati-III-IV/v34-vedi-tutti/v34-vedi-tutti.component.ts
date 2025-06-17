@@ -5,7 +5,9 @@ import { AttoSearchType } from '@features/ricerca-atti/models/atto-search-type.e
 import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
 import { BaseRicercaComponent } from '@features/ricerca-atti/shared/base-ricerca/base-ricerca.component';
 import { EnteInserzionistaAutocompleteComponent } from '@features/ricerca-atti/shared/ente-inserzionista-autocomplete/ente-inserzionista-autocomplete.component';
+import { AttoStates } from '@models/enums/atto-states.enum';
 import { ListItem } from '@models/types/list-item.type';
+import { HasFunctionalityDirective } from '@providers/directives/has-functionality.directive';
 import { selectCercaAtto } from '@store/selectors/atto.selector';
 
 import { CommonModule } from '@angular/common';
@@ -20,7 +22,7 @@ import { V34VediTuttiForm } from './types/v34-vedi-tutti-form.type';
 
 @Component({
   selector: 'app-v34-vedi-tutti',
-  imports: [TableComponent, ReactiveFormsModule, CommonModule, EnteInserzionistaAutocompleteComponent],
+  imports: [TableComponent, ReactiveFormsModule, CommonModule, EnteInserzionistaAutocompleteComponent, HasFunctionalityDirective],
   templateUrl: './v34-vedi-tutti.component.html',
   styleUrl: './v34-vedi-tutti.component.scss',
   providers: [V34VediTuttiViewService, DialogService],
@@ -30,6 +32,8 @@ export default class V34VediTuttiComponent extends BaseRicercaComponent implemen
 
   dataAttoTpl = viewChild('dataAttoTpl', { read: TemplateRef });
   dataInvioAttoTpl = viewChild('dataInvioAttoTpl', { read: TemplateRef });
+
+  attoStatesEnum = AttoStates;
 
   form!: FormGroup<V34VediTuttiForm>;
   attoTypes$: Observable<ListItem[]>;

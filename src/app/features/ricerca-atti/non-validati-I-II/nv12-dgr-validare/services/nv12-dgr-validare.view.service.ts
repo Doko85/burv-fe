@@ -9,7 +9,7 @@ export class Nv12DgrValidareViewService {
     return [
       { propName: 'numAtto', label: 'n. atto', template: null },
       { propName: 'dtDataAtto', label: 'data atto', template: dataAttoTpl },
-      { propName: 'dsOggettoTxt', label: 'oggetto', template: null, isClampable: true },
+      { propName: 'dsOggettoTxt', label: 'oggetto', template: null, isClampable: true, bodyClass: 'w-500px' },
       { propName: 'tipologiaPubblicazione', label: 'tipologia di pubblicazione', template: null },
       { propName: 'idAtto', label: 'codice interno', template: null },
     ];

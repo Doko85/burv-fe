@@ -44,7 +44,7 @@
       [totalCount]="cercaAtto.totalCount"
       [actionsTemplate]="actionsTemplate"
       elementDiscriminator="idAtto"
-      [dblClickableRows]="true"
+      [dblClickableRows]="userSessionService.userHasFunctionalities(['Azione_Atto_Modifica'])"
       (dblClickedRow)="edit($event)"
       (paginatorChange)="onPageChanged($event)" />
   }
@@ -61,14 +61,11 @@
 
 <ng-template #actionsTemplate let-row>
   <ul class="list-unstyled d-flex justify-content-center align-items-center mb-0">
-    <li class="p-1" *appHasFunctionality="'Azione_Atto_Modifica'">
-      <i class="pi pi-pencil" title="Modifica" (click)="$event.stopPropagation(); edit(row)"></i>
-    </li>
-    <li class="p-1" *appHasFunctionality="'Azione_Atto_Invia'">
-      <i class="pi pi-send" title="Invia" (click)="$event.stopPropagation(); send(row)"></i>
-    </li>
     <li class="p-1" *appHasFunctionality="'Azione_Atto_Anteprima'">
       <i class="pi pi-file-pdf" title="Anteprima PDF" (click)="$event.stopPropagation(); pdfPreview(row)"></i>
+    </li>
+    <li class="p-1" *appHasFunctionality="'Azione_Atto_Storico'">
+      <i class="pi pi-book" title="Consulta Storico" (click)="$event.stopPropagation(); viewHistory(row)"></i>
     </li>
   </ul>
 </ng-template>

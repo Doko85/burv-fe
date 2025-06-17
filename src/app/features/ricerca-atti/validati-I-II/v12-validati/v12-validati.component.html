@@ -87,7 +87,7 @@
       [actionsTemplate]="actionsTemplate"
       [selectable]="userSessionService.userHasFunctionalities(['Azione_Atto_Valida_Massivo', 'Azione_Atto_Rifiuta_Massivo'])"
       elementDiscriminator="idAtto"
-      [dblClickableRows]="true"
+      [dblClickableRows]="userSessionService.userHasFunctionalities(['Azione_Atto_Modifica'])"
       (dblClickedRow)="edit($event)"
       (paginatorChange)="onPageChanged($event)" />
   }
@@ -119,7 +119,7 @@
       <i class="pi pi-pencil" title="Modifica" (click)="$event.stopPropagation(); edit(row)"></i>
     </li>
     <li class="p-1" *appHasFunctionality="'Azione_Atto_Valida'">
-      <i class="pi pi-file-check" title="Valida" (click)="$event.stopPropagation(); validateMany(row)"></i>
+      <i class="pi pi-file-check" title="Associa" (click)="$event.stopPropagation(); validateMany(row)"></i>
     </li>
     <li class="p-1" *appHasFunctionality="'Azione_Atto_Rifiuta'">
       <i class="pi pi-times-circle" title="Rifiuta" (click)="$event.stopPropagation(); rejectMany(row)"></i>

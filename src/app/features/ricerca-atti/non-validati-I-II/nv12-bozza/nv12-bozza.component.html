@@ -37,7 +37,7 @@
       [actionsTemplate]="actionsTemplate"
       [selectable]="userSessionService.userHasFunctionalities(['Azione_Atto_AssociaAlPersonale', 'Azione_Atto_Valida_Massivo', 'Azione_Atto_Elimina_Massivo'])"
       elementDiscriminator="idAtto"
-      [dblClickableRows]="true"
+      [dblClickableRows]="userSessionService.userHasFunctionalities(['Azione_Atto_Modifica'])"
       (dblClickedRow)="edit($event)"
       (paginatorChange)="onPageChanged($event)" />
   }
@@ -45,6 +45,12 @@
 
 <footer>
   <section class="action-groups">
+    <button type="button" *appHasFunctionality="'Azione_Atto_Elimina_Massivo'" class="btn btn-custom btn-outline-secondary" (click)="removeMany()">
+      Elimina
+    </button>
+    <button type="button" *appHasFunctionality="'Azione_Atto_Valida_Massivo'" class="btn btn-custom btn-action" (click)="validateMany()" title="Valida">
+      Valida
+    </button>
     <button
       type="button"
       *appHasFunctionality="'Azione_Atto_AssociaAlPersonale'"
@@ -52,12 +58,6 @@
       (click)="toggleAttachableStatus()"
       title="Cerca">
       Associabili al Personale
-    </button>
-    <button type="button" *appHasFunctionality="'Azione_Atto_Valida_Massivo'" class="btn btn-custom btn-action" (click)="validateMany()" title="Cerca">
-      Valida
-    </button>
-    <button type="button" *appHasFunctionality="'Azione_Atto_Elimina_Massivo'" class="btn btn-custom btn-outline-secondary" (click)="removeMany()">
-      Elimina
     </button>
   </section>
 </footer>

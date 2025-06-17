@@ -11,7 +11,7 @@ export class InserzionistaInviatiViewService {
     return [
       { propName: 'idAtto', label: 'codice interno', template: null },
       { propName: 'dsTipoAtto', label: 'tipologia', template: null },
-      { propName: 'dsOggettoTxt', label: 'oggetto', template: null, isClampable: true },
+      { propName: 'dsOggettoTxt', label: 'oggetto', template: null, isClampable: true, bodyClass: 'w-500px' },
       { propName: 'numAtto', label: 'n. atto', template: null },
       { propName: 'dtDataAtto', label: 'data atto', template: dataAttoTpl },
       { propName: 'dtDataInvioAtto', label: 'data invio atto', template: dataInvioAttoTpl },
