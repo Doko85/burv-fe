@@ -1,13 +1,15 @@
 import { Component, inject } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
 import { ButtonModule } from 'primeng/button';
+import { CheckboxModule } from 'primeng/checkbox';
 import { DynamicDialogConfig, DynamicDialogRef } from 'primeng/dynamicdialog';
 
 import { ConfirmDialogConfig } from './types/confirm-dialog-config.type';
 
 @Component({
   selector: 'app-confirm-dialog',
-  imports: [ButtonModule],
+  imports: [ButtonModule, CheckboxModule, FormsModule],
   templateUrl: './confirm-dialog.component.html',
   styleUrl: './confirm-dialog.component.scss',
 })
@@ -19,9 +21,11 @@ export class ConfirmDialogComponent {
     return this.config.data;
   }
 
+  selected = false;
+
   accept() {
     if (this.data?.confirm) {
-      this.data.confirm();
+      this.data.confirm(this.data?.selectable ? this.selected : undefined);
     }
 
     this.ref.close(true);

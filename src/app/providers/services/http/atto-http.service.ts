@@ -5,7 +5,7 @@ import { GridData } from '@models/types/grid-data.type';
 import { StoricoAtto } from '@models/types/storico-atto.type';
 import { TariffarioGenericoAtto } from '@models/types/tariffario-generico-atto.type';
 
-import { HttpClient, HttpResponse } from '@angular/common/http';
+import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 
 import { environment } from 'environments/environment';
@@ -68,11 +68,13 @@ export class AttoHttpService {
   }
 
   // Per questo metodo non è presente il parametro idAtto perché l'azione può essere eseguita anche se l'atto non è ancora stato salvato
-  downloadHTMLPreview(atto: AttoResponse): Observable<HttpResponse<Blob>> {
+  downloadHTMLPreview(atto: AttoResponse, attachments = false): Observable<HttpResponse<Blob>> {
+    const params: HttpParams = new HttpParams().set('attachments', attachments);
     return this.#http.post(
       `${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/htmlPreview`,
       { atto },
       {
+        params,
         observe: 'response',
         responseType: 'blob',
       },
@@ -80,11 +82,13 @@ export class AttoHttpService {
   }
 
   // Per questo metodo non è presente il parametro idAtto perché l'azione può essere eseguita anche se l'atto non è ancora stato salvato
-  downloadPDFPreview(atto: AttoResponse): Observable<HttpResponse<Blob>> {
+  downloadPDFPreview(atto: AttoResponse, attachments = false): Observable<HttpResponse<Blob>> {
+    const params: HttpParams = new HttpParams().set('attachments', attachments);
     return this.#http.post(
       `${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/pdfPreview`,
       { atto },
       {
+        params,
         observe: 'response',
         responseType: 'blob',
       },

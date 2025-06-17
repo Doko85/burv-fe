@@ -4,11 +4,13 @@ import { Paginator } from '@components/layout/paginator/models/paginator.view';
 import { TableColumn } from '@components/layout/table/models/table-column.type';
 import { TableComponent } from '@components/layout/table/table.component';
 import { ConsultaStoricoComponent } from '@features/ricerca-atti/components/consulta-storico/consulta-storico.component';
+import { SendActModalData } from '@features/ricerca-atti/components/send-act-modal/types/send-act-data.type';
 import { ValidaAssociaComponent } from '@features/ricerca-atti/components/valida-associa/valida-associa.component';
 import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { AttoSearchType } from '@features/ricerca-atti/models/atto-search-type.enum';
 import { AttoUserActions, AttoUserActionsType } from '@features/ricerca-atti/models/atto-user-actions.type';
 import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
+import { AttoStates } from '@models/enums/atto-states.enum';
 import { GridData } from '@models/types/grid-data.type';
 import { PagingFilter } from '@models/types/pagin-filter.type';
 import { Store } from '@ngrx/store';
@@ -183,20 +185,41 @@ export class BaseRicercaComponent {
       this.dialogRef = this.dialogService.open(ConsultaStoricoComponent, {
         inputValues: { atto },
         header: 'Consulta Storico Atto',
-        width: '70%',
+        width: '80%',
+        height: '80%',
       });
     }
   }
 
   pdfPreview(atto: AttoResponse) {
     if (this.actions.includes(AttoUserActions.Anteprima)) {
-      this.store.dispatch(AttoActions.pDFPreview({ atto }));
+      const data: ConfirmDialogConfig = {
+        message: "Scaricare l'anteprima in PDF dell'atto selezionato?",
+        selectable: true,
+        selectionLabel: 'Scarica anche gli allegati',
+        confirmLabel: 'Conferma',
+        rejectLabel: 'Annulla',
+        confirm: (selected: boolean | undefined) => {
+          this.store.dispatch(AttoActions.pDFPreview({ atto, attachments: selected ?? false }));
+        },
+      };
+      this.dialogRef = this.dialogService.open(ConfirmDialogComponent, { data, header: `Download anteprima PDF atto n°${atto.numAtto}`, width: '30%' });
     }
   }
 
   htmlPreview(atto: AttoResponse) {
     if (this.actions.includes(AttoUserActions.Anteprima)) {
-      this.store.dispatch(AttoActions.hTMLPreview({ atto }));
+      const data: ConfirmDialogConfig = {
+        message: "Scaricare l'anteprima in HTML dell'atto selezionato?",
+        selectable: true,
+        selectionLabel: 'Scarica anche gli allegati',
+        confirmLabel: 'Conferma',
+        rejectLabel: 'Annulla',
+        confirm: (selected: boolean | undefined) => {
+          this.store.dispatch(AttoActions.hTMLPreview({ atto, attachments: selected ?? false }));
+        },
+      };
+      this.dialogRef = this.dialogService.open(ConfirmDialogComponent, { data, header: `Download anteprima HTML atto n°${atto.numAtto}`, width: '30%' });
     }
   }
 
@@ -223,7 +246,16 @@ export class BaseRicercaComponent {
 
   send(atto: AttoResponse): void {
     if (this.actions.includes(AttoUserActions.Invia)) {
-      console.log('Invio atto:', atto);
+      const attoToSend = structuredClone(atto);
+      attoToSend.fkStato = AttoStates.DaValidare;
+
+      const data: SendActModalData = {
+        atto: attoToSend,
+        confirm: () => {
+          this.store.dispatch(AttoActions.saveAct({ atto: attoToSend }));
+        },
+      };
+      this.dialogRef = this.dialogService.open(ConfirmDialogComponent, { data, header: `Invio Atto in Validazione`, width: '30%' });
     }
   }
   // #endregion
