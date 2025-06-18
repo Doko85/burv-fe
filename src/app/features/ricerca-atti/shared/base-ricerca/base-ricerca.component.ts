@@ -95,82 +95,75 @@ export class BaseRicercaComponent {
   }
 
   // #region Massive Actions
-  validateMany(atto?: AttoResponse) {
-    if (this.actions.includes(AttoUserActions.ValidaMassivo)) {
-      const atti = structuredClone(this.tableRef()?.getSelectedItems()) || [];
-      if (atti.length === 0) {
-        if (atto) {
-          atti.push(atto);
-        } else {
-          return;
-        }
+  validateMany(atto?: AttoResponse): void {
+    const atti: AttoResponse[] = structuredClone(this.tableRef()?.getSelectedItems()) || [];
+    if (atti.length === 0) {
+      if (atto) {
+        atti.push(atto);
+      } else {
+        return;
       }
-
-      this.dialogRef = this.dialogService.open(ValidaAssociaComponent, {
-        data: {
-          atti,
-          onConfirm: (numBollettino: number) => {
-            console.log(numBollettino);
-            this.store.dispatch(AttoActions.validateActsAsync({ ids: atti.map((atto) => atto.idAtto), numBollettino }));
-          },
-          onClose: () => {
-            this.dialogRef?.close();
-            this.search();
-          },
-        },
-        header: 'Valida Atto',
-        width: '70%',
-      });
     }
+
+    this.dialogRef = this.dialogService.open(ValidaAssociaComponent, {
+      data: {
+        atti,
+        onConfirm: (numBollettino: number) => {
+          this.store.dispatch(AttoActions.validateActsAsync({ ids: atti.map((atto) => atto.idAtto), numBollettino }));
+        },
+        onClose: () => {
+          this.dialogRef?.close();
+          this.search();
+        },
+      },
+      header: 'Valida Atto',
+      width: '70%',
+    });
   }
 
-  rejectMany(atto?: AttoResponse) {
-    if (this.actions.includes(AttoUserActions.RifiutaMassivo)) {
-      const atti = structuredClone(this.tableRef()?.getSelectedItems()) || [];
+  rejectMany(atto?: AttoResponse): void {
+    const atti: AttoResponse[] = structuredClone(this.tableRef()?.getSelectedItems()) || [];
 
-      if (atti.length === 0) {
-        if (atto) {
-          atti.push(atto);
-        } else {
-          return;
-        }
+    if (atti.length === 0) {
+      if (atto) {
+        atti.push(atto);
+      } else {
+        return;
       }
-
-      const data: ConfirmDialogConfig = {
-        message: `Sei sicuro di voler rifiutare ${atti.length > 1 ? 'gli atti selezionati' : "l'atto selezionato"}?`,
-        confirmLabel: 'Conferma',
-        rejectLabel: 'Annulla',
-        confirm: () => {
-          this.store.dispatch(AttoActions.rejectActsAsync({ ids: atti.map((atto) => atto.idAtto) }));
-        },
-      };
-
-      this.dialogRef = this.dialogService.open(ConfirmDialogComponent, {
-        data,
-        header: 'Conferma rifiuto atti selezionati',
-        width: '30%',
-      });
     }
+
+    const data: ConfirmDialogConfig = {
+      message: `Sei sicuro di voler rifiutare ${atti.length > 1 ? 'gli atti selezionati' : "l'atto selezionato"}?`,
+      confirmLabel: 'Conferma',
+      rejectLabel: 'Annulla',
+      confirm: () => {
+        this.store.dispatch(AttoActions.rejectActsAsync({ ids: atti.map((atto) => atto.idAtto) }));
+      },
+    };
+
+    this.dialogRef = this.dialogService.open(ConfirmDialogComponent, {
+      data,
+      header: 'Conferma rifiuto atti selezionati',
+      width: '30%',
+    });
   }
 
-  removeMany() {
-    const atti = structuredClone(this.tableRef()?.getSelectedItems()) || [];
-    if (this.actions.includes(AttoUserActions.EliminaMassivo)) {
-      const data: ConfirmDialogConfig = {
-        message: 'Sei sicuro di voler eliminare gli atti selezionati?',
-        confirmLabel: 'Conferma',
-        rejectLabel: 'Annulla',
-        confirm: () => {
-          this.store.dispatch(AttoActions.deleteActsAsync({ ids: atti.map((atto) => atto.idAtto) }));
-        },
-      };
+  removeMany(): void {
+    const atti: AttoResponse[] = structuredClone(this.tableRef()?.getSelectedItems()) || [];
+    const data: ConfirmDialogConfig = {
+      message: 'Sei sicuro di voler eliminare gli atti selezionati?',
+      confirmLabel: 'Conferma',
+      rejectLabel: 'Annulla',
+      confirm: () => {
+        this.store.dispatch(AttoActions.deleteActsAsync({ ids: atti.map((atto) => atto.idAtto) }));
+      },
+    };
 
-      this.dialogRef = this.dialogService.open(ConfirmDialogComponent, {
-        data,
-        header: 'Conferma eliminazione atti selezionati',
-        width: '30%',
-      });
-    }
+    this.dialogRef = this.dialogService.open(ConfirmDialogComponent, {
+      data,
+      header: 'Conferma eliminazione atti selezionati',
+      width: '30%',
+    });
   }
   // #endregion
 
