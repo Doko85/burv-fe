@@ -43,9 +43,6 @@
       [data]="cercaAtto.values"
       [totalCount]="cercaAtto.totalCount"
       [actionsTemplate]="actionsTemplate"
-      elementDiscriminator="idAtto"
-      [dblClickableRows]="userSessionService.userHasFunctionalities(['Azione_Atto_Modifica'])"
-      (dblClickedRow)="edit($event)"
       (paginatorChange)="onPageChanged($event)" />
   }
 </section>
