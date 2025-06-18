@@ -10,7 +10,7 @@ import { ListItem } from '@models/types/list-item.type';
 import { HasFunctionalityDirective } from '@providers/directives/has-functionality.directive';
 import { selectCercaAtto } from '@store/selectors/atto.selector';
 
-import { CommonModule, DatePipe } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, inject, OnInit, TemplateRef, viewChild } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
@@ -22,7 +22,7 @@ import { NV34ValidareP4Form } from './types/nv34-validare-p4-form.type';
 
 @Component({
   selector: 'app-nv34-validare-p4',
-  imports: [TableComponent, ReactiveFormsModule, DatePipe, CommonModule, HasFunctionalityDirective, EnteInserzionistaAutocompleteComponent],
+  imports: [TableComponent, ReactiveFormsModule, CommonModule, HasFunctionalityDirective, EnteInserzionistaAutocompleteComponent],
   templateUrl: './nv34-validare-p4.component.html',
   styleUrl: './nv34-validare-p4.component.scss',
   providers: [Nv34ValidareP4ViewService, DialogService],

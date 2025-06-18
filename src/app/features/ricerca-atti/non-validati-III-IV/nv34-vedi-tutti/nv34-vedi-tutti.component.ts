@@ -6,6 +6,7 @@ import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-reque
 import { BaseRicercaComponent } from '@features/ricerca-atti/shared/base-ricerca/base-ricerca.component';
 import { EnteInserzionistaAutocompleteComponent } from '@features/ricerca-atti/shared/ente-inserzionista-autocomplete/ente-inserzionista-autocomplete.component';
 import { ListItem } from '@models/types/list-item.type';
+import { HasFunctionalityDirective } from '@providers/directives/has-functionality.directive';
 import { selectCercaAtto } from '@store/selectors/atto.selector';
 
 import { CommonModule } from '@angular/common';
@@ -20,7 +21,7 @@ import { NV34VediTuttiForm } from './types/nv34-vedi-tutti-form.type';
 
 @Component({
   selector: 'app-nv34-vedi-tutti',
-  imports: [TableComponent, ReactiveFormsModule, CommonModule, EnteInserzionistaAutocompleteComponent],
+  imports: [TableComponent, ReactiveFormsModule, CommonModule, EnteInserzionistaAutocompleteComponent, HasFunctionalityDirective],
   templateUrl: './nv34-vedi-tutti.component.html',
   styleUrl: './nv34-vedi-tutti.component.scss',
   providers: [NV34VediTuttiViewService, DialogService],
