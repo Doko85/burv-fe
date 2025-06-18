@@ -49,8 +49,10 @@ export const AttoActions = createActionGroup({
     ViewActHistorySuccess: props<{ history: GridData<StoricoAtto> }>(),
     ExportActHistoryExcel: props<{ request: ActHistoryRequest }>(),
     ExportActHistoryExcelSuccess: props<{ response: HttpResponse<Blob> }>(),
-    SendAct: props<{ id: number }>(),
+    SendAct: props<{ atto: AttoRequest }>(),
     SendActSuccess: emptyProps(),
+    SendActById: props<{ id: number }>(),
+    SendActByIdSuccess: emptyProps(),
     // #endregion
     SetActionExecuted: props<{ actionExecuted: boolean }>(),
   },

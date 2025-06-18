@@ -136,12 +136,33 @@ export class AttoEffects {
   download$ = createEffect(
     () => {
       return this.#actions.pipe(
-        ofType(AttoActions.downloadPromulgaSuccess, AttoActions.hTMLPreviewSuccess, AttoActions.pDFPreviewSuccess, AttoActions.exportActHistoryExcelSuccess),
+        ofType(
+          AttoActions.downloadPromulgaSuccess,
+          AttoActions.hTMLPreviewSuccess,
+          AttoActions.hTMLPreviewByIdSuccess,
+          AttoActions.pDFPreviewSuccess,
+          AttoActions.pDFPreviewByIdSuccess,
+          AttoActions.exportActHistoryExcelSuccess,
+        ),
         tap(({ response }) => triggerDownload(response)),
       );
     },
     { dispatch: false },
   );
+
+  sendAct$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(AttoActions.sendAct),
+      exhaustMap(({ atto }) => this.#httpService.sendAct(atto).pipe(map(() => AttoActions.setActionExecuted({ actionExecuted: true })))),
+    );
+  });
+
+  sendActById$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(AttoActions.sendActById),
+      exhaustMap(({ id }) => this.#httpService.sendActById(id).pipe(map(() => AttoActions.setActionExecuted({ actionExecuted: true })))),
+    );
+  });
 }
 
 function triggerDownload(response: HttpResponse<Blob>): void {

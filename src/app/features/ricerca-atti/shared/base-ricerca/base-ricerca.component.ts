@@ -242,7 +242,7 @@ export class BaseRicercaComponent {
       const data: SendActModalData = {
         atto,
         confirm: () => {
-          this.store.dispatch(AttoActions.sendAct({ id: atto.idAtto }));
+          this.store.dispatch(AttoActions.sendActById({ id: atto.idAtto }));
         },
       };
       this.dialogRef = this.dialogService.open(SendActModalComponent, { data, header: `Invio Atto in Validazione`, width: '50%' });

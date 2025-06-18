@@ -106,4 +106,12 @@ export class AttoHttpService {
       responseType: 'blob',
     });
   }
+
+  sendAct(atto: AttoRequest): Observable<boolean> {
+    return this.#http.put<boolean>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/send`, atto);
+  }
+
+  sendActById(id: number): Observable<boolean> {
+    return this.#http.put<boolean>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/${id}/send`, {});
+  }
 }
