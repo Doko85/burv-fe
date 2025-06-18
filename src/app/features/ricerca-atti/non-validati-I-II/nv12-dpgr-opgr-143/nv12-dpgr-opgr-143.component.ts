@@ -2,9 +2,10 @@ import { TableComponent } from '@components/layout/table/table.component';
 import { AttoSearchType } from '@features/ricerca-atti/models/atto-search-type.enum';
 import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
 import { BaseRicercaComponent } from '@features/ricerca-atti/shared/base-ricerca/base-ricerca.component';
+import { HasFunctionalityDirective } from '@providers/directives/has-functionality.directive';
 import { selectCercaAtto } from '@store/selectors/atto.selector';
 
-import { CommonModule, DatePipe } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, inject, TemplateRef, viewChild } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
@@ -14,7 +15,7 @@ import { Nv12DpgrOpgr143ViewService } from './services/nv12-dpgr-opgr-143.view.s
 
 @Component({
   selector: 'app-nv12-dpgr-opgr-143',
-  imports: [TableComponent, ReactiveFormsModule, DatePipe, CommonModule],
+  imports: [TableComponent, ReactiveFormsModule, CommonModule, HasFunctionalityDirective],
   templateUrl: './nv12-dpgr-opgr-143.component.html',
   styleUrl: './nv12-dpgr-opgr-143.component.scss',
   providers: [Nv12DpgrOpgr143ViewService, DialogService],

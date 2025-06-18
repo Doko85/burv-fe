@@ -80,7 +80,7 @@
       [data]="cercaAtto.values"
       [totalCount]="cercaAtto.totalCount"
       [actionsTemplate]="actionsTemplate"
-      [selectable]="userSessionService.userHasFunctionalities(['Azione_Atto_Valida_Massivo', 'Azione_Atto_Rifiuta_Massivo'])"
+      [selectable]="userSessionService.userHasFunctionalities(['Azione_Atto_Valida_Massivo'])"
       elementDiscriminator="idAtto"
       [dblClickableRows]="userSessionService.userHasFunctionalities(['Azione_Atto_Modifica'])"
       (dblClickedRow)="edit($event)"
@@ -90,16 +90,8 @@
 
 <footer>
   <section class="action-groups">
-    <button type="button" *appHasFunctionality="'Azione_Atto_Valida_Massivo'" class="btn btn-custom btn-action" (click)="validateMany()" title="Valida">
-      Valida
-    </button>
-    <button
-      type="button"
-      *appHasFunctionality="'Azione_Atto_Rifiuta_Massivo'"
-      class="btn btn-custom btn-outline-secondary"
-      (click)="rejectMany()"
-      title="Rifiuta">
-      Rifiuta
+    <button type="button" *appHasFunctionality="'Azione_Atto_Valida_Massivo'" class="btn btn-custom btn-action" (click)="validateMany()" title="Associa">
+      Associa
     </button>
   </section>
 </footer>

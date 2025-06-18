@@ -51,22 +51,22 @@
   <section class="action-groups">
     <button
       type="button"
-      *appHasFunctionality="'Azione_Atto_AssociaAlPersonale'"
-      class="btn btn-custom btn-action"
-      (click)="toggleAttachableStatus()"
-      title="Cerca">
-      Associabili al Personale
+      *appHasFunctionality="'Azione_Atto_Elimina_Massivo'"
+      class="btn btn-custom btn-outline-secondary"
+      (click)="removeMany()"
+      title="Elimina">
+      Rifiuta
     </button>
     <button type="button" *appHasFunctionality="'Azione_Atto_Valida_Massivo'" class="btn btn-custom btn-action" (click)="validateMany()" title="Valida">
       Valida
     </button>
     <button
       type="button"
-      *appHasFunctionality="'Azione_Atto_Rifiuta_Massivo'"
-      class="btn btn-custom btn-outline-secondary"
-      (click)="rejectMany()"
-      title="Rifiuta">
-      Rifiuta
+      *appHasFunctionality="'Azione_Atto_AssociaAlPersonale'"
+      class="btn btn-custom btn-action"
+      (click)="toggleAttachableStatus()"
+      title="Cerca">
+      Associabili al Bollettino
     </button>
   </section>
 </footer>
@@ -92,8 +92,8 @@
     <li class="p-1" *appHasFunctionality="'Azione_Atto_Valida'">
       <i class="pi pi-file-check" title="Valida" (click)="$event.stopPropagation(); validateMany(row)"></i>
     </li>
-    <li class="p-1" *appHasFunctionality="'Azione_Atto_Elimina'">
-      <i class="pi pi-trash" title="Elimina" (click)="$event.stopPropagation(); remove(row)"></i>
+    <li class="p-1" *appHasFunctionality="'Azione_Atto_Rifiuta'">
+      <i class="pi pi-trash" title="Rifiuta" (click)="$event.stopPropagation(); rejectMany(row)"></i>
     </li>
     <li class="p-1" *appHasFunctionality="'Azione_Atto_Anteprima'">
       <i class="pi pi-file-pdf" title="Anteprima PDF" (click)="$event.stopPropagation(); pdfPreview(row)"></i>
