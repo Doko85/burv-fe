@@ -1,3 +1,4 @@
+import { AttoRequest } from '@features/gestione-atto/models/atto-request.type';
 import { ActHistoryRequest } from '@features/ricerca-atti/components/consulta-storico/models/act-history-request.type';
 import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
@@ -60,27 +61,39 @@ export class AttoHttpService {
     return this.#http.put<boolean>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/${id}/delete`, {});
   }
 
-  downloadPromulga(atto: AttoResponse): Observable<HttpResponse<Blob>> {
-    return this.#http.get(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/${atto.idAtto}/promulga`, {
+  downloadPromulga(atto: AttoRequest): Observable<HttpResponse<Blob>> {
+    return this.#http.post(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/promulga`, atto, {
       observe: 'response',
       responseType: 'blob',
     });
   }
 
-  // Per questo metodo non è presente il parametro idAtto perché l'azione può essere eseguita anche se l'atto non è ancora stato salvato
-  downloadHTMLPreview(atto: AttoResponse, attachments = false): Observable<HttpResponse<Blob>> {
+  downloadHTMLPreview(atto: AttoRequest): Observable<HttpResponse<Blob>> {
+    return this.#http.post(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/htmlPreview`, atto, {
+      observe: 'response',
+      responseType: 'blob',
+    });
+  }
+
+  downloadHTMLPreviewById(id: number, attachments = false): Observable<HttpResponse<Blob>> {
     const params: HttpParams = new HttpParams().set('attachments', attachments);
-    return this.#http.get(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/${atto.idAtto}/htmlPreview`, {
+    return this.#http.get(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/${id}/htmlPreview`, {
       params,
       observe: 'response',
       responseType: 'blob',
     });
   }
 
-  // Per questo metodo non è presente il parametro idAtto perché l'azione può essere eseguita anche se l'atto non è ancora stato salvato
-  downloadPDFPreview(atto: AttoResponse, attachments = false): Observable<HttpResponse<Blob>> {
+  downloadPDFPreview(atto: AttoRequest): Observable<HttpResponse<Blob>> {
+    return this.#http.post(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/pdfPreview`, atto, {
+      observe: 'response',
+      responseType: 'blob',
+    });
+  }
+
+  downloadPDFPreviewById(id: number, attachments = false): Observable<HttpResponse<Blob>> {
     const params: HttpParams = new HttpParams().set('attachments', attachments);
-    return this.#http.get(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/${atto.idAtto}/pdfPreview`, {
+    return this.#http.get(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/${id}/pdfPreview`, {
       params,
       observe: 'response',
       responseType: 'blob',

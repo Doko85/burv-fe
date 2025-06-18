@@ -11,7 +11,6 @@ import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { AttoSearchType } from '@features/ricerca-atti/models/atto-search-type.enum';
 import { AttoUserActions, AttoUserActionsType } from '@features/ricerca-atti/models/atto-user-actions.type';
 import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
-import { AttoStates } from '@models/enums/atto-states.enum';
 import { GridData } from '@models/types/grid-data.type';
 import { PagingFilter } from '@models/types/pagin-filter.type';
 import { Store } from '@ngrx/store';
@@ -194,7 +193,7 @@ export class BaseRicercaComponent {
         confirmLabel: 'Conferma',
         rejectLabel: 'Annulla',
         confirm: (selected: boolean | undefined) => {
-          this.store.dispatch(AttoActions.pDFPreview({ atto, attachments: selected ?? false }));
+          this.store.dispatch(AttoActions.pDFPreviewById({ id: atto.idAtto, attachments: selected ?? false }));
         },
       };
       this.dialogRef = this.dialogService.open(ConfirmDialogComponent, { data, header: `Download anteprima PDF atto n°${atto.numAtto}`, width: '30%' });
@@ -210,7 +209,7 @@ export class BaseRicercaComponent {
         confirmLabel: 'Conferma',
         rejectLabel: 'Annulla',
         confirm: (selected: boolean | undefined) => {
-          this.store.dispatch(AttoActions.hTMLPreview({ atto, attachments: selected ?? false }));
+          this.store.dispatch(AttoActions.hTMLPreviewById({ id: atto.idAtto, attachments: selected ?? false }));
         },
       };
       this.dialogRef = this.dialogService.open(ConfirmDialogComponent, { data, header: `Download anteprima HTML atto n°${atto.numAtto}`, width: '30%' });
@@ -240,13 +239,10 @@ export class BaseRicercaComponent {
 
   send(atto: AttoResponse): void {
     if (this.actions.includes(AttoUserActions.Invia)) {
-      const attoToSend = structuredClone(atto);
-      attoToSend.fkStato = AttoStates.DaValidare;
-
       const data: SendActModalData = {
-        atto: attoToSend,
+        atto,
         confirm: () => {
-          this.store.dispatch(AttoActions.saveAct({ atto: attoToSend }));
+          this.store.dispatch(AttoActions.sendAct({ id: atto.idAtto }));
         },
       };
       this.dialogRef = this.dialogService.open(SendActModalComponent, { data, header: `Invio Atto in Validazione`, width: '50%' });
