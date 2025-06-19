@@ -11,6 +11,8 @@ import { inject, Injectable } from '@angular/core';
 
 import { environment } from 'environments/environment';
 import { Observable } from 'rxjs';
+import { FileItem } from '@components/form/attachments/models/file';
+import { ActionResult } from '@models/types/action-result.type';
 
 @Injectable({
   providedIn: 'root',
@@ -107,8 +109,25 @@ export class AttoHttpService {
     });
   }
 
-  sendAct(atto: AttoRequest): Observable<boolean> {
-    return this.#http.put<boolean>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/send`, atto);
+  sendAct(atto_request: AttoRequest, attachments: FileItem[]): Observable<ActionResult> {
+    const form_data = new FormData();
+
+    attachments.forEach((item) => {
+      if (item.file) form_data.append('files', item.file, item.file.name);
+    });
+
+    for (const [key, value] of Object.entries(atto_request)) {
+      if (Array.isArray(value)) {
+        value.forEach((item) => {
+          form_data.append(key, JSON.stringify(item));
+        });
+      } else if (typeof value === 'object' && value !== null) {
+        form_data.append(key, JSON.stringify(value));
+      } else {
+        form_data.append(key, value !== null && value !== undefined ? value.toString() : '');
+      }
+    }
+    return this.#http.post<ActionResult>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/send`, form_data);
   }
 
   sendActById(id: number): Observable<boolean> {

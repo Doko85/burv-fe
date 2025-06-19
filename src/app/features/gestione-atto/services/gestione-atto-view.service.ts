@@ -145,7 +145,7 @@ export class GestioneAttoViewService {
     idAtto: number | undefined = undefined,
   ) {
     const request: AttoRequest = {
-      idAtto: idAtto,
+      idAtto,
       fkTipoAtto: tipo_atto.value as number,
       fkStato: idStato ?? 1,
     };

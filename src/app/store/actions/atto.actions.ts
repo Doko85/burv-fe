@@ -8,6 +8,7 @@ import { TariffarioGenericoAtto } from '@models/types/tariffario-generico-atto.t
 import { createActionGroup, emptyProps, props } from '@ngrx/store';
 
 import { HttpResponse } from '@angular/common/http';
+import { FileItem } from '@components/form/attachments/models/file';
 
 export const AttoActions = createActionGroup({
   source: 'Atto',
@@ -49,7 +50,7 @@ export const AttoActions = createActionGroup({
     ViewActHistorySuccess: props<{ history: GridData<StoricoAtto> }>(),
     ExportActHistoryExcel: props<{ request: ActHistoryRequest }>(),
     ExportActHistoryExcelSuccess: props<{ response: HttpResponse<Blob> }>(),
-    SendAct: props<{ atto: AttoRequest }>(),
+    SendAct: props<{ atto: AttoRequest, attachments: FileItem[] }>(),
     SendActSuccess: emptyProps(),
     SendActById: props<{ id: number }>(),
     SendActByIdSuccess: emptyProps(),

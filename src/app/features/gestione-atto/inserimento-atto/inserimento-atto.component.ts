@@ -1,5 +1,6 @@
 import { FileItem } from '@components/form/attachments/models/file';
-import { ModalComponent } from '@components/layout/modal/modal.component';
+import { ConfirmDialogComponent } from '@components/layout/confirm-dialog/confirm-dialog.component';
+import { ConfirmDialogConfig } from '@components/layout/confirm-dialog/types/confirm-dialog-config.type';
 import { AttoDetail } from '@features/gestione-atto/models/atto-detail.type';
 import { ValidaAssociaComponent } from '@features/ricerca-atti/components/valida-associa/valida-associa.component';
 import { ListItem } from '@models/types/list-item.type';
@@ -8,14 +9,16 @@ import { TariffarioAtto } from '@models/types/tariffario-atto.type';
 import { Store } from '@ngrx/store';
 import { HasFunctionalityDirective } from '@providers/directives/has-functionality.directive';
 import { UserSessionService } from '@providers/services/user-session.service';
+import { AttoActions } from '@store/actions/atto.actions';
 import { selectUserRole } from '@store/selectors/account.selectors';
 
 import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, inject, input, OnInit, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, input, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 import { CKEditorModule } from 'ckeditor4-angular';
+import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { distinctUntilChanged, Observable } from 'rxjs';
 
 import { ShowFieldDirective } from '../directives/show-field.directive';
@@ -25,7 +28,7 @@ import { AttoRequest } from '../models/atto-request.type';
 import { TipoAtto } from '../models/tipo-atto';
 import { GestioneAttoViewService } from '../services/gestione-atto-view.service';
 import { ResetFieldEvent } from '../shared/reset-field/reset-field-event.type';
-import { selectAtto_id, selectTariffario_atto } from '../store';
+import { selectTariffario_atto } from '../store';
 import { GestioneAttoActions } from '../store/gestione-atto.actions';
 import { CalcolaImportiComponent } from './components/calcola-importi/calcola-importi.component';
 import { FormAppaltiComponent } from './components/form-appalti/form-appalti.component';
@@ -44,6 +47,8 @@ import { FormEsitiGaraComponent } from './components/form-esiti-gara/form-esiti-
 import { FormLrLsRcrRgrComponent } from './components/form-lr-ls-rcr-rgr/form-lr-ls-rcr-rgr.component';
 import { FormPasPviaComponent } from './components/form-pas-pvia/form-pas-pvia.component';
 import { FormSorComponent } from './components/form-sor/form-sor.component';
+import { Roles } from '@models/roles';
+import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 
 @Component({
   selector: 'app-inserimento-atto',
@@ -60,8 +65,6 @@ import { FormSorComponent } from './components/form-sor/form-sor.component';
     CommonModule,
     HasFunctionalityDirective,
     FormsModule,
-    ValidaAssociaComponent,
-    ModalComponent,
     FormDdrOdrComponent,
     FormDscrDdcrPcrComponent,
     FormDupcrComponent,
@@ -76,7 +79,7 @@ import { FormSorComponent } from './components/form-sor/form-sor.component';
   ],
   templateUrl: './inserimento-atto.component.html',
   styleUrl: './inserimento-atto.component.scss',
-  providers: [GestioneAttoViewService, UserSessionService],
+  providers: [GestioneAttoViewService, UserSessionService, DialogService],
 })
 export default class InserimentoAttoComponent implements OnInit {
   types = input.required<ListItem[]>();
@@ -85,27 +88,52 @@ export default class InserimentoAttoComponent implements OnInit {
 
   readonly #viewService = inject(GestioneAttoViewService);
   readonly #destroyRef = inject(DestroyRef);
-  readonly store = inject(Store);
+  readonly #store = inject(Store);
+  readonly #userSessionService = inject(UserSessionService);
+  readonly #dialogService = inject(DialogService);
+
+  dialogRef?: DynamicDialogRef;
 
   form: FormGroup<AttoForm> | undefined = undefined;
   fieldsToReset = signal<string[]>([]);
-
   fileItems: FileItem[] = [];
 
-  attoId$?: Observable<number | undefined>;
   selectedRole$?: Observable<Role | undefined>;
-  idAtto?: number;
-
   tariffario_atto$?: Observable<TariffarioAtto | undefined>;
 
   tipi_atto = TipoAtto;
+
+  canViewPromulgaButton = computed(() => {
+    const tipo_atto = this.tipo_atto?.text;
+    return (
+      (tipo_atto === TipoAtto.LEGGI_REGIONALI ||
+        tipo_atto === TipoAtto.LEGGI_REGIONALI_STATUTARIE ||
+        tipo_atto === TipoAtto.REGOLAMENTI_DEL_CONSIGLIO_REGIONALE ||
+        tipo_atto === TipoAtto.REGOLAMENTI_DELLA_GIUNTA_REGIONALE) &&
+      !!this.attoDetail?.()?.iD_ATTO &&
+      // id 5 => Validato
+      this.attoDetail?.()?.fK_STATO === 5
+    );
+  });
+
+  get isAdmin(): boolean {
+    return this.#userSessionService.selectedRole()?.code.toLocaleLowerCase() === Roles.NEW_AMMINISTRATORE.toLocaleLowerCase();
+  }
+
+  get isInserzionista(): boolean {
+    return this.#userSessionService.selectedRole()?.code.toLocaleLowerCase() === Roles.NEW_INSERZIONISTA.toLocaleLowerCase();
+  }
 
   get tipo_atto() {
     return this.form?.get('tipo_atto')?.value;
   }
 
+  get extra_fields_form(): FormGroup<BaseExtraFieldsType> | undefined {
+    return this.form?.get('extra_fields') as unknown as FormGroup<BaseExtraFieldsType>;
+  }
+
   get data_atto(): Date | undefined {
-    const date = (this.form?.get('extra_fields') as unknown as FormGroup<BaseExtraFieldsType>).getRawValue()?.data_atto;
+    const date = this.extra_fields_form?.getRawValue()?.data_atto;
     if (date) {
       return new Date(date);
     }
@@ -113,7 +141,7 @@ export default class InserimentoAttoComponent implements OnInit {
   }
 
   get numero_atto() {
-    const numero_atto = (this.form?.get('extra_fields') as unknown as FormGroup<BaseExtraFieldsType>).getRawValue()?.numero_atto;
+    const numero_atto = this.extra_fields_form?.getRawValue()?.numero_atto;
     if (numero_atto) {
       return parseInt(numero_atto);
     }
@@ -121,25 +149,14 @@ export default class InserimentoAttoComponent implements OnInit {
   }
 
   get oggetto() {
-    return (this.form?.get('extra_fields') as unknown as FormGroup<BaseExtraFieldsType>).getRawValue()?.oggetto;
+    return this.extra_fields_form?.getRawValue()?.oggetto;
   }
 
   ngOnInit(): void {
     this.form = this.#viewService.initForm(this.data());
-    this.tariffario_atto$ = this.store.select(selectTariffario_atto);
-    this.selectedRole$ = this.store.select(selectUserRole);
+    this.tariffario_atto$ = this.#store.select(selectTariffario_atto);
+    this.selectedRole$ = this.#store.select(selectUserRole);
 
-    this.store
-      .select(selectAtto_id)
-      .pipe(distinctUntilChanged(), takeUntilDestroyed(this.#destroyRef))
-      .subscribe({
-        next: (attoId): void => {
-          if (attoId) {
-            this.idAtto = attoId;
-          }
-        },
-      });
-    const atto = this.attoDetail?.() ?? null;
     this.form
       .get('tipo_atto')
       ?.valueChanges.pipe(distinctUntilChanged(), takeUntilDestroyed(this.#destroyRef))
@@ -153,10 +170,10 @@ export default class InserimentoAttoComponent implements OnInit {
           }
         },
       });
+
+    const atto = this.attoDetail?.() ?? null;
+
     if (atto) {
-      if (atto.iD_ATTO) {
-        this.idAtto = atto.iD_ATTO;
-      }
       if (atto.fK_TIPO_ATTO) {
         this.form.get('tipo_atto')?.setValue(this.types().find((x) => x.value == atto!.fK_TIPO_ATTO)!);
       }
@@ -164,10 +181,6 @@ export default class InserimentoAttoComponent implements OnInit {
         this.fileItems = atto.lst_elencoAllegati;
       }
     }
-  }
-
-  test() {
-    console.log(this.form?.getRawValue());
   }
 
   toggleFieldToReset({ event, fieldName }: ResetFieldEvent): void {
@@ -191,53 +204,106 @@ export default class InserimentoAttoComponent implements OnInit {
   }
 
   downloadPromulga() {
-    console.log('downloadPromulga');
+    const atto = this.getAttoRequest() as AttoRequest;
+    const data: ConfirmDialogConfig = {
+      message: "Scaricare la promulga dell'atto selezionato?",
+      confirmLabel: 'Conferma',
+      rejectLabel: 'Annulla',
+      confirm: () => {
+        this.#store.dispatch(AttoActions.pDFPreview({ atto }));
+      },
+    };
+
+    this.dialogRef = this.#dialogService.open(ConfirmDialogComponent, { data, header: `Download anteprima PDF atto n°${atto.numAtto}`, width: '30%' });
   }
 
   abort(): void {
-    console.log('abort');
+    const data: ConfirmDialogConfig = {
+      message: "Sei sicuro di voler abbandonare la compilazione dell'atto? Tutti i dati inseriti andranno persi.",
+      confirmLabel: 'Conferma',
+      rejectLabel: 'Annulla',
+      confirm: () => {
+        window.history.back();
+      },
+    };
+
+    this.#dialogService.open(ConfirmDialogComponent, { data });
   }
 
   save(): void {
-    const atto = this.#viewService.buildRequest(
-      this.tipo_atto as ListItem,
-      this.form as FormGroup<AttoForm>,
-      this.fileItems,
-      this.attoDetail?.()?.fK_STATO,
-      this.attoDetail?.()?.iD_ATTO ?? this.idAtto,
-    );
-    this.store.dispatch(GestioneAttoActions.saveAtto({ atto_request: atto as AttoRequest, attachments: this.fileItems }));
+    const atto = this.getAttoRequest() as AttoRequest;
+    this.#store.dispatch(GestioneAttoActions.saveAtto({ atto_request: atto as AttoRequest, attachments: this.fileItems }));
 
     window.location.href = '/';
   }
 
-  validaOpen = false;
-  openValida(): void {
-    this.validaOpen = true;
+  validate() {
+    const attoRequest = this.getAttoRequest() as AttoRequest;
+    const { numAtto, dtDataAtto } = attoRequest;
+    const atto = { numAtto, dtDataAtto, dsOggettoTxt: this.attoDetail?.()?.dS_OGGETTO_TXT ?? '', dsTipoAtto: this.tipo_atto?.text } as AttoResponse;
+    this.dialogRef = this.#dialogService.open(ValidaAssociaComponent, {
+      data: {
+        atti: [atto],
+        onConfirm: (numBollettino: number) => {
+          // TO DO => passare bollettino al servizio per la validazione
+          // atto.fk = numBollettino;
+          console.log('Valida e Associa atto al bollettino', numBollettino);
+          this.#store.dispatch(AttoActions.saveAct({ atto: attoRequest }));
+        },
+        onClose: () => {
+          this.dialogRef?.close();
+        },
+      },
+      header: 'Valida Atto',
+      width: '70%',
+    });
   }
 
-  confermaValidazione(idBollettino: number | undefined) {
-    if (idBollettino) {
-      console.log('Valida e Associa atto al bollettino', idBollettino);
-    } else {
-      console.log('Valida atto');
-    }
-    // logica di eliminazione dell'atto
-    this.closeModal();
+  send(): void {
+    this.#store.dispatch(AttoActions.sendAct({ atto: this.getAttoRequest() as AttoRequest, attachments: this.fileItems }));
   }
 
-  closeModal() {
-    this.validaOpen = false;
+
+  pdfPreview(): void {
+    const atto = this.getAttoRequest() as AttoRequest;
+    const data: ConfirmDialogConfig = {
+      message: "Scaricare l'anteprima in PDF dell'atto selezionato?",
+      confirmLabel: 'Conferma',
+      rejectLabel: 'Annulla',
+      confirm: () => {
+        this.#store.dispatch(AttoActions.pDFPreview({ atto }));
+      },
+    };
+
+    this.dialogRef = this.#dialogService.open(ConfirmDialogComponent, { data, header: `Download anteprima PDF atto n°${atto.numAtto}`, width: '30%' });
+  }
+
+  htmlPreview(): void {
+    const atto = this.getAttoRequest() as AttoRequest;
+    const data: ConfirmDialogConfig = {
+      message: "Scaricare l'anteprima WEB dell'atto selezionato?",
+      confirmLabel: 'Conferma',
+      rejectLabel: 'Annulla',
+      confirm: () => {
+        this.#store.dispatch(AttoActions.hTMLPreview({ atto }));
+      },
+    };
+
+    this.dialogRef = this.#dialogService.open(ConfirmDialogComponent, { data, header: `Download anteprima WEB atto n°${atto.numAtto}`, width: '30%' });
   }
 
   calcolaTariffario() {
-    const atto = this.#viewService.buildRequest(
+    const atto = this.getAttoRequest() as AttoRequest;
+    this.#store.dispatch(GestioneAttoActions.getTariffarioAtto({ atto_request: atto as AttoRequest, attachments: this.fileItems }));
+  }
+
+  private getAttoRequest(): AttoRequest | null {
+    return this.#viewService.buildRequest(
       this.tipo_atto as ListItem,
       this.form as FormGroup<AttoForm>,
       this.fileItems,
       this.attoDetail?.()?.fK_STATO,
-      this.attoDetail?.()?.iD_ATTO ?? this.idAtto,
+      this.attoDetail?.()?.iD_ATTO,
     );
-    this.store.dispatch(GestioneAttoActions.getTariffarioAtto({ atto_request: atto as AttoRequest, attachments: this.fileItems }));
   }
 }
