@@ -75,6 +75,14 @@
       </article>
       <app-ckeditor4-wrapper [form]="form()" fieldName="testo" />
     </section>
+    <section class="col-12">
+      <article class="form-group">
+        <h6 appRequiredAsterisk="oggetto">Oggetto</h6>
+        <app-reset-field (changed)="resetField.emit($event)" fieldName="oggetto" [fieldsToReset]="fieldsToReset()" />
+        <app-ckeditor4-wrapper [form]="form()" fieldName="oggetto" />
+        <span class="d-flex justify-content-end" style="font-size: 0.75rem">Caratteri inseriti {{ form().get('oggetto')?.value.length }}/2000</span>
+      </article>
+    </section>
     <section class="col-6">
       <article class="inserimento-atto-materia mb-3">
         <h6 appRequiredAsterisk="sottoscrivente">Sottoscrivente</h6>

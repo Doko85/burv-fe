@@ -391,7 +391,6 @@ export class GestioneAttoViewService {
     request.cup = atto.cup;
     request.numDetermina = atto.numero_determina;
     request.dtDataDetermina = atto.data_determina;
-    request.cup = atto.cup;
     request.dePremessa = atto.proponente;
     request.deTesto = atto.testo;
     request.fkSottotipologiaAtto = atto.sottotipo;
@@ -590,7 +589,7 @@ export class GestioneAttoViewService {
       data_determina: new FormControl<Date | null>(data?.dT_DATA_DETERMINA ?? null),
       tipo_pagamento: new FormControl<number | undefined>(data?.fK_MODALITA_PAGAMENTO, { nonNullable: true, validators: [Validators.required] }),
       oggetto: new FormControl<string>(data?.dS_OGGETTO ?? '', { nonNullable: true, validators: [Validators.required, Validators.maxLength(2000)] }),
-      testo: new FormControl<string | null>(data?.dE_TESTO ?? ''),
+      testo: new FormControl<string>(data?.dE_TESTO ?? '', { nonNullable: true, validators: [Validators.required] }),
       sottoscrivente: new FormControl<number | null>(data?.fK_SOTTOSCRIVENTE ?? null),
       ndr: new FormControl<string | null>(data?.dE_NDR ?? null),
       ufficio_referente: new FormControl<string | null>(data?.dS_UFFICIO_RIFERIMENTO ?? ''),
@@ -721,9 +720,9 @@ export class GestioneAttoViewService {
       cup: new FormControl<string | null>(data?.cup ?? ''),
       numero_determina: new FormControl<number | null>(data?.nuM_DETERMINA ?? null),
       data_determina: new FormControl<Date | null>(data?.dT_DATA_DETERMINA ?? null),
-      proponente: new FormControl<string>(data?.dE_PREMESSA ?? ''),
+      proponente: new FormControl<string>(data?.dE_PREMESSA ?? '', { validators: [Validators.required] }),
       testo: new FormControl<string>(data?.dE_TESTO ?? '', { nonNullable: true, validators: [Validators.required] }),
-      sottoscrivente: new FormControl<number | undefined>(data?.fK_SOTTOSCRIVENTE, { nonNullable: true, validators: [Validators.required] }),
+      sottoscrivente: new FormControl<number | undefined>(data?.fK_SOTTOSCRIVENTE, { nonNullable: true }),
       ndr: new FormControl<string | null>(data?.dE_NDR ?? null),
       numero_atto: new FormControl<string>(data?.nuM_ATTO?.toString() ?? '', { nonNullable: true, validators: [Validators.required] }),
       data_atto: new FormControl<string | null>(data?.dT_DATA_ATTO ? (data?.dT_DATA_ATTO?.toString().substring(0, 10) ?? null) : null, {
