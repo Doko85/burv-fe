@@ -3,14 +3,15 @@ import { ConfirmDialogComponent } from '@components/layout/confirm-dialog/confir
 import { ConfirmDialogConfig } from '@components/layout/confirm-dialog/types/confirm-dialog-config.type';
 import { AttoDetail } from '@features/gestione-atto/models/atto-detail.type';
 import { ValidaAssociaComponent } from '@features/ricerca-atti/components/valida-associa/valida-associa.component';
+import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
+import { Roles } from '@models/roles';
 import { ListItem } from '@models/types/list-item.type';
-import { Role } from '@models/types/role.type';
 import { TariffarioAtto } from '@models/types/tariffario-atto.type';
 import { Store } from '@ngrx/store';
 import { HasFunctionalityDirective } from '@providers/directives/has-functionality.directive';
 import { UserSessionService } from '@providers/services/user-session.service';
 import { AttoActions } from '@store/actions/atto.actions';
-import { selectUserRole } from '@store/selectors/account.selectors';
+import { selectActionExecuted } from '@store/selectors/atto.selector';
 
 import { CommonModule } from '@angular/common';
 import { Component, computed, DestroyRef, inject, input, OnInit, signal } from '@angular/core';
@@ -19,7 +20,7 @@ import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 import { CKEditorModule } from 'ckeditor4-angular';
 import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
-import { distinctUntilChanged, Observable } from 'rxjs';
+import { distinctUntilChanged, filter, Observable } from 'rxjs';
 
 import { ShowFieldDirective } from '../directives/show-field.directive';
 import { AttoForm, AttoFormExtraFieldType } from '../models/atto-form.type';
@@ -47,8 +48,6 @@ import { FormEsitiGaraComponent } from './components/form-esiti-gara/form-esiti-
 import { FormLrLsRcrRgrComponent } from './components/form-lr-ls-rcr-rgr/form-lr-ls-rcr-rgr.component';
 import { FormPasPviaComponent } from './components/form-pas-pvia/form-pas-pvia.component';
 import { FormSorComponent } from './components/form-sor/form-sor.component';
-import { Roles } from '@models/roles';
-import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 
 @Component({
   selector: 'app-inserimento-atto',
@@ -98,7 +97,6 @@ export default class InserimentoAttoComponent implements OnInit {
   fieldsToReset = signal<string[]>([]);
   fileItems: FileItem[] = [];
 
-  selectedRole$?: Observable<Role | undefined>;
   tariffario_atto$?: Observable<TariffarioAtto | undefined>;
 
   tipi_atto = TipoAtto;
@@ -114,6 +112,15 @@ export default class InserimentoAttoComponent implements OnInit {
       // id 5 => Validato
       this.attoDetail?.()?.fK_STATO === 5
     );
+  });
+
+  promulgaEmanazioneText = computed(() => {
+    const tipo_atto = this.tipo_atto?.text;
+    return tipo_atto === TipoAtto.LEGGI_REGIONALI || tipo_atto === TipoAtto.LEGGI_REGIONALI_STATUTARIE
+      ? 'Promulga'
+      : tipo_atto === TipoAtto.REGOLAMENTI_DEL_CONSIGLIO_REGIONALE || tipo_atto === TipoAtto.REGOLAMENTI_DELLA_GIUNTA_REGIONALE
+        ? 'Emanazione'
+        : '';
   });
 
   get isAdmin(): boolean {
@@ -155,7 +162,6 @@ export default class InserimentoAttoComponent implements OnInit {
   ngOnInit(): void {
     this.form = this.#viewService.initForm(this.data());
     this.tariffario_atto$ = this.#store.select(selectTariffario_atto);
-    this.selectedRole$ = this.#store.select(selectUserRole);
 
     this.form
       .get('tipo_atto')
@@ -181,6 +187,16 @@ export default class InserimentoAttoComponent implements OnInit {
         this.fileItems = atto.lst_elencoAllegati;
       }
     }
+
+    this.#store
+      .select(selectActionExecuted)
+      .pipe(
+        filter((actionExecuted) => !!actionExecuted),
+        takeUntilDestroyed(this.#destroyRef),
+      )
+      .subscribe({
+        next: () => (window.location.href = '/'),
+      });
   }
 
   toggleFieldToReset({ event, fieldName }: ResetFieldEvent): void {
@@ -233,8 +249,6 @@ export default class InserimentoAttoComponent implements OnInit {
   save(): void {
     const atto = this.getAttoRequest() as AttoRequest;
     this.#store.dispatch(GestioneAttoActions.saveAtto({ atto_request: atto as AttoRequest, attachments: this.fileItems }));
-
-    window.location.href = '/';
   }
 
   validate() {
@@ -262,7 +276,6 @@ export default class InserimentoAttoComponent implements OnInit {
   send(): void {
     this.#store.dispatch(AttoActions.sendAct({ atto: this.getAttoRequest() as AttoRequest, attachments: this.fileItems }));
   }
-
 
   pdfPreview(): void {
     const atto = this.getAttoRequest() as AttoRequest;
