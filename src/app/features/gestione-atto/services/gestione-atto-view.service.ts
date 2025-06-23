@@ -407,7 +407,7 @@ export class GestioneAttoViewService {
     const atto = (form?.get('extra_fields') as FormGroup).getRawValue();
 
     request.fkSottotipologiaAtto = atto.tipo_Concorso;
-    request.fkEnteInserzionista = atto.ente_inserzionista;
+    // request.fkEnteInserzionista = atto.ente_inserzionista;
     request.fkEnte = atto.ente_autore;
     request.fkIpaOu = atto.codice_fatturazione;
     request.codUniOu = atto.cod_uni;
@@ -431,7 +431,7 @@ export class GestioneAttoViewService {
   buildAppaltiFormRequest(request: AttoRequest, form: FormGroup<AttoForm>, fileItems: FileItem[]) {
     const atto = (form?.get('extra_fields') as FormGroup).getRawValue();
 
-    request.fkEnteInserzionista = atto.ente_inserzionista;
+    // request.fkEnteInserzionista = atto.ente_inserzionista;
     request.fkEnte = atto.ente_autore;
     request.fkIpaOu = atto.codice_fatturazione;
     request.codUniOu = atto.cod_uni;
@@ -455,7 +455,7 @@ export class GestioneAttoViewService {
   buildEsitiGaraFormRequest(request: AttoRequest, form: FormGroup<AttoForm>, fileItems: FileItem[]) {
     const atto = (form?.get('extra_fields') as FormGroup).getRawValue();
 
-    request.fkEnteInserzionista = atto.ente_inserzionista;
+    // request.fkEnteInserzionista = atto.ente_inserzionista;
     request.fkEnte = atto.ente_autore;
     request.fkIpaOu = atto.codice_fatturazione;
     request.codUniOu = atto.cod_uni;
@@ -480,7 +480,7 @@ export class GestioneAttoViewService {
     const atto = (form?.get('extra_fields') as FormGroup).getRawValue();
 
     request.fkSottotipologiaAtto = atto.tipo_Avviso;
-    request.fkEnteInserzionista = atto.ente_inserzionista;
+    // request.fkEnteInserzionista = atto.ente_inserzionista;
     request.fkEnte = atto.ente_autore;
     request.fkIpaOu = atto.codice_fatturazione;
     request.codUniOu = atto.cod_uni;
@@ -516,7 +516,7 @@ export class GestioneAttoViewService {
   buildEcarFormRequest(request: AttoRequest, form: FormGroup<AttoForm>, fileItems: FileItem[]) {
     const atto = (form?.get('extra_fields') as FormGroup).getRawValue();
 
-    request.fkEnteInserzionista = atto.ente_inserzionista;
+    // request.fkEnteInserzionista = atto.ente_inserzionista;
     request.fkEnte = atto.ente_autore;
     request.fkIpaOu = atto.codice_fatturazione;
     request.codUniOu = atto.cod_uni;
