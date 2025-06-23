@@ -88,6 +88,6 @@ export type AttoDetail = {
   nuM_DETERMINA?: number;
   dT_DATA_DETERMINA?: Date;
   dS_SOURCE?: string;
-  fK_MODALITA_PAGAMENTO?: number;
+  fk_modalitaPagamento?: number;
   lst_elencoAllegati?: AllegatiAtto[];
 };

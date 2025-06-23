@@ -272,7 +272,7 @@ export class GestioneAttoViewService {
       request.dePremessa = atto.premessa;
       request.dsAzione = atto.azione;
       request.deDispositivo = atto.dispositivo;
-      request.fkSottoscrivente = atto.sottoscrivente;
+      request.dsSottoscrivente = atto.dsSottoscrivente;
       request.deNdr = atto.ndr;
       request.lst_elencoAllegati = fileItems;
     }
@@ -298,7 +298,7 @@ export class GestioneAttoViewService {
       request.dePremessa = atto.premessa;
       request.dsAzione = atto.azione;
       request.deDispositivo = atto.dispositivo;
-      request.fkSottoscrivente = atto.sottoscrivente;
+      request.dsSottoscrivente = atto.dsSottoscrivente;
       request.deNdr = atto.ndr;
       request.lst_elencoAllegati = fileItems;
     }
@@ -389,7 +389,7 @@ export class GestioneAttoViewService {
     request.noteOu = atto.note_ou;
     request.cig = atto.cig;
     request.cup = atto.cup;
-    request.numDetermina = atto.numero_determina;
+    request.numDetermina = atto.numero_determina as number;
     request.dtDataDetermina = atto.data_determina;
     request.dePremessa = atto.proponente;
     request.deTesto = atto.testo;
@@ -399,6 +399,7 @@ export class GestioneAttoViewService {
     request.dtDataAtto = atto.data_atto;
     request.dsOggetto = atto.oggetto;
     request.lst_elencoAllegati = fileItems;
+    request.dsSottoscrivente = atto.dsSottoscrivente;
     return request;
   }
 
@@ -420,10 +421,10 @@ export class GestioneAttoViewService {
     request.fkModalitaPagamento = atto.tipo_pagamento;
     request.deTesto = atto.testo;
     request.dsOggetto = atto.oggetto;
-    request.fkSottoscrivente = atto.sottoscrivente;
+    request.dsSottoscrivente = atto.dsSottoscrivente;
     request.deNdr = atto.ndr;
     request.dsUfficioRiferimento = atto.ufficio_referente;
-    request.numDetermina = atto.numero_telefono;
+    request.numTelefono = atto.numero_telefono;
     request.dsEmail = atto.indirizzo_email;
     request.lst_elencoAllegati = fileItems;
     return request;
@@ -445,10 +446,10 @@ export class GestioneAttoViewService {
     request.fkModalitaPagamento = atto.tipo_pagamento;
     request.deTesto = atto.testo;
     request.dsOggetto = atto.oggetto;
-    request.fkSottoscrivente = atto.sottoscrivente;
+    request.dsSottoscrivente = atto.dsSottoscrivente;
     request.deNdr = atto.ndr;
     request.dsUfficioRiferimento = atto.ufficio_referente;
-    request.numDetermina = atto.numero_telefono;
+    request.numTelefono = atto.numero_telefono;
     request.dsEmail = atto.indirizzo_email;
     request.lst_elencoAllegati = fileItems;
     return request;
@@ -470,10 +471,10 @@ export class GestioneAttoViewService {
     request.fkModalitaPagamento = atto.tipo_pagamento;
     request.deTesto = atto.testo;
     request.dsOggetto = atto.oggetto;
-    request.fkSottoscrivente = atto.sottoscrivente;
+    request.dsSottoscrivente = atto.dsSottoscrivente;
     request.deNdr = atto.ndr;
     request.dsUfficioRiferimento = atto.ufficio_referente;
-    request.numDetermina = atto.numero_telefono;
+    request.numTelefono = atto.numero_telefono;
     request.dsEmail = atto.indirizzo_email;
     request.lst_elencoAllegati = fileItems;
     return request;
@@ -498,10 +499,10 @@ export class GestioneAttoViewService {
     request.numAtto = atto.numero_atto;
     request.dtDataAtto = atto.data_atto;
     request.dsOggetto = atto.oggetto;
-    request.fkSottoscrivente = atto.sottoscrivente;
+    request.dsSottoscrivente = atto.dsSottoscrivente;
     request.deNdr = atto.ndr;
     request.dsUfficioRiferimento = atto.ufficio_referente;
-    request.numDetermina = atto.numero_telefono;
+    request.numTelefono = atto.numero_telefono;
     request.dsEmail = atto.indirizzo_email;
     request.lst_elencoAllegati = fileItems;
     return request;
@@ -531,6 +532,7 @@ export class GestioneAttoViewService {
     request.dsUfficioRiferimento = atto.ufficio_referente;
     request.numTelefono = atto.numero_telefono;
     request.dsEmail = atto.indirizzo_email;
+    request.dsSottoscrivente = atto.dsSottoscrivente;
     return request;
   }
 
@@ -555,7 +557,7 @@ export class GestioneAttoViewService {
     request.fkSottoscrivente = atto.sottoscrivente;
     request.deNdr = atto.ndr;
     request.dsUfficioRiferimento = atto.ufficio_referente;
-    request.numDetermina = atto.numero_telefono;
+    request.numTelefono = atto.numero_telefono;
     request.dsEmail = atto.indirizzo_email;
     request.fkMateria = atto.materia;
     request.lst_elencoAllegati = fileItems;
@@ -615,7 +617,7 @@ export class GestioneAttoViewService {
       cup: new FormControl<string | null>(data?.cup ?? null),
       numero_determina: new FormControl<number | null>(data?.nuM_DETERMINA ?? null),
       data_determina: new FormControl<Date | null>(data?.dT_DATA_DETERMINA ?? null),
-      tipo_pagamento: new FormControl<number | undefined>(data?.fK_MODALITA_PAGAMENTO, { nonNullable: true, validators: [Validators.required] }),
+      tipo_pagamento: new FormControl<number | undefined>(data?.fk_modalitaPagamento, { nonNullable: true, validators: [Validators.required] }),
       oggetto: new FormControl<string>(data?.dS_OGGETTO ?? '', { nonNullable: true, validators: [Validators.required, Validators.maxLength(2000)] }),
       testo: new FormControl<string>(data?.dE_TESTO ?? '', { nonNullable: true, validators: [Validators.required] }),
       dsSottoscrivente: new FormControl<string | null>(data?.dS_SOTTOSCRIVENTE ?? null),
@@ -643,7 +645,7 @@ export class GestioneAttoViewService {
       cup: new FormControl<string | null>(data?.cup ?? null),
       numero_determina: new FormControl<number | null>(data?.nuM_DETERMINA ?? null),
       data_determina: new FormControl<Date | null>(data?.dT_DATA_DETERMINA ?? null),
-      tipo_pagamento: new FormControl<number | undefined>(data?.fK_MODALITA_PAGAMENTO, { nonNullable: true, validators: [Validators.required] }),
+      tipo_pagamento: new FormControl<number | undefined>(data?.fk_modalitaPagamento, { nonNullable: true, validators: [Validators.required] }),
       oggetto: new FormControl<string>(data?.dS_OGGETTO ?? '', { nonNullable: true, validators: [Validators.required, Validators.maxLength(2000)] }),
       testo: new FormControl<string | null>(data?.dE_TESTO ?? ''),
       dsSottoscrivente: new FormControl<string | null>(data?.dS_SOTTOSCRIVENTE ?? null),
@@ -671,7 +673,7 @@ export class GestioneAttoViewService {
       cup: new FormControl<string | null>(data?.cup ?? null),
       numero_determina: new FormControl<number | null>(data?.nuM_DETERMINA ?? null),
       data_determina: new FormControl<Date | null>(data?.dT_DATA_DETERMINA ?? null),
-      tipo_pagamento: new FormControl<number | undefined>(data?.fK_MODALITA_PAGAMENTO, { nonNullable: true, validators: [Validators.required] }),
+      tipo_pagamento: new FormControl<number | undefined>(data?.fk_modalitaPagamento, { nonNullable: true, validators: [Validators.required] }),
       oggetto: new FormControl<string>(data?.dS_OGGETTO ?? '', { nonNullable: true, validators: [Validators.required, Validators.maxLength(2000)] }),
       testo: new FormControl<string | null>(data?.dE_TESTO ?? ''),
       dsSottoscrivente: new FormControl<string | null>(data?.dS_SOTTOSCRIVENTE ?? null),
@@ -700,7 +702,7 @@ export class GestioneAttoViewService {
       cup: new FormControl<string | null>(data?.cup ?? null),
       numero_determina: new FormControl<number | null>(data?.nuM_DETERMINA ?? null),
       data_determina: new FormControl<Date | null>(data?.dT_DATA_DETERMINA ?? null),
-      tipo_pagamento: new FormControl<number | undefined>(data?.fK_MODALITA_PAGAMENTO, { nonNullable: true, validators: [Validators.required] }),
+      tipo_pagamento: new FormControl<number | undefined>(data?.fk_modalitaPagamento, { nonNullable: true, validators: [Validators.required] }),
       testo: new FormControl<string | null>(data?.dE_TESTO ?? ''),
       dsSottoscrivente: new FormControl<string | null>(data?.dS_SOTTOSCRIVENTE ?? null),
       ndr: new FormControl<string | null>(data?.dE_NDR ?? null),
@@ -733,7 +735,7 @@ export class GestioneAttoViewService {
       cup: new FormControl<string | null>(data?.cup ?? null),
       numero_determina: new FormControl<number | null>(data?.nuM_DETERMINA ?? null),
       data_determina: new FormControl<Date | null>(data?.dT_DATA_DETERMINA ?? null),
-      tipo_pagamento: new FormControl<number | undefined>(data?.fK_MODALITA_PAGAMENTO, { nonNullable: true, validators: [Validators.required] }),
+      tipo_pagamento: new FormControl<number | undefined>(data?.fk_modalitaPagamento, { nonNullable: true, validators: [Validators.required] }),
       testo: new FormControl<string | null>(data?.dE_TESTO ?? ''),
       dsSottoscrivente: new FormControl<string | null>(data?.dS_SOTTOSCRIVENTE ?? null),
       ndr: new FormControl<string | null>(data?.dE_NDR ?? null),

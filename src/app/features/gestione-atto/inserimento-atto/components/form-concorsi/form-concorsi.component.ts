@@ -92,6 +92,15 @@ export class FormConcorsiComponent implements OnInit {
         },
       });
 
+    if (this.form().get('tipo_Concorso')?.value) {
+      this.#store.dispatch(
+        GestioneAttoActions.getCodiceFatturazione({
+          idTipologiaAtto: this.tipo_atto().value as number,
+          idSottoTipologiaAtto: this.form().get('tipo_Concorso')?.value as number,
+        }),
+      );
+    }
+
     this.form()
       .get('tipo_ente')
       ?.valueChanges.pipe(distinctUntilChanged(), takeUntilDestroyed(this.#destroyRef))

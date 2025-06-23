@@ -87,6 +87,10 @@ export class FormAppaltiComponent implements OnInit {
         },
       });
 
+    if (this.form().get('tipo_ente')?.value) {
+      this.#store.dispatch(GestioneAttoActions.getEnteAutore({ id_tipo_ente: this.form().get('tipo_ente')?.value as number }));
+    }
+
     this.codice_fatturazione$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((prefisso_strutture) => {
       this.codice_fatturazione = prefisso_strutture;
     });
