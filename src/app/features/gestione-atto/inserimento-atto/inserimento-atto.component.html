@@ -200,13 +200,23 @@
         <article class="col-12">
           <div class="row">
             <div class="col-4">
-              <button *appHasFunctionality="'Azione_Atto_Anteprima'" type="button" class="btn btn-warning me-3" title="Anteprima PDF" (click)="pdfPreview()">ANTEPRIMA PDF</button>
-              <button *appHasFunctionality="'Azione_Atto_Anteprima'" type="button" class="btn btn-warning me-3" title="Anteprima WEB" (click)="htmlPreview()">ANTEPRIMA WEB</button>
+              <button *appHasFunctionality="'Azione_Atto_Anteprima'" type="button" class="btn btn-warning me-3" title="Anteprima PDF" (click)="pdfPreview()">
+                ANTEPRIMA PDF
+              </button>
+              <button *appHasFunctionality="'Azione_Atto_Anteprima'" type="button" class="btn btn-warning me-3" title="Anteprima WEB" (click)="htmlPreview()">
+                ANTEPRIMA WEB
+              </button>
             </div>
             <div class="col-8 d-flex justify-content-end">
               @if (canViewPromulgaButton()) {
-                <button type="button" *appHasFunctionality="'Azione_Atto_ScaricaPromulga'" disabled class="btn btn-warning me-3" (click)="downloadPromulga()" title="Scarica Promulga">
-                  SCARICA PROMULGA
+                <button
+                  type="button"
+                  *appHasFunctionality="'Azione_Atto_ScaricaPromulga'"
+                  disabled
+                  class="btn btn-warning me-3 text-uppercase"
+                  (click)="downloadPromulga()"
+                  title="Scarica Promulga">
+                  SCARICA {{ promulgaEmanazioneText() }}
                 </button>
               }
               <button
@@ -217,13 +227,31 @@
                 (click)="resetFields()">
                 PULISCI CAMPI
               </button>
-              <button type="button" *appHasFunctionality="'Azione_Atto_Annulla'" class="btn btn-secondary me-3" (click)="abort()" title="Annulla">ANNULLA</button>
+              <button type="button" *appHasFunctionality="'Azione_Atto_Annulla'" class="btn btn-secondary me-3" (click)="abort()" title="Annulla">
+                ANNULLA
+              </button>
               <button type="submit" *appHasFunctionality="'Azione_Atto_Salva'" class="btn btn-primary me-3" (click)="save()" title="Salva">SALVA</button>
               @if (isAdmin) {
-                <button type="button" *appHasFunctionality="'Azione_Atto_Valida'" class="btn btn-success" (click)="validate()" title="Valida" [disabled]="form.invalid">VALIDA</button>
+                <button
+                  type="button"
+                  *appHasFunctionality="'Azione_Atto_Valida'"
+                  class="btn btn-success"
+                  (click)="validate()"
+                  title="Valida"
+                  [disabled]="form.invalid">
+                  VALIDA
+                </button>
               }
               @if (isInserzionista) {
-                <button type="button" *appHasFunctionality="'Azione_Atto_Invia'" class="btn btn-success" (click)="send()" title="Invia" [disabled]="form.invalid">Invia</button>
+                <button
+                  type="button"
+                  *appHasFunctionality="'Azione_Atto_Invia'"
+                  class="btn btn-success"
+                  (click)="send()"
+                  title="Invia"
+                  [disabled]="form.invalid">
+                  Invia
+                </button>
               }
             </div>
           </div>
