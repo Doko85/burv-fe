@@ -175,4 +175,17 @@ export class GestioneAttoEffects {
       ),
     );
   });
+
+  rifiuta_atto_get$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(GestioneAttoActions.getRifiutaAtto),
+      switchMap((request) =>
+        this.#httpService.getRifiutaAtto(request.id_atto).pipe(
+          map((rifiuta_atto) => {
+            return GestioneAttoActions.getRifiutaAttoSuccess({ rifiuta_atto });
+          }),
+        ),
+      ),
+    );
+  });
 }

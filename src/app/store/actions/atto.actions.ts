@@ -2,6 +2,7 @@ import { ActHistoryRequest } from '@features/ricerca-atti/components/consulta-st
 import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
 import { GridData } from '@models/types/grid-data.type';
+import { RifiutaAtto } from '@models/types/rifiuta-atto-type';
 import { StoricoAtto } from '@models/types/storico-atto.type';
 import { TariffarioGenericoAtto } from '@models/types/tariffario-generico-atto.type';
 import { createActionGroup, emptyProps, props } from '@ngrx/store';
@@ -30,7 +31,7 @@ export const AttoActions = createActionGroup({
     // #region Single Actions
     SaveAct: props<{ atto: AttoResponse }>(),
     SaveActSuccess: emptyProps(),
-    RejectAct: props<{ id: number }>(),
+    RejectAct: props<{ reject_act: RifiutaAtto }>(),
     RejectActSuccess: emptyProps(),
     DeleteAct: props<{ id: number }>(),
     DeleteActSuccess: emptyProps(),

@@ -9,6 +9,7 @@ import { AttoSearchType } from '@features/ricerca-atti/models/atto-search-type.e
 import { ActionResult } from '@models/types/action-result.type';
 import { DefaultField } from '@models/types/default-field.type';
 import { ListItem } from '@models/types/list-item.type';
+import { RifiutaAtto } from '@models/types/rifiuta-atto-type';
 import { TariffarioAtto } from '@models/types/tariffario-atto.type';
 
 import { HttpClient, HttpParams } from '@angular/common/http';
@@ -138,5 +139,9 @@ export class GestioneAttoHttpService {
       }
     }
     return this.#http.post<TariffarioAtto>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/CalcoloTariffe`, form_data);
+  }
+
+  getRifiutaAtto(id_atto: number): Observable<RifiutaAtto> {
+    return this.#http.get<RifiutaAtto>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/${id_atto}/RifiutaAttoTemplate`);
   }
 }

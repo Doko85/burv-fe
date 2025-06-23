@@ -2,6 +2,7 @@ import { FileItem } from '@components/form/attachments/models/file';
 import { AttoSearchType } from '@features/ricerca-atti/models/atto-search-type.enum';
 import { DefaultField } from '@models/types/default-field.type';
 import { ListItem } from '@models/types/list-item.type';
+import { RifiutaAtto } from '@models/types/rifiuta-atto-type';
 import { TariffarioAtto } from '@models/types/tariffario-atto.type';
 import { createActionGroup, emptyProps, props } from '@ngrx/store';
 
@@ -53,5 +54,9 @@ export const GestioneAttoActions = createActionGroup({
     GetAllEntiInserzionistaSuccess: props<{ enti_inserzionista: Record<string, ListItem[]> }>(),
     GetTariffarioAtto: props<{ atto_request: AttoRequest; attachments: FileItem[] }>(),
     GetTariffarioAttoSuccess: props<{ tariffario_atto: TariffarioAtto }>(),
+    GetRifiutaAtto: props<{ id_atto: number }>(),
+    GetRifiutaAttoSuccess: props<{ rifiuta_atto: RifiutaAtto | undefined }>(),
+    SetRifiutaAtto: props<{ rifiuto_atto: RifiutaAtto }>(),
+    SetRifiutaAttoSuccess: emptyProps(),
   },
 });

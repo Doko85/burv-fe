@@ -1,20 +1,37 @@
 <section>
   <p>Per procedere con il rifiuto dell'atto inserire una motivazione da mandare per email:</p>
-
-  <form [formGroup]="form">
-    <div class="row col-4">
-      <label class="title-in-line">Recapito Ente Autore</label>
-      <input type="text" class="form-control" formControlName="rifiutaAtto_recapito" />
-    </div>
-    <div class="row">
-      <label class="title-in-line">Testo Mail</label>
-      <input type="textarea" class="form-control" formControlName="rifiutaAtto_testoMail" />
-    </div>
-  </form>
+  @if (rifiuta_atto) {
+    <form [formGroup]="form">
+      <div class="col-4 d-flex align-items-center">
+        <span class="title-in-line">ATTO DI TIPO:</span>
+        <span>{{ rifiuta_atto.tipo_atto_descr }}</span>
+      </div>
+      <div class="col-4 d-flex align-items-center">
+        <label class="title-in-line">INVIATO IL:</label>
+        <span>{{ rifiuta_atto.data_inserimento | date }}</span>
+      </div>
+      <div class="col-4 d-flex align-items-center">
+        <label class="title-in-line">CREATO DA:</label>
+        <span>{{ rifiuta_atto.ente }}</span>
+      </div>
+      <div class="col-4 d-flex align-items-center">
+        <label class="title-in-line mail-input">E-MAIL:</label>
+        <input type="text" class="form-control" formControlName="email" />
+      </div>
+      <section class="col-12">
+        <article class="inserimento-atto-ndr mb-3">
+          <label class="title-in-line">Messaggio rifiuto</label>
+          <app-ckeditor4-wrapper [form]="form" fieldName="body" />
+        </article>
+      </section>
+    </form>
+  }
 </section>
-<footer>
-  <section class="action-groups">
-    <button type="button" class="btn btn-custom btn-outline-secondary" (click)="closeSection.emit()">Annulla</button>
-    <button type="button" [disabled]="!form.valid" class="btn btn-custom btn-danger" (click)="confermaRifiuto()" title="Conferma">Conferma</button>
-  </section>
-</footer>
+@if (form) {
+  <footer>
+    <section class="action-groups">
+      <button type="button" class="btn btn-custom btn-outline-secondary" (click)="dialogRef.close()">Annulla</button>
+      <button type="button" [disabled]="!form.valid" class="btn btn-custom btn-danger" (click)="confermaRifiuto()" title="Conferma">Conferma</button>
+    </section>
+  </footer>
+}
