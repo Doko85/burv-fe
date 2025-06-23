@@ -244,6 +244,8 @@ export class GestioneAttoViewService {
 
     if (request.isIntegrale) {
       request.notePerTrasparenza = atto.note_trasparenza;
+      request.fgArt23 = atto.art_23;
+      request.fgArt26 = atto.art_26;
       request.dsDirigente = atto.dirigente;
       request.dePremessa = atto.premessa;
       request.deDispositivo = atto.dispositivo;
@@ -268,6 +270,8 @@ export class GestioneAttoViewService {
     if (request.isIntegrale) {
       request.fkMateria = atto.materia;
       request.notePerTrasparenza = atto.note_trasparenza;
+      request.fgArt23 = atto.art_23;
+      request.fgArt26 = atto.art_26;
       request.dsDirigente = atto.dirigente;
       request.dePremessa = atto.premessa;
       request.dsAzione = atto.azione;
@@ -294,6 +298,8 @@ export class GestioneAttoViewService {
     if (request.isIntegrale) {
       request.fkMateria = atto.materia;
       request.notePerTrasparenza = atto.note_trasparenza;
+      request.fgArt23 = atto.art_23;
+      request.fgArt26 = atto.art_26;
       request.dsDirigente = atto.dirigente;
       request.dePremessa = atto.premessa;
       request.dsAzione = atto.azione;
@@ -359,6 +365,8 @@ export class GestioneAttoViewService {
 
     if (request.isIntegrale) {
       request.notePerTrasparenza = atto.note_trasparenza;
+      request.fgArt23 = atto.art_23;
+      request.fgArt26 = atto.art_26;
       request.dePremessa = atto.premessa;
       request.dsAzione = atto.azione;
       request.deDispositivo = atto.dispositivo;
@@ -555,7 +563,6 @@ export class GestioneAttoViewService {
       articoli: new FormControl<string | null>(data?.dE_ARTICOLI ?? null),
       ndr: new FormControl<string | null>(data?.dE_NDR ?? null),
       dati_informativi: new FormControl<string | null>(data?.dE_DATI_INFORMATIVI ?? null),
-      // allegati
     });
   }
 
@@ -571,7 +578,6 @@ export class GestioneAttoViewService {
       testo: new FormControl<string>(data?.dE_TESTO ?? '', { nonNullable: true, validators: [Validators.required] }),
       ndr: new FormControl<string | null>(data?.dE_NDR ?? null),
       sottoscrivente: new FormControl<number | undefined>(data?.fK_SOTTOSCRIVENTE, { nonNullable: true, validators: [Validators.required] }),
-      // allegati
     });
   }
 
@@ -765,9 +771,10 @@ export class GestioneAttoViewService {
       dirigente: new FormControl<string>(data ? data.dS_DIRIGENTE : 'Il Presidente', { nonNullable: true }),
       premessa: new FormControl<string | null>(data?.dE_PREMESSA ?? null),
       note_trasparenza: new FormControl<string | null>(data?.dE_FORMULAZIONE ?? null),
+      art_23: new FormControl<boolean>(data?.fG_ART23 ?? false, { nonNullable: true }),
+      art_26: new FormControl<boolean>(data?.fG_ART23 ?? false, { nonNullable: true }),
       dispositivo: new FormControl<string | null>(data?.dE_DISPOSITIVO ?? null),
       ndr: new FormControl<string | null>(data?.dE_NDR ?? null),
-      // allegati
     });
   }
 
@@ -796,6 +803,8 @@ export class GestioneAttoViewService {
     return new FormGroup({
       materia: new FormControl<number | undefined>(data?.fK_MATERIA, { nonNullable: true, validators: [Validators.required] }),
       note_trasparenza: new FormControl<string | null>(data?.dE_FORMULAZIONE ?? null),
+      art_23: new FormControl<boolean>(data?.fG_ART23 ?? false, { nonNullable: true }),
+      art_26: new FormControl<boolean>(data?.fG_ART23 ?? false, { nonNullable: true }),
       dirigente: new FormControl<string>(data?.dS_DIRIGENTE ?? '', { nonNullable: true, validators: [Validators.required] }),
       premessa: new FormControl<string | null>(data?.dE_PREMESSA ?? null, { nonNullable: true, validators: [Validators.required] }),
       azione: new FormControl<string | null>(data?.dS_AZIONE ?? null, { nonNullable: true, validators: [Validators.required] }),
@@ -829,6 +838,8 @@ export class GestioneAttoViewService {
     return new FormGroup({
       materia: new FormControl<number | undefined>(data?.fK_MATERIA, { nonNullable: true, validators: [Validators.required] }),
       note_trasparenza: new FormControl<string | null>(data?.dE_FORMULAZIONE ?? null),
+      art_23: new FormControl<boolean>(data?.fG_ART23 ?? false, { nonNullable: true }),
+      art_26: new FormControl<boolean>(data?.fG_ART23 ?? false, { nonNullable: true }),
       dirigente: new FormControl<string>(data?.dS_DIRIGENTE ?? '', { nonNullable: true, validators: [Validators.required] }),
       premessa: new FormControl<string | null>(data?.dE_PREMESSA ?? null, { nonNullable: true, validators: [Validators.required] }),
       azione: new FormControl<string | null>(data?.dS_AZIONE ?? null, { nonNullable: true, validators: [Validators.required] }),
@@ -919,6 +930,8 @@ export class GestioneAttoViewService {
   initDgrIntegraleForm(data: AttoDetail | null = null) {
     return new FormGroup({
       note_trasparenza: new FormControl<string | null>(data?.dE_FORMULAZIONE ?? null),
+      art_23: new FormControl<boolean>(data?.fG_ART23 ?? false, { nonNullable: true }),
+      art_26: new FormControl<boolean>(data?.fG_ART23 ?? false, { nonNullable: true }),
       premessa: new FormControl<string | null>(data?.dE_PREMESSA ?? null, { nonNullable: true, validators: [Validators.required] }),
       azione: new FormControl<string | null>(data?.dS_AZIONE ?? null, { nonNullable: true, validators: [Validators.required] }),
       dispositivo: new FormControl<string | null>(data?.dE_DISPOSITIVO ?? null),

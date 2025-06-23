@@ -171,7 +171,8 @@ export default class InserimentoAttoComponent implements OnInit {
       .subscribe({
         next: (tipo_atto: ListItem): void => {
           if (tipo_atto) {
-            this.form?.setControl('extra_fields', this.#viewService.getForm(tipo_atto, atto) as FormGroup<AttoFormExtraFieldType>);
+            const form = this.#viewService.getForm(tipo_atto, atto) as FormGroup<AttoFormExtraFieldType>;
+            this.form?.setControl('extra_fields', form);
             this.form?.get('tipo_atto')?.disable();
           } else {
             confirm('Se cambi il tipo di atto perderai tutti i dati inseriti');

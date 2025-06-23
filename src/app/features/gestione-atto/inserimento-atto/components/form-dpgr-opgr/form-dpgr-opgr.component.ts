@@ -66,10 +66,12 @@ export class FormDpgrOpgrComponent implements OnInit {
             this.form().addControl('dirigente', new FormControl<string>('Il Presidente', { nonNullable: true, validators: [Validators.required] }));
             this.form().addControl('ndr', new FormControl<string | null>(null));
             this.form().addControl('note_trasparenza', new FormControl<string | null>(null));
+            this.form().addControl('art_23', new FormControl<boolean>(false));
+            this.form().addControl('art_26', new FormControl<boolean>(false));
             this.form().addControl('premessa', new FormControl<string | null>(null));
             this.form().addControl('dispositivo', new FormControl<string | null>(null));
           } else {
-            ['ndr', 'dirigente', 'premessa', 'dispositivo', 'note_trasparenza'].forEach((field) => this.form().removeControl(field));
+            ['ndr', 'dirigente', 'premessa', 'dispositivo', 'note_trasparenza', ' art_23', 'art_26'].forEach((field) => this.form().removeControl(field));
           }
         },
       });

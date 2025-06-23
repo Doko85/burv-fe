@@ -56,6 +56,20 @@
             <h6>Note per la Trasparenza</h6>
             <app-reset-field (changed)="resetField.emit($event)" fieldName="note_trasparenza" [fieldsToReset]="fieldsToReset()" />
             <app-ckeditor4-wrapper [form]="form()" fieldName="note_trasparenza" />
+            <div class="row g-3 mt-0">
+              <div class="col-2">
+                <div class="form-check">
+                  <input type="checkbox" id="art_23" class="form-check-input" formControlName="art_23" />
+                  <label for="art_23"><small>Articolo 23</small></label>
+                </div>
+              </div>
+              <div class="col-2">
+                <div class="form-check">
+                  <input type="checkbox" id="art_26" class="form-check-input" formControlName="art_26" />
+                  <label for="art_26"><small>Articolo 26</small></label>
+                </div>
+              </div>
+            </div>
           </article>
         </section>
         <section class="col-4">

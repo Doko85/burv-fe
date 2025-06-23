@@ -46,7 +46,6 @@ export type AttoLeggeRegionaleForm = {
   articoli: FormControl<string | null>;
   ndr: FormControl<string | null>;
   dati_informativi: FormControl<string | null>;
-  // allegati
 } & BaseExtraFieldsType;
 
 export type AttoCircolareForm = {
@@ -54,23 +53,7 @@ export type AttoCircolareForm = {
   testo: FormControl<string>;
   sottoscrivente: FormControl<number | undefined>;
   ndr: FormControl<string | null>;
-  // allegati
 } & BaseExtraFieldsType;
-
-export type AAAA = {
-  ente_inserzionista: FormControl<string>;
-  ente_autore: FormControl<string>;
-  tipologia: FormControl<string>;
-  tipologia_fatturazione: FormControl<string>;
-  pec: FormControl<string>;
-  cig: FormControl<string>;
-  cup: FormControl<string>;
-  numero_determina: FormControl<string>;
-  data_determina: FormControl<string>;
-  split_payment: FormControl<number | boolean>;
-  tipo_pagamento: FormControl<string>;
-  sottoscrivente: FormControl<string>;
-};
 
 export type AttoDPGROPGRSoloOggettoForm = {
   atto_integrale: FormControl<string>;
@@ -80,11 +63,12 @@ export type AttoDPGROPGRSoloOggettoForm = {
 
 export type AttoDPGROPGRIntegraleForm = {
   note_trasparenza: FormControl<string | null>;
+  art_23: FormControl<boolean>;
+  art_26: FormControl<boolean>;
   dirigente: FormControl<string>;
   premessa: FormControl<string | null>;
   dispositivo: FormControl<string | null>;
   ndr: FormControl<string | null>;
-  // allegati
 } & AttoDPGROPGRSoloOggettoForm;
 
 export type AttoDdrOdrSoloOggettoForm = {
@@ -97,13 +81,14 @@ export type AttoDdrOdrSoloOggettoForm = {
 export type AttoDdrOdrIntegraleForm = {
   materia: FormControl<number | undefined>;
   note_trasparenza: FormControl<string | null>;
+  art_23: FormControl<boolean>;
+  art_26: FormControl<boolean>;
   dirigente: FormControl<string>;
   premessa: FormControl<string | null>;
   azione: FormControl<string | null>;
   dispositivo: FormControl<string | null>;
   sottoscrivente: FormControl<number | undefined>;
   ndr: FormControl<string | null>;
-  // allegati
 } & AttoDdrOdrSoloOggettoForm;
 
 export type AttoDscrDdcrPcrSoloOggettoForm = {
@@ -115,13 +100,14 @@ export type AttoDscrDdcrPcrSoloOggettoForm = {
 export type AttoDscrDdcrPcrIntegraleForm = {
   materia: FormControl<number | undefined>;
   note_trasparenza: FormControl<string | null>;
+  art_23: FormControl<boolean>;
+  art_26: FormControl<boolean>;
   dirigente: FormControl<string>;
   premessa: FormControl<string | null>;
   azione: FormControl<string | null>;
   dispositivo: FormControl<string | null>;
   sottoscrivente: FormControl<number | undefined>;
   ndr: FormControl<string | null>;
-  // allegati
 } & AttoDscrDdcrPcrSoloOggettoForm;
 
 export type AttoDupcrSoloOggettoForm = {
@@ -135,7 +121,6 @@ export type AttoDupcrIntegraleForm = {
   azione: FormControl<string | null>;
   dispositivo: FormControl<string | null>;
   ndr: FormControl<string | null>;
-  // allegati
 } & AttoDupcrSoloOggettoForm;
 
 export type AttoDcrSoloOggettoForm = {
@@ -149,7 +134,6 @@ export type AttoDcrIntegraleForm = {
   azione: FormControl<string | null>;
   dispositivo: FormControl<string | null>;
   ndr: FormControl<string | null>;
-  // allegati
 } & AttoDcrSoloOggettoForm;
 
 export type AttoDgrSoloOggettoForm = {
@@ -159,11 +143,12 @@ export type AttoDgrSoloOggettoForm = {
 
 export type AttoDgrIntegraleForm = {
   note_trasparenza: FormControl<string | null>;
+  art_23: FormControl<boolean>;
+  art_26: FormControl<boolean>;
   premessa: FormControl<string | null>;
   azione: FormControl<string | null>;
   dispositivo: FormControl<string | null>;
   ndr: FormControl<string | null>;
-  // allegati
 } & AttoDgrSoloOggettoForm;
 
 export type SorForm = {
@@ -213,7 +198,6 @@ export type ConcorsoForm = {
   numero_telefono: FormControl<string | null>;
   indirizzo_email: FormControl<string | null>;
   // importo_con_iva: FormControl<number | undefined>;
-  // allegati
 };
 
 export type AppaltiForm = {
