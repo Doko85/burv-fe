@@ -81,6 +81,8 @@ export class FormAttiEntiVariComponent implements OnInit {
     this.enteUtente$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((ente_inserzionista) => {
       if (ente_inserzionista) {
         this.form().get('ente_inserzionista')!.setValue(ente_inserzionista.dsEnte);
+        this.form().get('ente_inserzionista_code')!.setValue(ente_inserzionista.codeEnte);
+        this.form().get('ente_inserzionista_type')!.setValue(ente_inserzionista.tipoEnteId);
       }
     });
 
@@ -89,7 +91,7 @@ export class FormAttiEntiVariComponent implements OnInit {
       ?.valueChanges.pipe(distinctUntilChanged(), takeUntilDestroyed(this.#destroyRef))
       .subscribe({
         next: (tipo_ente: ListItem): void => {
-          this.#store.dispatch(GestioneAttoActions.getEnteAutore({ id_tipo_ente: tipo_ente.value as number }));
+          this.#store.dispatch(GestioneAttoActions.getEnteAutore({ id_tipo_ente: tipo_ente as number }));
         },
       });
 
