@@ -81,6 +81,8 @@ export class FormAttiEntiVariComponent implements OnInit {
     this.enteUtente$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((ente_inserzionista) => {
       if (ente_inserzionista) {
         this.form().get('ente_inserzionista')!.setValue(ente_inserzionista.dsEnte);
+        this.form().get('ente_inserzionista_code')!.setValue(ente_inserzionista.codeEnte);
+        this.form().get('ente_inserzionista_type')!.setValue(ente_inserzionista.tipoEnteId);
       }
     });
 

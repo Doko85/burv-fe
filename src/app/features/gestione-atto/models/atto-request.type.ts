@@ -35,6 +35,8 @@ export type AttoRequest = {
   codEnteInserzionista?: string;
   fK_ENTE_INSERZIONISTA_TIPO?: number;
   fkEnte?: number;
+  codEnte?: string;
+  fk_ENTE_TIPO?: number;
   fkModalitaPagamento?: number;
   dsUfficioRiferimento?: string;
   numTelefono?: string;

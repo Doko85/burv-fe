@@ -191,8 +191,10 @@ export type ConcorsoForm = {
   // sottotipo
   tipo_Concorso: FormControl<number | undefined>;
   ente_inserzionista: FormControl<string | null>;
-  tipo_ente: FormControl<number | null>;
-  ente_autore: FormControl<number | undefined>;
+  ente_inserzionista_code: FormControl<string | null>;
+  ente_inserzionista_type: FormControl<number | null>;
+  tipo_ente: FormControl<number | undefined>;
+  ente_autore: FormControl<string | undefined>;
   codice_fatturazione: FormControl<number | undefined>;
   // Codice ufficio
   cod_uni: FormControl<string | null>;
@@ -218,8 +220,10 @@ export type ConcorsoForm = {
 
 export type AppaltiForm = {
   ente_inserzionista: FormControl<string | null>;
-  tipo_ente: FormControl<number | null>;
-  ente_autore: FormControl<number | undefined>;
+  ente_inserzionista_code: FormControl<string | null>;
+  ente_inserzionista_type: FormControl<number | null>;
+  tipo_ente: FormControl<number | undefined>;
+  ente_autore: FormControl<string | undefined>;
   codice_fatturazione: FormControl<number | undefined>;
   // Codice ufficio
   cod_uni: FormControl<string | null>;
@@ -242,8 +246,10 @@ export type AppaltiForm = {
 
 export type EsitiGaraForm = {
   ente_inserzionista: FormControl<string | null>;
-  tipo_ente: FormControl<number | null>;
-  ente_autore: FormControl<number | undefined>;
+  ente_inserzionista_code: FormControl<string | null>;
+  ente_inserzionista_type: FormControl<number | null>;
+  tipo_ente: FormControl<number | undefined>;
+  ente_autore: FormControl<string | undefined>;
   codice_fatturazione: FormControl<number | undefined>;
   // Codice ufficio
   cod_uni: FormControl<string | null>;
@@ -268,8 +274,10 @@ export type AvvisiForm = {
   // sottotipo
   tipo_Avviso: FormControl<number | undefined>;
   ente_inserzionista: FormControl<string | null>;
-  tipo_ente: FormControl<number | null>;
-  ente_autore: FormControl<number | undefined>;
+  ente_inserzionista_code: FormControl<string | null>;
+  ente_inserzionista_type: FormControl<number | null>;
+  tipo_ente: FormControl<number | undefined>;
+  ente_autore: FormControl<string | undefined>;
   codice_fatturazione: FormControl<number | undefined>;
   // Codice ufficio
   cod_uni: FormControl<string | null>;
@@ -291,8 +299,10 @@ export type AvvisiForm = {
 
 export type AttiEntiVariForm = {
   ente_inserzionista: FormControl<string | null>;
-  tipo_ente: FormControl<number | null>;
-  ente_autore: FormControl<number | undefined>;
+  ente_inserzionista_code: FormControl<string | null>;
+  ente_inserzionista_type: FormControl<number | null>;
+  tipo_ente: FormControl<number | undefined>;
+  ente_autore: FormControl<string | undefined>;
   codice_fatturazione: FormControl<number | undefined>;
   // Codice ufficio
   cod_uni: FormControl<string | null>;
