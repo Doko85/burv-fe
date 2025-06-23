@@ -4,6 +4,7 @@ import { selectEnti_inserzionista, selectStati_atto, selectStrutture, selectType
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { CercaAttiViewService } from '@features/ricerca-atti/cerca-atti/services/cerca-atti.view.service';
 import { ListItem } from '@models/types/list-item.type';
+import { HasFunctionalityDirective } from '@providers/directives/has-functionality.directive';
 import { CustomDatePipe } from '@providers/pipes/custom-date.pipe';
 import { selectCercaAtto } from '@store/selectors/atto.selector';
 
@@ -21,7 +22,7 @@ import { EnteInserzionistaAutocompleteComponent } from '../shared/ente-inserzion
 
 @Component({
   selector: 'app-cerca-atti',
-  imports: [TableComponent, ReactiveFormsModule, CustomDatePipe, CommonModule, EnteInserzionistaAutocompleteComponent],
+  imports: [TableComponent, ReactiveFormsModule, CustomDatePipe, CommonModule, EnteInserzionistaAutocompleteComponent, HasFunctionalityDirective],
   templateUrl: './cerca-atti.component.html',
   styleUrl: './cerca-atti.component.scss',
   providers: [CercaAttiViewService, DialogService],

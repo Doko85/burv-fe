@@ -2,6 +2,7 @@ import { TableComponent } from '@components/layout/table/table.component';
 import { AttoSearchType } from '@features/ricerca-atti/models/atto-search-type.enum';
 import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
 import { BaseRicercaComponent } from '@features/ricerca-atti/shared/base-ricerca/base-ricerca.component';
+import { HasFunctionalityDirective } from '@providers/directives/has-functionality.directive';
 import { selectCercaAtto } from '@store/selectors/atto.selector';
 
 import { CommonModule, DatePipe } from '@angular/common';
@@ -14,7 +15,7 @@ import { Nv12DgrValidareViewService } from './services/nv12-dgr-validare.view.se
 
 @Component({
   selector: 'app-nv12-dgr-validare',
-  imports: [TableComponent, ReactiveFormsModule, DatePipe, CommonModule],
+  imports: [TableComponent, ReactiveFormsModule, DatePipe, CommonModule, HasFunctionalityDirective],
   templateUrl: './nv12-dgr-validare.component.html',
   styleUrl: './nv12-dgr-validare.component.scss',
   providers: [Nv12DgrValidareViewService, DialogService],

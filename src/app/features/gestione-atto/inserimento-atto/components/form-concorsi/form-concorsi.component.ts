@@ -9,7 +9,6 @@ import {
   selectCodice_fatturazione,
   selectEnte_utente,
   selectEnti_autore,
-  selectSottoscrivente,
   selectSottotipo,
   selectTipo_pagamento,
   selectTipologie_enti,
@@ -51,7 +50,6 @@ export class FormConcorsiComponent implements OnInit {
   enti_autore$: Observable<ListItem[]>;
   codice_fatturazione$: Observable<CodiceFatturazione[]>;
   tipo_pagamento$?: Observable<ListItem[]>;
-  sottoscrivente$: Observable<ListItem[]>;
 
   codice_fatturazione?: CodiceFatturazione[];
   selectedFatt?: CodiceFatturazione;
@@ -63,7 +61,6 @@ export class FormConcorsiComponent implements OnInit {
     this.enti_autore$ = this.#store.select(selectEnti_autore);
     this.codice_fatturazione$ = this.#store.select(selectCodice_fatturazione);
     this.tipo_pagamento$ = this.#store.select(selectTipo_pagamento);
-    this.sottoscrivente$ = this.#store.select(selectSottoscrivente);
   }
 
   ngOnInit(): void {
@@ -71,12 +68,13 @@ export class FormConcorsiComponent implements OnInit {
     this.#store.dispatch(GestioneAttoActions.getEnteUtente());
     this.#store.dispatch(GestioneAttoActions.getTipologieEnti());
     this.#store.dispatch(GestioneAttoActions.getTipoPagamento());
-    this.#store.dispatch(GestioneAttoActions.getSottoscrivente());
     this.#store.dispatch(GestioneAttoActions.getEstrattoConcorso());
 
     this.enteUtente$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((ente_inserzionista) => {
       if (ente_inserzionista) {
         this.form().get('ente_inserzionista')!.setValue(ente_inserzionista.dsEnte);
+        this.form().get('ente_inserzionista_code')!.setValue(ente_inserzionista.codeEnte);
+        this.form().get('ente_inserzionista_type')!.setValue(ente_inserzionista.tipoEnteId);
       }
     });
 
@@ -99,9 +97,13 @@ export class FormConcorsiComponent implements OnInit {
       ?.valueChanges.pipe(distinctUntilChanged(), takeUntilDestroyed(this.#destroyRef))
       .subscribe({
         next: (tipo_ente: ListItem): void => {
-          this.#store.dispatch(GestioneAttoActions.getEnteAutore({ id_tipo_ente: tipo_ente.value as number }));
+          this.#store.dispatch(GestioneAttoActions.getEnteAutore({ id_tipo_ente: tipo_ente as number }));
         },
       });
+
+    if (this.form().get('tipo_ente')?.value) {
+      this.#store.dispatch(GestioneAttoActions.getEnteAutore({ id_tipo_ente: this.form().get('tipo_ente')?.value as number }));
+    }
 
     this.codice_fatturazione$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((prefisso_strutture) => {
       this.codice_fatturazione = prefisso_strutture;

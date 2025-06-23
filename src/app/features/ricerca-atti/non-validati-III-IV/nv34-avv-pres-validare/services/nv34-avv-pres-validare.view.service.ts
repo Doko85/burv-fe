@@ -12,7 +12,7 @@ export class Nv34AvvPresValidareViewService {
       { propName: 'idAtto', label: 'codice interno', template: null },
       { propName: 'numAtto', label: 'n. atto', template: null },
       { propName: 'dataAtto', label: 'data invio atto', template: dataAttoTpl },
-      { propName: 'dsOggettoTxt', label: 'oggetto', template: null, isClampable: true },
+      { propName: 'dsOggettoTxt', label: 'oggetto', template: null, isClampable: true, bodyClass: 'w-500px' },
       { propName: 'dataInvioAtto', label: 'data invio atto', template: dataInvioAttoTpl },
     ];
   }

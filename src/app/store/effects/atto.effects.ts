@@ -80,17 +80,37 @@ export class AttoEffects {
   pdfPreview$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(AttoActions.pDFPreview),
-      switchMap(({ atto, attachments }) =>
-        this.#httpService.downloadPDFPreview(atto, attachments).pipe(map((response: HttpResponse<Blob>) => AttoActions.pDFPreviewSuccess({ response }))),
+      switchMap(({ atto }) =>
+        this.#httpService.downloadPDFPreview(atto).pipe(map((response: HttpResponse<Blob>) => AttoActions.pDFPreviewSuccess({ response }))),
       ),
     );
   });
 
-  htmlPreview$ = createEffect(() => {
+  pdfPreviewById$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(AttoActions.pDFPreviewById),
+      switchMap(({ id, attachments }) =>
+        this.#httpService.downloadPDFPreviewById(id, attachments).pipe(map((response: HttpResponse<Blob>) => AttoActions.pDFPreviewByIdSuccess({ response }))),
+      ),
+    );
+  });
+
+  hTMLPreview$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(AttoActions.hTMLPreview),
-      switchMap(({ atto, attachments }) =>
-        this.#httpService.downloadHTMLPreview(atto, attachments).pipe(map((response: HttpResponse<Blob>) => AttoActions.hTMLPreviewSuccess({ response }))),
+      switchMap(({ atto }) =>
+        this.#httpService.downloadHTMLPreview(atto).pipe(map((response: HttpResponse<Blob>) => AttoActions.hTMLPreviewSuccess({ response }))),
+      ),
+    );
+  });
+
+  hTMLPreviewById$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(AttoActions.hTMLPreviewById),
+      switchMap(({ id, attachments }) =>
+        this.#httpService
+          .downloadHTMLPreviewById(id, attachments)
+          .pipe(map((response: HttpResponse<Blob>) => AttoActions.hTMLPreviewByIdSuccess({ response }))),
       ),
     );
   });
@@ -116,12 +136,33 @@ export class AttoEffects {
   download$ = createEffect(
     () => {
       return this.#actions.pipe(
-        ofType(AttoActions.downloadPromulgaSuccess, AttoActions.hTMLPreviewSuccess, AttoActions.pDFPreviewSuccess, AttoActions.exportActHistoryExcelSuccess),
+        ofType(
+          AttoActions.downloadPromulgaSuccess,
+          AttoActions.hTMLPreviewSuccess,
+          AttoActions.hTMLPreviewByIdSuccess,
+          AttoActions.pDFPreviewSuccess,
+          AttoActions.pDFPreviewByIdSuccess,
+          AttoActions.exportActHistoryExcelSuccess,
+        ),
         tap(({ response }) => triggerDownload(response)),
       );
     },
     { dispatch: false },
   );
+
+  sendAct$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(AttoActions.sendAct),
+      exhaustMap(({ atto, attachments }) => this.#httpService.sendAct(atto, attachments).pipe(map(() => AttoActions.setActionExecuted({ actionExecuted: true })))),
+    );
+  });
+
+  sendActById$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(AttoActions.sendActById),
+      exhaustMap(({ id }) => this.#httpService.sendActById(id).pipe(map(() => AttoActions.setActionExecuted({ actionExecuted: true })))),
+    );
+  });
 }
 
 function triggerDownload(response: HttpResponse<Blob>): void {

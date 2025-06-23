@@ -3,6 +3,7 @@ import { TableComponent } from '@components/layout/table/table.component';
 import { selectStati_atto, selectStrutture, selectTypes } from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { ListItem } from '@models/types/list-item.type';
+import { HasFunctionalityDirective } from '@providers/directives/has-functionality.directive';
 import { CustomDatePipe } from '@providers/pipes/custom-date.pipe';
 import { selectCercaAtto } from '@store/selectors/atto.selector';
 
@@ -21,7 +22,7 @@ import { InserzionistaVediTuttiForm } from './types/inserzionista-vedi-tutti-for
 
 @Component({
   selector: 'app-inserzionista-vedi-tutti',
-  imports: [TableComponent, ReactiveFormsModule, CustomDatePipe, CommonModule],
+  imports: [TableComponent, ReactiveFormsModule, CustomDatePipe, CommonModule, HasFunctionalityDirective],
   templateUrl: './inserzionista-vedi-tutti.component.html',
   styleUrl: './inserzionista-vedi-tutti.component.scss',
   providers: [InserzionistaVediTuttiViewService, DialogService],

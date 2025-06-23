@@ -11,6 +11,7 @@ export type AttoRequest = {
   deFormulaFinale?: string;
   dsLuogoData?: string;
   fkSottoscrivente?: number | undefined;
+  dsSottoscrivente?: string;
   fkMateria?: number;
   dsDirigente?: string;
   dePremessa?: string;
@@ -31,8 +32,12 @@ export type AttoRequest = {
   cup?: string;
   numDetermina?: number;
   dtDataDetermina?: Date;
-  fkEnteInserzionista?: number;
+  // fkEnteInserzionista?: number;
+  codEnteInserzionista?: string;
+  fK_ENTE_INSERZIONISTA_TIPO?: number;
   fkEnte?: number;
+  codEnte?: string;
+  fk_ENTE_TIPO?: number;
   fkModalitaPagamento?: number;
   dsUfficioRiferimento?: string;
   numTelefono?: string;

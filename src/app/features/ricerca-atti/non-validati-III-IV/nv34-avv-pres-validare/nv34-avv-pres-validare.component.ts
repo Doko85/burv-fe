@@ -6,7 +6,7 @@ import { BaseRicercaComponent } from '@features/ricerca-atti/shared/base-ricerca
 import { HasFunctionalityDirective } from '@providers/directives/has-functionality.directive';
 import { selectCercaAtto } from '@store/selectors/atto.selector';
 
-import { CommonModule, DatePipe } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, inject, TemplateRef, viewChild } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
@@ -17,7 +17,7 @@ import { NV34AvvPresValidareForm } from './types/nv34-avv-pres-validare-form.typ
 
 @Component({
   selector: 'app-nv34-avv-pres-validare',
-  imports: [TableComponent, ReactiveFormsModule, DatePipe, CommonModule, HasFunctionalityDirective],
+  imports: [TableComponent, ReactiveFormsModule, CommonModule, HasFunctionalityDirective],
   templateUrl: './nv34-avv-pres-validare.component.html',
   styleUrl: './nv34-avv-pres-validare.component.scss',
   providers: [Nv34AvvPresValidareViewService, DialogService],

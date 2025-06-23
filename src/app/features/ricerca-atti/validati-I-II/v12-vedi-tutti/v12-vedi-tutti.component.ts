@@ -5,6 +5,7 @@ import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto
 import { AttoSearchType } from '@features/ricerca-atti/models/atto-search-type.enum';
 import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
 import { BaseRicercaComponent } from '@features/ricerca-atti/shared/base-ricerca/base-ricerca.component';
+import { AttoStates } from '@models/enums/atto-states.enum';
 import { ListItem } from '@models/types/list-item.type';
 import { HasFunctionalityDirective } from '@providers/directives/has-functionality.directive';
 import { selectCercaAtto } from '@store/selectors/atto.selector';
@@ -31,6 +32,8 @@ export default class V12VediTuttiComponent extends BaseRicercaComponent implemen
 
   dataAttoTpl = viewChild('dataAttoTpl', { read: TemplateRef });
   dataInvioAttoTpl = viewChild('dataInvioAttoTpl', { read: TemplateRef });
+
+  attoStatesEnum = AttoStates;
 
   form!: FormGroup<V12VediTuttiForm>;
   strutture$: Observable<ListItem[]>;

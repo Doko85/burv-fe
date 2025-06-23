@@ -16,7 +16,7 @@ export class Nv34BozzaViewService {
       { propName: 'idAtto', label: 'codice interno', template: null },
       ...this.handleEnteInserzionistaColumn(),
       { propName: 'dsTipoAtto', label: 'tipologia', template: null },
-      { propName: 'dsOggettoTxt', label: 'oggetto', template: null, isClampable: true },
+      { propName: 'dsOggettoTxt', label: 'oggetto', template: null, isClampable: true, bodyClass: 'w-500px' },
       { propName: 'numAtto', label: 'n. atto', template: null },
       { propName: 'dtDataAtto', label: 'data atto', template: dataAttoTpl },
     ];

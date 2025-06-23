@@ -17,4 +17,7 @@ export type AttoResponse = {
   dtInvio?: Date;
   numBurv?: string;
   fkStato?: number;
+  dsStato?: string;
+  canDelete: boolean;
+  canReject: boolean;
 };

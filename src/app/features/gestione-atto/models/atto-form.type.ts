@@ -101,7 +101,8 @@ export type AttoDdrOdrIntegraleForm = {
   premessa: FormControl<string | null>;
   azione: FormControl<string | null>;
   dispositivo: FormControl<string | null>;
-  sottoscrivente: FormControl<number | undefined>;
+  // sottoscrivente: FormControl<number | undefined>;
+  dsSottoscrivente: FormControl<string | null>;
   ndr: FormControl<string | null>;
   // allegati
 } & AttoDdrOdrSoloOggettoForm;
@@ -119,7 +120,8 @@ export type AttoDscrDdcrPcrIntegraleForm = {
   premessa: FormControl<string | null>;
   azione: FormControl<string | null>;
   dispositivo: FormControl<string | null>;
-  sottoscrivente: FormControl<number | undefined>;
+  // sottoscrivente: FormControl<number | undefined>;
+  dsSottoscrivente: FormControl<string | null>;
   ndr: FormControl<string | null>;
   // allegati
 } & AttoDscrDdcrPcrSoloOggettoForm;
@@ -182,7 +184,8 @@ export type PasPviaForm = {
   data_determina: FormControl<Date | null>;
   proponente: FormControl<string | null>;
   testo: FormControl<string>;
-  sottoscrivente: FormControl<number | undefined>;
+  // sottoscrivente: FormControl<number | undefined>;
+  dsSottoscrivente: FormControl<string | null>;
   ndr: FormControl<string | null>;
   // importo_con_iva: FormControl<number | undefined>;
 } & BaseExtraFieldsType;
@@ -191,8 +194,10 @@ export type ConcorsoForm = {
   // sottotipo
   tipo_Concorso: FormControl<number | undefined>;
   ente_inserzionista: FormControl<string | null>;
-  tipo_ente: FormControl<number | null>;
-  ente_autore: FormControl<number | undefined>;
+  ente_inserzionista_code: FormControl<string | null>;
+  ente_inserzionista_type: FormControl<number | null>;
+  tipo_ente: FormControl<number | undefined>;
+  ente_autore: FormControl<string | undefined>;
   codice_fatturazione: FormControl<number | undefined>;
   // Codice ufficio
   cod_uni: FormControl<string | null>;
@@ -206,7 +211,8 @@ export type ConcorsoForm = {
   // split_payment: FormControl<boolean | null>;
   oggetto: FormControl<string>;
   testo: FormControl<string | null>;
-  sottoscrivente: FormControl<number | null>;
+  // sottoscrivente: FormControl<number | null>;
+  dsSottoscrivente: FormControl<string | null>;
   ndr: FormControl<string | null>;
   // importo: FormControl<number | null>;
   ufficio_referente: FormControl<string | null>;
@@ -218,8 +224,10 @@ export type ConcorsoForm = {
 
 export type AppaltiForm = {
   ente_inserzionista: FormControl<string | null>;
-  tipo_ente: FormControl<number | null>;
-  ente_autore: FormControl<number | undefined>;
+  ente_inserzionista_code: FormControl<string | null>;
+  ente_inserzionista_type: FormControl<number | null>;
+  tipo_ente: FormControl<number | undefined>;
+  ente_autore: FormControl<string | undefined>;
   codice_fatturazione: FormControl<number | undefined>;
   // Codice ufficio
   cod_uni: FormControl<string | null>;
@@ -232,7 +240,8 @@ export type AppaltiForm = {
   tipo_pagamento: FormControl<number | undefined>;
   oggetto: FormControl<string>;
   testo: FormControl<string | null>;
-  sottoscrivente: FormControl<number | null>;
+  // sottoscrivente: FormControl<number | null>;
+  dsSottoscrivente: FormControl<string | null>;
   ndr: FormControl<string | null>;
   ufficio_referente: FormControl<string | null>;
   numero_telefono: FormControl<string | null>;
@@ -242,8 +251,10 @@ export type AppaltiForm = {
 
 export type EsitiGaraForm = {
   ente_inserzionista: FormControl<string | null>;
-  tipo_ente: FormControl<number | null>;
-  ente_autore: FormControl<number | undefined>;
+  ente_inserzionista_code: FormControl<string | null>;
+  ente_inserzionista_type: FormControl<number | null>;
+  tipo_ente: FormControl<number | undefined>;
+  ente_autore: FormControl<string | undefined>;
   codice_fatturazione: FormControl<number | undefined>;
   // Codice ufficio
   cod_uni: FormControl<string | null>;
@@ -256,7 +267,8 @@ export type EsitiGaraForm = {
   tipo_pagamento: FormControl<number | undefined>;
   oggetto: FormControl<string>;
   testo: FormControl<string | null>;
-  sottoscrivente: FormControl<number | null>;
+  // sottoscrivente: FormControl<number | null>;
+  dsSottoscrivente: FormControl<string | null>;
   ndr: FormControl<string | null>;
   ufficio_referente: FormControl<string | null>;
   numero_telefono: FormControl<string | null>;
@@ -268,8 +280,10 @@ export type AvvisiForm = {
   // sottotipo
   tipo_Avviso: FormControl<number | undefined>;
   ente_inserzionista: FormControl<string | null>;
-  tipo_ente: FormControl<number | null>;
-  ente_autore: FormControl<number | undefined>;
+  ente_inserzionista_code: FormControl<string | null>;
+  ente_inserzionista_type: FormControl<number | null>;
+  tipo_ente: FormControl<number | undefined>;
+  ente_autore: FormControl<string | undefined>;
   codice_fatturazione: FormControl<number | undefined>;
   // Codice ufficio
   cod_uni: FormControl<string | null>;
@@ -281,7 +295,8 @@ export type AvvisiForm = {
   data_determina: FormControl<Date | null>;
   tipo_pagamento: FormControl<number | undefined>;
   testo: FormControl<string | null>;
-  sottoscrivente: FormControl<number | null>;
+  // sottoscrivente: FormControl<number | null>;
+  dsSottoscrivente: FormControl<string | null>;
   ndr: FormControl<string | null>;
   ufficio_referente: FormControl<string | null>;
   numero_telefono: FormControl<string | null>;
@@ -291,8 +306,10 @@ export type AvvisiForm = {
 
 export type AttiEntiVariForm = {
   ente_inserzionista: FormControl<string | null>;
-  tipo_ente: FormControl<number | null>;
-  ente_autore: FormControl<number | undefined>;
+  ente_inserzionista_code: FormControl<string | null>;
+  ente_inserzionista_type: FormControl<number | null>;
+  tipo_ente: FormControl<number | undefined>;
+  ente_autore: FormControl<string | undefined>;
   codice_fatturazione: FormControl<number | undefined>;
   // Codice ufficio
   cod_uni: FormControl<string | null>;
@@ -305,7 +322,8 @@ export type AttiEntiVariForm = {
   tipo_pagamento: FormControl<number | undefined>;
   materia: FormControl<number | undefined>;
   testo: FormControl<string | null>;
-  sottoscrivente: FormControl<number | null>;
+  // sottoscrivente: FormControl<number | null>;
+  dsSottoscrivente: FormControl<string | null>;
   ndr: FormControl<string | null>;
   ufficio_referente: FormControl<string | null>;
   numero_telefono: FormControl<string | null>;
