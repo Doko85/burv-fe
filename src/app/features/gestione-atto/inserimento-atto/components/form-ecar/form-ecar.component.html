@@ -13,6 +13,13 @@
       </article>
     </section>
     <section class="col-12">
+      <article class="inserimento-atto-initial-formula mb-3">
+        <h6 appRequiredAsterisk="formula_iniziale">Dicitura fissa</h6>
+        <app-reset-field (changed)="resetField.emit($event)" fieldName="formula_iniziale" [fieldsToReset]="fieldsToReset()" />
+        <app-ckeditor4-wrapper [form]="form()" fieldName="formula_iniziale" />
+      </article>
+    </section>
+    <section class="col-12">
       <article class="form-group">
         <h6 appRequiredAsterisk="oggetto">Oggetto</h6>
         <app-reset-field (changed)="resetField.emit($event)" fieldName="oggetto" [fieldsToReset]="fieldsToReset()" />

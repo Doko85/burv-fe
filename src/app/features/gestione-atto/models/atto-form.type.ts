@@ -192,7 +192,7 @@ export type ConcorsoForm = {
   tipo_Concorso: FormControl<number | undefined>;
   ente_inserzionista: FormControl<string | null>;
   tipo_ente: FormControl<number | null>;
-  ente_autore: FormControl<number | undefined>;
+  ente_autore: FormControl<number | null>;
   codice_fatturazione: FormControl<number | undefined>;
   // Codice ufficio
   cod_uni: FormControl<string | null>;
@@ -205,7 +205,7 @@ export type ConcorsoForm = {
   tipo_pagamento: FormControl<number | undefined>;
   // split_payment: FormControl<boolean | null>;
   oggetto: FormControl<string>;
-  testo: FormControl<string | null>;
+  testo: FormControl<string>;
   sottoscrivente: FormControl<number | null>;
   ndr: FormControl<string | null>;
   // importo: FormControl<number | null>;
@@ -314,6 +314,7 @@ export type AttiEntiVariForm = {
 } & BaseExtraFieldsType;
 
 export type EcarForm = {
+  formula_iniziale: FormControl<string>; // dicitura_fissa
   sottotipo: FormControl<number | undefined>;
   testo: FormControl<string | null>;
   oggetto: FormControl<string>;

@@ -579,7 +579,7 @@ export class GestioneAttoViewService {
     return new FormGroup<ConcorsoForm>({
       tipo_Concorso: new FormControl<number | undefined>(data?.fK_SOTTOTIPOLOGIA_ATTO, { nonNullable: true, validators: [Validators.required] }),
       ente_inserzionista: new FormControl<string>(data?.desc_ENTE_INSERZIONISTA ?? '', { nonNullable: true, validators: [Validators.required] }),
-      ente_autore: new FormControl<number | undefined>(data?.fK_ENTE, { nonNullable: true, validators: [Validators.required] }),
+      ente_autore: new FormControl<number | null>(data?.fK_ENTE ?? null, { validators: [Validators.required] }),
       codice_fatturazione: new FormControl<number | undefined>(data?.fK_IPA_OU, { nonNullable: true, validators: [Validators.required] }),
       cod_uni: new FormControl<string | null>(data?.coD_UNI_OU ?? null),
       note_ou: new FormControl<string | null>(data?.notE_OU ?? null),
@@ -705,6 +705,7 @@ export class GestioneAttoViewService {
 
   private getEcarForm(data: AttoDetail | null = null): FormGroup<EcarForm> {
     return new FormGroup<EcarForm>({
+      formula_iniziale: new FormControl<string>(data?.dE_FORMULAZIONE ?? '', { nonNullable: true, validators: [Validators.required] }),
       sottotipo: new FormControl<number | undefined>(data?.fK_SOTTOTIPOLOGIA_ATTO, { nonNullable: true, validators: [Validators.required] }),
       testo: new FormControl<string | null>(data?.dE_TESTO ?? ''),
       oggetto: new FormControl<string>(data?.dS_OGGETTO ?? '', { nonNullable: true, validators: [Validators.required, Validators.maxLength(2000)] }),

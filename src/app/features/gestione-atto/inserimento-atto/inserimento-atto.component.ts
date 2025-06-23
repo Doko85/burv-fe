@@ -163,6 +163,8 @@ export default class InserimentoAttoComponent implements OnInit {
     this.form = this.#viewService.initForm(this.data());
     this.tariffario_atto$ = this.#store.select(selectTariffario_atto);
 
+    const atto = this.attoDetail?.() ?? null;
+
     this.form
       .get('tipo_atto')
       ?.valueChanges.pipe(distinctUntilChanged(), takeUntilDestroyed(this.#destroyRef))
@@ -176,8 +178,6 @@ export default class InserimentoAttoComponent implements OnInit {
           }
         },
       });
-
-    const atto = this.attoDetail?.() ?? null;
 
     if (atto) {
       if (atto.fK_TIPO_ATTO) {
