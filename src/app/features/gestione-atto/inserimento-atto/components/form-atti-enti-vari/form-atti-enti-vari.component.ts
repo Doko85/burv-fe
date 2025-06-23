@@ -10,7 +10,6 @@ import {
   selectEnte_utente,
   selectEnti_autore,
   selectMateria,
-  selectSottoscrivente,
   selectSottotipo,
   selectTipo_pagamento,
   selectTipologie_enti,
@@ -54,7 +53,6 @@ export class FormAttiEntiVariComponent implements OnInit {
   codice_fatturazione?: CodiceFatturazione[];
   selectedFatt?: CodiceFatturazione;
   tipo_pagamento$?: Observable<ListItem[]>;
-  sottoscrivente$: Observable<ListItem[]>;
   materia$: Observable<ListItem[]>;
 
   constructor() {
@@ -65,7 +63,6 @@ export class FormAttiEntiVariComponent implements OnInit {
     this.enti_autore$ = this.#store.select(selectEnti_autore);
     this.codice_fatturazione$ = this.#store.select(selectCodice_fatturazione);
     this.tipo_pagamento$ = this.#store.select(selectTipo_pagamento);
-    this.sottoscrivente$ = this.#store.select(selectSottoscrivente);
   }
 
   ngOnInit(): void {
@@ -74,7 +71,6 @@ export class FormAttiEntiVariComponent implements OnInit {
     this.#store.dispatch(GestioneAttoActions.getEnteUtente());
     this.#store.dispatch(GestioneAttoActions.getTipologieEnti());
     this.#store.dispatch(GestioneAttoActions.getTipoPagamento());
-    this.#store.dispatch(GestioneAttoActions.getSottoscrivente());
     this.#store.dispatch(GestioneAttoActions.getEstrattoConcorso());
     this.#store.dispatch(GestioneAttoActions.getCodiceFatturazione({ idTipologiaAtto: this.tipo_atto().value as number }));
 

@@ -11,6 +11,7 @@ export type AttoRequest = {
   deFormulaFinale?: string;
   dsLuogoData?: string;
   fkSottoscrivente?: number | undefined;
+  dsSottoscrivente?: string;
   fkMateria?: number;
   dsDirigente?: string;
   dePremessa?: string;
