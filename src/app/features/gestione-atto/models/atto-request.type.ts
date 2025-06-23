@@ -31,7 +31,9 @@ export type AttoRequest = {
   cup?: string;
   numDetermina?: number;
   dtDataDetermina?: Date;
-  fkEnteInserzionista?: number;
+  // fkEnteInserzionista?: number;
+  codEnteInserzionista?: string;
+  fK_ENTE_INSERZIONISTA_TIPO?: number;
   fkEnte?: number;
   fkModalitaPagamento?: number;
   dsUfficioRiferimento?: string;

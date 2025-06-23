@@ -87,10 +87,9 @@ export class GestioneAttoHttpService {
     return this.#http.get<ListItem[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/GetTipoEntiDDL`);
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   getEntiAutore(id_tipo_ente: number): Observable<ListItem[]> {
-    return of([]);
-    // return this.#http.post<ListItem[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/GetEnteAutoreDDL`, id_tipo_ente);
+    const params = new HttpParams().append('id_tipo_ente', id_tipo_ente);
+    return this.#http.get<ListItem[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/GetEntiByType`, { params });
   }
 
   saveAtto(atto_request: AttoRequest, attachments: FileItem[]): Observable<ActionResult> {

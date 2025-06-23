@@ -3,6 +3,8 @@ import { ConfirmDialogComponent } from '@components/layout/confirm-dialog/confir
 import { ConfirmDialogConfig } from '@components/layout/confirm-dialog/types/confirm-dialog-config.type';
 import { AttoDetail } from '@features/gestione-atto/models/atto-detail.type';
 import { ValidaAssociaComponent } from '@features/ricerca-atti/components/valida-associa/valida-associa.component';
+import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
+import { Roles } from '@models/roles';
 import { ListItem } from '@models/types/list-item.type';
 import { Role } from '@models/types/role.type';
 import { TariffarioAtto } from '@models/types/tariffario-atto.type';
@@ -47,8 +49,6 @@ import { FormEsitiGaraComponent } from './components/form-esiti-gara/form-esiti-
 import { FormLrLsRcrRgrComponent } from './components/form-lr-ls-rcr-rgr/form-lr-ls-rcr-rgr.component';
 import { FormPasPviaComponent } from './components/form-pas-pvia/form-pas-pvia.component';
 import { FormSorComponent } from './components/form-sor/form-sor.component';
-import { Roles } from '@models/roles';
-import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 
 @Component({
   selector: 'app-inserimento-atto',
@@ -234,7 +234,7 @@ export default class InserimentoAttoComponent implements OnInit {
     const atto = this.getAttoRequest() as AttoRequest;
     this.#store.dispatch(GestioneAttoActions.saveAtto({ atto_request: atto as AttoRequest, attachments: this.fileItems }));
 
-    window.location.href = '/';
+    // window.location.href = '/';
   }
 
   validate() {
@@ -262,7 +262,6 @@ export default class InserimentoAttoComponent implements OnInit {
   send(): void {
     this.#store.dispatch(AttoActions.sendAct({ atto: this.getAttoRequest() as AttoRequest, attachments: this.fileItems }));
   }
-
 
   pdfPreview(): void {
     const atto = this.getAttoRequest() as AttoRequest;
