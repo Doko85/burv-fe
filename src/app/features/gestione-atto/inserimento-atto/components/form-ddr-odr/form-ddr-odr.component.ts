@@ -77,10 +77,10 @@ export class FormDdrOdrComponent implements OnInit {
             this.form().addControl('premessa', new FormControl<string | null>(null));
             this.form().addControl('azione', new FormControl<string | null>(null));
             this.form().addControl('dispositivo', new FormControl<string | null>(null));
-            this.form().addControl('sottoscrivente', new FormControl<number | null>(null));
+            this.form().addControl('dsSottoscrivente', new FormControl<number | null>(null));
             this.form().addControl('ndr', new FormControl<string | null>(null));
           } else {
-            ['materia', 'note_trasparenza', 'dirigente', 'premessa', 'azione', 'dispositivo', 'sottoscrivente', 'ndr'].forEach((field) =>
+            ['materia', 'note_trasparenza', 'dirigente', 'premessa', 'azione', 'dispositivo', 'dsSottoscrivente', 'ndr'].forEach((field) =>
               this.form().removeControl(field),
             );
           }
