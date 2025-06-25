@@ -42,4 +42,6 @@ export type AttoRequest = {
   dsUfficioRiferimento?: string;
   numTelefono?: string;
   dsEmail?: string;
+  fgArt23?: boolean;
+  fgArt26?: boolean;
 } & AttoBase;
