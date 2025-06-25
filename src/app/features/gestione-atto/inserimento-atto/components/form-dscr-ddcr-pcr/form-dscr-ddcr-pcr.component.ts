@@ -64,6 +64,8 @@ export class FormDscrDdcrPcrComponent implements OnInit {
           if (value === 'S') {
             this.form().addControl('materia', new FormControl<number | undefined>(undefined, { nonNullable: true, validators: [Validators.required] }));
             this.form().addControl('note_trasparenza', new FormControl<string | null>(null));
+            this.form().addControl('art_23', new FormControl<boolean>(false));
+            this.form().addControl('art_26', new FormControl<boolean>(false));
             this.form().addControl('dirigente', new FormControl<string>('Il Presidente', { nonNullable: true, validators: [Validators.required] }));
             this.form().addControl('premessa', new FormControl<string | null>(null));
             this.form().addControl('azione', new FormControl<string | null>(null));
@@ -71,7 +73,7 @@ export class FormDscrDdcrPcrComponent implements OnInit {
             this.form().addControl('dsSottoscrivente', new FormControl<number | null>(null, { nonNullable: true, validators: [Validators.required] }));
             this.form().addControl('ndr', new FormControl<string | null>(null));
           } else {
-            ['materia', 'note_trasparenza', 'dirigente', 'premessa', 'azione', 'dispositivo', 'dsSottoscrivente', 'ndr'].forEach((field) =>
+            ['materia', 'note_trasparenza', 'art_23', 'art_26', 'dirigente', 'premessa', 'azione', 'dispositivo', 'dsSottoscrivente', 'ndr'].forEach((field) =>
               this.form().removeControl(field),
             );
           }
