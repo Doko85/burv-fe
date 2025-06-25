@@ -416,7 +416,8 @@ export class GestioneAttoViewService {
     request.fkSottotipologiaAtto = atto.tipo_Concorso;
     request.codEnteInserzionista = atto.ente_inserzionista_code;
     request.fK_ENTE_INSERZIONISTA_TIPO = atto.ente_inserzionista_type;
-    request.fkEnte = atto.ente_autore;
+    request.codEnte = atto.ente_autore;
+    request.fk_ENTE_TIPO = atto.tipo_ente;
     request.fkIpaOu = atto.codice_fatturazione;
     request.codUniOu = atto.cod_uni;
     request.noteOu = atto.note_ou;
@@ -623,12 +624,12 @@ export class GestioneAttoViewService {
       tipo_pagamento: new FormControl<number | undefined>(data?.fK_MODALITA_PAGAMENTO, { nonNullable: true, validators: [Validators.required] }),
       oggetto: new FormControl<string>(data?.dS_OGGETTO ?? '', { nonNullable: true, validators: [Validators.required, Validators.maxLength(2000)] }),
       testo: new FormControl<string>(data?.dE_TESTO ?? '', { nonNullable: true, validators: [Validators.required] }),
-      sottoscrivente: new FormControl<number | null>(data?.fK_SOTTOSCRIVENTE ?? null),
+      dsSottoscrivente: new FormControl<string | null>(data?.dS_SOTTOSCRIVENTE ?? null),
       ndr: new FormControl<string | null>(data?.dE_NDR ?? null),
       ufficio_referente: new FormControl<string | null>(data?.dS_UFFICIO_RIFERIMENTO ?? ''),
       numero_telefono: new FormControl<string | null>(data?.nuM_TELEFONO ?? ''),
       indirizzo_email: new FormControl<string | null>(data?.dS_EMAIL ?? ''),
-      tipo_ente: new FormControl<number | undefined>(data?.fk_ENTE_TIPO, { nonNullable: true, validators: [Validators.required] }),
+      tipo_ente: new FormControl<number | undefined>(data?.fK_ENTE_TIPO, { nonNullable: true, validators: [Validators.required] }),
     });
   }
 
@@ -651,12 +652,12 @@ export class GestioneAttoViewService {
       tipo_pagamento: new FormControl<number | undefined>(data?.fK_MODALITA_PAGAMENTO, { nonNullable: true, validators: [Validators.required] }),
       oggetto: new FormControl<string>(data?.dS_OGGETTO ?? '', { nonNullable: true, validators: [Validators.required, Validators.maxLength(2000)] }),
       testo: new FormControl<string | null>(data?.dE_TESTO ?? ''),
-      sottoscrivente: new FormControl<number | null>(data?.fK_SOTTOSCRIVENTE ?? null),
+      dsSottoscrivente: new FormControl<string | null>(data?.dS_SOTTOSCRIVENTE ?? null),
       ndr: new FormControl<string | null>(data?.dE_NDR ?? null),
       ufficio_referente: new FormControl<string | null>(data?.dS_UFFICIO_RIFERIMENTO ?? ''),
       numero_telefono: new FormControl<string | null>(data?.nuM_TELEFONO ?? ''),
       indirizzo_email: new FormControl<string | null>(data?.dS_EMAIL ?? ''),
-      tipo_ente: new FormControl<number | undefined>(data?.fk_ENTE_TIPO, { nonNullable: true, validators: [Validators.required] }),
+      tipo_ente: new FormControl<number | undefined>(data?.fK_ENTE_TIPO, { nonNullable: true, validators: [Validators.required] }),
     });
   }
 
@@ -679,12 +680,12 @@ export class GestioneAttoViewService {
       tipo_pagamento: new FormControl<number | undefined>(data?.fK_MODALITA_PAGAMENTO, { nonNullable: true, validators: [Validators.required] }),
       oggetto: new FormControl<string>(data?.dS_OGGETTO ?? '', { nonNullable: true, validators: [Validators.required, Validators.maxLength(2000)] }),
       testo: new FormControl<string | null>(data?.dE_TESTO ?? ''),
-      sottoscrivente: new FormControl<number | null>(data?.fK_SOTTOSCRIVENTE ?? null),
+      dsSottoscrivente: new FormControl<string | null>(data?.dS_SOTTOSCRIVENTE ?? null),
       ndr: new FormControl<string | null>(data?.dE_NDR ?? null),
       ufficio_referente: new FormControl<string | null>(data?.dS_UFFICIO_RIFERIMENTO ?? ''),
       numero_telefono: new FormControl<string | null>(data?.nuM_TELEFONO ?? ''),
       indirizzo_email: new FormControl<string | null>(data?.dS_EMAIL ?? ''),
-      tipo_ente: new FormControl<number | undefined>(data?.fk_ENTE_TIPO, { nonNullable: true, validators: [Validators.required] }),
+      tipo_ente: new FormControl<number | undefined>(data?.fK_ENTE_TIPO, { nonNullable: true, validators: [Validators.required] }),
     });
   }
 
@@ -707,12 +708,12 @@ export class GestioneAttoViewService {
       data_determina: new FormControl<Date | null>(data?.dT_DATA_DETERMINA ?? null),
       tipo_pagamento: new FormControl<number | undefined>(data?.fK_MODALITA_PAGAMENTO, { nonNullable: true, validators: [Validators.required] }),
       testo: new FormControl<string | null>(data?.dE_TESTO ?? ''),
-      sottoscrivente: new FormControl<number | null>(data?.fK_SOTTOSCRIVENTE ?? null),
+      dsSottoscrivente: new FormControl<string | null>(data?.dS_SOTTOSCRIVENTE ?? null),
       ndr: new FormControl<string | null>(data?.dE_NDR ?? null),
       ufficio_referente: new FormControl<string | null>(data?.dS_UFFICIO_RIFERIMENTO ?? ''),
       numero_telefono: new FormControl<string | null>(data?.nuM_TELEFONO ?? ''),
       indirizzo_email: new FormControl<string | null>(data?.dS_EMAIL ?? ''),
-      tipo_ente: new FormControl<number | undefined>(data?.fk_ENTE_TIPO, { nonNullable: true, validators: [Validators.required] }),
+      tipo_ente: new FormControl<number | undefined>(data?.fK_ENTE_TIPO, { nonNullable: true, validators: [Validators.required] }),
       numero_atto: new FormControl<string>(data?.nuM_ATTO?.toString() ?? '', { nonNullable: true, validators: [Validators.required] }),
       data_atto: new FormControl<string | null>(data?.dT_DATA_ATTO ? (data?.dT_DATA_ATTO?.toString().substring(0, 10) ?? null) : null, {
         nonNullable: true,
@@ -740,12 +741,12 @@ export class GestioneAttoViewService {
       data_determina: new FormControl<Date | null>(data?.dT_DATA_DETERMINA ?? null),
       tipo_pagamento: new FormControl<number | undefined>(data?.fK_MODALITA_PAGAMENTO, { nonNullable: true, validators: [Validators.required] }),
       testo: new FormControl<string | null>(data?.dE_TESTO ?? ''),
-      sottoscrivente: new FormControl<number | null>(data?.fK_SOTTOSCRIVENTE ?? null),
+      dsSottoscrivente: new FormControl<string | null>(data?.dS_SOTTOSCRIVENTE ?? null),
       ndr: new FormControl<string | null>(data?.dE_NDR ?? null),
       ufficio_referente: new FormControl<string | null>(data?.dS_UFFICIO_RIFERIMENTO ?? ''),
       numero_telefono: new FormControl<string | null>(data?.nuM_TELEFONO ?? ''),
       indirizzo_email: new FormControl<string | null>(data?.dS_EMAIL ?? ''),
-      tipo_ente: new FormControl<number | undefined>(data?.fk_ENTE_TIPO, { nonNullable: true, validators: [Validators.required] }),
+      tipo_ente: new FormControl<number | undefined>(data?.fK_ENTE_TIPO, { nonNullable: true, validators: [Validators.required] }),
       numero_atto: new FormControl<string>(data?.nuM_ATTO?.toString() ?? '', { nonNullable: true, validators: [Validators.required] }),
       data_atto: new FormControl<string | null>(data?.dT_DATA_ATTO ? (data?.dT_DATA_ATTO?.toString().substring(0, 10) ?? null) : null, {
         nonNullable: true,
@@ -776,7 +777,7 @@ export class GestioneAttoViewService {
       data_determina: new FormControl<Date | null>(data?.dT_DATA_DETERMINA ?? null),
       proponente: new FormControl<string>(data?.dE_PREMESSA ?? '', { validators: [Validators.required] }),
       testo: new FormControl<string>(data?.dE_TESTO ?? '', { nonNullable: true, validators: [Validators.required] }),
-      sottoscrivente: new FormControl<number | undefined>(data?.fK_SOTTOSCRIVENTE, { nonNullable: true }),
+      dsSottoscrivente: new FormControl<string | null>(data?.dS_SOTTOSCRIVENTE ?? null),
       ndr: new FormControl<string | null>(data?.dE_NDR ?? null),
       numero_atto: new FormControl<string>(data?.nuM_ATTO?.toString() ?? '', { nonNullable: true, validators: [Validators.required] }),
       data_atto: new FormControl<string | null>(data?.dT_DATA_ATTO ? (data?.dT_DATA_ATTO?.toString().substring(0, 10) ?? null) : null, {
@@ -856,7 +857,7 @@ export class GestioneAttoViewService {
       premessa: new FormControl<string | null>(data?.dE_PREMESSA ?? null, { nonNullable: true, validators: [Validators.required] }),
       azione: new FormControl<string | null>(data?.dS_AZIONE ?? null, { nonNullable: true, validators: [Validators.required] }),
       dispositivo: new FormControl<string | null>(data?.dE_DISPOSITIVO ?? null),
-      sottoscrivente: new FormControl<number | undefined>(data?.fK_SOTTOSCRIVENTE, { nonNullable: true, validators: [Validators.required] }),
+      dsSottoscrivente: new FormControl<string | null>(data?.dS_SOTTOSCRIVENTE ?? null),
       ndr: new FormControl<string | null>(data?.dE_NDR ?? null),
     });
   }
@@ -891,7 +892,7 @@ export class GestioneAttoViewService {
       premessa: new FormControl<string | null>(data?.dE_PREMESSA ?? null, { nonNullable: true, validators: [Validators.required] }),
       azione: new FormControl<string | null>(data?.dS_AZIONE ?? null, { nonNullable: true, validators: [Validators.required] }),
       dispositivo: new FormControl<string | null>(data?.dE_DISPOSITIVO ?? null),
-      sottoscrivente: new FormControl<number | undefined>(data?.fK_SOTTOSCRIVENTE, { nonNullable: true, validators: [Validators.required] }),
+      dsSottoscrivente: new FormControl<string | null>(data?.dS_SOTTOSCRIVENTE ?? null),
       ndr: new FormControl<string | null>(data?.dE_NDR ?? null),
     });
   }

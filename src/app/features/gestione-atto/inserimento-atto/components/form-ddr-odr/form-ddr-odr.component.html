@@ -122,15 +122,9 @@
           </article>
         </section>
         <section class="col-6">
-          <article class="inserimento-atto-materia mb-3">
-            <h6 appRequiredAsterisk="sottoscrivente">Sottoscrivente</h6>
-            <section class="select-wrapper w-100">
-              <select formControlName="sottoscrivente">
-                @for (sottoscrivente of sottoscrivente$ | async; track sottoscrivente.value) {
-                  <option [value]="sottoscrivente.value">{{ sottoscrivente.text }}</option>
-                }
-              </select>
-            </section>
+          <article class="form-group">
+            <h6 appRequiredAsterisk="dsSottoscrivente">Sottoscrivente</h6>
+            <input type="text" class="form-control" formControlName="dsSottoscrivente" />
           </article>
         </section>
         <section class="col-12">

@@ -4,7 +4,7 @@ import { Ckeditor4WrapperComponent } from '@components/form/ckeditor4-wrapper/ck
 import { CodiceFatturazione } from '@features/gestione-atto/models/codice-fatturazione.type';
 import { ResetFieldEvent } from '@features/gestione-atto/shared/reset-field/reset-field-event.type';
 import { ResetFieldComponent } from '@features/gestione-atto/shared/reset-field/reset-field.component';
-import { selectCodice_fatturazione, selectSottoscrivente } from '@features/gestione-atto/store';
+import { selectCodice_fatturazione } from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { ListItem } from '@models/types/list-item.type';
 import { Store } from '@ngrx/store';
@@ -36,18 +36,15 @@ export class FormPasPviaComponent implements OnInit {
   readonly #store = inject(Store);
   readonly #destroyRef = inject(DestroyRef);
 
-  sottoscrivente$: Observable<ListItem[]>;
   codice_fatturazione$: Observable<CodiceFatturazione[]>;
   codice_fatturazione?: CodiceFatturazione[];
 
   constructor() {
     this.codice_fatturazione$ = this.#store.select(selectCodice_fatturazione);
-    this.sottoscrivente$ = this.#store.select(selectSottoscrivente);
   }
 
   ngOnInit(): void {
     this.#store.dispatch(GestioneAttoActions.getMateria());
-    this.#store.dispatch(GestioneAttoActions.getSottoscrivente());
     this.#store.dispatch(GestioneAttoActions.getCodiceFatturazione({ idTipologiaAtto: this.tipo_atto().value as number }));
 
     this.codice_fatturazione$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((prefisso_strutture) => {

@@ -9,7 +9,6 @@ import {
   selectCodice_fatturazione,
   selectEnte_utente,
   selectEnti_autore,
-  selectSottoscrivente,
   selectSottotipo,
   selectTipo_pagamento,
   selectTipologie_enti,
@@ -53,8 +52,6 @@ export class FormEsitiGaraComponent implements OnInit {
   codice_fatturazione?: CodiceFatturazione[];
   selectedFatt?: CodiceFatturazione;
   tipo_pagamento$?: Observable<ListItem[]>;
-  sottoscrivente$: Observable<ListItem[]>;
-
   constructor() {
     this.sottotipo$ = this.#store.select(selectSottotipo);
     this.enteUtente$ = this.#store.select(selectEnte_utente);
@@ -62,7 +59,6 @@ export class FormEsitiGaraComponent implements OnInit {
     this.enti_autore$ = this.#store.select(selectEnti_autore);
     this.codice_fatturazione$ = this.#store.select(selectCodice_fatturazione);
     this.tipo_pagamento$ = this.#store.select(selectTipo_pagamento);
-    this.sottoscrivente$ = this.#store.select(selectSottoscrivente);
   }
 
   ngOnInit(): void {
@@ -70,7 +66,6 @@ export class FormEsitiGaraComponent implements OnInit {
     this.#store.dispatch(GestioneAttoActions.getEnteUtente());
     this.#store.dispatch(GestioneAttoActions.getTipologieEnti());
     this.#store.dispatch(GestioneAttoActions.getTipoPagamento());
-    this.#store.dispatch(GestioneAttoActions.getSottoscrivente());
     this.#store.dispatch(GestioneAttoActions.getEstrattoConcorso());
     this.#store.dispatch(GestioneAttoActions.getCodiceFatturazione({ idTipologiaAtto: this.tipo_atto().value as number }));
 
@@ -87,7 +82,7 @@ export class FormEsitiGaraComponent implements OnInit {
       ?.valueChanges.pipe(distinctUntilChanged(), takeUntilDestroyed(this.#destroyRef))
       .subscribe({
         next: (tipo_ente: ListItem): void => {
-          this.#store.dispatch(GestioneAttoActions.getEnteAutore({ id_tipo_ente: tipo_ente.value as number }));
+          this.#store.dispatch(GestioneAttoActions.getEnteAutore({ id_tipo_ente: tipo_ente as number }));
         },
       });
 

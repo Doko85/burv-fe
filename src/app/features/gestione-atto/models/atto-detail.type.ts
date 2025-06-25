@@ -10,7 +10,7 @@ export type AttoDetail = {
   fK_MATERIA?: number;
   // fK_ENTE?: number;
   cod_ente?: string;
-  fk_ENTE_TIPO?: number;
+  fK_ENTE_TIPO?: number;
   ds_ENTE?: string;
   dS_TITOLO_ATTO: string;
   dE_PREMESSA: string;
