@@ -73,6 +73,8 @@ export class FormDdrOdrComponent implements OnInit {
           if (value === 'S') {
             this.form().addControl('materia', new FormControl<number | undefined>(undefined, { nonNullable: true, validators: [Validators.required] }));
             this.form().addControl('note_trasparenza', new FormControl<string | null>(null));
+            this.form().addControl('art_23', new FormControl<boolean>(false));
+            this.form().addControl('art_26', new FormControl<boolean>(false));
             this.form().addControl('dirigente', new FormControl<string>('', { nonNullable: true, validators: [Validators.required] }));
             this.form().addControl('premessa', new FormControl<string | null>(null));
             this.form().addControl('azione', new FormControl<string | null>(null));

@@ -59,13 +59,17 @@ export class FormDgrComponent implements OnInit {
         next: (value: string) => {
           if (value === 'S') {
             this.form().addControl('note_trasparenza', new FormControl<string | null>(null));
+            this.form().addControl('art_23', new FormControl<boolean>(false));
+            this.form().addControl('art_26', new FormControl<boolean>(false));
             this.form().addControl('premessa', new FormControl<string | null>(null));
             this.form().addControl('dispositivo', new FormControl<string | null>(null));
             this.form().addControl('azione', new FormControl<string | null>(null));
             this.form().addControl('dispositivo', new FormControl<string | null>(null));
             this.form().addControl('ndr', new FormControl<string | null>(null));
           } else {
-            ['note_trasparenza', 'dispositivo', 'premessa', 'azione', 'dispositivo', 'ndr'].forEach((field) => this.form().removeControl(field));
+            ['note_trasparenza', 'art_23', 'art_26', 'dispositivo', 'premessa', 'azione', 'dispositivo', 'ndr'].forEach((field) =>
+              this.form().removeControl(field),
+            );
           }
         },
       });
