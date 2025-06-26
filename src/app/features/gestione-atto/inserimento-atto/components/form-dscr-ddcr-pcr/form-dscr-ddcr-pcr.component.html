@@ -30,7 +30,7 @@
         <article class="inserimento-atto-materia mb-3">
           <h6 appRequiredAsterisk="materia">Struttura</h6>
           <section class="select-wrapper w-100">
-            <select formControlName="struttura_ente_autore">
+            <select formControlName="struttura_ente_autore_code">
               @for (struttura of strutture$ | async; track struttura.value) {
                 <option [value]="struttura.value">{{ struttura.text }}</option>
               }
@@ -109,7 +109,7 @@
         <section class="col-4">
           <article class="inserimento-atto-premessa mb-3">
             <h6>Dicitura</h6>
-            @if (azione$ | async; as azione) {
+            @if (azione) {
               <input type="text" disabled class="form-control" [value]="azione.defaultField" />
             }
           </article>

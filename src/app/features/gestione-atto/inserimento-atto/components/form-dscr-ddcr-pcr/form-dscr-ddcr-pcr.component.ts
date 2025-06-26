@@ -3,7 +3,7 @@ import { FileItem } from '@components/form/attachments/models/file';
 import { Ckeditor4WrapperComponent } from '@components/form/ckeditor4-wrapper/ckeditor4-wrapper.component';
 import { ResetFieldEvent } from '@features/gestione-atto/shared/reset-field/reset-field-event.type';
 import { ResetFieldComponent } from '@features/gestione-atto/shared/reset-field/reset-field.component';
-import { selectAtto_integrale, selectAzione, selectMateria, selectPrefisso_strutture, selectStrutture } from '@features/gestione-atto/store';
+import { selectAtto_integrale, selectFormule, selectMateria, selectPrefisso_strutture, selectStrutture } from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { DefaultField } from '@models/types/default-field.type';
 import { ListItem } from '@models/types/list-item.type';
@@ -39,14 +39,15 @@ export class FormDscrDdcrPcrComponent implements OnInit {
   prefisso_strutture$: Observable<ListItem[]>;
   prefisso_strutture: ListItem[] = [];
   strutture$: Observable<ListItem[]>;
-  azione$!: Observable<DefaultField | undefined>;
+  azione!: DefaultField | undefined;
+  formule$!: Observable<DefaultField[]>;
 
   constructor() {
     this.integrale$ = this.#store.select(selectAtto_integrale);
     this.materia$ = this.#store.select(selectMateria);
     this.prefisso_strutture$ = this.#store.select(selectPrefisso_strutture);
     this.strutture$ = this.#store.select(selectStrutture);
-    this.azione$ = this.#store.select(selectAzione);
+    this.formule$ = this.#store.select(selectFormule);
   }
 
   ngOnInit(): void {
@@ -54,7 +55,20 @@ export class FormDscrDdcrPcrComponent implements OnInit {
     this.#store.dispatch(GestioneAttoActions.getMateria());
     this.#store.dispatch(GestioneAttoActions.getPrefissoStrutture());
     this.#store.dispatch(GestioneAttoActions.getStrutture({ tipoAtto: this.tipo_atto()?.value as number }));
-    this.#store.dispatch(GestioneAttoActions.getAzione({ tipoAtto: this.tipo_atto().value as number, codeFiled: 'AZIONE' }));
+
+    this.#store.dispatch(GestioneAttoActions.getFormule({ tipoAtto: this.tipo_atto().value as number }));
+    this.formule$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((formule) => {
+      if (formule && formule.length > 0) {
+        if (!this.form().get('soggetto_adottante')?.value && formule.findIndex((x) => x.codeField == 'SOGGETTOADOTTANTE') > -1) {
+          this.form()
+            .get('soggetto_adottante')!
+            .setValue(formule.find((x) => x.codeField == 'SOGGETTOADOTTANTE')?.defaultField);
+        }
+        if (!this.azione && formule.findIndex((x) => x.codeField == 'AZIONE') > -1) {
+          this.azione = formule.find((x) => x.codeField == 'AZIONE');
+        }
+      }
+    });
 
     this.form()
       .get('atto_integrale')
@@ -66,14 +80,17 @@ export class FormDscrDdcrPcrComponent implements OnInit {
             this.form().addControl('note_trasparenza', new FormControl<string | null>(null));
             this.form().addControl('art_23', new FormControl<boolean>(false));
             this.form().addControl('art_26', new FormControl<boolean>(false));
-            this.form().addControl('dirigente', new FormControl<string>('Il Presidente', { nonNullable: true, validators: [Validators.required] }));
+            this.form().addControl('dirigente', new FormControl<string | null>(null, { nonNullable: true, validators: [Validators.required] }));
             this.form().addControl('premessa', new FormControl<string | null>(null));
             this.form().addControl('azione', new FormControl<string | null>(null));
             this.form().addControl('dispositivo', new FormControl<string | null>(null));
-            this.form().addControl('sottoscrivente', new FormControl<number | null>(null, { nonNullable: true, validators: [Validators.required] }));
+            this.form().addControl('dsSottoscrivente', new FormControl<number | null>(null, { nonNullable: true, validators: [Validators.required] }));
             this.form().addControl('ndr', new FormControl<string | null>(null));
+            if (this.form().get('soggetto_adottante')) {
+              this.updateDirigente(this.form().get('soggetto_adottante')?.value);
+            }
           } else {
-            ['materia', 'note_trasparenza', 'art_23', 'art_26', 'dirigente', 'premessa', 'azione', 'dispositivo', 'sottoscrivente', 'ndr'].forEach((field) =>
+            ['materia', 'note_trasparenza', 'art_23', 'art_26', 'dirigente', 'premessa', 'azione', 'dispositivo', 'dsSottoscrivente', 'ndr'].forEach((field) =>
               this.form().removeControl(field),
             );
           }
@@ -89,14 +106,22 @@ export class FormDscrDdcrPcrComponent implements OnInit {
       ?.valueChanges.pipe(takeUntilDestroyed(this.#destroyRef))
       .subscribe({
         next: (sogg: string) => {
-          if (sogg && this.isIntegrale) {
-            const newValue = this.prefisso_strutture?.find((x) => x.value == sogg)?.description;
-            if (newValue) {
-              this.form().get('dirigente')?.setValue(newValue);
-            }
-          }
+          this.updateDirigente(sogg);
         },
       });
+
+    if (this.form().get('soggetto_adottante')) {
+      this.updateDirigente(this.form().get('soggetto_adottante')?.value);
+    }
+  }
+
+  private updateDirigente(sogg: string) {
+    if (sogg) {
+      // const newValue = this.prefisso_strutture?.find((x) => x.value == sogg)?.description;
+      // if (newValue) {
+      this.form().get('dirigente')?.setValue(sogg);
+      // }
+    }
   }
 
   get isIntegrale() {
