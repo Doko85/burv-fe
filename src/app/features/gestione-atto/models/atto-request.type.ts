@@ -21,7 +21,7 @@ export type AttoRequest = {
   lst_elencoAllegati?: AllegatiAtto[];
   isIntegrale?: boolean;
   notePerTrasparenza?: string;
-  fkStruttura?: number;
+  codStruttura?: string;
   dsPrefissoStruttura?: string;
   isBollettinoPersonale?: boolean;
   dsAzione?: string;
@@ -44,4 +44,5 @@ export type AttoRequest = {
   dsEmail?: string;
   fgArt23?: boolean;
   fgArt26?: boolean;
+  split_payment?: boolean;
 } & AttoBase;

@@ -52,14 +52,15 @@
             <input type="text" class="form-control" formControlName="cod_uni" />
           </article>
         </section>
-      }
-      @if (selectedFatt.fG_FIELD_PEC) {
+      } @else if (selectedFatt.fG_FIELD_PEC) {
         <section class="col-6">
           <article class="form-group">
             <h6 appRequiredAsterisk="cod_uni">Pec</h6>
             <input type="text" class="form-control" formControlName="note_ou" />
           </article>
         </section>
+      } @else {
+        <section class="col-6"></section>
       }
     } @else {
       <section class="col-6"></section>
@@ -91,14 +92,20 @@
       </article>
     </section>
 
-    <section class="col-1">
-      <article class="form-group">
-        <h6>Split Paymant</h6>
-        <input type="checkbox" class="form-control" />
+    <section class="col-2">
+      <article class="inserimento-atto-materia mb-3">
+        <h6 appRequiredAsterisk="tipo_pagamento">Split Payment</h6>
+        <section class="select-wrapper w-100">
+          <select formControlName="split_payment">
+            @for (item of splitPaymentList; track item.value) {
+              <option [value]="item.value">{{ item.text }}</option>
+            }
+          </select>
+        </section>
       </article>
     </section>
 
-    <section class="col-3">
+    <section class="col-2">
       <article class="inserimento-atto-materia mb-3">
         <h6 appRequiredAsterisk="tipo_pagamento">Modalità di Pagamento</h6>
         <section class="select-wrapper w-100">
@@ -121,7 +128,7 @@
     </section>
     <section class="col-12">
       <article class="inserimento-atto-text mb-3">
-        <h6>Testo</h6>
+        <h6 appRequiredAsterisk="testo">Testo</h6>
         <app-reset-field (changed)="resetField.emit($event)" fieldName="testo" [fieldsToReset]="fieldsToReset()" />
       </article>
       <app-ckeditor4-wrapper [form]="form()" fieldName="testo" />
