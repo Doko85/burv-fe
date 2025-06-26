@@ -323,3 +323,13 @@ footer {
 .w-500px {
   width: 500px !important;
 }
+
+.hide-arrows {
+  &::-webkit-inner-spin-button,
+  &::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  
+  // -moz-appearance: textfield;
+}
