@@ -1,5 +1,6 @@
 import { FileItem } from '@components/form/attachments/models/file';
 import { AttoRequest } from '@features/gestione-atto/models/atto-request.type';
+import { AttoStates } from '@models/enums/atto-states.enum';
 import { ListItem } from '@models/types/list-item.type';
 
 import { Injectable } from '@angular/core';
@@ -575,7 +576,7 @@ export class GestioneAttoViewService {
 
   private getLrLsRcrRgrForm(data: AttoDetail | null = null): FormGroup<AttoLeggeRegionaleForm> {
     return new FormGroup<AttoLeggeRegionaleForm>({
-      numero_atto: new FormControl<string>(data?.nuM_ATTO?.toString() ?? '', { nonNullable: true, validators: [Validators.required] }),
+      numero_atto: this.getNumeroAttoField(data),
       data_atto: new FormControl<string | null>(data?.dT_DATA_ATTO ? (data?.dT_DATA_ATTO?.toString().substring(0, 10) ?? null) : null, {
         nonNullable: true,
         validators: [Validators.required],
@@ -594,7 +595,7 @@ export class GestioneAttoViewService {
 
   private getCircolareForm(data: AttoDetail | null = null): FormGroup<AttoCircolareForm> {
     return new FormGroup<AttoCircolareForm>({
-      numero_atto: new FormControl<string>(data?.nuM_ATTO?.toString() ?? '', { nonNullable: true, validators: [Validators.required] }),
+      numero_atto: this.getNumeroAttoField(data),
       data_atto: new FormControl<string | null>(data?.dT_DATA_ATTO ? (data?.dT_DATA_ATTO?.toString().substring(0, 10) ?? null) : null, {
         nonNullable: true,
         validators: [Validators.required],
@@ -811,7 +812,7 @@ export class GestioneAttoViewService {
   private getDPGROPGRSoloOggettoForm(data: AttoDetail | null = null): FormGroup<AttoDPGROPGRSoloOggettoForm> {
     return new FormGroup<AttoDPGROPGRSoloOggettoForm>({
       atto_integrale: new FormControl<string>(data ? (data.fG_ATTO_INTEGRALE ? 'S' : 'N') : '', { nonNullable: true, validators: [Validators.required] }),
-      numero_atto: new FormControl<string>(data?.nuM_ATTO?.toString() ?? '', { nonNullable: true, validators: [Validators.required] }),
+      numero_atto: this.getNumeroAttoField(data),
       data_atto: new FormControl<string | null>(data?.dT_DATA_ATTO ? (data?.dT_DATA_ATTO?.toString().substring(0, 10) ?? null) : null, {
         nonNullable: true,
         validators: [Validators.required],
@@ -844,7 +845,7 @@ export class GestioneAttoViewService {
   private getDdrOdrSoloOggettoForm(data: AttoDetail | null = null): FormGroup<AttoDdrOdrSoloOggettoForm> {
     return new FormGroup<AttoDdrOdrSoloOggettoForm>({
       atto_integrale: new FormControl<string>(data ? (data.fG_ATTO_INTEGRALE ? 'S' : 'N') : '', { nonNullable: true, validators: [Validators.required] }),
-      numero_atto: new FormControl<string>(data?.nuM_ATTO?.toString() ?? '', { nonNullable: true, validators: [Validators.required] }),
+      numero_atto: this.getNumeroAttoField(data),
       data_atto: new FormControl<string | null>(data?.dT_DATA_ATTO ? (data?.dT_DATA_ATTO?.toString().substring(0, 10) ?? null) : null, {
         nonNullable: true,
         validators: [Validators.required],
@@ -880,7 +881,7 @@ export class GestioneAttoViewService {
   private getDscrDdcrPcrSoloOggettoForm(data: AttoDetail | null = null): FormGroup<AttoDscrDdcrPcrSoloOggettoForm> {
     return new FormGroup<AttoDscrDdcrPcrSoloOggettoForm>({
       atto_integrale: new FormControl<string>(data ? (data.fG_ATTO_INTEGRALE ? 'S' : 'N') : '', { nonNullable: true, validators: [Validators.required] }),
-      numero_atto: new FormControl<string>(data?.nuM_ATTO?.toString() ?? '', { nonNullable: true, validators: [Validators.required] }),
+      numero_atto: this.getNumeroAttoField(data),
       data_atto: new FormControl<string | null>(data?.dT_DATA_ATTO ? (data?.dT_DATA_ATTO?.toString().substring(0, 10) ?? null) : null, {
         nonNullable: true,
         validators: [Validators.required],
@@ -915,7 +916,7 @@ export class GestioneAttoViewService {
   private getDupcrSoloOggettoForm(data: AttoDetail | null = null): FormGroup<AttoDupcrSoloOggettoForm> {
     return new FormGroup<AttoDupcrSoloOggettoForm>({
       atto_integrale: new FormControl<string>(data ? (data.fG_ATTO_INTEGRALE ? 'S' : 'N') : '', { nonNullable: true, validators: [Validators.required] }),
-      numero_atto: new FormControl<string>(data?.nuM_ATTO?.toString() ?? '', { nonNullable: true, validators: [Validators.required] }),
+      numero_atto: this.getNumeroAttoField(data),
       data_atto: new FormControl<string | null>(data?.dT_DATA_ATTO ? (data?.dT_DATA_ATTO?.toString().substring(0, 10) ?? null) : null, {
         nonNullable: true,
         validators: [Validators.required],
@@ -945,7 +946,7 @@ export class GestioneAttoViewService {
   private getDcrSoloOggettoForm(data: AttoDetail | null = null): FormGroup<AttoDcrSoloOggettoForm> {
     return new FormGroup<AttoDcrSoloOggettoForm>({
       atto_integrale: new FormControl<string>(data ? (data.fG_ATTO_INTEGRALE ? 'S' : 'N') : '', { nonNullable: true, validators: [Validators.required] }),
-      numero_atto: new FormControl<string>(data?.nuM_ATTO?.toString() ?? '', { nonNullable: true, validators: [Validators.required] }),
+      numero_atto: this.getNumeroAttoField(data),
       data_atto: new FormControl<string | null>(data?.dT_DATA_ATTO ? (data?.dT_DATA_ATTO?.toString().substring(0, 10) ?? null) : null, {
         nonNullable: true,
         validators: [Validators.required],
@@ -974,7 +975,7 @@ export class GestioneAttoViewService {
   private getDgrSoloOggettoForm(data: AttoDetail | null = null): FormGroup<AttoDgrSoloOggettoForm> {
     return new FormGroup<AttoDgrSoloOggettoForm>({
       atto_integrale: new FormControl<string>(data ? (data.fG_ATTO_INTEGRALE ? 'S' : 'N') : '', { nonNullable: true, validators: [Validators.required] }),
-      numero_atto: new FormControl<string>(data?.nuM_ATTO?.toString() ?? '', { nonNullable: true, validators: [Validators.required] }),
+      numero_atto: this.getNumeroAttoField(data),
       data_atto: new FormControl<string | null>(data?.dT_DATA_ATTO ? (data?.dT_DATA_ATTO?.toString().substring(0, 10) ?? null) : null, {
         nonNullable: true,
         validators: [Validators.required],
@@ -1000,5 +1001,17 @@ export class GestioneAttoViewService {
       ...this.getDgrSoloOggettoForm(data).controls,
       ...this.initDgrIntegraleForm(data).controls,
     });
+  }
+
+  private getNumeroAttoField(atto: AttoDetail | null): FormControl<string> {
+    const isDisabled = atto?.fK_STATO === AttoStates.AssociatoABURV || atto?.fK_STATO === AttoStates.PubblicatosuInternet || atto?.dS_SOURCE !== 'BURV';
+
+    return new FormControl<string>(
+      {
+        value: atto?.nuM_ATTO?.toString() ?? '',
+        disabled: isDisabled,
+      },
+      { nonNullable: true, validators: [Validators.required] },
+    );
   }
 }
