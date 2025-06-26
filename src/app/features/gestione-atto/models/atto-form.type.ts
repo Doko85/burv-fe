@@ -73,7 +73,7 @@ export type AttoDPGROPGRIntegraleForm = {
 
 export type AttoDdrOdrSoloOggettoForm = {
   soggetto_adottante: FormControl<string | null>;
-  struttura_ente_autore: FormControl<number | null>;
+  struttura_ente_autore_code: FormControl<string | null>;
   bollettino_personale: FormControl<boolean | null>;
   atto_integrale: FormControl<string>;
 } & BaseExtraFieldsType;
@@ -94,7 +94,7 @@ export type AttoDdrOdrIntegraleForm = {
 
 export type AttoDscrDdcrPcrSoloOggettoForm = {
   soggetto_adottante: FormControl<string | null>;
-  struttura_ente_autore: FormControl<number | null>;
+  struttura_ente_autore_code: FormControl<string | null>;
   atto_integrale: FormControl<string>;
 } & BaseExtraFieldsType;
 
@@ -182,7 +182,7 @@ export type ConcorsoForm = {
   ente_inserzionista_code: FormControl<string | null>;
   ente_inserzionista_type: FormControl<number | null>;
   tipo_ente: FormControl<number | undefined>;
-  ente_autore: FormControl<string | undefined>;
+  ente_autore: FormControl<string | null>;
   codice_fatturazione: FormControl<number | undefined>;
   // Codice ufficio
   cod_uni: FormControl<string | null>;
@@ -191,7 +191,7 @@ export type ConcorsoForm = {
   cig: FormControl<string | null>;
   cup: FormControl<string | null>;
   numero_determina: FormControl<number | null>;
-  data_determina: FormControl<Date | null>;
+  data_determina: FormControl<string | null>;
   tipo_pagamento: FormControl<number | undefined>;
   // split_payment: FormControl<boolean | null>;
   oggetto: FormControl<string>;
@@ -203,6 +203,7 @@ export type ConcorsoForm = {
   ufficio_referente: FormControl<string | null>;
   numero_telefono: FormControl<string | null>;
   indirizzo_email: FormControl<string | null>;
+  split_payment: FormControl<boolean | null>;
   // importo_con_iva: FormControl<number | undefined>;
 };
 
@@ -230,6 +231,7 @@ export type AppaltiForm = {
   ufficio_referente: FormControl<string | null>;
   numero_telefono: FormControl<string | null>;
   indirizzo_email: FormControl<string | null>;
+  split_payment: FormControl<boolean | null>;
   // importo_con_iva: FormControl<number | undefined>;
 };
 
@@ -257,6 +259,7 @@ export type EsitiGaraForm = {
   ufficio_referente: FormControl<string | null>;
   numero_telefono: FormControl<string | null>;
   indirizzo_email: FormControl<string | null>;
+  split_payment: FormControl<boolean | null>;
   // importo_con_iva: FormControl<number | undefined>;
 };
 
@@ -285,6 +288,7 @@ export type AvvisiForm = {
   ufficio_referente: FormControl<string | null>;
   numero_telefono: FormControl<string | null>;
   indirizzo_email: FormControl<string | null>;
+  split_payment: FormControl<boolean | null>;
   // importo_con_iva: FormControl<number | undefined>;
 } & BaseExtraFieldsType;
 
@@ -312,6 +316,7 @@ export type AttiEntiVariForm = {
   ufficio_referente: FormControl<string | null>;
   numero_telefono: FormControl<string | null>;
   indirizzo_email: FormControl<string | null>;
+  split_payment: FormControl<boolean | null>;
   // importo_con_iva: FormControl<number | undefined>;
 } & BaseExtraFieldsType;
 

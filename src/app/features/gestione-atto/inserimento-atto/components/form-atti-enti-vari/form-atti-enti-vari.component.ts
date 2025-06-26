@@ -1,6 +1,7 @@
 import { AttachmentsComponent } from '@components/form/attachments/attachments.component';
 import { FileItem } from '@components/form/attachments/models/file';
 import { Ckeditor4WrapperComponent } from '@components/form/ckeditor4-wrapper/ckeditor4-wrapper.component';
+import { SPLIT_PAYMENT } from '@data/split-payment';
 import { CodiceFatturazione } from '@features/gestione-atto/models/codice-fatturazione.type';
 import { Ente } from '@features/gestione-atto/models/ente.type';
 import { ResetFieldEvent } from '@features/gestione-atto/shared/reset-field/reset-field-event.type';
@@ -40,6 +41,8 @@ export class FormAttiEntiVariComponent implements OnInit {
   filesChanged = output<FileItem[]>();
 
   tipo_atto = input.required<ListItem>();
+
+  splitPaymentList: ListItem[] = SPLIT_PAYMENT;
 
   readonly #store = inject(Store);
 

@@ -34,7 +34,8 @@ export type AttoDetail = {
   dE_TESTO_TXT: string;
   dS_SOTTOSCRIVENTE: string;
   dS_PREFISSO_STRUTTURA: string;
-  fK_STRUTTURA?: number;
+  coD_STRUTTURA: string;
+  dS_STRUTTURA: string;
   dS_DIRIGENTE: string;
   dT_DATA_SCADENZA?: Date;
   dS_OGGETTO: string;
@@ -90,4 +91,5 @@ export type AttoDetail = {
   dS_SOURCE?: string;
   fk_modalitaPagamento?: number;
   lst_elencoAllegati?: AllegatiAtto[];
+  split_payment?: boolean;
 };
