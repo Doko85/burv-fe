@@ -5,6 +5,7 @@
       [config]="viewConfig()"
       editorUrl="https://cdn.ckeditor.com/4.22.1/full/ckeditor.js"
       [formControlName]="fieldName()"
-      [data]="data()" />
+      [data]="data()"
+      (namespaceLoaded)="onNamespaceLoaded()" />
   }
 </ng-container>
