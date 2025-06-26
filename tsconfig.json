@@ -28,7 +28,9 @@
       "@models/*": ["app/models/*"],
       "@providers/*": ["app/providers/*"],
       "@store/*": ["app/store/*"]
-    }
+    },
+    "typeRoots": ["node_modules/@types", "node_modules/ckeditor4-angular/types"],
+    "types": ["ckeditor"]
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
