@@ -116,7 +116,7 @@ export class GestioneAttoViewService {
         } else {
           return this.getDgrSoloOggettoForm(data);
         }
-      case TipoAtto.SENTEZE_ORDINANZE_RICORSI:
+      case TipoAtto.SENTENZE_ORDINANZE_RICORSI:
         return this.getSorForm(data);
       case TipoAtto.PROCEDURA_ABILITATIVA_SEMPLIFICATA:
       case TipoAtto.PROCEDIMENTI_VIA:
@@ -175,7 +175,7 @@ export class GestioneAttoViewService {
         return this.buildDcrFormRequest(request, form, fileItems);
       case TipoAtto.DELIBERAZIONI_DELLA_GIUNTA_REGIONALE:
         return this.buildDgrFormRequest(request, form, fileItems);
-      case TipoAtto.SENTEZE_ORDINANZE_RICORSI:
+      case TipoAtto.SENTENZE_ORDINANZE_RICORSI:
         return this.buildSorFormRequest(request, form, fileItems);
       case TipoAtto.PROCEDURA_ABILITATIVA_SEMPLIFICATA:
       case TipoAtto.PROCEDIMENTI_VIA:
@@ -980,7 +980,8 @@ export class GestioneAttoViewService {
   }
 
   private getNumeroAttoField(atto: AttoDetail | null): FormControl<string> {
-    const isDisabled = atto?.fK_STATO === AttoStates.AssociatoABURV || atto?.fK_STATO === AttoStates.PubblicatosuInternet || atto?.dS_SOURCE !== 'BURV';
+    const isDisabled =
+      !!atto && (atto?.fK_STATO === AttoStates.AssociatoABURV || atto?.fK_STATO === AttoStates.PubblicatosuInternet || atto?.dS_SOURCE !== 'BURV');
 
     return new FormControl<string>(
       {
@@ -992,7 +993,8 @@ export class GestioneAttoViewService {
   }
 
   private getDataAttoField(atto: AttoDetail | null): FormControl<string | null> {
-    const isDisabled = atto?.fK_STATO === AttoStates.AssociatoABURV || atto?.fK_STATO === AttoStates.PubblicatosuInternet || atto?.dS_SOURCE !== 'BURV';
+    const isDisabled =
+      !!atto && (atto?.fK_STATO === AttoStates.AssociatoABURV || atto?.fK_STATO === AttoStates.PubblicatosuInternet || atto?.dS_SOURCE !== 'BURV');
 
     return new FormControl<string | null>(
       {
@@ -1000,6 +1002,40 @@ export class GestioneAttoViewService {
         disabled: isDisabled,
       },
       { nonNullable: true, validators: [Validators.required] },
+    );
+  }
+
+  isPartI_IIType(tipo_atto: string | undefined): boolean {
+    return (
+      tipo_atto === TipoAtto.DECRETI_DEI_DIRIGENTI_DEL_CONSIGLIO ||
+      tipo_atto === TipoAtto.DECRETI_DEI_DIRIGENTI_REGIONALI ||
+      tipo_atto === TipoAtto.DECRETI_DEL_PRESIDENTE_DEL_CONSIGLIO ||
+      tipo_atto === TipoAtto.DECRETI_DEL_SEGRETARIO_GENERALE_DEL_CONSIGLIO ||
+      tipo_atto === TipoAtto.DECRETO_DEL_PRESIDENTE_DELLA_GIUNTA_REGIONALE ||
+      tipo_atto === TipoAtto.DELIBERAZIONI_DELLA_GIUNTA_REGIONALE ||
+      tipo_atto === TipoAtto.DELIBERAZIONI_DEL_CONSIGLIO_REGIONALE ||
+      tipo_atto === TipoAtto.DELIBERAZIONI_UFFICIO_DI_PRESIDENZA_DEL_CONSIGLIO_REGIONALE ||
+      tipo_atto === TipoAtto.CIRCOLARI ||
+      tipo_atto === TipoAtto.LEGGI_REGIONALI ||
+      tipo_atto === TipoAtto.LEGGI_REGIONALI_STATUTARIE ||
+      tipo_atto === TipoAtto.REGOLAMENTI_DELLA_GIUNTA_REGIONALE ||
+      tipo_atto === TipoAtto.REGOLAMENTI_DEL_CONSIGLIO_REGIONALE ||
+      tipo_atto === TipoAtto.ORDINANZE_DEL_PRESIDENTE_DELLA_GIUNTA_REGIONALE ||
+      tipo_atto === TipoAtto.ORDINANZE_DIRIGENTI_REGIONALI
+    );
+  }
+
+  isPartIII_IVType(tipo_atto: string | undefined): boolean {
+    return (
+      tipo_atto === TipoAtto.APPALTI ||
+      tipo_atto === TipoAtto.ATTI_DI_ENTI_VARI ||
+      tipo_atto === TipoAtto.AVVISI ||
+      tipo_atto === TipoAtto.CONCORSI ||
+      tipo_atto === TipoAtto.SENTENZE_ORDINANZE_RICORSI ||
+      tipo_atto === TipoAtto.PROCEDURA_ABILITATIVA_SEMPLIFICATA ||
+      tipo_atto === TipoAtto.ERRATA_CORRIGE_AVVISI_DI_RETTIFICA ||
+      tipo_atto === TipoAtto.ESITI_DI_GARA ||
+      tipo_atto === TipoAtto.PROCEDIMENTI_VIA
     );
   }
 }

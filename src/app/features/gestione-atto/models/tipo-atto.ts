@@ -14,7 +14,7 @@ export const TipoAtto = {
   DELIBERAZIONI_UFFICIO_DI_PRESIDENZA_DEL_CONSIGLIO_REGIONALE: "Deliberazioni dell'Ufficio di Presidenza del Consiglio Regionale",
   DELIBERAZIONI_DEL_CONSIGLIO_REGIONALE: 'Deliberazioni del Consiglio Regionale',
   DELIBERAZIONI_DELLA_GIUNTA_REGIONALE: 'Deliberazioni della Giunta Regionale',
-  SENTEZE_ORDINANZE_RICORSI: 'Sentenze, Ordinanze e Ricorsi',
+  SENTENZE_ORDINANZE_RICORSI: 'Sentenze, Ordinanze e Ricorsi',
   CONCORSI: 'Concorsi',
   APPALTI: 'Appalti',
   ESITI_DI_GARA: 'Esiti di Gara',
