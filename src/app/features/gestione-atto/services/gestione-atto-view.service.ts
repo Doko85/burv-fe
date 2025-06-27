@@ -1,5 +1,6 @@
 import { FileItem } from '@components/form/attachments/models/file';
 import { AttoRequest } from '@features/gestione-atto/models/atto-request.type';
+import { AttoStates } from '@models/enums/atto-states.enum';
 import { ListItem } from '@models/types/list-item.type';
 
 import { Injectable } from '@angular/core';
@@ -115,7 +116,7 @@ export class GestioneAttoViewService {
         } else {
           return this.getDgrSoloOggettoForm(data);
         }
-      case TipoAtto.SENTEZE_ORDINANZE_RICORSI:
+      case TipoAtto.SENTENZE_ORDINANZE_RICORSI:
         return this.getSorForm(data);
       case TipoAtto.PROCEDURA_ABILITATIVA_SEMPLIFICATA:
       case TipoAtto.PROCEDIMENTI_VIA:
@@ -174,7 +175,7 @@ export class GestioneAttoViewService {
         return this.buildDcrFormRequest(request, form, fileItems);
       case TipoAtto.DELIBERAZIONI_DELLA_GIUNTA_REGIONALE:
         return this.buildDgrFormRequest(request, form, fileItems);
-      case TipoAtto.SENTEZE_ORDINANZE_RICORSI:
+      case TipoAtto.SENTENZE_ORDINANZE_RICORSI:
         return this.buildSorFormRequest(request, form, fileItems);
       case TipoAtto.PROCEDURA_ABILITATIVA_SEMPLIFICATA:
       case TipoAtto.PROCEDIMENTI_VIA:
@@ -575,11 +576,8 @@ export class GestioneAttoViewService {
 
   private getLrLsRcrRgrForm(data: AttoDetail | null = null): FormGroup<AttoLeggeRegionaleForm> {
     return new FormGroup<AttoLeggeRegionaleForm>({
-      numero_atto: new FormControl<string>(data?.nuM_ATTO?.toString() ?? '', { nonNullable: true, validators: [Validators.required] }),
-      data_atto: new FormControl<string | null>(data?.dT_DATA_ATTO ? (data?.dT_DATA_ATTO?.toString().substring(0, 10) ?? null) : null, {
-        nonNullable: true,
-        validators: [Validators.required],
-      }),
+      numero_atto: this.getNumeroAttoField(data),
+      data_atto: this.getDataAttoField(data),
       oggetto: new FormControl<string>(data?.dS_OGGETTO ?? '', { nonNullable: true, validators: [Validators.required, Validators.maxLength(2000)] }),
       formula_iniziale: new FormControl<string>(data?.dE_FORMULAZIONE ?? '', { nonNullable: true, validators: [Validators.required] }),
       testo: new FormControl<string>(data?.dE_TESTO ?? '', { nonNullable: true, validators: [Validators.required] }),
@@ -594,11 +592,8 @@ export class GestioneAttoViewService {
 
   private getCircolareForm(data: AttoDetail | null = null): FormGroup<AttoCircolareForm> {
     return new FormGroup<AttoCircolareForm>({
-      numero_atto: new FormControl<string>(data?.nuM_ATTO?.toString() ?? '', { nonNullable: true, validators: [Validators.required] }),
-      data_atto: new FormControl<string | null>(data?.dT_DATA_ATTO ? (data?.dT_DATA_ATTO?.toString().substring(0, 10) ?? null) : null, {
-        nonNullable: true,
-        validators: [Validators.required],
-      }),
+      numero_atto: this.getNumeroAttoField(data),
+      data_atto: this.getDataAttoField(data),
       oggetto: new FormControl<string>(data?.dS_OGGETTO ?? '', { nonNullable: true, validators: [Validators.required, Validators.maxLength(2000)] }),
       materia: new FormControl<number | undefined>(data?.fK_MATERIA, { nonNullable: true, validators: [Validators.required] }),
       testo: new FormControl<string>(data?.dE_TESTO ?? '', { nonNullable: true, validators: [Validators.required] }),
@@ -811,11 +806,8 @@ export class GestioneAttoViewService {
   private getDPGROPGRSoloOggettoForm(data: AttoDetail | null = null): FormGroup<AttoDPGROPGRSoloOggettoForm> {
     return new FormGroup<AttoDPGROPGRSoloOggettoForm>({
       atto_integrale: new FormControl<string>(data ? (data.fG_ATTO_INTEGRALE ? 'S' : 'N') : '', { nonNullable: true, validators: [Validators.required] }),
-      numero_atto: new FormControl<string>(data?.nuM_ATTO?.toString() ?? '', { nonNullable: true, validators: [Validators.required] }),
-      data_atto: new FormControl<string | null>(data?.dT_DATA_ATTO ? (data?.dT_DATA_ATTO?.toString().substring(0, 10) ?? null) : null, {
-        nonNullable: true,
-        validators: [Validators.required],
-      }),
+      numero_atto: this.getNumeroAttoField(data),
+      data_atto: this.getDataAttoField(data),
       oggetto: new FormControl<string>(data?.dS_OGGETTO ?? '', { nonNullable: true, validators: [Validators.required, Validators.maxLength(2000)] }),
       materia: new FormControl<number | undefined>(data?.fK_MATERIA, { nonNullable: true, validators: [Validators.required] }),
       sottoscrivente: new FormControl<number | undefined>(data?.fK_SOTTOSCRIVENTE, { nonNullable: true, validators: [Validators.required] }),
@@ -844,11 +836,8 @@ export class GestioneAttoViewService {
   private getDdrOdrSoloOggettoForm(data: AttoDetail | null = null): FormGroup<AttoDdrOdrSoloOggettoForm> {
     return new FormGroup<AttoDdrOdrSoloOggettoForm>({
       atto_integrale: new FormControl<string>(data ? (data.fG_ATTO_INTEGRALE ? 'S' : 'N') : '', { nonNullable: true, validators: [Validators.required] }),
-      numero_atto: new FormControl<string>(data?.nuM_ATTO?.toString() ?? '', { nonNullable: true, validators: [Validators.required] }),
-      data_atto: new FormControl<string | null>(data?.dT_DATA_ATTO ? (data?.dT_DATA_ATTO?.toString().substring(0, 10) ?? null) : null, {
-        nonNullable: true,
-        validators: [Validators.required],
-      }),
+      numero_atto: this.getNumeroAttoField(data),
+      data_atto: this.getDataAttoField(data),
       oggetto: new FormControl<string>(data?.dS_OGGETTO ?? '', { nonNullable: true, validators: [Validators.required, Validators.maxLength(2000)] }),
       soggetto_adottante: new FormControl<string | null>(data?.dS_PREFISSO_STRUTTURA ?? null, { nonNullable: true, validators: [Validators.required] }),
       struttura_ente_autore_code: new FormControl<string | null>(data?.coD_STRUTTURA ?? null, { nonNullable: true, validators: [Validators.required] }),
@@ -880,11 +869,8 @@ export class GestioneAttoViewService {
   private getDscrDdcrPcrSoloOggettoForm(data: AttoDetail | null = null): FormGroup<AttoDscrDdcrPcrSoloOggettoForm> {
     return new FormGroup<AttoDscrDdcrPcrSoloOggettoForm>({
       atto_integrale: new FormControl<string>(data ? (data.fG_ATTO_INTEGRALE ? 'S' : 'N') : '', { nonNullable: true, validators: [Validators.required] }),
-      numero_atto: new FormControl<string>(data?.nuM_ATTO?.toString() ?? '', { nonNullable: true, validators: [Validators.required] }),
-      data_atto: new FormControl<string | null>(data?.dT_DATA_ATTO ? (data?.dT_DATA_ATTO?.toString().substring(0, 10) ?? null) : null, {
-        nonNullable: true,
-        validators: [Validators.required],
-      }),
+      numero_atto: this.getNumeroAttoField(data),
+      data_atto: this.getDataAttoField(data),
       oggetto: new FormControl<string>(data?.dS_OGGETTO ?? '', { nonNullable: true, validators: [Validators.required, Validators.maxLength(2000)] }),
       soggetto_adottante: new FormControl<string | null>(data?.dS_PREFISSO_STRUTTURA ?? null, { nonNullable: true }),
       struttura_ente_autore_code: new FormControl<string | null>(data?.coD_STRUTTURA ?? null, { nonNullable: true }),
@@ -915,11 +901,8 @@ export class GestioneAttoViewService {
   private getDupcrSoloOggettoForm(data: AttoDetail | null = null): FormGroup<AttoDupcrSoloOggettoForm> {
     return new FormGroup<AttoDupcrSoloOggettoForm>({
       atto_integrale: new FormControl<string>(data ? (data.fG_ATTO_INTEGRALE ? 'S' : 'N') : '', { nonNullable: true, validators: [Validators.required] }),
-      numero_atto: new FormControl<string>(data?.nuM_ATTO?.toString() ?? '', { nonNullable: true, validators: [Validators.required] }),
-      data_atto: new FormControl<string | null>(data?.dT_DATA_ATTO ? (data?.dT_DATA_ATTO?.toString().substring(0, 10) ?? null) : null, {
-        nonNullable: true,
-        validators: [Validators.required],
-      }),
+      numero_atto: this.getNumeroAttoField(data),
+      data_atto: this.getDataAttoField(data),
       oggetto: new FormControl<string>(data?.dS_OGGETTO ?? '', { nonNullable: true, validators: [Validators.required, Validators.maxLength(2000)] }),
       materia: new FormControl<number | undefined>(data?.fK_MATERIA, { nonNullable: true, validators: [Validators.required] }),
     });
@@ -945,11 +928,8 @@ export class GestioneAttoViewService {
   private getDcrSoloOggettoForm(data: AttoDetail | null = null): FormGroup<AttoDcrSoloOggettoForm> {
     return new FormGroup<AttoDcrSoloOggettoForm>({
       atto_integrale: new FormControl<string>(data ? (data.fG_ATTO_INTEGRALE ? 'S' : 'N') : '', { nonNullable: true, validators: [Validators.required] }),
-      numero_atto: new FormControl<string>(data?.nuM_ATTO?.toString() ?? '', { nonNullable: true, validators: [Validators.required] }),
-      data_atto: new FormControl<string | null>(data?.dT_DATA_ATTO ? (data?.dT_DATA_ATTO?.toString().substring(0, 10) ?? null) : null, {
-        nonNullable: true,
-        validators: [Validators.required],
-      }),
+      numero_atto: this.getNumeroAttoField(data),
+      data_atto: this.getDataAttoField(data),
       oggetto: new FormControl<string>(data?.dS_OGGETTO ?? '', { nonNullable: true, validators: [Validators.required, Validators.maxLength(2000)] }),
       materia: new FormControl<number | undefined>(data?.fK_MATERIA, { nonNullable: true, validators: [Validators.required] }),
     });
@@ -974,11 +954,8 @@ export class GestioneAttoViewService {
   private getDgrSoloOggettoForm(data: AttoDetail | null = null): FormGroup<AttoDgrSoloOggettoForm> {
     return new FormGroup<AttoDgrSoloOggettoForm>({
       atto_integrale: new FormControl<string>(data ? (data.fG_ATTO_INTEGRALE ? 'S' : 'N') : '', { nonNullable: true, validators: [Validators.required] }),
-      numero_atto: new FormControl<string>(data?.nuM_ATTO?.toString() ?? '', { nonNullable: true, validators: [Validators.required] }),
-      data_atto: new FormControl<string | null>(data?.dT_DATA_ATTO ? (data?.dT_DATA_ATTO?.toString().substring(0, 10) ?? null) : null, {
-        nonNullable: true,
-        validators: [Validators.required],
-      }),
+      numero_atto: this.getNumeroAttoField(data),
+      data_atto: this.getDataAttoField(data),
       oggetto: new FormControl<string>(data?.dS_OGGETTO ?? '', { nonNullable: true, validators: [Validators.required, Validators.maxLength(2000)] }),
       materia: new FormControl<number | undefined>(data?.fK_MATERIA, { nonNullable: true, validators: [Validators.required] }),
     });
@@ -1000,5 +977,65 @@ export class GestioneAttoViewService {
       ...this.getDgrSoloOggettoForm(data).controls,
       ...this.initDgrIntegraleForm(data).controls,
     });
+  }
+
+  private getNumeroAttoField(atto: AttoDetail | null): FormControl<string> {
+    const isDisabled =
+      !!atto && (atto?.fK_STATO === AttoStates.AssociatoABURV || atto?.fK_STATO === AttoStates.PubblicatosuInternet || atto?.dS_SOURCE !== 'BURV');
+
+    return new FormControl<string>(
+      {
+        value: atto?.nuM_ATTO?.toString() ?? '',
+        disabled: isDisabled,
+      },
+      { nonNullable: true, validators: [Validators.required] },
+    );
+  }
+
+  private getDataAttoField(atto: AttoDetail | null): FormControl<string | null> {
+    const isDisabled =
+      !!atto && (atto?.fK_STATO === AttoStates.AssociatoABURV || atto?.fK_STATO === AttoStates.PubblicatosuInternet || atto?.dS_SOURCE !== 'BURV');
+
+    return new FormControl<string | null>(
+      {
+        value: atto?.dT_DATA_ATTO ? (atto?.dT_DATA_ATTO?.toString().substring(0, 10) ?? null) : null,
+        disabled: isDisabled,
+      },
+      { nonNullable: true, validators: [Validators.required] },
+    );
+  }
+
+  isPartI_IIType(tipo_atto: string | undefined): boolean {
+    return (
+      tipo_atto === TipoAtto.DECRETI_DEI_DIRIGENTI_DEL_CONSIGLIO ||
+      tipo_atto === TipoAtto.DECRETI_DEI_DIRIGENTI_REGIONALI ||
+      tipo_atto === TipoAtto.DECRETI_DEL_PRESIDENTE_DEL_CONSIGLIO ||
+      tipo_atto === TipoAtto.DECRETI_DEL_SEGRETARIO_GENERALE_DEL_CONSIGLIO ||
+      tipo_atto === TipoAtto.DECRETO_DEL_PRESIDENTE_DELLA_GIUNTA_REGIONALE ||
+      tipo_atto === TipoAtto.DELIBERAZIONI_DELLA_GIUNTA_REGIONALE ||
+      tipo_atto === TipoAtto.DELIBERAZIONI_DEL_CONSIGLIO_REGIONALE ||
+      tipo_atto === TipoAtto.DELIBERAZIONI_UFFICIO_DI_PRESIDENZA_DEL_CONSIGLIO_REGIONALE ||
+      tipo_atto === TipoAtto.CIRCOLARI ||
+      tipo_atto === TipoAtto.LEGGI_REGIONALI ||
+      tipo_atto === TipoAtto.LEGGI_REGIONALI_STATUTARIE ||
+      tipo_atto === TipoAtto.REGOLAMENTI_DELLA_GIUNTA_REGIONALE ||
+      tipo_atto === TipoAtto.REGOLAMENTI_DEL_CONSIGLIO_REGIONALE ||
+      tipo_atto === TipoAtto.ORDINANZE_DEL_PRESIDENTE_DELLA_GIUNTA_REGIONALE ||
+      tipo_atto === TipoAtto.ORDINANZE_DIRIGENTI_REGIONALI
+    );
+  }
+
+  isPartIII_IVType(tipo_atto: string | undefined): boolean {
+    return (
+      tipo_atto === TipoAtto.APPALTI ||
+      tipo_atto === TipoAtto.ATTI_DI_ENTI_VARI ||
+      tipo_atto === TipoAtto.AVVISI ||
+      tipo_atto === TipoAtto.CONCORSI ||
+      tipo_atto === TipoAtto.SENTENZE_ORDINANZE_RICORSI ||
+      tipo_atto === TipoAtto.PROCEDURA_ABILITATIVA_SEMPLIFICATA ||
+      tipo_atto === TipoAtto.ERRATA_CORRIGE_AVVISI_DI_RETTIFICA ||
+      tipo_atto === TipoAtto.ESITI_DI_GARA ||
+      tipo_atto === TipoAtto.PROCEDIMENTI_VIA
+    );
   }
 }

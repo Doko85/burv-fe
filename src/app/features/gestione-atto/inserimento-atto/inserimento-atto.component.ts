@@ -1,6 +1,7 @@
 import { FileItem } from '@components/form/attachments/models/file';
 import { ConfirmDialogComponent } from '@components/layout/confirm-dialog/confirm-dialog.component';
 import { ConfirmDialogConfig } from '@components/layout/confirm-dialog/types/confirm-dialog-config.type';
+import { MessageDialogComponent } from '@components/layout/message-dialog/message-dialog.component';
 import { AttoDetail } from '@features/gestione-atto/models/atto-detail.type';
 import { ValidaAssociaComponent } from '@features/ricerca-atti/components/valida-associa/valida-associa.component';
 import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
@@ -249,6 +250,26 @@ export default class InserimentoAttoComponent implements OnInit {
 
   save(): void {
     const atto = this.getAttoRequest() as AttoRequest;
+    const isPartI_II = this.#viewService.isPartI_IIType(this.tipo_atto?.text);
+    const isPartIII_IV = this.#viewService.isPartIII_IVType(this.tipo_atto?.text);
+    const showError = (isPartI_II && (!atto.numAtto || !atto.dtDataAtto)) || (isPartIII_IV && !atto.dsOggetto);
+
+    if (showError) {
+      let message = '';
+      if (isPartI_II && (!atto.numAtto || !atto.dtDataAtto)) {
+        message = 'Impossibile salvare, inserire numero e data';
+      } else if (isPartIII_IV && !atto.dsOggetto) {
+        message = 'Impossibile salvare, inserire oggetto';
+      }
+
+      this.#dialogService.open(MessageDialogComponent, {
+        data: message,
+        header: 'Errore salvataggio atto',
+      });
+
+      return;
+    }
+
     this.#store.dispatch(GestioneAttoActions.saveAtto({ atto_request: atto as AttoRequest, attachments: this.fileItems }));
   }
 

@@ -107,7 +107,7 @@
               (resetField)="toggleFieldToReset($event)"
               (filesChanged)="updateAttachments($event)" />
             <app-form-sor
-              *showField="[tipi_atto.SENTEZE_ORDINANZE_RICORSI]; tipoAtto: tipo_atto?.text"
+              *showField="[tipi_atto.SENTENZE_ORDINANZE_RICORSI]; tipoAtto: tipo_atto?.text"
               [tipo_atto]="tipo_atto!"
               [form]="form.controls.extra_fields"
               [fieldsToReset]="fieldsToReset()"
@@ -230,7 +230,7 @@
               <button type="button" *appHasFunctionality="'Azione_Atto_Annulla'" class="btn btn-secondary me-3" (click)="abort()" title="Annulla">
                 ANNULLA
               </button>
-              <button type="submit" *appHasFunctionality="'Azione_Atto_Salva'" class="btn btn-primary me-3" (click)="save()" title="Salva">SALVA</button>
+              <button type="submit" *appHasFunctionality="'Azione_Atto_Salva'" class="btn btn-primary me-3" title="Salva">SALVA</button>
               @if (isAdmin) {
                 <button
                   type="button"

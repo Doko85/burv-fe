@@ -1,4 +1,4 @@
-import { createPaginator } from '@components/layout/paginator/models/paginator.view';
+// import { createPaginator } from '@components/layout/paginator/models/paginator.view';
 import { TableComponent } from '@components/layout/table/table.component';
 import { selectEnti_inserzionista, selectStati_atto, selectStrutture, selectTypes } from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
@@ -59,7 +59,7 @@ export default class CercaAttiComponent extends BaseRicercaComponent implements 
   ngAfterViewInit(): void {
     this.columns = this.#viewService.getColumns(this.dataAttoTpl()!, this.dataInvioAttoTpl()!);
     this.cercaAtto$ = this.store.select(selectCercaAtto);
-    this.onPageChanged(createPaginator());
+    // this.onPageChanged(createPaginator());
   }
 
   override setRequest(): CercaAttoRequest {
