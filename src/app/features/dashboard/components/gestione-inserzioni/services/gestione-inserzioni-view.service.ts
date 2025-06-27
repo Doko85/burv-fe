@@ -20,6 +20,7 @@ export class GestioneInserzioniViewService {
         classes: 'bg-green',
       },
       {
+        key: 'CERCA_ATTI',
         title: 'cerca atto',
         classes: 'bg-red',
         content: searchTpl,
@@ -28,6 +29,7 @@ export class GestioneInserzioniViewService {
         title: 'inserimento atto',
         classes: 'bg-light-green',
         content: addTpl,
+        url: 'inserimento-atto',
       },
     ];
     return cards;

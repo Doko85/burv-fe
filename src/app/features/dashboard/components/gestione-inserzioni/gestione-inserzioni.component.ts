@@ -33,5 +33,11 @@ export default class GestioneInserzioniComponent implements AfterViewInit {
     if (key === 'NON_VALIDATI') {
       this.#router.navigateByUrl('/atti-non-validati');
     }
+    if (key === 'inserimento-atto') {
+      this.#router.navigateByUrl(key);
+    }
+    if (key === 'CERCA_ATTI') {
+      this.#router.navigateByUrl('/cerca-atto');
+    }
   }
 }
