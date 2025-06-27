@@ -9,7 +9,7 @@ import { AccountActions } from '@store/actions/account.actions';
 import { selectUserMenu } from '@store/selectors/account.selectors';
 
 import { AsyncPipe } from '@angular/common';
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterOutlet } from '@angular/router';
 
@@ -26,7 +26,7 @@ type WindowEnv = Window & typeof globalThis & { env: unknown };
   imports: [AsyncPipe, RouterOutlet, HeaderComponent, MenuComponent, LoaderComponent, NotifComponent],
   providers: [AutosaveAttiService, OidcSecurityService],
 })
-export class AppComponent implements OnInit {
+export class AppComponent {
   readonly #oidcSecurityService = inject(OidcSecurityService);
   readonly #store = inject(Store);
   menu$?: Observable<MenuItem[]>;
@@ -52,9 +52,8 @@ export class AppComponent implements OnInit {
     // this.connection = this.#autoSaveService.startConnection();
   }
 
-  ngOnInit(): void {
-    this.#store.dispatch(AccountActions.getMenu());
-    console.log();
+  handleConnectionToHubs(): void {
+    // this.#store.dispatch(AccountActions.getMenu());
     //   this.connection.then(() => {
     //     timer(0, environment.hubs.gestione_atti_autosave_interval)
     //       .pipe(takeUntilDestroyed(this.#destroyRef))
