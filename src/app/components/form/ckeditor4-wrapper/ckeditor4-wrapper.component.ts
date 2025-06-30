@@ -28,4 +28,10 @@ export class Ckeditor4WrapperComponent implements OnInit {
       this.viewConfig.set(this.#viewService.getConfig());
     }
   }
+
+  onNamespaceLoaded(): void {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const CKEDITOR = (window as any).CKEDITOR;
+    CKEDITOR.plugins.addExternal('texttransform', `${window.location.origin}/assets/ckeditor/plugins/texttransform/plugin.js`);
+  }
 }

@@ -5,7 +5,7 @@ import { NotifService } from '@providers/services/notif.service';
 import { inject, Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 
-import { map, switchMap } from 'rxjs';
+import { exhaustMap, map, switchMap } from 'rxjs';
 
 import { GestioneAttoActions } from './gestione-atto.actions';
 
@@ -83,7 +83,7 @@ export class GestioneAttoEffects {
   salvaAtto$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(GestioneAttoActions.saveAtto),
-      switchMap((request) =>
+      exhaustMap((request) =>
         this.#httpService.saveAtto(request.atto_request, request.attachments).pipe(
           map((atto_response) => {
             this.#notifService.addNotification('Atto salvato con successo e visibile all\'interno della sezione "Gestione Inserzioni"');

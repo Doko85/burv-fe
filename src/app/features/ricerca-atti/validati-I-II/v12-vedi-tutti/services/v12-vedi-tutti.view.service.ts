@@ -14,7 +14,7 @@ export class V12VediTuttiViewService {
       { propName: 'dataInvioAtto', label: 'data invio atto', template: dataInvioAttoTpl },
       { propName: 'dsTipoAtto', label: 'tipologia', template: null },
       { propName: 'struttura', label: 'struttura', template: null },
-      { propName: 'dsOggettoTxt', label: 'oggetto', template: null, isClampable: true },
+      { propName: 'dsOggettoTxt', label: 'oggetto', template: null, isClampable: true, bodyClass: 'w-500px' },
       { propName: 'idAtto', label: 'codice interno', template: null },
       { propName: 'stato', label: 'stato', template: null },
     ];

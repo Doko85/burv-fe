@@ -8,10 +8,10 @@ export class Nv12BozzaViewService {
   getColumns(dataAttoTpl: TemplateRef<unknown>, bollettinoDelPersonaleTpl: TemplateRef<unknown>): TableColumn[] {
     return [
       { propName: 'numAtto', label: 'n. atto', template: null },
-      { propName: 'dsTipoAtto', label: 'tipologia', template: null },
-      { propName: 'dsOggettoTxt', label: 'oggetto', template: null, isClampable: true },
-      { propName: 'idAtto', label: 'codice interno', template: null },
       { propName: 'dtDataAtto', label: 'data atto', template: dataAttoTpl },
+      { propName: 'dsTipoAtto', label: 'tipologia', template: null },
+      { propName: 'dsOggettoTxt', label: 'oggetto', template: null, isClampable: true, bodyClass: 'w-500px' },
+      { propName: 'idAtto', label: 'codice interno', template: null },
       {
         propName: 'bollettinoDelPersonale',
         label: 'burv pers',

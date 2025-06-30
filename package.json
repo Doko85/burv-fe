@@ -43,7 +43,7 @@
     "@angular/cli": "^19.2.14",
     "@angular/compiler-cli": "^19.2.14",
     "@trivago/prettier-plugin-sort-imports": "^5.2.2",
-    "@types/ckeditor4": "^4.20.7",
+    "@types/ckeditor": "^4.9.10",
     "@types/jasmine": "~5.1.0",
     "@types/node": "^22.15.29",
     "angular-eslint": "19.7.1",

@@ -46,7 +46,6 @@ export type AttoLeggeRegionaleForm = {
   articoli: FormControl<string | null>;
   ndr: FormControl<string | null>;
   dati_informativi: FormControl<string | null>;
-  // allegati
 } & BaseExtraFieldsType;
 
 export type AttoCircolareForm = {
@@ -54,23 +53,7 @@ export type AttoCircolareForm = {
   testo: FormControl<string>;
   sottoscrivente: FormControl<number | undefined>;
   ndr: FormControl<string | null>;
-  // allegati
 } & BaseExtraFieldsType;
-
-export type AAAA = {
-  ente_inserzionista: FormControl<string>;
-  ente_autore: FormControl<string>;
-  tipologia: FormControl<string>;
-  tipologia_fatturazione: FormControl<string>;
-  pec: FormControl<string>;
-  cig: FormControl<string>;
-  cup: FormControl<string>;
-  numero_determina: FormControl<string>;
-  data_determina: FormControl<string>;
-  split_payment: FormControl<number | boolean>;
-  tipo_pagamento: FormControl<string>;
-  sottoscrivente: FormControl<string>;
-};
 
 export type AttoDPGROPGRSoloOggettoForm = {
   atto_integrale: FormControl<string>;
@@ -80,16 +63,17 @@ export type AttoDPGROPGRSoloOggettoForm = {
 
 export type AttoDPGROPGRIntegraleForm = {
   note_trasparenza: FormControl<string | null>;
+  art_23: FormControl<boolean>;
+  art_26: FormControl<boolean>;
   dirigente: FormControl<string>;
   premessa: FormControl<string | null>;
   dispositivo: FormControl<string | null>;
   ndr: FormControl<string | null>;
-  // allegati
 } & AttoDPGROPGRSoloOggettoForm;
 
 export type AttoDdrOdrSoloOggettoForm = {
   soggetto_adottante: FormControl<string | null>;
-  struttura_ente_autore: FormControl<number | null>;
+  struttura_ente_autore_code: FormControl<string | null>;
   bollettino_personale: FormControl<boolean | null>;
   atto_integrale: FormControl<string>;
 } & BaseExtraFieldsType;
@@ -97,31 +81,35 @@ export type AttoDdrOdrSoloOggettoForm = {
 export type AttoDdrOdrIntegraleForm = {
   materia: FormControl<number | undefined>;
   note_trasparenza: FormControl<string | null>;
+  art_23: FormControl<boolean>;
+  art_26: FormControl<boolean>;
   dirigente: FormControl<string>;
   premessa: FormControl<string | null>;
   azione: FormControl<string | null>;
   dispositivo: FormControl<string | null>;
-  sottoscrivente: FormControl<number | undefined>;
+  // sottoscrivente: FormControl<number | undefined>;
+  dsSottoscrivente: FormControl<string | null>;
   ndr: FormControl<string | null>;
-  // allegati
 } & AttoDdrOdrSoloOggettoForm;
 
 export type AttoDscrDdcrPcrSoloOggettoForm = {
   soggetto_adottante: FormControl<string | null>;
-  struttura_ente_autore: FormControl<number | null>;
+  struttura_ente_autore_code: FormControl<string | null>;
   atto_integrale: FormControl<string>;
 } & BaseExtraFieldsType;
 
 export type AttoDscrDdcrPcrIntegraleForm = {
   materia: FormControl<number | undefined>;
   note_trasparenza: FormControl<string | null>;
+  art_23: FormControl<boolean>;
+  art_26: FormControl<boolean>;
   dirigente: FormControl<string>;
   premessa: FormControl<string | null>;
   azione: FormControl<string | null>;
   dispositivo: FormControl<string | null>;
-  sottoscrivente: FormControl<number | undefined>;
+  // sottoscrivente: FormControl<number | undefined>;
+  dsSottoscrivente: FormControl<string | null>;
   ndr: FormControl<string | null>;
-  // allegati
 } & AttoDscrDdcrPcrSoloOggettoForm;
 
 export type AttoDupcrSoloOggettoForm = {
@@ -135,7 +123,6 @@ export type AttoDupcrIntegraleForm = {
   azione: FormControl<string | null>;
   dispositivo: FormControl<string | null>;
   ndr: FormControl<string | null>;
-  // allegati
 } & AttoDupcrSoloOggettoForm;
 
 export type AttoDcrSoloOggettoForm = {
@@ -149,7 +136,6 @@ export type AttoDcrIntegraleForm = {
   azione: FormControl<string | null>;
   dispositivo: FormControl<string | null>;
   ndr: FormControl<string | null>;
-  // allegati
 } & AttoDcrSoloOggettoForm;
 
 export type AttoDgrSoloOggettoForm = {
@@ -159,11 +145,12 @@ export type AttoDgrSoloOggettoForm = {
 
 export type AttoDgrIntegraleForm = {
   note_trasparenza: FormControl<string | null>;
+  art_23: FormControl<boolean>;
+  art_26: FormControl<boolean>;
   premessa: FormControl<string | null>;
   azione: FormControl<string | null>;
   dispositivo: FormControl<string | null>;
   ndr: FormControl<string | null>;
-  // allegati
 } & AttoDgrSoloOggettoForm;
 
 export type SorForm = {
@@ -182,7 +169,8 @@ export type PasPviaForm = {
   data_determina: FormControl<Date | null>;
   proponente: FormControl<string | null>;
   testo: FormControl<string>;
-  sottoscrivente: FormControl<number | undefined>;
+  // sottoscrivente: FormControl<number | undefined>;
+  dsSottoscrivente: FormControl<string | null>;
   ndr: FormControl<string | null>;
   // importo_con_iva: FormControl<number | undefined>;
 } & BaseExtraFieldsType;
@@ -191,8 +179,10 @@ export type ConcorsoForm = {
   // sottotipo
   tipo_Concorso: FormControl<number | undefined>;
   ente_inserzionista: FormControl<string | null>;
-  tipo_ente: FormControl<number | null>;
-  ente_autore: FormControl<number | undefined>;
+  ente_inserzionista_code: FormControl<string | null>;
+  ente_inserzionista_type: FormControl<number | null>;
+  tipo_ente: FormControl<number | undefined>;
+  ente_autore: FormControl<string | null>;
   codice_fatturazione: FormControl<number | undefined>;
   // Codice ufficio
   cod_uni: FormControl<string | null>;
@@ -201,25 +191,28 @@ export type ConcorsoForm = {
   cig: FormControl<string | null>;
   cup: FormControl<string | null>;
   numero_determina: FormControl<number | null>;
-  data_determina: FormControl<Date | null>;
+  data_determina: FormControl<string | null>;
   tipo_pagamento: FormControl<number | undefined>;
   // split_payment: FormControl<boolean | null>;
   oggetto: FormControl<string>;
   testo: FormControl<string | null>;
-  sottoscrivente: FormControl<number | null>;
+  // sottoscrivente: FormControl<number | null>;
+  dsSottoscrivente: FormControl<string | null>;
   ndr: FormControl<string | null>;
   // importo: FormControl<number | null>;
   ufficio_referente: FormControl<string | null>;
   numero_telefono: FormControl<string | null>;
   indirizzo_email: FormControl<string | null>;
+  split_payment: FormControl<boolean | null>;
   // importo_con_iva: FormControl<number | undefined>;
-  // allegati
 };
 
 export type AppaltiForm = {
   ente_inserzionista: FormControl<string | null>;
-  tipo_ente: FormControl<number | null>;
-  ente_autore: FormControl<number | undefined>;
+  ente_inserzionista_code: FormControl<string | null>;
+  ente_inserzionista_type: FormControl<number | null>;
+  tipo_ente: FormControl<number | undefined>;
+  ente_autore: FormControl<string | undefined>;
   codice_fatturazione: FormControl<number | undefined>;
   // Codice ufficio
   cod_uni: FormControl<string | null>;
@@ -232,18 +225,22 @@ export type AppaltiForm = {
   tipo_pagamento: FormControl<number | undefined>;
   oggetto: FormControl<string>;
   testo: FormControl<string | null>;
-  sottoscrivente: FormControl<number | null>;
+  // sottoscrivente: FormControl<number | null>;
+  dsSottoscrivente: FormControl<string | null>;
   ndr: FormControl<string | null>;
   ufficio_referente: FormControl<string | null>;
   numero_telefono: FormControl<string | null>;
   indirizzo_email: FormControl<string | null>;
+  split_payment: FormControl<boolean | null>;
   // importo_con_iva: FormControl<number | undefined>;
 };
 
 export type EsitiGaraForm = {
   ente_inserzionista: FormControl<string | null>;
-  tipo_ente: FormControl<number | null>;
-  ente_autore: FormControl<number | undefined>;
+  ente_inserzionista_code: FormControl<string | null>;
+  ente_inserzionista_type: FormControl<number | null>;
+  tipo_ente: FormControl<number | undefined>;
+  ente_autore: FormControl<string | undefined>;
   codice_fatturazione: FormControl<number | undefined>;
   // Codice ufficio
   cod_uni: FormControl<string | null>;
@@ -256,11 +253,13 @@ export type EsitiGaraForm = {
   tipo_pagamento: FormControl<number | undefined>;
   oggetto: FormControl<string>;
   testo: FormControl<string | null>;
-  sottoscrivente: FormControl<number | null>;
+  // sottoscrivente: FormControl<number | null>;
+  dsSottoscrivente: FormControl<string | null>;
   ndr: FormControl<string | null>;
   ufficio_referente: FormControl<string | null>;
   numero_telefono: FormControl<string | null>;
   indirizzo_email: FormControl<string | null>;
+  split_payment: FormControl<boolean | null>;
   // importo_con_iva: FormControl<number | undefined>;
 };
 
@@ -268,8 +267,10 @@ export type AvvisiForm = {
   // sottotipo
   tipo_Avviso: FormControl<number | undefined>;
   ente_inserzionista: FormControl<string | null>;
-  tipo_ente: FormControl<number | null>;
-  ente_autore: FormControl<number | undefined>;
+  ente_inserzionista_code: FormControl<string | null>;
+  ente_inserzionista_type: FormControl<number | null>;
+  tipo_ente: FormControl<number | undefined>;
+  ente_autore: FormControl<string | undefined>;
   codice_fatturazione: FormControl<number | undefined>;
   // Codice ufficio
   cod_uni: FormControl<string | null>;
@@ -281,18 +282,22 @@ export type AvvisiForm = {
   data_determina: FormControl<Date | null>;
   tipo_pagamento: FormControl<number | undefined>;
   testo: FormControl<string | null>;
-  sottoscrivente: FormControl<number | null>;
+  // sottoscrivente: FormControl<number | null>;
+  dsSottoscrivente: FormControl<string | null>;
   ndr: FormControl<string | null>;
   ufficio_referente: FormControl<string | null>;
   numero_telefono: FormControl<string | null>;
   indirizzo_email: FormControl<string | null>;
+  split_payment: FormControl<boolean | null>;
   // importo_con_iva: FormControl<number | undefined>;
 } & BaseExtraFieldsType;
 
 export type AttiEntiVariForm = {
   ente_inserzionista: FormControl<string | null>;
-  tipo_ente: FormControl<number | null>;
-  ente_autore: FormControl<number | undefined>;
+  ente_inserzionista_code: FormControl<string | null>;
+  ente_inserzionista_type: FormControl<number | null>;
+  tipo_ente: FormControl<number | undefined>;
+  ente_autore: FormControl<string | undefined>;
   codice_fatturazione: FormControl<number | undefined>;
   // Codice ufficio
   cod_uni: FormControl<string | null>;
@@ -305,15 +310,18 @@ export type AttiEntiVariForm = {
   tipo_pagamento: FormControl<number | undefined>;
   materia: FormControl<number | undefined>;
   testo: FormControl<string | null>;
-  sottoscrivente: FormControl<number | null>;
+  // sottoscrivente: FormControl<number | null>;
+  dsSottoscrivente: FormControl<string | null>;
   ndr: FormControl<string | null>;
   ufficio_referente: FormControl<string | null>;
   numero_telefono: FormControl<string | null>;
   indirizzo_email: FormControl<string | null>;
+  split_payment: FormControl<boolean | null>;
   // importo_con_iva: FormControl<number | undefined>;
 } & BaseExtraFieldsType;
 
 export type EcarForm = {
+  formula_iniziale: FormControl<string>; // dicitura_fissa
   sottotipo: FormControl<number | undefined>;
   testo: FormControl<string | null>;
   oggetto: FormControl<string>;

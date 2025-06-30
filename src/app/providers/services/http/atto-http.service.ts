@@ -1,6 +1,9 @@
+import { FileItem } from '@components/form/attachments/models/file';
+import { AttoRequest } from '@features/gestione-atto/models/atto-request.type';
 import { ActHistoryRequest } from '@features/ricerca-atti/components/consulta-storico/models/act-history-request.type';
 import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
+import { ActionResult } from '@models/types/action-result.type';
 import { GridData } from '@models/types/grid-data.type';
 import { RifiutaAtto } from '@models/types/rifiuta-atto-type';
 import { StoricoAtto } from '@models/types/storico-atto.type';
@@ -61,27 +64,39 @@ export class AttoHttpService {
     return this.#http.put<boolean>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/${id}/delete`, {});
   }
 
-  downloadPromulga(atto: AttoResponse): Observable<HttpResponse<Blob>> {
-    return this.#http.get(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/${atto.idAtto}/promulga`, {
+  downloadPromulga(atto: AttoRequest): Observable<HttpResponse<Blob>> {
+    return this.#http.post(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/promulga`, atto, {
       observe: 'response',
       responseType: 'blob',
     });
   }
 
-  // Per questo metodo non è presente il parametro idAtto perché l'azione può essere eseguita anche se l'atto non è ancora stato salvato
-  downloadHTMLPreview(atto: AttoResponse, attachments = false): Observable<HttpResponse<Blob>> {
+  downloadHTMLPreview(atto: AttoRequest): Observable<HttpResponse<Blob>> {
+    return this.#http.post(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/htmlPreview`, atto, {
+      observe: 'response',
+      responseType: 'blob',
+    });
+  }
+
+  downloadHTMLPreviewById(id: number, attachments = false): Observable<HttpResponse<Blob>> {
     const params: HttpParams = new HttpParams().set('attachments', attachments);
-    return this.#http.get(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/${atto.idAtto}/htmlPreview`, {
+    return this.#http.get(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/${id}/htmlPreview`, {
       params,
       observe: 'response',
       responseType: 'blob',
     });
   }
 
-  // Per questo metodo non è presente il parametro idAtto perché l'azione può essere eseguita anche se l'atto non è ancora stato salvato
-  downloadPDFPreview(atto: AttoResponse, attachments = false): Observable<HttpResponse<Blob>> {
+  downloadPDFPreview(atto: AttoRequest): Observable<HttpResponse<Blob>> {
+    return this.#http.post(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/pdfPreview`, atto, {
+      observe: 'response',
+      responseType: 'blob',
+    });
+  }
+
+  downloadPDFPreviewById(id: number, attachments = false): Observable<HttpResponse<Blob>> {
     const params: HttpParams = new HttpParams().set('attachments', attachments);
-    return this.#http.get(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/${atto.idAtto}/pdfPreview`, {
+    return this.#http.get(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/${id}/pdfPreview`, {
       params,
       observe: 'response',
       responseType: 'blob',
@@ -93,5 +108,30 @@ export class AttoHttpService {
       observe: 'response',
       responseType: 'blob',
     });
+  }
+
+  sendAct(atto_request: AttoRequest, attachments: FileItem[]): Observable<ActionResult> {
+    const form_data = new FormData();
+
+    attachments.forEach((item) => {
+      if (item.file) form_data.append('files', item.file, item.file.name);
+    });
+
+    for (const [key, value] of Object.entries(atto_request)) {
+      if (Array.isArray(value)) {
+        value.forEach((item) => {
+          form_data.append(key, JSON.stringify(item));
+        });
+      } else if (typeof value === 'object' && value !== null) {
+        form_data.append(key, JSON.stringify(value));
+      } else {
+        form_data.append(key, value !== null && value !== undefined ? value.toString() : '');
+      }
+    }
+    return this.#http.post<ActionResult>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/send`, form_data);
+  }
+
+  sendActById(id: number): Observable<boolean> {
+    return this.#http.put<boolean>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/${id}/send`, {});
   }
 }

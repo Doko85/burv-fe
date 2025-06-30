@@ -1,6 +1,7 @@
 import { AttachmentsComponent } from '@components/form/attachments/attachments.component';
 import { FileItem } from '@components/form/attachments/models/file';
 import { Ckeditor4WrapperComponent } from '@components/form/ckeditor4-wrapper/ckeditor4-wrapper.component';
+import { SPLIT_PAYMENT } from '@data/split-payment';
 import { CodiceFatturazione } from '@features/gestione-atto/models/codice-fatturazione.type';
 import { Ente } from '@features/gestione-atto/models/ente.type';
 import { ResetFieldEvent } from '@features/gestione-atto/shared/reset-field/reset-field-event.type';
@@ -9,7 +10,6 @@ import {
   selectCodice_fatturazione,
   selectEnte_utente,
   selectEnti_autore,
-  selectSottoscrivente,
   selectSottotipo,
   selectTipo_pagamento,
   selectTipologie_enti,
@@ -40,6 +40,7 @@ export class FormAppaltiComponent implements OnInit {
   filesChanged = output<FileItem[]>();
 
   tipo_atto = input.required<ListItem>();
+  splitPaymentList: ListItem[] = SPLIT_PAYMENT;
 
   readonly #store = inject(Store);
 
@@ -53,7 +54,6 @@ export class FormAppaltiComponent implements OnInit {
   codice_fatturazione?: CodiceFatturazione[];
   selectedFatt?: CodiceFatturazione;
   tipo_pagamento$?: Observable<ListItem[]>;
-  sottoscrivente$: Observable<ListItem[]>;
 
   constructor() {
     this.sottotipo$ = this.#store.select(selectSottotipo);
@@ -62,7 +62,6 @@ export class FormAppaltiComponent implements OnInit {
     this.enti_autore$ = this.#store.select(selectEnti_autore);
     this.codice_fatturazione$ = this.#store.select(selectCodice_fatturazione);
     this.tipo_pagamento$ = this.#store.select(selectTipo_pagamento);
-    this.sottoscrivente$ = this.#store.select(selectSottoscrivente);
   }
 
   ngOnInit(): void {
@@ -70,13 +69,14 @@ export class FormAppaltiComponent implements OnInit {
     this.#store.dispatch(GestioneAttoActions.getEnteUtente());
     this.#store.dispatch(GestioneAttoActions.getTipologieEnti());
     this.#store.dispatch(GestioneAttoActions.getTipoPagamento());
-    this.#store.dispatch(GestioneAttoActions.getSottoscrivente());
     this.#store.dispatch(GestioneAttoActions.getEstrattoConcorso());
     this.#store.dispatch(GestioneAttoActions.getCodiceFatturazione({ idTipologiaAtto: this.tipo_atto().value as number }));
 
     this.enteUtente$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((ente_inserzionista) => {
       if (ente_inserzionista) {
         this.form().get('ente_inserzionista')!.setValue(ente_inserzionista.dsEnte);
+        this.form().get('ente_inserzionista_code')!.setValue(ente_inserzionista.codeEnte);
+        this.form().get('ente_inserzionista_type')!.setValue(ente_inserzionista.tipoEnteId);
       }
     });
 
@@ -85,9 +85,13 @@ export class FormAppaltiComponent implements OnInit {
       ?.valueChanges.pipe(distinctUntilChanged(), takeUntilDestroyed(this.#destroyRef))
       .subscribe({
         next: (tipo_ente: ListItem): void => {
-          this.#store.dispatch(GestioneAttoActions.getEnteAutore({ id_tipo_ente: tipo_ente.value as number }));
+          this.#store.dispatch(GestioneAttoActions.getEnteAutore({ id_tipo_ente: tipo_ente as number }));
         },
       });
+
+    if (this.form().get('tipo_ente')?.value) {
+      this.#store.dispatch(GestioneAttoActions.getEnteAutore({ id_tipo_ente: this.form().get('tipo_ente')?.value as number }));
+    }
 
     this.codice_fatturazione$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((prefisso_strutture) => {
       this.codice_fatturazione = prefisso_strutture;

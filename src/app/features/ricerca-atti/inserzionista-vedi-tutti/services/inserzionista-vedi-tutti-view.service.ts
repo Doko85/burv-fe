@@ -12,7 +12,7 @@ export class InserzionistaVediTuttiViewService {
       { propName: 'idAtto', label: 'codice interno', template: null },
       { propName: 'struttura', label: 'struttura', template: null },
       { propName: 'dsTipoAtto', label: 'tipologia', template: null },
-      { propName: 'dsOggettoTxt', label: 'oggetto', template: null },
+      { propName: 'dsOggettoTxt', label: 'oggetto', template: null, isClampable: true, bodyClass: 'w-500px' },
       { propName: 'dtDataAtto', label: 'data atto', template: dataAttoTpl },
       { propName: 'numAtto', label: 'n. atto', template: null },
       { propName: 'stato', label: 'stato', template: null },

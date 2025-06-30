@@ -15,7 +15,7 @@ export class V12ValidatiViewService {
       { propName: 'dsTipoAtto', label: 'tipologia', template: null },
       { propName: 'struttura', label: 'struttura', template: null },
       { propName: 'idAtto', label: 'codice interno', template: null },
-      { propName: 'dsOggettoTxt', label: 'oggetto', template: null, isClampable: true },
+      { propName: 'dsOggettoTxt', label: 'oggetto', template: null, isClampable: true, bodyClass: 'w-500px' },
     ];
   }
 

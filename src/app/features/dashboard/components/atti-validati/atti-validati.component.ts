@@ -3,13 +3,13 @@ import { DashboardInserzioniComponent } from '@features/dashboard/shared/dashboa
 import { DashboardDataItem, DashboardDataItemKey } from '@models/types/dashboard-data.type';
 
 import { Component, inject, Input, OnInit, TemplateRef, viewChild } from '@angular/core';
-import { Router, RouterLink, RouterOutlet } from '@angular/router';
+import { Router, RouterOutlet } from '@angular/router';
 
 import { DashboardAttiValidatiViewService } from './services/atti-validati-view.service';
 
 @Component({
   selector: 'app-atti-validati',
-  imports: [DashboardInserzioniComponent, RouterLink, RouterOutlet],
+  imports: [DashboardInserzioniComponent, RouterOutlet],
   templateUrl: './atti-validati.component.html',
   styleUrl: './atti-validati.component.scss',
   providers: [DashboardAttiValidatiViewService],
@@ -40,5 +40,9 @@ export default class AttiValidatiComponent implements OnInit {
         break;
       }
     }
+  }
+
+  redirectTo(route: string): void {
+    this.#router.navigateByUrl(route);
   }
 }

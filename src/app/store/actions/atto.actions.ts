@@ -1,3 +1,5 @@
+import { FileItem } from '@components/form/attachments/models/file';
+import { AttoRequest } from '@features/gestione-atto/models/atto-request.type';
 import { ActHistoryRequest } from '@features/ricerca-atti/components/consulta-storico/models/act-history-request.type';
 import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
@@ -29,22 +31,30 @@ export const AttoActions = createActionGroup({
     // #endregion
 
     // #region Single Actions
-    SaveAct: props<{ atto: AttoResponse }>(),
+    SaveAct: props<{ atto: AttoRequest }>(),
     SaveActSuccess: emptyProps(),
     RejectAct: props<{ reject_act: RifiutaAtto }>(),
     RejectActSuccess: emptyProps(),
     DeleteAct: props<{ id: number }>(),
     DeleteActSuccess: emptyProps(),
-    HTMLPreview: props<{ atto: AttoResponse; attachments: boolean }>(),
+    HTMLPreview: props<{ atto: AttoRequest }>(),
     HTMLPreviewSuccess: props<{ response: HttpResponse<Blob> }>(),
-    PDFPreview: props<{ atto: AttoResponse; attachments: boolean }>(),
+    HTMLPreviewById: props<{ id: number; attachments: boolean }>(),
+    HTMLPreviewByIdSuccess: props<{ response: HttpResponse<Blob> }>(),
+    PDFPreview: props<{ atto: AttoRequest }>(),
     PDFPreviewSuccess: props<{ response: HttpResponse<Blob> }>(),
-    DownloadPromulga: props<{ atto: AttoResponse }>(),
+    PDFPreviewById: props<{ id: number; attachments: boolean }>(),
+    PDFPreviewByIdSuccess: props<{ response: HttpResponse<Blob> }>(),
+    DownloadPromulga: props<{ atto: AttoRequest }>(),
     DownloadPromulgaSuccess: props<{ response: HttpResponse<Blob> }>(),
     ViewActHistory: props<{ request: ActHistoryRequest }>(),
     ViewActHistorySuccess: props<{ history: GridData<StoricoAtto> }>(),
     ExportActHistoryExcel: props<{ request: ActHistoryRequest }>(),
     ExportActHistoryExcelSuccess: props<{ response: HttpResponse<Blob> }>(),
+    SendAct: props<{ atto: AttoRequest; attachments: FileItem[] }>(),
+    SendActSuccess: emptyProps(),
+    SendActById: props<{ id: number }>(),
+    SendActByIdSuccess: emptyProps(),
     // #endregion
     SetActionExecuted: props<{ actionExecuted: boolean }>(),
   },

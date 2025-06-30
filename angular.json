@@ -23,7 +23,16 @@
             "polyfills": ["zone.js"],
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
-            "assets": ["src/favicon.ico", "src/assets"],
+            "assets": [
+              "src/favicon.ico",
+              "src/assets",
+              {
+                "glob": "**/*",
+                "input": "src/assets/ckeditor/plugins",
+                "output": "assets/ckeditor/plugins",
+                "followSymlinks": true
+              }
+            ],
             "styles": ["node_modules/bootstrap-italia/dist/css/bootstrap-italia.min.css", "src/styles.scss"],
             "stylePreprocessorOptions": {
               "includePaths": ["src/assets/scss"]

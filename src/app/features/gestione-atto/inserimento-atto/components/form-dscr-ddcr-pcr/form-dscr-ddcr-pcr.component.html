@@ -30,7 +30,7 @@
         <article class="inserimento-atto-materia mb-3">
           <h6 appRequiredAsterisk="materia">Struttura</h6>
           <section class="select-wrapper w-100">
-            <select formControlName="struttura_ente_autore">
+            <select formControlName="struttura_ente_autore_code">
               @for (struttura of strutture$ | async; track struttura.value) {
                 <option [value]="struttura.value">{{ struttura.text }}</option>
               }
@@ -41,7 +41,7 @@
       <section class="col-6">
         <article class="form-group">
           <h6 appRequiredAsterisk="numero_atto">Numero</h6>
-          <input type="text" class="form-control" formControlName="numero_atto" />
+          <input type="number" class="form-control hide-arrows" formControlName="numero_atto" />
         </article>
       </section>
       <section class="col-6">
@@ -55,6 +55,7 @@
           <h6 appRequiredAsterisk="oggetto">Oggetto</h6>
           <app-reset-field (changed)="resetField.emit($event)" fieldName="oggetto" [fieldsToReset]="fieldsToReset()" />
           <app-ckeditor4-wrapper [form]="form()" fieldName="oggetto" />
+          <span class="d-flex justify-content-end" style="font-size: 0.75rem">Caratteri inseriti {{ form().get('oggetto')?.value.length }}/2000</span>
         </article>
       </section>
 
@@ -76,6 +77,20 @@
             <h6>Note per la Trasparenza</h6>
             <app-reset-field (changed)="resetField.emit($event)" fieldName="note_trasparenza" [fieldsToReset]="fieldsToReset()" />
             <app-ckeditor4-wrapper [form]="form()" fieldName="note_trasparenza" />
+            <div class="row g-3 mt-0">
+              <div class="col-2">
+                <div class="form-check">
+                  <input type="checkbox" id="art_23" class="form-check-input" formControlName="art_23" />
+                  <label for="art_23"><small>Articolo 23</small></label>
+                </div>
+              </div>
+              <div class="col-2">
+                <div class="form-check">
+                  <input type="checkbox" id="art_26" class="form-check-input" formControlName="art_26" />
+                  <label for="art_26"><small>Articolo 26</small></label>
+                </div>
+              </div>
+            </div>
           </article>
         </section>
         <section class="col-4">
@@ -94,7 +109,7 @@
         <section class="col-4">
           <article class="inserimento-atto-premessa mb-3">
             <h6>Dicitura</h6>
-            @if (azione$ | async; as azione) {
+            @if (azione) {
               <input type="text" disabled class="form-control" [value]="azione.defaultField" />
             }
           </article>
@@ -107,15 +122,9 @@
           </article>
         </section>
         <section class="col-6">
-          <article class="inserimento-atto-materia mb-3">
-            <h6 appRequiredAsterisk="sottoscrivente">Sottoscrivente</h6>
-            <section class="select-wrapper w-100">
-              <select formControlName="sottoscrivente">
-                @for (sottoscrivente of sottoscrivente$ | async; track sottoscrivente.value) {
-                  <option [value]="sottoscrivente.value">{{ sottoscrivente.text }}</option>
-                }
-              </select>
-            </section>
+          <article class="form-group">
+            <h6 appRequiredAsterisk="dsSottoscrivente">Sottoscrivente</h6>
+            <input type="text" class="form-control" formControlName="dsSottoscrivente" />
           </article>
         </section>
         <section class="col-12">

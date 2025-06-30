@@ -6,6 +6,7 @@ import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-reque
 import { BaseRicercaComponent } from '@features/ricerca-atti/shared/base-ricerca/base-ricerca.component';
 import { EnteInserzionistaAutocompleteComponent } from '@features/ricerca-atti/shared/ente-inserzionista-autocomplete/ente-inserzionista-autocomplete.component';
 import { ListItem } from '@models/types/list-item.type';
+import { HasFunctionalityDirective } from '@providers/directives/has-functionality.directive';
 import { selectCercaAtto } from '@store/selectors/atto.selector';
 
 import { CommonModule } from '@angular/common';
@@ -20,7 +21,7 @@ import { V34AssociatiForm } from './types/v34-associati-form.type';
 
 @Component({
   selector: 'app-v34-associati',
-  imports: [TableComponent, ReactiveFormsModule, CommonModule, EnteInserzionistaAutocompleteComponent],
+  imports: [TableComponent, ReactiveFormsModule, CommonModule, EnteInserzionistaAutocompleteComponent, HasFunctionalityDirective],
   templateUrl: './v34-associati.component.html',
   styleUrl: './v34-associati.component.scss',
   providers: [V34AssociatiViewService, DialogService],

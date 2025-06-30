@@ -12,7 +12,7 @@ export class Nv12DdrOdrOggValidareViewService {
       { propName: 'struttura', label: 'struttura', template: null },
       { propName: 'numAtto', label: 'n. atto', template: null },
       { propName: 'dtDataAtto', label: 'data atto', template: dataAttoTpl },
-      { propName: 'dsOggettoTxt', label: 'oggetto', template: null, isClampable: true },
+      { propName: 'dsOggettoTxt', label: 'oggetto', template: null, isClampable: true, bodyClass: 'w-500px' },
       { propName: 'bollettinoDelPersonale', label: 'burv pers', template: bollettinoDelPersonaleTpl, bodyClass: 'e-align orizontal' },
     ];
   }

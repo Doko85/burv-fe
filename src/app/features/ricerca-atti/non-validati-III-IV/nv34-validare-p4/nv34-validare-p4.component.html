@@ -40,7 +40,7 @@
       [actionsTemplate]="actionsTemplate"
       [selectable]="userSessionService.userHasFunctionalities(['Azione_Atto_Valida_Massivo', 'Azione_Atto_Rifiuta_Massivo'])"
       elementDiscriminator="idAtto"
-      [dblClickableRows]="true"
+      [dblClickableRows]="userSessionService.userHasFunctionalities(['Azione_Atto_Modifica'])"
       (dblClickedRow)="edit($event)"
       (paginatorChange)="onPageChanged($event)" />
   }
@@ -48,11 +48,16 @@
 
 <footer>
   <section class="action-groups">
-    <button type="button" *appHasFunctionality="'Azione_Atto_Valida_Massivo'" class="btn btn-custom btn-action" (click)="validateMany()" title="Cerca">
-      Valida
-    </button>
-    <button type="button" *appHasFunctionality="'Azione_Atto_Rifiuta_Massivo'" class="btn btn-custom btn-outline-secondary" (click)="rejectMany()">
+    <button
+      type="button"
+      *appHasFunctionality="'Azione_Atto_Rifiuta_Massivo'"
+      class="btn btn-custom btn-outline-secondary"
+      (click)="rejectMany()"
+      title="Rifiuta">
       Rifiuta
+    </button>
+    <button type="button" *appHasFunctionality="'Azione_Atto_Valida_Massivo'" class="btn btn-custom btn-action" (click)="validateMany()" title="Valida">
+      Valida
     </button>
   </section>
 </footer>

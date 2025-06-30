@@ -11,6 +11,7 @@ export type AttoRequest = {
   deFormulaFinale?: string;
   dsLuogoData?: string;
   fkSottoscrivente?: number | undefined;
+  dsSottoscrivente?: string;
   fkMateria?: number;
   dsDirigente?: string;
   dePremessa?: string;
@@ -20,7 +21,7 @@ export type AttoRequest = {
   lst_elencoAllegati?: AllegatiAtto[];
   isIntegrale?: boolean;
   notePerTrasparenza?: string;
-  fkStruttura?: number;
+  codStruttura?: string;
   dsPrefissoStruttura?: string;
   isBollettinoPersonale?: boolean;
   dsAzione?: string;
@@ -31,10 +32,17 @@ export type AttoRequest = {
   cup?: string;
   numDetermina?: number;
   dtDataDetermina?: Date;
-  fkEnteInserzionista?: number;
+  // fkEnteInserzionista?: number;
+  codEnteInserzionista?: string;
+  fK_ENTE_INSERZIONISTA_TIPO?: number;
   fkEnte?: number;
+  codEnte?: string;
+  fk_ENTE_TIPO?: number;
   fkModalitaPagamento?: number;
   dsUfficioRiferimento?: string;
   numTelefono?: string;
   dsEmail?: string;
+  fgArt23?: boolean;
+  fgArt26?: boolean;
+  split_payment?: boolean;
 } & AttoBase;

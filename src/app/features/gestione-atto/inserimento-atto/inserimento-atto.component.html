@@ -1,5 +1,6 @@
 <section class="d-flex flex-column g-3 p-3">
   <h3>
+    @let idAtto = attoDetail?.()?.iD_ATTO;
     @if (idAtto) {
       Modifica Atto {{ idAtto }}
     } @else {
@@ -8,7 +9,7 @@
   </h3>
 
   @if (form) {
-    <form [formGroup]="form" (ngSubmit)="test()" class="inserimento-atto-form">
+    <form [formGroup]="form" (ngSubmit)="save()" class="inserimento-atto-form">
       <article class="form-group">
         <h6>Tipo Atto</h6>
         <section class="select-wrapper w-25">
@@ -106,7 +107,7 @@
               (resetField)="toggleFieldToReset($event)"
               (filesChanged)="updateAttachments($event)" />
             <app-form-sor
-              *showField="[tipi_atto.SENTEZE_ORDINANZE_RICORSI]; tipoAtto: tipo_atto?.text"
+              *showField="[tipi_atto.SENTENZE_ORDINANZE_RICORSI]; tipoAtto: tipo_atto?.text"
               [tipo_atto]="tipo_atto!"
               [form]="form.controls.extra_fields"
               [fieldsToReset]="fieldsToReset()"
@@ -199,13 +200,25 @@
         <article class="col-12">
           <div class="row">
             <div class="col-4">
-              <button *appHasFunctionality="'Azione_Atto_Anteprima'" type="button" class="btn btn-warning me-3">ANTEPRIMA PDF</button>
-              <button *appHasFunctionality="'Azione_Atto_Anteprima'" type="button" class="btn btn-warning me-3">ANTEPRIMA WEB</button>
+              <button *appHasFunctionality="'Azione_Atto_Anteprima'" type="button" class="btn btn-warning me-3" title="Anteprima PDF" (click)="pdfPreview()">
+                ANTEPRIMA PDF
+              </button>
+              <button *appHasFunctionality="'Azione_Atto_Anteprima'" type="button" class="btn btn-warning me-3" title="Anteprima WEB" (click)="htmlPreview()">
+                ANTEPRIMA WEB
+              </button>
             </div>
             <div class="col-8 d-flex justify-content-end">
-              <button type="button" *appHasFunctionality="'Azione_Atto_ScaricaPromulga'" disabled class="btn btn-warning me-3" (click)="downloadPromulga()">
-                SCARICA PROMULGA
-              </button>
+              @if (canViewPromulgaButton()) {
+                <button
+                  type="button"
+                  *appHasFunctionality="'Azione_Atto_ScaricaPromulga'"
+                  disabled
+                  class="btn btn-warning me-3 text-uppercase"
+                  (click)="downloadPromulga()"
+                  title="Scarica Promulga">
+                  SCARICA {{ promulgaEmanazioneText() }}
+                </button>
+              }
               <button
                 type="button"
                 *appHasFunctionality="'Azione_Atto_PulisciCampi'"
@@ -214,9 +227,32 @@
                 (click)="resetFields()">
                 PULISCI CAMPI
               </button>
-              <button type="button" *appHasFunctionality="'Azione_Atto_Annulla'" class="btn btn-secondary me-3" (click)="abort()">ANNULLA</button>
-              <button type="submit" *appHasFunctionality="'Azione_Atto_Salva'" class="btn btn-primary me-3" (click)="save()">SALVA</button>
-              <button type="button" *appHasFunctionality="'Azione_Atto_Valida'" class="btn btn-success" (click)="openValida()">VALIDA</button>
+              <button type="button" *appHasFunctionality="'Azione_Atto_Annulla'" class="btn btn-secondary me-3" (click)="abort()" title="Annulla">
+                ANNULLA
+              </button>
+              <button type="submit" *appHasFunctionality="'Azione_Atto_Salva'" class="btn btn-primary me-3" title="Salva">SALVA</button>
+              @if (isAdmin) {
+                <button
+                  type="button"
+                  *appHasFunctionality="'Azione_Atto_Valida'"
+                  class="btn btn-success"
+                  (click)="validate()"
+                  title="Valida"
+                  [disabled]="form.invalid">
+                  VALIDA
+                </button>
+              }
+              @if (isInserzionista) {
+                <button
+                  type="button"
+                  *appHasFunctionality="'Azione_Atto_Invia'"
+                  class="btn btn-success"
+                  (click)="send()"
+                  title="Invia"
+                  [disabled]="form.invalid">
+                  Invia
+                </button>
+              }
             </div>
           </div>
         </article>
@@ -224,21 +260,3 @@
     </form>
   }
 </section>
-
-<!-- #region validazione atti -->
-<!-- @if (validaOpen) {
-  <app-modal title="Validazione/Associazione Atto" [isVisible]="validaOpen" size="xl" [showFooter]="false" (closed)="closeModal()">
-    <app-valida-associa
-      [num_atto]="numero_atto"
-      [data_atto]="data_atto"
-      [tipo_atto]="tipo_atto!.text!"
-      [oggetto_atto]="oggetto"
-      (closeSection)="closeModal()"
-      (conferma)="confermaValidazione($event)" />
-  </app-modal>
-} -->
-<!-- #endregion validazione atti -->
-
-<!-- id="formGroupExampleInputWithHelp" -->
-<!-- aria-describedby="formGroupExampleInputWithHelpDescription" -->
-<!-- <small id="formGroupExampleInputWithHelpDescription" class="form-text">Ulteriore testo informativo</small> -->

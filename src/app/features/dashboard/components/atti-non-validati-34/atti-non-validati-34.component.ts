@@ -27,6 +27,10 @@ export default class AttiNonValidati34Component implements OnInit {
 
   handleClick(key: DashboardDataItemKey | string): void {
     switch (key) {
+      case 'BOZZA': {
+        this.#router.navigateByUrl('non-validati-III-IV/atti-in-bozza');
+        break;
+      }
       case 'DA_VALIDARE_PARTE_III': {
         this.#router.navigateByUrl('non-validati-III-IV/atti-da-validare-parte-3');
         break;

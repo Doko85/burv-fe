@@ -3,4 +3,5 @@ export type Ente = {
   idEnte: number;
   dsEnte: string;
   codeEnte: string;
+  tipoEnteId: number;
 };

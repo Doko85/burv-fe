@@ -8,7 +8,10 @@ export type AttoDetail = {
   fK_TIPO_ATTO: number;
   fK_BURV?: number;
   fK_MATERIA?: number;
-  fK_ENTE?: number;
+  // fK_ENTE?: number;
+  cod_ente?: string;
+  fK_ENTE_TIPO?: number;
+  ds_ENTE?: string;
   dS_TITOLO_ATTO: string;
   dE_PREMESSA: string;
   dS_AZIONE: string;
@@ -31,7 +34,8 @@ export type AttoDetail = {
   dE_TESTO_TXT: string;
   dS_SOTTOSCRIVENTE: string;
   dS_PREFISSO_STRUTTURA: string;
-  fK_STRUTTURA?: number;
+  coD_STRUTTURA: string;
+  dS_STRUTTURA: string;
   dS_DIRIGENTE: string;
   dT_DATA_SCADENZA?: Date;
   dS_OGGETTO: string;
@@ -46,8 +50,9 @@ export type AttoDetail = {
   nuM_IMPORTO?: number;
   dS_ACCOUNT: string;
   fK_STATO: number;
-  fK_ENTE_INSERZIONISTA?: number;
-  desc_ENTE_INSERZIONISTA?: string;
+  cod_ente_inserzionista?: string;
+  fk_ENTE_INSERZIONISTA_TIPO?: number;
+  ds_ENTE_INSERZIONISTA?: string;
   dS_UFFICIO_RIFERIMENTO: string;
   nuM_TELEFONO: string;
   dS_EMAIL: string;
@@ -84,6 +89,7 @@ export type AttoDetail = {
   nuM_DETERMINA?: number;
   dT_DATA_DETERMINA?: Date;
   dS_SOURCE?: string;
-  fK_MODALITA_PAGAMENTO?: number;
+  fk_modalitaPagamento?: number;
   lst_elencoAllegati?: AllegatiAtto[];
+  split_payment?: boolean;
 };
