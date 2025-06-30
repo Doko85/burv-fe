@@ -14,21 +14,21 @@ export class AttiNonValidati34ViewService {
         classes: 'bg-olive-green',
       },
       {
-        key: 'DA_VALIDARE_PARTE_III',
+        key: 'ATTI_PARTE_III_DA_VALIDARE',
         title: 'atti parte III',
-        count: data?.items.find((i) => i.key === 'DA_VALIDARE_PARTE_III')?.count || 0,
+        count: data?.items.find((i) => i.key === 'ATTI_PARTE_III_DA_VALIDARE')?.count || 0,
         classes: 'bg-dark-green',
       },
       {
-        key: 'DA_VALIDARE_PARTE_IV',
+        key: 'ATTI_PARTE_IV_DA_VALIDARE',
         title: 'atti parte IV',
-        count: data?.items.find((i) => i.key === 'DA_VALIDARE_PARTE_IV')?.count || 0,
+        count: data?.items.find((i) => i.key === 'ATTI_PARTE_IV_DA_VALIDARE')?.count || 0,
         classes: 'bg-dark-green',
       },
       {
-        key: 'PRESIDENTE_DA_VALIDARE',
+        key: 'AVVISI_PRESIDENTE_DA_VALIDARE',
         title: 'avvisi del presidente',
-        count: data?.items.find((i) => i.key === 'PRESIDENTE_DA_VALIDARE')?.count || 0,
+        count: data?.items.find((i) => i.key === 'AVVISI_PRESIDENTE_DA_VALIDARE')?.count || 0,
         classes: 'bg-green-yellow',
       },
     ];
