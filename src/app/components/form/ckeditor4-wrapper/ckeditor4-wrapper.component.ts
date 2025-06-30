@@ -1,4 +1,4 @@
-import { Component, inject, input, OnInit, signal } from '@angular/core';
+import { Component, inject, input, OnInit, signal, ViewEncapsulation } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 import { CKEditor4, CKEditorModule } from 'ckeditor4-angular';
@@ -11,6 +11,7 @@ import { CKEditor4WrapperViewService } from './services/ckeditor4-wrapper-view.s
   templateUrl: './ckeditor4-wrapper.component.html',
   styleUrl: './ckeditor4-wrapper.component.scss',
   providers: [CKEditor4WrapperViewService],
+  encapsulation: ViewEncapsulation.None,
 })
 export class Ckeditor4WrapperComponent implements OnInit {
   form = input.required<FormGroup>();
