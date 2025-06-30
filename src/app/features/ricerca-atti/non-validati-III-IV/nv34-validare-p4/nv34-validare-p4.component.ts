@@ -60,7 +60,7 @@ export default class Nv34ValidareP4Component extends BaseRicercaComponent implem
       attoSearchType: this.attoSearchType,
       numAtto: numAtto ?? undefined,
       dataAtto: dataAtto ?? undefined,
-      idEnteInserzionista: idEnteInserzionista ?? undefined,
+      enteInserzionistaCode: idEnteInserzionista ?? undefined,
       idAtto: idAtto ?? undefined,
       ...this.pagingFilter,
     };

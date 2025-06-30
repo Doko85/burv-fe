@@ -55,7 +55,7 @@ export default class Nv12DdrOdrInt143Component extends BaseRicercaComponent impl
     this.attoRequest = {
       attoSearchType: this.attoSearchType,
       idAtto: idAtto ?? undefined,
-      idStruttura: idStruttura ?? undefined,
+      strutturaCode: idStruttura ?? undefined,
       attoType: attoType ?? undefined,
       oggetto: oggetto ?? undefined,
       dataAtto: dataAtto ?? undefined,

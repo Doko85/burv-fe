@@ -80,7 +80,7 @@ export default class Nv34BozzaComponent extends BaseRicercaComponent implements 
     if (this.isInserzionista) {
       this.attoRequest = { ...request, numAtto: numAtto ?? undefined, dataAtto: dataAtto ?? undefined };
     } else if (this.isAdmin) {
-      this.attoRequest = { ...request, idEnteInserzionista: idEnteInserzionista ?? undefined };
+      this.attoRequest = { ...request, enteInserzionistaCode: idEnteInserzionista ?? undefined };
     } else {
       this.attoRequest = request;
     }

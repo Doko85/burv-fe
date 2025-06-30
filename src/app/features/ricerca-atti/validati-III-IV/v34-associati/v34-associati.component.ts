@@ -62,7 +62,7 @@ export default class V34AssociatiComponent extends BaseRicercaComponent implemen
     this.attoRequest = {
       attoSearchType: this.attoSearchType,
       idAtto: idAtto ?? undefined,
-      idEnteInserzionista: idEnteInserzionista ?? undefined,
+      enteInserzionistaCode: idEnteInserzionista ?? undefined,
       attoType: attoType ?? undefined,
       oggetto: oggetto ?? undefined,
       dataAtto: dataAtto ?? undefined,

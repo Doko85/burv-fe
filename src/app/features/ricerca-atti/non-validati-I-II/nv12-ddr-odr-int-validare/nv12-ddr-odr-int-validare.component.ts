@@ -49,13 +49,13 @@ export default class Nv12DdrOdrIntValidareComponent extends BaseRicercaComponent
   }
 
   override setRequest(): CercaAttoRequest {
-    const { numAtto, dataAtto, idStruttura } = this.form.getRawValue();
+    const { numAtto, dataAtto, idStruttura: strutturaCode } = this.form.getRawValue();
 
     this.attoRequest = {
       attoSearchType: this.attoSearchType,
       numAtto,
       dataAtto,
-      idStruttura,
+      strutturaCode,
       ...this.pagingFilter,
     };
 

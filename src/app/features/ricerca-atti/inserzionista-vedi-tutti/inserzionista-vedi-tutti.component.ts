@@ -68,7 +68,7 @@ export default class InserzionistaVediTuttiComponent extends BaseRicercaComponen
       idStato: idStato ?? undefined,
       attoType: attoType ?? undefined,
       idAtto: idAtto ?? undefined,
-      idStruttura: idStruttura ?? undefined,
+      strutturaCode: idStruttura ?? undefined,
       ...this.pagingFilter,
     };
 

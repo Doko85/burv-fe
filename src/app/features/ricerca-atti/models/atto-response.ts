@@ -14,6 +14,7 @@ export type AttoResponse = {
   fkEnteInserzionista?: number;
   enteInserzionistaCode?: string;
   enteInserzionistaName?: string;
+  enteInserzionistaType?: number;
   dtInvio?: Date;
   numBurv?: string;
   fkStato?: number;
