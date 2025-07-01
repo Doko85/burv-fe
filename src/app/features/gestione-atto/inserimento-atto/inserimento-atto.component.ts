@@ -1,4 +1,5 @@
 import { FileItem } from '@components/form/attachments/models/file';
+import { WordCountConfig } from '@components/form/ckeditor4-wrapper/types/wordcount-config.type';
 import { ConfirmDialogComponent } from '@components/layout/confirm-dialog/confirm-dialog.component';
 import { ConfirmDialogConfig } from '@components/layout/confirm-dialog/types/confirm-dialog-config.type';
 import { MessageDialogComponent } from '@components/layout/message-dialog/message-dialog.component';
@@ -159,6 +160,8 @@ export default class InserimentoAttoComponent implements OnInit {
   get oggetto() {
     return this.extra_fields_form?.getRawValue()?.oggetto;
   }
+
+  wordcountConfigOggetto: Partial<WordCountConfig> = this.#viewService.wordcountOggettoConfig();
 
   ngOnInit(): void {
     this.form = this.#viewService.initForm(this.data());

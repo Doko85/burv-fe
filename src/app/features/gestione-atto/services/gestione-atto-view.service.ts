@@ -1,4 +1,5 @@
 import { FileItem } from '@components/form/attachments/models/file';
+import { WordCountConfig } from '@components/form/ckeditor4-wrapper/types/wordcount-config.type';
 import { AttoRequest } from '@features/gestione-atto/models/atto-request.type';
 import { AttoStates } from '@models/enums/atto-states.enum';
 import { ListItem } from '@models/types/list-item.type';
@@ -1037,5 +1038,18 @@ export class GestioneAttoViewService {
       tipo_atto === TipoAtto.ESITI_DI_GARA ||
       tipo_atto === TipoAtto.PROCEDIMENTI_VIA
     );
+  }
+
+  wordcountOggettoConfig(): Partial<WordCountConfig> {
+    return {
+      showParagraphs: false,
+      showWordCount: false,
+      showCharCount: true,
+      showRemaining: true,
+      countHTML: false,
+      hardLimit: true,
+      maxCharCount: 2000,
+      pasteWarningDuration: 5000,
+    };
   }
 }

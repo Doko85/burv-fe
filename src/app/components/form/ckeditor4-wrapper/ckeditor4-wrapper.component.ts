@@ -1,9 +1,10 @@
-import { Component, inject, input, OnInit, signal, ViewEncapsulation } from '@angular/core';
+import { AfterViewInit, Component, inject, input, signal, ViewEncapsulation } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 import { CKEditor4, CKEditorModule } from 'ckeditor4-angular';
 
 import { CKEditor4WrapperViewService } from './services/ckeditor4-wrapper-view.service';
+import { WordCountConfig } from './types/wordcount-config.type';
 
 @Component({
   selector: 'app-ckeditor4-wrapper',
@@ -13,8 +14,9 @@ import { CKEditor4WrapperViewService } from './services/ckeditor4-wrapper-view.s
   providers: [CKEditor4WrapperViewService],
   encapsulation: ViewEncapsulation.None,
 })
-export class Ckeditor4WrapperComponent implements OnInit {
+export class Ckeditor4WrapperComponent implements AfterViewInit {
   form = input.required<FormGroup>();
+  wordcountConfig = input<Partial<WordCountConfig> | undefined>();
   fieldName = input.required<string>();
   data = input<string>('');
   config = input<CKEditor4.Config>();
@@ -22,11 +24,16 @@ export class Ckeditor4WrapperComponent implements OnInit {
   viewConfig = signal<CKEditor4.Config | undefined>(undefined);
   readonly #viewService = inject(CKEditor4WrapperViewService);
 
-  ngOnInit(): void {
+  ngAfterViewInit(): void {
     if (this.config()) {
       this.viewConfig.set(this.config()!);
     } else {
       this.viewConfig.set(this.#viewService.getConfig());
+    }
+
+    if (this.wordcountConfig()) {
+      this.viewConfig()!['extraPlugins'] = [this.viewConfig()!['extraPlugins']!, 'wordcount', 'notification'].join(',');
+      this.viewConfig()!['wordcount'] = this.wordcountConfig();
     }
   }
 
@@ -34,5 +41,7 @@ export class Ckeditor4WrapperComponent implements OnInit {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const CKEDITOR = (window as any).CKEDITOR;
     CKEDITOR.plugins.addExternal('texttransform', `${window.location.origin}/assets/ckeditor/plugins/texttransform/plugin.js`);
+    CKEDITOR.plugins.addExternal('wordcount', `${window.location.origin}/assets/ckeditor/plugins/wordcount/plugin.js`);
+    CKEDITOR.plugins.addExternal('notification', `${window.location.origin}/assets/ckeditor/plugins/notification/plugin.js`);
   }
 }

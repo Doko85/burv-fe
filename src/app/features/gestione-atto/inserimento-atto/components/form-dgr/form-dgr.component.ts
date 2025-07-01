@@ -1,6 +1,7 @@
 import { AttachmentsComponent } from '@components/form/attachments/attachments.component';
 import { FileItem } from '@components/form/attachments/models/file';
 import { Ckeditor4WrapperComponent } from '@components/form/ckeditor4-wrapper/ckeditor4-wrapper.component';
+import { WordCountConfig } from '@components/form/ckeditor4-wrapper/types/wordcount-config.type';
 import { ResetFieldEvent } from '@features/gestione-atto/shared/reset-field/reset-field-event.type';
 import { ResetFieldComponent } from '@features/gestione-atto/shared/reset-field/reset-field.component';
 import { selectAtto_integrale, selectAzione, selectMateria } from '@features/gestione-atto/store';
@@ -30,6 +31,7 @@ export class FormDgrComponent implements OnInit {
   fileItems = input<FileItem[]>([]);
   filesChanged = output<FileItem[]>();
   tipo_atto = input.required<ListItem>();
+  wordcountConfigOggetto = input.required<Partial<WordCountConfig> | undefined>();
 
   readonly #destroyRef = inject(DestroyRef);
   readonly #store = inject(Store);

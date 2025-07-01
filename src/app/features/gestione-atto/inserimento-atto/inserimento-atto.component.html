@@ -39,14 +39,16 @@
               [form]="form.controls.extra_fields"
               [fieldsToReset]="fieldsToReset()"
               (resetField)="toggleFieldToReset($event)"
-              (filesChanged)="updateAttachments($event)" />
+              (filesChanged)="updateAttachments($event)"
+              [wordcountConfigOggetto]="wordcountConfigOggetto" />
             <app-form-circolari
               *showField="[tipi_atto.CIRCOLARI]; tipoAtto: tipo_atto?.text"
               [fileItems]="fileItems"
               [form]="form.controls.extra_fields"
               [fieldsToReset]="fieldsToReset()"
               (resetField)="toggleFieldToReset($event)"
-              (filesChanged)="updateAttachments($event)" />
+              (filesChanged)="updateAttachments($event)"
+              [wordcountConfigOggetto]="wordcountConfigOggetto" />
             <app-form-dpgr-opgr
               *showField="
                 [tipi_atto.DECRETO_DEL_PRESIDENTE_DELLA_GIUNTA_REGIONALE, tipi_atto.ORDINANZE_DEL_PRESIDENTE_DELLA_GIUNTA_REGIONALE];
@@ -57,7 +59,8 @@
               [fileItems]="fileItems"
               [tipo_atto]="tipo_atto!"
               (resetField)="toggleFieldToReset($event)"
-              (filesChanged)="updateAttachments($event)" />
+              (filesChanged)="updateAttachments($event)"
+              [wordcountConfigOggetto]="wordcountConfigOggetto" />
 
             <app-form-ddr-odr
               *showField="[tipi_atto.DECRETI_DEI_DIRIGENTI_REGIONALI, tipi_atto.ORDINANZE_DIRIGENTI_REGIONALI]; tipoAtto: tipo_atto?.text"
@@ -66,7 +69,9 @@
               [fieldsToReset]="fieldsToReset()"
               [fileItems]="fileItems"
               (resetField)="toggleFieldToReset($event)"
-              (filesChanged)="updateAttachments($event)" />
+              (filesChanged)="updateAttachments($event)"
+              [wordcountConfigOggetto]="wordcountConfigOggetto" />
+
             <app-form-dscr-ddcr-pcr
               *showField="
                 [
@@ -81,7 +86,9 @@
               [fieldsToReset]="fieldsToReset()"
               [fileItems]="fileItems"
               (resetField)="toggleFieldToReset($event)"
-              (filesChanged)="updateAttachments($event)" />
+              (filesChanged)="updateAttachments($event)"
+              [wordcountConfigOggetto]="wordcountConfigOggetto" />
+
             <app-form-dupcr
               *showField="[tipi_atto.DELIBERAZIONI_UFFICIO_DI_PRESIDENZA_DEL_CONSIGLIO_REGIONALE]; tipoAtto: tipo_atto?.text"
               [tipo_atto]="tipo_atto!"
@@ -89,7 +96,9 @@
               [fieldsToReset]="fieldsToReset()"
               [fileItems]="fileItems"
               (resetField)="toggleFieldToReset($event)"
-              (filesChanged)="updateAttachments($event)" />
+              (filesChanged)="updateAttachments($event)"
+              [wordcountConfigOggetto]="wordcountConfigOggetto" />
+
             <app-form-dcr
               *showField="[tipi_atto.DELIBERAZIONI_DEL_CONSIGLIO_REGIONALE]; tipoAtto: tipo_atto?.text"
               [tipo_atto]="tipo_atto!"
@@ -97,7 +106,9 @@
               [fieldsToReset]="fieldsToReset()"
               [fileItems]="fileItems"
               (resetField)="toggleFieldToReset($event)"
-              (filesChanged)="updateAttachments($event)" />
+              (filesChanged)="updateAttachments($event)"
+              [wordcountConfigOggetto]="wordcountConfigOggetto" />
+
             <app-form-dgr
               *showField="[tipi_atto.DELIBERAZIONI_DELLA_GIUNTA_REGIONALE]; tipoAtto: tipo_atto?.text"
               [tipo_atto]="tipo_atto!"
@@ -105,7 +116,9 @@
               [fieldsToReset]="fieldsToReset()"
               [fileItems]="fileItems"
               (resetField)="toggleFieldToReset($event)"
-              (filesChanged)="updateAttachments($event)" />
+              (filesChanged)="updateAttachments($event)"
+              [wordcountConfigOggetto]="wordcountConfigOggetto" />
+
             <app-form-sor
               *showField="[tipi_atto.SENTENZE_ORDINANZE_RICORSI]; tipoAtto: tipo_atto?.text"
               [tipo_atto]="tipo_atto!"
@@ -113,7 +126,9 @@
               [fieldsToReset]="fieldsToReset()"
               [fileItems]="fileItems"
               (resetField)="toggleFieldToReset($event)"
-              (filesChanged)="updateAttachments($event)" />
+              (filesChanged)="updateAttachments($event)"
+              [wordcountConfigOggetto]="wordcountConfigOggetto" />
+
             <app-form-pas-pvia
               *showField="[tipi_atto.PROCEDURA_ABILITATIVA_SEMPLIFICATA, tipi_atto.PROCEDIMENTI_VIA]; tipoAtto: tipo_atto?.text"
               [tipo_atto]="tipo_atto!"
@@ -122,7 +137,9 @@
               (resetField)="toggleFieldToReset($event)"
               [fieldsToReset]="fieldsToReset()"
               (filesChanged)="updateAttachments($event)"
-              (resetField)="toggleFieldToReset($event)" />
+              (resetField)="toggleFieldToReset($event)"
+              [wordcountConfigOggetto]="wordcountConfigOggetto" />
+
             <app-form-concorsi
               *showField="[tipi_atto.CONCORSI]; tipoAtto: tipo_atto?.text"
               [tipo_atto]="tipo_atto!"
@@ -131,7 +148,9 @@
               (resetField)="toggleFieldToReset($event)"
               [fieldsToReset]="fieldsToReset()"
               (filesChanged)="updateAttachments($event)"
-              (resetField)="toggleFieldToReset($event)" />
+              (resetField)="toggleFieldToReset($event)"
+              [wordcountConfigOggetto]="wordcountConfigOggetto" />
+
             <app-form-appalti
               *showField="[tipi_atto.APPALTI]; tipoAtto: tipo_atto?.text"
               [tipo_atto]="tipo_atto!"
@@ -140,7 +159,9 @@
               (resetField)="toggleFieldToReset($event)"
               [fieldsToReset]="fieldsToReset()"
               (filesChanged)="updateAttachments($event)"
-              (resetField)="toggleFieldToReset($event)" />
+              (resetField)="toggleFieldToReset($event)"
+              [wordcountConfigOggetto]="wordcountConfigOggetto" />
+
             <app-form-esiti-gara
               *showField="[tipi_atto.ESITI_DI_GARA]; tipoAtto: tipo_atto?.text"
               [tipo_atto]="tipo_atto!"
@@ -149,7 +170,9 @@
               (resetField)="toggleFieldToReset($event)"
               [fieldsToReset]="fieldsToReset()"
               (filesChanged)="updateAttachments($event)"
-              (resetField)="toggleFieldToReset($event)" />
+              (resetField)="toggleFieldToReset($event)"
+              [wordcountConfigOggetto]="wordcountConfigOggetto" />
+
             <app-form-avvisi
               *showField="[tipi_atto.AVVISI]; tipoAtto: tipo_atto?.text"
               [tipo_atto]="tipo_atto!"
@@ -158,7 +181,9 @@
               (resetField)="toggleFieldToReset($event)"
               [fieldsToReset]="fieldsToReset()"
               (filesChanged)="updateAttachments($event)"
-              (resetField)="toggleFieldToReset($event)" />
+              (resetField)="toggleFieldToReset($event)"
+              [wordcountConfigOggetto]="wordcountConfigOggetto" />
+
             <app-form-atti-enti-vari
               *showField="[tipi_atto.ATTI_DI_ENTI_VARI]; tipoAtto: tipo_atto?.text"
               [form]="form.controls.extra_fields"
@@ -167,7 +192,9 @@
               (resetField)="toggleFieldToReset($event)"
               [fieldsToReset]="fieldsToReset()"
               (filesChanged)="updateAttachments($event)"
-              (resetField)="toggleFieldToReset($event)" />
+              (resetField)="toggleFieldToReset($event)"
+              [wordcountConfigOggetto]="wordcountConfigOggetto" />
+
             <app-form-ecar
               *showField="[tipi_atto.ERRATA_CORRIGE_AVVISI_DI_RETTIFICA]; tipoAtto: tipo_atto?.text"
               [tipo_atto]="tipo_atto!"
@@ -175,7 +202,8 @@
               [fieldsToReset]="fieldsToReset()"
               [fileItems]="fileItems"
               (resetField)="toggleFieldToReset($event)"
-              (filesChanged)="updateAttachments($event)" />
+              (filesChanged)="updateAttachments($event)"
+              [wordcountConfigOggetto]="wordcountConfigOggetto" />
           </section>
         </article>
         <article class="row">
