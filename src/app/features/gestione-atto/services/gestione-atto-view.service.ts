@@ -798,8 +798,8 @@ export class GestioneAttoViewService {
       numero_atto: new FormControl<string>(data?.nuM_ATTO ? data?.nuM_ATTO.toString() : '', { nonNullable: true }),
       data_atto: new FormControl<string | null>(data?.dT_DATA_ATTO ? (data?.dT_DATA_ATTO?.toString().substring(0, 10) ?? null) : null),
       oggetto: new FormControl<string>(data?.dS_OGGETTO ?? '', { nonNullable: true, validators: [Validators.required, Validators.maxLength(2000)] }),
-      testo: new FormControl<string>('', { nonNullable: true }),
-      ndr: new FormControl<string | null>(null),
+      testo: new FormControl<string>(data?.dE_TESTO ?? '', { nonNullable: true }),
+      ndr: new FormControl<string | null>(data?.dE_NDR ?? null),
     });
     return result;
   }
