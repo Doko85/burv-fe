@@ -3,7 +3,7 @@
     <section class="col-4">
       <article class="form-group">
         <h6 appRequiredAsterisk="sottoscrivente">Ente Inserzionista</h6>
-        <input type="text" [disabled]="true" class="form-control" formControlName="ente_inserzionista" />
+        <input type="text" class="form-control" formControlName="ente_inserzionista" />
       </article>
     </section>
     <section class="col-4">
@@ -23,7 +23,7 @@
         <h6 appRequiredAsterisk="ente_autore">Ente Autore</h6>
         <section class="select-wrapper w-100">
           <select formControlName="ente_autore">
-            @for (ente_autore of enti_autore$ | async; track ente_autore.value) {
+            @for (ente_autore of enti_autore$ | async; track ente_autore.text) {
               <option [value]="ente_autore.value">{{ ente_autore.text }}</option>
             }
           </select>

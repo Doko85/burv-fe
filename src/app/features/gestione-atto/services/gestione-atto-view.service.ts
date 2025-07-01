@@ -606,7 +606,10 @@ export class GestioneAttoViewService {
   private getConcorsiForm(data: AttoDetail | null = null): FormGroup<ConcorsoForm> {
     return new FormGroup<ConcorsoForm>({
       tipo_Concorso: new FormControl<number | undefined>(data?.fK_SOTTOTIPOLOGIA_ATTO, { nonNullable: true, validators: [Validators.required] }),
-      ente_inserzionista: new FormControl<string>(data?.ds_ENTE_INSERZIONISTA ?? '', { nonNullable: true, validators: [Validators.required] }),
+      ente_inserzionista: new FormControl<string>(
+        { value: data?.ds_ENTE_INSERZIONISTA ?? '', disabled: true },
+        { nonNullable: true, validators: [Validators.required] },
+      ),
       ente_inserzionista_code: new FormControl<string>(data?.cod_ente_inserzionista ?? '', { nonNullable: true, validators: [Validators.required] }),
       ente_inserzionista_type: new FormControl<number | null>(data?.fk_ENTE_INSERZIONISTA_TIPO ?? null, {
         nonNullable: true,
@@ -635,7 +638,10 @@ export class GestioneAttoViewService {
 
   private getAppaltiForm(data: AttoDetail | null = null): FormGroup<AppaltiForm> {
     return new FormGroup<AppaltiForm>({
-      ente_inserzionista: new FormControl<string>(data?.ds_ENTE_INSERZIONISTA ?? '', { nonNullable: true, validators: [Validators.required] }),
+      ente_inserzionista: new FormControl<string>(
+        { value: data?.ds_ENTE_INSERZIONISTA ?? '', disabled: true },
+        { nonNullable: true, validators: [Validators.required] },
+      ),
       ente_inserzionista_code: new FormControl<string>(data?.cod_ente_inserzionista ?? '', { nonNullable: true, validators: [Validators.required] }),
       ente_inserzionista_type: new FormControl<number | null>(data?.fk_ENTE_INSERZIONISTA_TIPO ?? null, {
         nonNullable: true,
@@ -664,7 +670,10 @@ export class GestioneAttoViewService {
 
   private getEsitiGaraForm(data: AttoDetail | null = null): FormGroup<EsitiGaraForm> {
     return new FormGroup<EsitiGaraForm>({
-      ente_inserzionista: new FormControl<string>(data?.ds_ENTE_INSERZIONISTA ?? '', { nonNullable: true, validators: [Validators.required] }),
+      ente_inserzionista: new FormControl<string>(
+        { value: data?.ds_ENTE_INSERZIONISTA ?? '', disabled: true },
+        { nonNullable: true, validators: [Validators.required] },
+      ),
       ente_inserzionista_code: new FormControl<string>(data?.cod_ente_inserzionista ?? '', { nonNullable: true, validators: [Validators.required] }),
       ente_inserzionista_type: new FormControl<number | null>(data?.fk_ENTE_INSERZIONISTA_TIPO ?? null, {
         nonNullable: true,
@@ -694,7 +703,10 @@ export class GestioneAttoViewService {
   private getAvvisiForm(data: AttoDetail | null = null): FormGroup<AvvisiForm> {
     return new FormGroup<AvvisiForm>({
       tipo_Avviso: new FormControl<number | undefined>(data?.fK_SOTTOTIPOLOGIA_ATTO, { nonNullable: true, validators: [Validators.required] }),
-      ente_inserzionista: new FormControl<string>(data?.ds_ENTE_INSERZIONISTA ?? '', { nonNullable: true, validators: [Validators.required] }),
+      ente_inserzionista: new FormControl<string>(
+        { value: data?.ds_ENTE_INSERZIONISTA ?? '', disabled: true },
+        { nonNullable: true, validators: [Validators.required] },
+      ),
       ente_inserzionista_code: new FormControl<string>(data?.cod_ente_inserzionista ?? '', { nonNullable: true, validators: [Validators.required] }),
       ente_inserzionista_type: new FormControl<number | null>(data?.fk_ENTE_INSERZIONISTA_TIPO ?? null, {
         nonNullable: true,
@@ -728,7 +740,10 @@ export class GestioneAttoViewService {
 
   private getAttiEntiVariForm(data: AttoDetail | null = null): FormGroup<AttiEntiVariForm> {
     return new FormGroup<AttiEntiVariForm>({
-      ente_inserzionista: new FormControl<string>(data?.ds_ENTE_INSERZIONISTA ?? '', { nonNullable: true, validators: [Validators.required] }),
+      ente_inserzionista: new FormControl<string>(
+        { value: data?.ds_ENTE_INSERZIONISTA ?? '', disabled: true },
+        { nonNullable: true, validators: [Validators.required] },
+      ),
       ente_inserzionista_code: new FormControl<string>(data?.cod_ente_inserzionista ?? '', { nonNullable: true, validators: [Validators.required] }),
       ente_inserzionista_type: new FormControl<number | null>(data?.fk_ENTE_INSERZIONISTA_TIPO ?? null, {
         nonNullable: true,
