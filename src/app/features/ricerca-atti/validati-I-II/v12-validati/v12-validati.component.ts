@@ -74,5 +74,6 @@ export default class V12ValidatiComponent extends BaseRicercaComponent implement
 
   reset() {
     this.form = this.#viewService.getEmptyForm();
+    this.search();
   }
 }

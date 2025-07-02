@@ -57,6 +57,7 @@ export default class BollettiniDaFirmareComponent implements OnInit, AfterViewIn
 
   reset() {
     this.form = this.#viewService.getEmptyForm();
+    this.search();
   }
 
   search() {

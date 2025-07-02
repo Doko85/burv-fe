@@ -67,5 +67,6 @@ export default class InserzionistaInviatiComponent extends BaseRicercaComponent 
 
   reset() {
     this.form = this.#viewService.getEmptyForm();
+    this.search();
   }
 }
