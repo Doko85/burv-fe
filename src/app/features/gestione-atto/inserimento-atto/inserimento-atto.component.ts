@@ -96,7 +96,19 @@ export default class InserimentoAttoComponent implements OnInit {
   dialogRef?: DynamicDialogRef;
 
   form: FormGroup<AttoForm> | undefined = undefined;
-  fieldsToReset = signal<string[]>([]);
+  fieldsToReset = signal<string[]>([
+    'oggetto',
+    'testo',
+    'formula_iniziale',
+    'formula_finale',
+    'ndr',
+    'dati_informativi',
+    'note_trasparenza',
+    'dicitura_fissa',
+    'articoli',
+    'premessa',
+    'dispositivo',
+  ]);
   fileItems: FileItem[] = [];
 
   tariffario_atto$?: Observable<TariffarioAtto | undefined>;
@@ -205,11 +217,10 @@ export default class InserimentoAttoComponent implements OnInit {
   }
 
   toggleFieldToReset({ event, fieldName }: ResetFieldEvent): void {
-    const { checked } = event.target as HTMLInputElement;
-    if (checked) {
+    if (event) {
       this.fieldsToReset.set([...this.fieldsToReset(), fieldName]);
     } else {
-      this.fieldsToReset.set([...this.fieldsToReset().filter((f) => f === fieldName)]);
+      this.fieldsToReset.set([...this.fieldsToReset().filter((f) => f !== fieldName)]);
     }
   }
 
@@ -220,8 +231,6 @@ export default class InserimentoAttoComponent implements OnInit {
   resetFields(): void {
     const extra_fields = this.form?.get('extra_fields');
     this.fieldsToReset().forEach((field) => extra_fields?.get(field)?.reset());
-
-    this.fieldsToReset.set([]);
   }
 
   downloadPromulga() {
