@@ -1,4 +1,5 @@
 import { FileItem } from '@components/form/attachments/models/file';
+import { WordCountConfig } from '@components/form/ckeditor4-wrapper/types/wordcount-config.type';
 import { ConfirmDialogComponent } from '@components/layout/confirm-dialog/confirm-dialog.component';
 import { ConfirmDialogConfig } from '@components/layout/confirm-dialog/types/confirm-dialog-config.type';
 import { MessageDialogComponent } from '@components/layout/message-dialog/message-dialog.component';
@@ -21,7 +22,7 @@ import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 import { CKEditorModule } from 'ckeditor4-angular';
 import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
-import { distinctUntilChanged, filter, Observable } from 'rxjs';
+import { distinctUntilChanged, filter, firstValueFrom, Observable } from 'rxjs';
 
 import { ShowFieldDirective } from '../directives/show-field.directive';
 import { AttoForm, AttoFormExtraFieldType } from '../models/atto-form.type';
@@ -160,6 +161,8 @@ export default class InserimentoAttoComponent implements OnInit {
     return this.extra_fields_form?.getRawValue()?.oggetto;
   }
 
+  wordcountConfigOggetto: Partial<WordCountConfig> = this.#viewService.wordcountOggettoConfig();
+
   ngOnInit(): void {
     this.form = this.#viewService.initForm(this.data());
     this.tariffario_atto$ = this.#store.select(selectTariffario_atto);
@@ -248,7 +251,7 @@ export default class InserimentoAttoComponent implements OnInit {
     this.#dialogService.open(ConfirmDialogComponent, { data });
   }
 
-  save(): void {
+  async save(): Promise<void> {
     const atto = this.getAttoRequest() as AttoRequest;
     const isPartI_II = this.#viewService.isPartI_IIType(this.tipo_atto?.text);
     const isPartIII_IV = this.#viewService.isPartIII_IVType(this.tipo_atto?.text);
@@ -273,7 +276,11 @@ export default class InserimentoAttoComponent implements OnInit {
     this.#store.dispatch(GestioneAttoActions.saveAtto({ atto_request: atto as AttoRequest, attachments: this.fileItems }));
   }
 
-  validate() {
+  async validate() {
+    if (!(await this.handlePartIII_IVDialogMessages())) {
+      return;
+    }
+
     const attoRequest = this.getAttoRequest() as AttoRequest;
     const { numAtto, dtDataAtto } = attoRequest;
     const atto = { numAtto, dtDataAtto, dsOggettoTxt: this.attoDetail?.()?.dS_OGGETTO_TXT ?? '', dsTipoAtto: this.tipo_atto?.text } as AttoResponse;
@@ -340,5 +347,44 @@ export default class InserimentoAttoComponent implements OnInit {
       this.attoDetail?.()?.fK_STATO,
       this.attoDetail?.()?.iD_ATTO,
     );
+  }
+
+  private async handlePartIII_IVDialogMessages(): Promise<boolean> {
+    const isPartIII_IV = this.#viewService.isPartIII_IVType(this.tipo_atto?.text);
+    if (isPartIII_IV) {
+      let field = '';
+
+      if (this.formHasFieldAndIsEmpty('numero_determina')) {
+        field = 'Numero Determina';
+      } else if (this.formHasFieldAndIsEmpty('data_determina')) {
+        field = 'Data Determina';
+      } else if (this.formHasFieldAndIsEmpty('cig')) {
+        field = 'CIG';
+      } else if (this.formHasFieldAndIsEmpty('cup')) {
+        field = 'CUP';
+      } else {
+        field = '';
+      }
+
+      if (field) {
+        this.dialogRef = this.#dialogService.open(ConfirmDialogComponent, {
+          data: {
+            message: `Il campo ${field} non è obbligatorio ai fini della validazione.<br />Se è necesario inserirlo, clicca su <strong>Annulla</strong> per tornare alla compilazione, <br />altrimenti clicca sul tasto <strong>Conferma</strong>.`,
+            confirmLabel: 'Conferma',
+            rejectLabel: 'Annulla',
+          },
+          header: `${field} non inserito`,
+        });
+        const confirmed = await firstValueFrom(this.dialogRef!.onClose.pipe());
+
+        return confirmed;
+      }
+    }
+
+    return false;
+  }
+
+  private formHasFieldAndIsEmpty(fieldName: string): boolean {
+    return (this.extra_fields_form?.contains(fieldName) && !this.extra_fields_form?.get(fieldName)?.value) || false;
   }
 }

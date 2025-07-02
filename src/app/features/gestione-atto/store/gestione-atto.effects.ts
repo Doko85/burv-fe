@@ -1,3 +1,4 @@
+import { ConfirmDialogComponent } from '@components/layout/confirm-dialog/confirm-dialog.component';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { GestioneAttoHttpService } from '@providers/services/http/gestione-atto-http.service';
 import { NotifService } from '@providers/services/notif.service';
@@ -5,7 +6,8 @@ import { NotifService } from '@providers/services/notif.service';
 import { inject, Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 
-import { exhaustMap, map, switchMap } from 'rxjs';
+import { DialogService } from 'primeng/dynamicdialog';
+import { exhaustMap, filter, map, of, switchMap, tap } from 'rxjs';
 
 import { GestioneAttoActions } from './gestione-atto.actions';
 
@@ -15,6 +17,7 @@ export class GestioneAttoEffects {
   readonly #httpService = inject(GestioneAttoHttpService);
   readonly #router = inject(Router);
   readonly #notifService = inject(NotifService);
+  readonly #dialogService = inject(DialogService);
 
   types$ = createEffect(() => {
     return this.#actions.pipe(
@@ -85,15 +88,45 @@ export class GestioneAttoEffects {
       ofType(GestioneAttoActions.saveAtto),
       exhaustMap((request) =>
         this.#httpService.saveAtto(request.atto_request, request.attachments).pipe(
-          map((atto_response) => {
-            this.#notifService.addNotification('Atto salvato con successo e visibile all\'interno della sezione "Gestione Inserzioni"');
-            this.#router.navigateByUrl('/');
-            return GestioneAttoActions.saveAttoSuccess({ atto_id: atto_response.ret_value as number });
+          map((atto_response) => atto_response.ret_value),
+          filter((atto_id): atto_id is number => !!atto_id),
+          switchMap((atto_id: number) => {
+            if (!request.atto_request.idAtto && !!atto_id) {
+              const dialogRef = this.#dialogService.open(ConfirmDialogComponent, {
+                data: {
+                  message:
+                    "L'atto è stato inserito ed ha codice interno <strong>" +
+                    atto_id +
+                    '</strong>.<br>Si consiglia di annotarlo per utilizzarlo nelle ricerche future.',
+                  showReject: false,
+                  confirmLabel: 'Ok',
+                },
+                header: 'Salvataggio atto',
+              });
+
+              return dialogRef.onClose.pipe(
+                filter((value) => !!value),
+                map(() => GestioneAttoActions.saveAttoSuccess({ atto_id })),
+              );
+            } else {
+              this.#notifService.addNotification('Atto salvato con successo e visibile all\'interno della sezione "Gestione Inserzioni"');
+              return of(GestioneAttoActions.saveAttoSuccess({ atto_id }));
+            }
           }),
         ),
       ),
     );
   });
+
+  saveActSuccess$ = createEffect(
+    () => {
+      return this.#actions.pipe(
+        ofType(GestioneAttoActions.saveAttoSuccess),
+        tap(() => this.#router.navigateByUrl('/')),
+      );
+    },
+    { dispatch: false },
+  );
 
   strutture$ = createEffect(() => {
     return this.#actions.pipe(

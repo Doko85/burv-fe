@@ -1,7 +1,5 @@
 <div class="p-4">
-  <p class="mb-4">
-    {{ data?.message }}
-  </p>
+  <p class="mb-4" [innerHTML]="data?.message"></p>
   @if (data?.selectable) {
     <p class="mb-4">
       <p-checkbox [(ngModel)]="selected" [binary]="true" inputId="confirm-dialog-checkbox" />
@@ -9,7 +7,10 @@
     </p>
   }
   <div class="d-flex justify-content-end gap-2">
-    <p-button [label]="data?.rejectLabel ?? 'No'" severity="secondary" (onClick)="reject()"> </p-button>
-    <p-button [label]="data?.confirmLabel ?? 'Sì'" severity="danger" (onClick)="accept()"> </p-button>
+    @let showReject = data?.showReject ?? true;
+    @if (showReject) {
+      <p-button [label]="data?.rejectLabel ?? 'No'" severity="secondary" (onClick)="reject()"> </p-button>
+    }
+    <p-button [label]="data?.confirmLabel ?? 'Sì'" severity="success" (onClick)="accept()"> </p-button>
   </div>
 </div>

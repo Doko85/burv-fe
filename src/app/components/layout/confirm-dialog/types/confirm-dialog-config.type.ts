@@ -6,4 +6,5 @@ export type ConfirmDialogConfig = {
   confirmLabel?: string;
   reject?: () => void;
   rejectLabel?: string;
+  showReject?: boolean;
 };

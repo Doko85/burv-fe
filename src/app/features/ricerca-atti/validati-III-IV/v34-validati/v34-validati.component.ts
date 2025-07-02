@@ -61,7 +61,7 @@ export default class V34ValidatiComponent extends BaseRicercaComponent implement
     this.attoRequest = {
       attoSearchType: this.attoSearchType,
       idAtto: idAtto ?? undefined,
-      idEnteInserzionista: idEnteInserzionista ?? undefined,
+      enteInserzionistaCode: idEnteInserzionista ?? undefined,
       attoType: attoType ?? undefined,
       oggetto: oggetto ?? undefined,
       dataAtto: dataAtto ?? undefined,

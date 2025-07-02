@@ -10,8 +10,8 @@ export type CercaAttoRequest = PagingFilter & {
   dataInsertAtto?: Date;
   dataInvioAtto?: Date;
   idAtto?: number;
-  idStruttura?: number;
-  idEnteInserzionista?: number;
+  strutturaCode?: number;
+  enteInserzionistaCode?: number;
   // MIEI
   oggetto?: string;
   idStato?: number;

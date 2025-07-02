@@ -1,6 +1,7 @@
 import { AttachmentsComponent } from '@components/form/attachments/attachments.component';
 import { FileItem } from '@components/form/attachments/models/file';
 import { Ckeditor4WrapperComponent } from '@components/form/ckeditor4-wrapper/ckeditor4-wrapper.component';
+import { WordCountConfig } from '@components/form/ckeditor4-wrapper/types/wordcount-config.type';
 import { SPLIT_PAYMENT } from '@data/split-payment';
 import { CodiceFatturazione } from '@features/gestione-atto/models/codice-fatturazione.type';
 import { Ente } from '@features/gestione-atto/models/ente.type';
@@ -34,6 +35,7 @@ import { distinctUntilChanged, Observable } from 'rxjs';
 })
 export class FormAppaltiComponent implements OnInit {
   form = input.required<FormGroup>();
+  wordcountConfigOggetto = input.required<Partial<WordCountConfig> | undefined>();
   fieldsToReset = input.required<string[]>();
   resetField = output<ResetFieldEvent>();
   fileItems = input<FileItem[]>([]);

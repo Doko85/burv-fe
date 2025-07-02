@@ -19,6 +19,7 @@ import { AttoSearchType } from '../models/atto-search-type.enum';
 import { CercaAttoRequest } from '../models/cerca-atto-request.type';
 import { BaseRicercaComponent } from '../shared/base-ricerca/base-ricerca.component';
 import { EnteInserzionistaAutocompleteComponent } from '../shared/ente-inserzionista-autocomplete/ente-inserzionista-autocomplete.component';
+import { CercaAttiForm } from './types/cerca-atti-form.type';
 
 @Component({
   selector: 'app-cerca-atti',
@@ -33,7 +34,7 @@ export default class CercaAttiComponent extends BaseRicercaComponent implements 
   dataAttoTpl = viewChild('dataAttoTpl', { read: TemplateRef });
   dataInvioAttoTpl = viewChild('dataInvioAttoTpl', { read: TemplateRef });
 
-  form!: FormGroup;
+  form!: FormGroup<CercaAttiForm>;
   attoStates$: Observable<ListItem[]>;
   attoTypes$: Observable<ListItem[]>;
   strutture$: Observable<ListItem[]>;
@@ -63,12 +64,18 @@ export default class CercaAttiComponent extends BaseRicercaComponent implements 
   }
 
   override setRequest(): CercaAttoRequest {
+    const { idAtto, attoType, idStato, oggetto, dataAtto, dataInvioAtto, strutturaCode, enteInserzionistaCode, numAtto } = this.form.getRawValue();
     this.attoRequest = {
       attoSearchType: this.attoSearchType,
-      numAtto: this.form.get('numAtto')?.value,
-      dataAtto: this.form.get('dataAtto')?.value,
-      idAtto: this.form.get('idAtto')?.value,
-      idStruttura: this.form.get('struttura')?.value,
+      numAtto: numAtto ?? undefined,
+      dataAtto: dataAtto ?? undefined,
+      idAtto: idAtto ?? undefined,
+      enteInserzionistaCode: enteInserzionistaCode ?? undefined,
+      oggetto: oggetto ?? undefined,
+      dataInvioAtto: dataInvioAtto ?? undefined,
+      idStato: idStato ?? undefined,
+      attoType: attoType ?? undefined,
+      strutturaCode: strutturaCode ?? undefined,
       ...this.pagingFilter,
     };
 

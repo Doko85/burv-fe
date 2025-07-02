@@ -31,12 +31,16 @@ export default class AttiNonValidati34Component implements OnInit {
         this.#router.navigateByUrl('non-validati-III-IV/atti-in-bozza');
         break;
       }
-      case 'DA_VALIDARE_PARTE_III': {
+      case 'ATTI_PARTE_III_DA_VALIDARE': {
         this.#router.navigateByUrl('non-validati-III-IV/atti-da-validare-parte-3');
         break;
       }
-      case 'DA_VALIDARE_PARTE_IV': {
+      case 'ATTI_PARTE_IV_DA_VALIDARE': {
         this.#router.navigateByUrl('non-validati-III-IV/atti-da-validare-parte-4');
+        break;
+      }
+      case 'AVVISI_PRESIDENTE_DA_VALIDARE': {
+        this.#router.navigateByUrl('non-validati-III-IV/avvisi-del-presidente-da-validare');
         break;
       }
     }
