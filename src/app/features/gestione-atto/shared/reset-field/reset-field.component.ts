@@ -8,7 +8,11 @@ import { ResetFieldEvent } from './reset-field-event.type';
   imports: [FormsModule],
   template: `
     <div class="form-check">
-      <input type="checkbox" id="initial_formula_reset{{ fieldName() }}" [value]="value()" (change)="changed.emit({ event: $event, fieldName: fieldName() })" />
+      <input
+        type="checkbox"
+        id="initial_formula_reset{{ fieldName() }}"
+        [(ngModel)]="value"
+        (ngModelChange)="changed.emit({ event: $event, fieldName: fieldName() })" />
       <label for="initial_formula_reset{{ fieldName() }}"><small>Pulisci spazi ed invii multipli</small></label>
     </div>
   `,
@@ -21,9 +25,7 @@ export class ResetFieldComponent {
 
   constructor() {
     effect(() => {
-      if (!this.fieldsToReset().length) {
-        this.value.set(false);
-      }
+      this.value.set(!!this.fieldsToReset().length && this.fieldsToReset().includes(this.fieldName()));
     });
   }
 }
