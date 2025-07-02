@@ -8,7 +8,7 @@
     </section>
     <section class="col-4">
       <article class="inserimento-atto-materia mb-3">
-        <h6>Tipo Ente Autore</h6>
+        <h6 appRequiredAsterisk="tipo_ente">Tipo Ente Autore</h6>
         <section class="select-wrapper w-100">
           <select formControlName="tipo_ente">
             @for (tipoEnte of tipologieEnti$ | async; track tipoEnte.value) {
