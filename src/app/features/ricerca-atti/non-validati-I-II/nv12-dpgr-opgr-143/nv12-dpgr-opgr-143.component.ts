@@ -56,5 +56,6 @@ export default class Nv12DpgrOpgr143Component extends BaseRicercaComponent imple
 
   reset() {
     this.form = this.#viewService.getEmptyForm();
+    this.search();
   }
 }

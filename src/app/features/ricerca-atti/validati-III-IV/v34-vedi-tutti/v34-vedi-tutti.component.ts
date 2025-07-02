@@ -82,5 +82,6 @@ export default class V34VediTuttiComponent extends BaseRicercaComponent implemen
 
   reset() {
     this.form = this.#viewService.getEmptyForm();
+    this.search();
   }
 }

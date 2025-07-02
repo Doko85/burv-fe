@@ -84,5 +84,6 @@ export default class CercaAttiComponent extends BaseRicercaComponent implements 
 
   reset() {
     this.form = this.#viewService.getEmptyForm();
+    this.search();
   }
 }

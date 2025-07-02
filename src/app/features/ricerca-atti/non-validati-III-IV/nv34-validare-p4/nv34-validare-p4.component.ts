@@ -70,5 +70,6 @@ export default class Nv34ValidareP4Component extends BaseRicercaComponent implem
 
   reset() {
     this.form = this.#viewService.getEmptyForm();
+    this.search();
   }
 }

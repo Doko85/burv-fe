@@ -55,5 +55,6 @@ export default class Nv12DgrValidareComponent extends BaseRicercaComponent imple
 
   reset() {
     this.form = this.#viewService.getEmptyForm();
+    this.search();
   }
 }
