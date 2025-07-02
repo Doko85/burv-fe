@@ -4,10 +4,9 @@ import { GestioneAttoHttpService } from '@providers/services/http/gestione-atto-
 import { NotifService } from '@providers/services/notif.service';
 
 import { inject, Injectable } from '@angular/core';
-import { Router } from '@angular/router';
 
 import { DialogService } from 'primeng/dynamicdialog';
-import { exhaustMap, filter, map, of, switchMap, tap } from 'rxjs';
+import { exhaustMap, filter, map, of, switchMap } from 'rxjs';
 
 import { GestioneAttoActions } from './gestione-atto.actions';
 
@@ -15,7 +14,6 @@ import { GestioneAttoActions } from './gestione-atto.actions';
 export class GestioneAttoEffects {
   readonly #actions = inject(Actions);
   readonly #httpService = inject(GestioneAttoHttpService);
-  readonly #router = inject(Router);
   readonly #notifService = inject(NotifService);
   readonly #dialogService = inject(DialogService);
 
@@ -118,15 +116,15 @@ export class GestioneAttoEffects {
     );
   });
 
-  saveActSuccess$ = createEffect(
-    () => {
-      return this.#actions.pipe(
-        ofType(GestioneAttoActions.saveAttoSuccess),
-        tap(() => this.#router.navigateByUrl('/')),
-      );
-    },
-    { dispatch: false },
-  );
+  // saveActSuccess$ = createEffect(
+  //   () => {
+  //     return this.#actions.pipe(
+  //       ofType(GestioneAttoActions.saveAttoSuccess),
+  //       tap(() => this.#router.navigateByUrl('/')),
+  //     );
+  //   },
+  //   { dispatch: false },
+  // );
 
   strutture$ = createEffect(() => {
     return this.#actions.pipe(
