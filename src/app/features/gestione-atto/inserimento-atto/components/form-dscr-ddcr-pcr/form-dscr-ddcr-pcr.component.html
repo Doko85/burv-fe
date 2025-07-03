@@ -31,7 +31,7 @@
           <h6 appRequiredAsterisk="materia">Struttura</h6>
           <section class="select-wrapper w-100">
             <select formControlName="struttura_ente_autore_code">
-              @for (struttura of strutture$ | async; track struttura.value) {
+              @for (struttura of strutture; track struttura.value) {
                 <option [value]="struttura.value">{{ struttura.text }}</option>
               }
             </select>
