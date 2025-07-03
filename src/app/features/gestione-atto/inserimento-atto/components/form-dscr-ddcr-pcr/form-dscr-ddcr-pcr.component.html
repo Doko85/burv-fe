@@ -19,7 +19,7 @@
           <h6 appRequiredAsterisk="soggetto_adottante">Soggetto Adottante</h6>
           <section class="select-wrapper w-100">
             <select formControlName="soggetto_adottante">
-              @for (prefisso of prefisso_strutture$ | async; track prefisso.value) {
+              @for (prefisso of prefisso_strutture; track prefisso.value) {
                 <option [value]="prefisso.value">{{ prefisso.text }}</option>
               }
             </select>
