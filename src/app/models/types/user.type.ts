@@ -6,5 +6,7 @@ export type User = {
   surname: string;
   email: string;
   roles: Role[];
-  matricola?: number;
+  codiceEnte?: string;
+  isEnteEsterno: boolean;
+  tipoEnte?: number;
 };

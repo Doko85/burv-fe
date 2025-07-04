@@ -90,5 +90,6 @@ export default class Nv34BozzaComponent extends BaseRicercaComponent implements 
 
   reset() {
     this.form = this.#viewService.getEmptyForm();
+    this.search();
   }
 }

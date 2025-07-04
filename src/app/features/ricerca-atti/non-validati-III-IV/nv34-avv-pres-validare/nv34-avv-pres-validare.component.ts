@@ -58,5 +58,6 @@ export default class Nv34AvvPresValidareComponent extends BaseRicercaComponent i
 
   reset() {
     this.form = this.#viewService.getEmptyForm();
+    this.search();
   }
 }

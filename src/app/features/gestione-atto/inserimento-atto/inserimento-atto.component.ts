@@ -31,7 +31,7 @@ import { AttoRequest } from '../models/atto-request.type';
 import { TipoAtto } from '../models/tipo-atto';
 import { GestioneAttoViewService } from '../services/gestione-atto-view.service';
 import { ResetFieldEvent } from '../shared/reset-field/reset-field-event.type';
-import { selectTariffario_atto } from '../store';
+import { selectAtto_id, selectTariffario_atto } from '../store';
 import { GestioneAttoActions } from '../store/gestione-atto.actions';
 import { CalcolaImportiComponent } from './components/calcola-importi/calcola-importi.component';
 import { FormAppaltiComponent } from './components/form-appalti/form-appalti.component';
@@ -93,6 +93,8 @@ export default class InserimentoAttoComponent implements OnInit {
   readonly #userSessionService = inject(UserSessionService);
   readonly #dialogService = inject(DialogService);
 
+  act_id?: number;
+
   dialogRef?: DynamicDialogRef;
 
   form: FormGroup<AttoForm> | undefined = undefined;
@@ -122,7 +124,7 @@ export default class InserimentoAttoComponent implements OnInit {
         tipo_atto === TipoAtto.LEGGI_REGIONALI_STATUTARIE ||
         tipo_atto === TipoAtto.REGOLAMENTI_DEL_CONSIGLIO_REGIONALE ||
         tipo_atto === TipoAtto.REGOLAMENTI_DELLA_GIUNTA_REGIONALE) &&
-      !!this.attoDetail?.()?.iD_ATTO &&
+      !!this.act_id &&
       // id 5 => Validato
       this.attoDetail?.()?.fK_STATO === 5
     );
@@ -176,6 +178,7 @@ export default class InserimentoAttoComponent implements OnInit {
   wordcountConfigOggetto: Partial<WordCountConfig> = this.#viewService.wordcountOggettoConfig();
 
   ngOnInit(): void {
+    this.act_id = this.attoDetail?.()?.iD_ATTO;
     this.form = this.#viewService.initForm(this.data());
     this.tariffario_atto$ = this.#store.select(selectTariffario_atto);
 
@@ -213,6 +216,13 @@ export default class InserimentoAttoComponent implements OnInit {
       )
       .subscribe({
         next: () => (window.location.href = '/'),
+      });
+
+    this.#store
+      .select(selectAtto_id)
+      .pipe(takeUntilDestroyed(this.#destroyRef))
+      .subscribe({
+        next: (act_id) => (this.act_id = act_id),
       });
   }
 
@@ -354,7 +364,7 @@ export default class InserimentoAttoComponent implements OnInit {
       this.form as FormGroup<AttoForm>,
       this.fileItems,
       this.attoDetail?.()?.fK_STATO,
-      this.attoDetail?.()?.iD_ATTO,
+      this.act_id,
     );
   }
 

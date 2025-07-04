@@ -79,5 +79,6 @@ export class ConsultaStoricoComponent implements AfterViewInit {
 
   reset() {
     this.form = this.#viewService.getEmptyForm();
+    this.search();
   }
 }
