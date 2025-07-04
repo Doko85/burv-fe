@@ -53,5 +53,6 @@ export default class Nv12DpgrOpgr143OggValidareComponent extends BaseRicercaComp
 
   reset() {
     this.form = this.#viewService.getEmptyForm();
+    this.search();
   }
 }

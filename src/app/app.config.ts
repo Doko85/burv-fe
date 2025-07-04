@@ -16,6 +16,7 @@ import { provideRouter, withComponentInputBinding, withInMemoryScrolling, withRo
 
 import { provideAuth } from 'angular-auth-oidc-client';
 import { providePrimeNG } from 'primeng/config';
+import { DialogService } from 'primeng/dynamicdialog';
 
 import * as store from './store';
 import { ROUTES } from './app-routes.config';
@@ -36,5 +37,6 @@ export const appConfig: ApplicationConfig = {
     providePrimeNG({ theme: { preset: Aura } }),
     { provide: LOCALE_ID, useValue: 'it-IT' },
     DatePipe,
+    DialogService,
   ],
 };

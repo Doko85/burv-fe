@@ -1,4 +1,5 @@
 import { FileItem } from '@components/form/attachments/models/file';
+import { WordCountConfig } from '@components/form/ckeditor4-wrapper/types/wordcount-config.type';
 import { ConfirmDialogComponent } from '@components/layout/confirm-dialog/confirm-dialog.component';
 import { ConfirmDialogConfig } from '@components/layout/confirm-dialog/types/confirm-dialog-config.type';
 import { MessageDialogComponent } from '@components/layout/message-dialog/message-dialog.component';
@@ -21,7 +22,7 @@ import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 import { CKEditorModule } from 'ckeditor4-angular';
 import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
-import { distinctUntilChanged, filter, Observable } from 'rxjs';
+import { distinctUntilChanged, filter, firstValueFrom, Observable } from 'rxjs';
 
 import { ShowFieldDirective } from '../directives/show-field.directive';
 import { AttoForm, AttoFormExtraFieldType } from '../models/atto-form.type';
@@ -30,7 +31,7 @@ import { AttoRequest } from '../models/atto-request.type';
 import { TipoAtto } from '../models/tipo-atto';
 import { GestioneAttoViewService } from '../services/gestione-atto-view.service';
 import { ResetFieldEvent } from '../shared/reset-field/reset-field-event.type';
-import { selectTariffario_atto } from '../store';
+import { selectAtto_id, selectTariffario_atto } from '../store';
 import { GestioneAttoActions } from '../store/gestione-atto.actions';
 import { CalcolaImportiComponent } from './components/calcola-importi/calcola-importi.component';
 import { FormAppaltiComponent } from './components/form-appalti/form-appalti.component';
@@ -92,10 +93,24 @@ export default class InserimentoAttoComponent implements OnInit {
   readonly #userSessionService = inject(UserSessionService);
   readonly #dialogService = inject(DialogService);
 
+  act_id?: number;
+
   dialogRef?: DynamicDialogRef;
 
   form: FormGroup<AttoForm> | undefined = undefined;
-  fieldsToReset = signal<string[]>([]);
+  fieldsToReset = signal<string[]>([
+    'oggetto',
+    'testo',
+    'formula_iniziale',
+    'formula_finale',
+    'ndr',
+    'dati_informativi',
+    'note_trasparenza',
+    'dicitura_fissa',
+    'articoli',
+    'premessa',
+    'dispositivo',
+  ]);
   fileItems: FileItem[] = [];
 
   tariffario_atto$?: Observable<TariffarioAtto | undefined>;
@@ -109,7 +124,7 @@ export default class InserimentoAttoComponent implements OnInit {
         tipo_atto === TipoAtto.LEGGI_REGIONALI_STATUTARIE ||
         tipo_atto === TipoAtto.REGOLAMENTI_DEL_CONSIGLIO_REGIONALE ||
         tipo_atto === TipoAtto.REGOLAMENTI_DELLA_GIUNTA_REGIONALE) &&
-      !!this.attoDetail?.()?.iD_ATTO &&
+      !!this.act_id &&
       // id 5 => Validato
       this.attoDetail?.()?.fK_STATO === 5
     );
@@ -160,7 +175,10 @@ export default class InserimentoAttoComponent implements OnInit {
     return this.extra_fields_form?.getRawValue()?.oggetto;
   }
 
+  wordcountConfigOggetto: Partial<WordCountConfig> = this.#viewService.wordcountOggettoConfig();
+
   ngOnInit(): void {
+    this.act_id = this.attoDetail?.()?.iD_ATTO;
     this.form = this.#viewService.initForm(this.data());
     this.tariffario_atto$ = this.#store.select(selectTariffario_atto);
 
@@ -199,14 +217,20 @@ export default class InserimentoAttoComponent implements OnInit {
       .subscribe({
         next: () => (window.location.href = '/'),
       });
+
+    this.#store
+      .select(selectAtto_id)
+      .pipe(takeUntilDestroyed(this.#destroyRef))
+      .subscribe({
+        next: (act_id) => (this.act_id = act_id),
+      });
   }
 
   toggleFieldToReset({ event, fieldName }: ResetFieldEvent): void {
-    const { checked } = event.target as HTMLInputElement;
-    if (checked) {
+    if (event) {
       this.fieldsToReset.set([...this.fieldsToReset(), fieldName]);
     } else {
-      this.fieldsToReset.set([...this.fieldsToReset().filter((f) => f === fieldName)]);
+      this.fieldsToReset.set([...this.fieldsToReset().filter((f) => f !== fieldName)]);
     }
   }
 
@@ -217,8 +241,6 @@ export default class InserimentoAttoComponent implements OnInit {
   resetFields(): void {
     const extra_fields = this.form?.get('extra_fields');
     this.fieldsToReset().forEach((field) => extra_fields?.get(field)?.reset());
-
-    this.fieldsToReset.set([]);
   }
 
   downloadPromulga() {
@@ -248,7 +270,7 @@ export default class InserimentoAttoComponent implements OnInit {
     this.#dialogService.open(ConfirmDialogComponent, { data });
   }
 
-  save(): void {
+  async save(): Promise<void> {
     const atto = this.getAttoRequest() as AttoRequest;
     const isPartI_II = this.#viewService.isPartI_IIType(this.tipo_atto?.text);
     const isPartIII_IV = this.#viewService.isPartIII_IVType(this.tipo_atto?.text);
@@ -273,7 +295,11 @@ export default class InserimentoAttoComponent implements OnInit {
     this.#store.dispatch(GestioneAttoActions.saveAtto({ atto_request: atto as AttoRequest, attachments: this.fileItems }));
   }
 
-  validate() {
+  async validate() {
+    if (!(await this.handlePartIII_IVDialogMessages())) {
+      return;
+    }
+
     const attoRequest = this.getAttoRequest() as AttoRequest;
     const { numAtto, dtDataAtto } = attoRequest;
     const atto = { numAtto, dtDataAtto, dsOggettoTxt: this.attoDetail?.()?.dS_OGGETTO_TXT ?? '', dsTipoAtto: this.tipo_atto?.text } as AttoResponse;
@@ -338,7 +364,46 @@ export default class InserimentoAttoComponent implements OnInit {
       this.form as FormGroup<AttoForm>,
       this.fileItems,
       this.attoDetail?.()?.fK_STATO,
-      this.attoDetail?.()?.iD_ATTO,
+      this.act_id,
     );
+  }
+
+  private async handlePartIII_IVDialogMessages(): Promise<boolean> {
+    const isPartIII_IV = this.#viewService.isPartIII_IVType(this.tipo_atto?.text);
+    if (isPartIII_IV) {
+      let field = '';
+
+      if (this.formHasFieldAndIsEmpty('numero_determina')) {
+        field = 'Numero Determina';
+      } else if (this.formHasFieldAndIsEmpty('data_determina')) {
+        field = 'Data Determina';
+      } else if (this.formHasFieldAndIsEmpty('cig')) {
+        field = 'CIG';
+      } else if (this.formHasFieldAndIsEmpty('cup')) {
+        field = 'CUP';
+      } else {
+        field = '';
+      }
+
+      if (field) {
+        this.dialogRef = this.#dialogService.open(ConfirmDialogComponent, {
+          data: {
+            message: `Il campo ${field} non è obbligatorio ai fini della validazione.<br />Se è necesario inserirlo, clicca su <strong>Annulla</strong> per tornare alla compilazione, <br />altrimenti clicca sul tasto <strong>Conferma</strong>.`,
+            confirmLabel: 'Conferma',
+            rejectLabel: 'Annulla',
+          },
+          header: `${field} non inserito`,
+        });
+        const confirmed = await firstValueFrom(this.dialogRef!.onClose.pipe());
+
+        return confirmed;
+      }
+    }
+
+    return false;
+  }
+
+  private formHasFieldAndIsEmpty(fieldName: string): boolean {
+    return (this.extra_fields_form?.contains(fieldName) && !this.extra_fields_form?.get(fieldName)?.value) || false;
   }
 }

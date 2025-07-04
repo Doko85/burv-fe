@@ -60,7 +60,7 @@ export default class V12ValidatiComponent extends BaseRicercaComponent implement
     this.attoRequest = {
       attoSearchType: this.attoSearchType,
       attoType: attoType ?? undefined,
-      idStruttura: idStruttura ?? undefined,
+      strutturaCode: idStruttura ?? undefined,
       idAtto: idAtto ?? undefined,
       oggetto: oggetto ?? undefined,
       dataAtto: dataAtto ?? undefined,
@@ -74,5 +74,6 @@ export default class V12ValidatiComponent extends BaseRicercaComponent implement
 
   reset() {
     this.form = this.#viewService.getEmptyForm();
+    this.search();
   }
 }

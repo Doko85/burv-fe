@@ -1,4 +1,5 @@
 import { FileItem } from '@components/form/attachments/models/file';
+import { WordCountConfig } from '@components/form/ckeditor4-wrapper/types/wordcount-config.type';
 import { AttoRequest } from '@features/gestione-atto/models/atto-request.type';
 import { AttoStates } from '@models/enums/atto-states.enum';
 import { ListItem } from '@models/types/list-item.type';
@@ -605,7 +606,10 @@ export class GestioneAttoViewService {
   private getConcorsiForm(data: AttoDetail | null = null): FormGroup<ConcorsoForm> {
     return new FormGroup<ConcorsoForm>({
       tipo_Concorso: new FormControl<number | undefined>(data?.fK_SOTTOTIPOLOGIA_ATTO, { nonNullable: true, validators: [Validators.required] }),
-      ente_inserzionista: new FormControl<string>(data?.ds_ENTE_INSERZIONISTA ?? '', { nonNullable: true, validators: [Validators.required] }),
+      ente_inserzionista: new FormControl<string>(
+        { value: data?.ds_ENTE_INSERZIONISTA ?? '', disabled: true },
+        { nonNullable: true, validators: [Validators.required] },
+      ),
       ente_inserzionista_code: new FormControl<string>(data?.cod_ente_inserzionista ?? '', { nonNullable: true, validators: [Validators.required] }),
       ente_inserzionista_type: new FormControl<number | null>(data?.fk_ENTE_INSERZIONISTA_TIPO ?? null, {
         nonNullable: true,
@@ -634,7 +638,10 @@ export class GestioneAttoViewService {
 
   private getAppaltiForm(data: AttoDetail | null = null): FormGroup<AppaltiForm> {
     return new FormGroup<AppaltiForm>({
-      ente_inserzionista: new FormControl<string>(data?.ds_ENTE_INSERZIONISTA ?? '', { nonNullable: true, validators: [Validators.required] }),
+      ente_inserzionista: new FormControl<string>(
+        { value: data?.ds_ENTE_INSERZIONISTA ?? '', disabled: true },
+        { nonNullable: true, validators: [Validators.required] },
+      ),
       ente_inserzionista_code: new FormControl<string>(data?.cod_ente_inserzionista ?? '', { nonNullable: true, validators: [Validators.required] }),
       ente_inserzionista_type: new FormControl<number | null>(data?.fk_ENTE_INSERZIONISTA_TIPO ?? null, {
         nonNullable: true,
@@ -663,7 +670,10 @@ export class GestioneAttoViewService {
 
   private getEsitiGaraForm(data: AttoDetail | null = null): FormGroup<EsitiGaraForm> {
     return new FormGroup<EsitiGaraForm>({
-      ente_inserzionista: new FormControl<string>(data?.ds_ENTE_INSERZIONISTA ?? '', { nonNullable: true, validators: [Validators.required] }),
+      ente_inserzionista: new FormControl<string>(
+        { value: data?.ds_ENTE_INSERZIONISTA ?? '', disabled: true },
+        { nonNullable: true, validators: [Validators.required] },
+      ),
       ente_inserzionista_code: new FormControl<string>(data?.cod_ente_inserzionista ?? '', { nonNullable: true, validators: [Validators.required] }),
       ente_inserzionista_type: new FormControl<number | null>(data?.fk_ENTE_INSERZIONISTA_TIPO ?? null, {
         nonNullable: true,
@@ -693,7 +703,10 @@ export class GestioneAttoViewService {
   private getAvvisiForm(data: AttoDetail | null = null): FormGroup<AvvisiForm> {
     return new FormGroup<AvvisiForm>({
       tipo_Avviso: new FormControl<number | undefined>(data?.fK_SOTTOTIPOLOGIA_ATTO, { nonNullable: true, validators: [Validators.required] }),
-      ente_inserzionista: new FormControl<string>(data?.ds_ENTE_INSERZIONISTA ?? '', { nonNullable: true, validators: [Validators.required] }),
+      ente_inserzionista: new FormControl<string>(
+        { value: data?.ds_ENTE_INSERZIONISTA ?? '', disabled: true },
+        { nonNullable: true, validators: [Validators.required] },
+      ),
       ente_inserzionista_code: new FormControl<string>(data?.cod_ente_inserzionista ?? '', { nonNullable: true, validators: [Validators.required] }),
       ente_inserzionista_type: new FormControl<number | null>(data?.fk_ENTE_INSERZIONISTA_TIPO ?? null, {
         nonNullable: true,
@@ -727,7 +740,10 @@ export class GestioneAttoViewService {
 
   private getAttiEntiVariForm(data: AttoDetail | null = null): FormGroup<AttiEntiVariForm> {
     return new FormGroup<AttiEntiVariForm>({
-      ente_inserzionista: new FormControl<string>(data?.ds_ENTE_INSERZIONISTA ?? '', { nonNullable: true, validators: [Validators.required] }),
+      ente_inserzionista: new FormControl<string>(
+        { value: data?.ds_ENTE_INSERZIONISTA ?? '', disabled: true },
+        { nonNullable: true, validators: [Validators.required] },
+      ),
       ente_inserzionista_code: new FormControl<string>(data?.cod_ente_inserzionista ?? '', { nonNullable: true, validators: [Validators.required] }),
       ente_inserzionista_type: new FormControl<number | null>(data?.fk_ENTE_INSERZIONISTA_TIPO ?? null, {
         nonNullable: true,
@@ -797,8 +813,8 @@ export class GestioneAttoViewService {
       numero_atto: new FormControl<string>(data?.nuM_ATTO ? data?.nuM_ATTO.toString() : '', { nonNullable: true }),
       data_atto: new FormControl<string | null>(data?.dT_DATA_ATTO ? (data?.dT_DATA_ATTO?.toString().substring(0, 10) ?? null) : null),
       oggetto: new FormControl<string>(data?.dS_OGGETTO ?? '', { nonNullable: true, validators: [Validators.required, Validators.maxLength(2000)] }),
-      testo: new FormControl<string>('', { nonNullable: true }),
-      ndr: new FormControl<string | null>(null),
+      testo: new FormControl<string>(data?.dE_TESTO ?? '', { nonNullable: true }),
+      ndr: new FormControl<string | null>(data?.dE_NDR ?? null),
     });
     return result;
   }
@@ -1037,5 +1053,18 @@ export class GestioneAttoViewService {
       tipo_atto === TipoAtto.ESITI_DI_GARA ||
       tipo_atto === TipoAtto.PROCEDIMENTI_VIA
     );
+  }
+
+  wordcountOggettoConfig(): Partial<WordCountConfig> {
+    return {
+      showParagraphs: false,
+      showWordCount: false,
+      showCharCount: true,
+      showRemaining: true,
+      countHTML: false,
+      hardLimit: true,
+      maxCharCount: 2000,
+      pasteWarningDuration: 5000,
+    };
   }
 }

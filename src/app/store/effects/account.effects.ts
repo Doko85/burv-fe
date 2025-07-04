@@ -4,12 +4,15 @@ import { AccountActions } from '@store/actions/account.actions';
 
 import { inject, Injectable } from '@angular/core';
 
-import { map, switchMap } from 'rxjs';
+import { OidcSecurityService } from 'angular-auth-oidc-client';
+import { environment } from 'environments/environment';
+import { map, switchMap, tap } from 'rxjs';
 
 @Injectable()
 export class AccountEffects {
   readonly #actions = inject(Actions);
   readonly #httpService = inject(UserHttpService);
+  readonly #oidcSecurityService = inject(OidcSecurityService);
 
   profile$ = createEffect(() => {
     return this.#actions.pipe(
@@ -31,4 +34,26 @@ export class AccountEffects {
       switchMap(() => this.#httpService.getMenu().pipe(map((menu) => AccountActions.getMenuSuccess({ menu })))),
     );
   });
+
+  logout$ = createEffect(
+    () => {
+      return this.#actions.pipe(
+        ofType(AccountActions.logout),
+        tap(() => {
+          sessionStorage.removeItem('access_token');
+          sessionStorage.removeItem('account');
+          for (let i = 0; i < sessionStorage.length; i++) {
+            const key = sessionStorage.key(i);
+            if (key && key.includes(environment.auth.client_id)) {
+              sessionStorage.removeItem(key);
+              break;
+            }
+          }
+          this.#oidcSecurityService.logoffAndRevokeTokens();
+          window.location.href = '/';
+        }),
+      );
+    },
+    { dispatch: false },
+  );
 }

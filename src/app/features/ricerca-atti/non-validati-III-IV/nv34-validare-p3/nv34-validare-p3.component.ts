@@ -62,7 +62,7 @@ export default class Nv34ValidareP3Component extends BaseRicercaComponent implem
     this.attoRequest = {
       attoSearchType: this.attoSearchType,
       attoType: attoType ?? undefined,
-      idEnteInserzionista: idEnteInserzionista ?? undefined,
+      enteInserzionistaCode: idEnteInserzionista ?? undefined,
       idAtto: idAtto ?? undefined,
       ...this.pagingFilter,
     };
@@ -72,5 +72,6 @@ export default class Nv34ValidareP3Component extends BaseRicercaComponent implem
 
   reset() {
     this.form = this.#viewService.getEmptyForm();
+    this.search();
   }
 }

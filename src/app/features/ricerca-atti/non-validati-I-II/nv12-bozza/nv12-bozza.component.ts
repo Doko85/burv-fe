@@ -54,5 +54,6 @@ export default class Nv12BozzaComponent extends BaseRicercaComponent implements 
 
   reset() {
     this.form = this.#viewService.getEmptyForm();
+    this.search();
   }
 }
