@@ -400,7 +400,7 @@ export default class InserimentoAttoComponent implements OnInit {
       }
     }
 
-    return false;
+    return true;
   }
 
   private formHasFieldAndIsEmpty(fieldName: string): boolean {
