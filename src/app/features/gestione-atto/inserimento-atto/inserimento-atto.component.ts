@@ -139,6 +139,8 @@ export default class InserimentoAttoComponent implements OnInit {
         : '';
   });
 
+  isRejectedOrDeleted = computed(() => this.attoDetail?.()?.fK_STATO === 12 || this.attoDetail?.()?.fK_STATO === 13);
+
   get isAdmin(): boolean {
     return this.#userSessionService.selectedRole()?.code.toLocaleLowerCase() === Roles.NEW_AMMINISTRATORE.toLocaleLowerCase();
   }

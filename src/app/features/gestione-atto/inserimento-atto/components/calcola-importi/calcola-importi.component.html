@@ -54,7 +54,9 @@
         </section>
         <section class="col-4 ricalcola-btn">
           <article class="form-group">
-            <button type="button" class="btn btn-success me-3" (click)="calcolaTariffa.emit()">Ricalcola</button>
+            <button type="button" class="btn btn-success me-3" (click)="calcolaTariffa.emit()" [disabled]="actState() === 12 || actState() === 13">
+              Ricalcola
+            </button>
           </article>
         </section>
       </div>
