@@ -23,16 +23,17 @@
       @if (form.controls.extra_fields) {
         <article class="row">
           <section class="col-12">
-            <app-form-lr-ls-rcr-rgr
-              *showField="
-                [
-                  tipi_atto.LEGGI_REGIONALI,
-                  tipi_atto.LEGGI_REGIONALI_STATUTARIE,
-                  tipi_atto.REGOLAMENTI_DELLA_GIUNTA_REGIONALE,
-                  tipi_atto.REGOLAMENTI_DEL_CONSIGLIO_REGIONALE,
-                ];
-                tipoAtto: tipo_atto?.text
-              "
+            <app-form-leggi
+              *showField="[tipi_atto.LEGGI_REGIONALI, tipi_atto.LEGGI_REGIONALI_STATUTARIE]; tipoAtto: tipo_atto?.text"
+              [fileItems]="fileItems"
+              [tipo_atto]="tipo_atto!"
+              [form]="form.controls.extra_fields"
+              [fieldsToReset]="fieldsToReset()"
+              (resetField)="toggleFieldToReset($event)"
+              (filesChanged)="updateAttachments($event)"
+              [wordcountConfigOggetto]="wordcountConfigOggetto" />
+            <app-form-regolamenti
+              *showField="[tipi_atto.REGOLAMENTI]; tipoAtto: tipo_atto?.text"
               [fileItems]="fileItems"
               [tipo_atto]="tipo_atto!"
               [form]="form.controls.extra_fields"
@@ -221,7 +222,8 @@
                 tipoAtto: tipo_atto?.text
               "
               [tariffarioAtto]="tariffario_atto$ | async"
-              (calcolaTariffa)="calcolaTariffario()" />
+              (calcolaTariffa)="calcolaTariffario()"
+              [actState]="attoDetail?.()?.fK_STATO" />
           </section>
         </article>
         <article class="col-12">
@@ -249,15 +251,23 @@
               <button
                 type="button"
                 *appHasFunctionality="'Azione_Atto_PulisciCampi'"
-                [disabled]="!fieldsToReset().length"
+                [disabled]="!fieldsToReset().length || isRejectedOrDeleted()"
                 class="btn btn-warning me-3"
                 (click)="resetFields()">
                 PULISCI CAMPI
               </button>
-              <button type="button" *appHasFunctionality="'Azione_Atto_Annulla'" class="btn btn-secondary me-3" (click)="abort()" title="Annulla">
+              <button
+                type="button"
+                *appHasFunctionality="'Azione_Atto_Annulla'"
+                class="btn btn-secondary me-3"
+                (click)="abort()"
+                title="Annulla"
+                [disabled]="isRejectedOrDeleted()">
                 ANNULLA
               </button>
-              <button type="submit" *appHasFunctionality="'Azione_Atto_Salva'" class="btn btn-primary me-3" title="Salva">SALVA</button>
+              <button type="submit" *appHasFunctionality="'Azione_Atto_Salva'" class="btn btn-primary me-3" title="Salva" [disabled]="isRejectedOrDeleted()">
+                SALVA
+              </button>
               @if (isAdmin) {
                 <button
                   type="button"
@@ -265,7 +275,7 @@
                   class="btn btn-success"
                   (click)="validate()"
                   title="Valida"
-                  [disabled]="form.invalid">
+                  [disabled]="form.invalid || isRejectedOrDeleted()">
                   VALIDA
                 </button>
               }
@@ -276,8 +286,8 @@
                   class="btn btn-success"
                   (click)="send()"
                   title="Invia"
-                  [disabled]="form.invalid">
-                  Invia
+                  [disabled]="form.invalid || isRejectedOrDeleted()">
+                  INVIA
                 </button>
               }
             </div>

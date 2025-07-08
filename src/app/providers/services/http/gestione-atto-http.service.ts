@@ -2,6 +2,7 @@ import { FileItem } from '@components/form/attachments/models/file';
 import { ATTO_INTEGRALE } from '@data/atto-integrale';
 import { AttoDetail } from '@features/gestione-atto/models/atto-detail.type';
 import { AttoRequest } from '@features/gestione-atto/models/atto-request.type';
+import { AzioneFormureRequest } from '@features/gestione-atto/models/azione-formule-request-type';
 import { CodiceFatturazioneFilter } from '@features/gestione-atto/models/codice-fatturazione-filter.type';
 import { CodiceFatturazione } from '@features/gestione-atto/models/codice-fatturazione.type';
 import { Ente } from '@features/gestione-atto/models/ente.type';
@@ -54,11 +55,8 @@ export class GestioneAttoHttpService {
     return this.#http.get<ListItem[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/GetModalitaPagamentoDDL`);
   }
 
-  getFormule(idtipoAtto: number, codeFiled: string | null = null): Observable<DefaultField[]> {
-    return this.#http.post<DefaultField[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/GetDefaultFieldByTipoAtto`, {
-      idtipoAtto,
-      codeFiled,
-    });
+  getFormule(request: AzioneFormureRequest): Observable<DefaultField[]> {
+    return this.#http.post<DefaultField[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/GetDefaultFieldByTipoAtto`, request);
   }
 
   getAttoDetail(idAtto: number): Observable<AttoDetail> {

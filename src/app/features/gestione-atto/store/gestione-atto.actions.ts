@@ -7,6 +7,7 @@ import { TariffarioAtto } from '@models/types/tariffario-atto.type';
 import { createActionGroup, emptyProps, props } from '@ngrx/store';
 
 import { AttoRequest } from '../models/atto-request.type';
+import { AzioneFormureRequest } from '../models/azione-formule-request-type';
 import { CodiceFatturazioneFilter } from '../models/codice-fatturazione-filter.type';
 import { CodiceFatturazione } from '../models/codice-fatturazione.type';
 import { Ente } from '../models/ente.type';
@@ -32,9 +33,9 @@ export const GestioneAttoActions = createActionGroup({
     GetEstrattoConcorsoSuccess: props<{ estratto_concorso: ListItem[] }>(),
     SaveAtto: props<{ atto_request: AttoRequest; attachments: FileItem[] }>(),
     SaveAttoSuccess: props<{ atto_id: number }>(),
-    GetFormule: props<{ tipoAtto: number }>(),
+    GetFormule: props<{ filter: AzioneFormureRequest }>(),
     GetFormuleSuccess: props<{ formule: DefaultField[] }>(),
-    GetAzione: props<{ tipoAtto: number; codeFiled?: string | null }>(),
+    GetAzione: props<{ filter: AzioneFormureRequest }>(),
     GetAzioneSuccess: props<{ azione: DefaultField | undefined }>(),
     GetStrutture: props<{ tipoAtto?: number; filter?: string }>(),
     GetStruttureSuccess: props<{ strutture: ListItem[] }>(),

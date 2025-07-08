@@ -43,7 +43,7 @@ export class FormEcarComponent implements OnInit {
 
   ngOnInit(): void {
     this.#store.dispatch(GestioneAttoActions.getSottotipo({ tipoAtto: this.tipo_atto().value as number }));
-    this.#store.dispatch(GestioneAttoActions.getFormule({ tipoAtto: this.tipo_atto().value as number }));
+    this.#store.dispatch(GestioneAttoActions.getFormule({ filter: { idtipoAtto: this.tipo_atto().value as number } }));
     this.#store
       .select(selectFormule)
       .pipe(takeUntilDestroyed(this.#destroyRef))

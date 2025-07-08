@@ -57,7 +57,7 @@ export class FormDpgrOpgrComponent implements OnInit {
     this.#store.dispatch(GestioneAttoActions.getAttoIntegrale());
     this.#store.dispatch(GestioneAttoActions.getMateria());
     this.#store.dispatch(GestioneAttoActions.getSottoscrivente());
-    this.#store.dispatch(GestioneAttoActions.getAzione({ tipoAtto: this.tipo_atto().value as number, codeFiled: 'AZIONE' }));
+    this.#store.dispatch(GestioneAttoActions.getAzione({ filter: { idtipoAtto: this.tipo_atto().value as number, codeFiled: 'AZIONE' } }));
 
     this.form()
       .get('atto_integrale')

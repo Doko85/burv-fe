@@ -61,7 +61,7 @@ export class FormDdrOdrComponent implements OnInit {
     this.#store.dispatch(GestioneAttoActions.getMateria());
     this.#store.dispatch(GestioneAttoActions.getPrefissoStrutture());
     this.#store.dispatch(GestioneAttoActions.getStrutture({ tipoAtto: this.tipo_atto()?.value as number }));
-    this.#store.dispatch(GestioneAttoActions.getAzione({ tipoAtto: this.tipo_atto().value as number, codeFiled: 'AZIONE' }));
+    this.#store.dispatch(GestioneAttoActions.getAzione({ filter: { idtipoAtto: this.tipo_atto().value as number, codeFiled: 'AZIONE' } }));
 
     this.prefisso_strutture$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((prefisso_strutture) => {
       this.prefisso_strutture = prefisso_strutture;

@@ -26,6 +26,7 @@ import {
   AttoDupcrSoloOggettoForm,
   AttoForm,
   AttoLeggeRegionaleForm,
+  AttoRegolamentoRegionaleForm,
   AvvisiForm,
   ConcorsoForm,
   EcarForm,
@@ -47,9 +48,9 @@ export class GestioneAttoViewService {
     switch (tipo_atto.text) {
       case TipoAtto.LEGGI_REGIONALI:
       case TipoAtto.LEGGI_REGIONALI_STATUTARIE:
-      case TipoAtto.REGOLAMENTI_DEL_CONSIGLIO_REGIONALE:
-      case TipoAtto.REGOLAMENTI_DELLA_GIUNTA_REGIONALE:
-        return this.getLrLsRcrRgrForm(data);
+        return this.getLeggiForm(data);
+      case TipoAtto.REGOLAMENTI:
+        return this.getRegolamentiForm(data);
       case TipoAtto.CIRCOLARI:
         return this.getCircolareForm(data);
       case TipoAtto.DECRETO_DEL_PRESIDENTE_DELLA_GIUNTA_REGIONALE:
@@ -155,9 +156,9 @@ export class GestioneAttoViewService {
     switch (tipo_atto.text) {
       case TipoAtto.LEGGI_REGIONALI:
       case TipoAtto.LEGGI_REGIONALI_STATUTARIE:
-      case TipoAtto.REGOLAMENTI_DEL_CONSIGLIO_REGIONALE:
-      case TipoAtto.REGOLAMENTI_DELLA_GIUNTA_REGIONALE:
-        return this.buildLrLsRcrRgrFormRequest(request, form, fileItems);
+        return this.buildLeggiFormRequest(request, form, fileItems);
+      case TipoAtto.REGOLAMENTI:
+        return this.buildRegolamentiFormRequest(request, form, fileItems);
       case TipoAtto.CIRCOLARI:
         return this.buildCircolareFormRequest(request, form, fileItems);
       case TipoAtto.DECRETO_DEL_PRESIDENTE_DELLA_GIUNTA_REGIONALE:
@@ -198,12 +199,33 @@ export class GestioneAttoViewService {
     }
   }
 
-  buildLrLsRcrRgrFormRequest(request: AttoRequest, form: FormGroup<AttoForm>, fileItems: FileItem[]) {
+  buildLeggiFormRequest(request: AttoRequest, form: FormGroup<AttoForm>, fileItems: FileItem[]) {
     const atto = (form?.get('extra_fields') as FormGroup<AttoLeggeRegionaleForm>).getRawValue();
     if (atto) {
       request.numAtto = parseInt(atto.numero_atto);
       request.dtDataAtto = atto.data_atto as unknown as Date;
       request.dsOggetto = atto.oggetto as unknown as string;
+      request.deFormulazione = atto.formula_iniziale;
+      request.deTesto = atto.testo;
+      request.deFormulaFinale = atto.formula_finale;
+      request.dsLuogoData = atto.luogo_data;
+      request.fkSottoscrivente = atto.sottoscrivente;
+      request.deArticoli = atto.articoli ?? '';
+      request.deNdr = atto.ndr ?? '';
+      request.deDatiInformativi = atto.dati_informativi ?? '';
+      request.isIntegrale = false;
+      request.lst_elencoAllegati = fileItems;
+    }
+    return request;
+  }
+
+  buildRegolamentiFormRequest(request: AttoRequest, form: FormGroup<AttoForm>, fileItems: FileItem[]) {
+    const atto = (form?.get('extra_fields') as FormGroup<AttoRegolamentoRegionaleForm>).getRawValue();
+    if (atto) {
+      request.numAtto = parseInt(atto.numero_atto);
+      request.dtDataAtto = atto.data_atto as unknown as Date;
+      request.dsOggetto = atto.oggetto as unknown as string;
+      request.fkSottotipologiaAtto = atto.sottotipo;
       request.deFormulazione = atto.formula_iniziale;
       request.deTesto = atto.testo;
       request.deFormulaFinale = atto.formula_finale;
@@ -575,10 +597,27 @@ export class GestioneAttoViewService {
     return request;
   }
 
-  private getLrLsRcrRgrForm(data: AttoDetail | null = null): FormGroup<AttoLeggeRegionaleForm> {
+  private getLeggiForm(data: AttoDetail | null = null): FormGroup<AttoLeggeRegionaleForm> {
     return new FormGroup<AttoLeggeRegionaleForm>({
       numero_atto: this.getNumeroAttoField(data),
       data_atto: this.getDataAttoField(data),
+      oggetto: new FormControl<string>(data?.dS_OGGETTO ?? '', { nonNullable: true, validators: [Validators.required, Validators.maxLength(2000)] }),
+      formula_iniziale: new FormControl<string>(data?.dE_FORMULAZIONE ?? '', { nonNullable: true, validators: [Validators.required] }),
+      testo: new FormControl<string>(data?.dE_TESTO ?? '', { nonNullable: true, validators: [Validators.required] }),
+      formula_finale: new FormControl<string>(data?.dE_FORMULA_FINALE ?? '', { nonNullable: true, validators: [Validators.required] }),
+      luogo_data: new FormControl<string>(data?.dS_LUOGO_DATA ?? '', { nonNullable: true, validators: [Validators.required] }),
+      sottoscrivente: new FormControl<number | undefined>(data?.fK_SOTTOSCRIVENTE ?? undefined, { nonNullable: true, validators: [Validators.required] }),
+      articoli: new FormControl<string | null>(data?.dE_ARTICOLI ?? null),
+      ndr: new FormControl<string | null>(data?.dE_NDR ?? null),
+      dati_informativi: new FormControl<string | null>(data?.dE_DATI_INFORMATIVI ?? null),
+    });
+  }
+
+  private getRegolamentiForm(data: AttoDetail | null = null): FormGroup<AttoRegolamentoRegionaleForm> {
+    return new FormGroup<AttoRegolamentoRegionaleForm>({
+      numero_atto: this.getNumeroAttoField(data),
+      data_atto: this.getDataAttoField(data),
+      sottotipo: new FormControl<number | undefined>(data?.fK_SOTTOTIPOLOGIA_ATTO, { nonNullable: true, validators: [Validators.required] }),
       oggetto: new FormControl<string>(data?.dS_OGGETTO ?? '', { nonNullable: true, validators: [Validators.required, Validators.maxLength(2000)] }),
       formula_iniziale: new FormControl<string>(data?.dE_FORMULAZIONE ?? '', { nonNullable: true, validators: [Validators.required] }),
       testo: new FormControl<string>(data?.dE_TESTO ?? '', { nonNullable: true, validators: [Validators.required] }),
@@ -1034,8 +1073,7 @@ export class GestioneAttoViewService {
       tipo_atto === TipoAtto.CIRCOLARI ||
       tipo_atto === TipoAtto.LEGGI_REGIONALI ||
       tipo_atto === TipoAtto.LEGGI_REGIONALI_STATUTARIE ||
-      tipo_atto === TipoAtto.REGOLAMENTI_DELLA_GIUNTA_REGIONALE ||
-      tipo_atto === TipoAtto.REGOLAMENTI_DEL_CONSIGLIO_REGIONALE ||
+      tipo_atto === TipoAtto.REGOLAMENTI ||
       tipo_atto === TipoAtto.ORDINANZE_DEL_PRESIDENTE_DELLA_GIUNTA_REGIONALE ||
       tipo_atto === TipoAtto.ORDINANZE_DIRIGENTI_REGIONALI
     );

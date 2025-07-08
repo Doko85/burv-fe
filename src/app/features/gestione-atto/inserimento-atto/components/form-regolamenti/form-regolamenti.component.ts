@@ -4,7 +4,7 @@ import { Ckeditor4WrapperComponent } from '@components/form/ckeditor4-wrapper/ck
 import { WordCountConfig } from '@components/form/ckeditor4-wrapper/types/wordcount-config.type';
 import { ResetFieldEvent } from '@features/gestione-atto/shared/reset-field/reset-field-event.type';
 import { ResetFieldComponent } from '@features/gestione-atto/shared/reset-field/reset-field.component';
-import { selectFormule, selectSottoscrivente } from '@features/gestione-atto/store';
+import { selectFormule, selectSottoscrivente, selectSottotipo } from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { DefaultField } from '@models/types/default-field.type';
 import { ListItem } from '@models/types/list-item.type';
@@ -16,15 +16,15 @@ import { Component, DestroyRef, inject, input, OnInit, output } from '@angular/c
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
-import { Observable } from 'rxjs';
+import { distinctUntilChanged, Observable } from 'rxjs';
 
 /**
  * This component is for the unique form for the following types
- * LEGGI_REGIONALI, LEGGI_REGIONALI_STATUTARIE, REGOLAMENTI_DELLA_GIUNTA_REGIONALE, REGOLAMENTI_DEL_CONSIGLIO_REGIONALE
+ * REGOLAMENTI_DELLA_GIUNTA_REGIONALE, REGOLAMENTI_DEL_CONSIGLIO_REGIONALE
  **/
 
 @Component({
-  selector: 'app-form-lr-ls-rcr-rgr',
+  selector: 'app-form-regolamenti',
   imports: [
     ReactiveFormsModule,
     ResetFieldComponent,
@@ -34,10 +34,10 @@ import { Observable } from 'rxjs';
     AsyncPipe,
     RequiredAsteriskDirective,
   ],
-  templateUrl: './form-lr-ls-rcr-rgr.component.html',
-  styleUrl: './form-lr-ls-rcr-rgr.component.scss',
+  templateUrl: './form-regolamenti.component.html',
+  styleUrl: './form-regolamenti.component.scss',
 })
-export class FormLrLsRcrRgrComponent implements OnInit {
+export class FormRegolamentiComponent implements OnInit {
   form = input.required<FormGroup>();
   tipo_atto = input.required<ListItem>();
   fieldsToReset = input.required<string[]>();
@@ -50,29 +50,46 @@ export class FormLrLsRcrRgrComponent implements OnInit {
   readonly #destroyRef = inject(DestroyRef);
 
   formule$!: Observable<DefaultField[]>;
+  sottotipo$: Observable<ListItem[]>;
 
   sottoscrivente$: Observable<ListItem[]>;
   constructor() {
+    this.sottotipo$ = this.#store.select(selectSottotipo);
     this.sottoscrivente$ = this.#store.select(selectSottoscrivente);
     this.formule$ = this.#store.select(selectFormule);
   }
 
+  get sottotipo() {
+    return this.form().get('sottotipo')?.value;
+  }
+
   ngOnInit() {
+    this.#store.dispatch(GestioneAttoActions.getSottotipo({ tipoAtto: this.tipo_atto().value as number }));
     this.#store.dispatch(GestioneAttoActions.getSottoscrivente());
-    this.#store.dispatch(GestioneAttoActions.getFormule({ tipoAtto: this.tipo_atto().value as number }));
+    if (this.sottotipo) {
+      this.initFormult(this.sottotipo);
+    }
     this.formule$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((formule) => {
       if (formule && formule.length > 0) {
-        if (!this.form().get('formula_iniziale')?.value) {
-          this.form()
-            .get('formula_iniziale')!
-            .setValue(formule.find((x) => x.codeField == 'FORMULA_INIZIALE')?.defaultField);
-        }
-        if (!this.form().get('formula_finale')?.value) {
-          this.form()
-            .get('formula_finale')!
-            .setValue(formule.find((x) => x.codeField == 'FORMULA_FINALE')?.defaultField);
-        }
+        this.form()
+          .get('formula_iniziale')!
+          .setValue(formule.find((x) => x.codeField == 'FORMULA_INIZIALE')?.defaultField);
+        this.form()
+          .get('formula_finale')!
+          .setValue(formule.find((x) => x.codeField == 'FORMULA_FINALE')?.defaultField);
       }
     });
+    this.form()
+      .get('sottotipo')
+      ?.valueChanges.pipe(distinctUntilChanged(), takeUntilDestroyed(this.#destroyRef))
+      .subscribe({
+        next: (sottotipo: number): void => {
+          this.initFormult(sottotipo);
+        },
+      });
+  }
+
+  initFormult(sottotipo: number) {
+    this.#store.dispatch(GestioneAttoActions.getFormule({ filter: { idtipoAtto: this.tipo_atto().value as number, idSottotipo: sottotipo } }));
   }
 }
