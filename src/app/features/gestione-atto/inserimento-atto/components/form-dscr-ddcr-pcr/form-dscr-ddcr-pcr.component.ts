@@ -57,7 +57,7 @@ export class FormDscrDdcrPcrComponent implements OnInit {
     this.#store.dispatch(GestioneAttoActions.getMateria());
     this.#store.dispatch(GestioneAttoActions.getPrefissoStrutture());
     this.#store.dispatch(GestioneAttoActions.getStrutture({ tipoAtto: this.tipo_atto()?.value as number }));
-    this.#store.dispatch(GestioneAttoActions.getFormule({ tipoAtto: this.tipo_atto().value as number }));
+    this.#store.dispatch(GestioneAttoActions.getFormule({ filter: { idtipoAtto: this.tipo_atto().value as number } }));
 
     this.form()
       .get('atto_integrale')

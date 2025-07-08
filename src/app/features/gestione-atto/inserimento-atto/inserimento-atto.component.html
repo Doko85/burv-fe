@@ -23,16 +23,17 @@
       @if (form.controls.extra_fields) {
         <article class="row">
           <section class="col-12">
-            <app-form-lr-ls-rcr-rgr
-              *showField="
-                [
-                  tipi_atto.LEGGI_REGIONALI,
-                  tipi_atto.LEGGI_REGIONALI_STATUTARIE,
-                  tipi_atto.REGOLAMENTI_DELLA_GIUNTA_REGIONALE,
-                  tipi_atto.REGOLAMENTI_DEL_CONSIGLIO_REGIONALE,
-                ];
-                tipoAtto: tipo_atto?.text
-              "
+            <app-form-leggi
+              *showField="[tipi_atto.LEGGI_REGIONALI, tipi_atto.LEGGI_REGIONALI_STATUTARIE]; tipoAtto: tipo_atto?.text"
+              [fileItems]="fileItems"
+              [tipo_atto]="tipo_atto!"
+              [form]="form.controls.extra_fields"
+              [fieldsToReset]="fieldsToReset()"
+              (resetField)="toggleFieldToReset($event)"
+              (filesChanged)="updateAttachments($event)"
+              [wordcountConfigOggetto]="wordcountConfigOggetto" />
+            <app-form-regolamenti
+              *showField="[tipi_atto.REGOLAMENTI]; tipoAtto: tipo_atto?.text"
               [fileItems]="fileItems"
               [tipo_atto]="tipo_atto!"
               [form]="form.controls.extra_fields"

@@ -1,8 +1,9 @@
 export const TipoAtto = {
   LEGGI_REGIONALI: 'Leggi Regionali',
   LEGGI_REGIONALI_STATUTARIE: 'Leggi Regionali Statutarie',
-  REGOLAMENTI_DELLA_GIUNTA_REGIONALE: 'Regolamenti della Giunta Regionale',
-  REGOLAMENTI_DEL_CONSIGLIO_REGIONALE: 'Regolamenti del Consiglio Regionale',
+  // REGOLAMENTI_DELLA_GIUNTA_REGIONALE: 'Regolamenti della Giunta Regionale',
+  // REGOLAMENTI_DEL_CONSIGLIO_REGIONALE: 'Regolamenti del Consiglio Regionale',
+  REGOLAMENTI: 'Regolamenti',
   CIRCOLARI: 'Circolari',
   DECRETO_DEL_PRESIDENTE_DELLA_GIUNTA_REGIONALE: 'Decreti del Presidente della Giunta Regionale',
   ORDINANZE_DEL_PRESIDENTE_DELLA_GIUNTA_REGIONALE: 'Ordinanze del Presidente della Giunta regionale',

@@ -66,7 +66,7 @@ export class GestioneAttoEffects {
   formule$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(GestioneAttoActions.getFormule),
-      switchMap((request) => this.#httpService.getFormule(request.tipoAtto).pipe(map((formule) => GestioneAttoActions.getFormuleSuccess({ formule })))),
+      switchMap((request) => this.#httpService.getFormule(request.filter).pipe(map((formule) => GestioneAttoActions.getFormuleSuccess({ formule })))),
     );
   });
 
@@ -75,7 +75,7 @@ export class GestioneAttoEffects {
       ofType(GestioneAttoActions.getAzione),
       switchMap((request) =>
         this.#httpService
-          .getFormule(request.tipoAtto, request.codeFiled)
+          .getFormule(request.filter)
           .pipe(map((azioni) => GestioneAttoActions.getAzioneSuccess({ azione: azioni?.length > 0 ? azioni[0] : undefined }))),
       ),
     );

@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { FormLrLsRcrRgrComponent } from './form-lr-ls-rcr-rgr.component';
+import { FormLeggiComponent } from './form-leggi.component';
 
-describe('FormLrLsRcrRgrComponent', () => {
-  let component: FormLrLsRcrRgrComponent;
-  let fixture: ComponentFixture<FormLrLsRcrRgrComponent>;
+describe('FormLeggiComponent', () => {
+  let component: FormLeggiComponent;
+  let fixture: ComponentFixture<FormLeggiComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [FormLrLsRcrRgrComponent],
+      imports: [FormLeggiComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(FormLrLsRcrRgrComponent);
+    fixture = TestBed.createComponent(FormLeggiComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
