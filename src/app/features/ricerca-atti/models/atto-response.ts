@@ -21,4 +21,5 @@ export type AttoResponse = {
   dsStato?: string;
   canDelete: boolean;
   canReject: boolean;
+  isInserzionista: boolean;
 };

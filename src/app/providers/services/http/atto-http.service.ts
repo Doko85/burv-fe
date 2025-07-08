@@ -1,8 +1,11 @@
+import { FileItem } from '@components/form/attachments/models/file';
 import { AttoRequest } from '@features/gestione-atto/models/atto-request.type';
 import { ActHistoryRequest } from '@features/ricerca-atti/components/consulta-storico/models/act-history-request.type';
 import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
+import { ActionResult } from '@models/types/action-result.type';
 import { GridData } from '@models/types/grid-data.type';
+import { RifiutaAtto } from '@models/types/rifiuta-atto-type';
 import { StoricoAtto } from '@models/types/storico-atto.type';
 import { TariffarioGenericoAtto } from '@models/types/tariffario-generico-atto.type';
 
@@ -11,8 +14,6 @@ import { inject, Injectable } from '@angular/core';
 
 import { environment } from 'environments/environment';
 import { Observable } from 'rxjs';
-import { FileItem } from '@components/form/attachments/models/file';
-import { ActionResult } from '@models/types/action-result.type';
 
 @Injectable({
   providedIn: 'root',
@@ -36,8 +37,8 @@ export class AttoHttpService {
     return this.#http.put<AttoResponse[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/validate`, { ids, numBollettino });
   }
 
-  rejectActsAsync(ids: number[]): Observable<AttoResponse[]> {
-    return this.#http.put<AttoResponse[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/reject`, { ids });
+  rejectActsAsync(ids: number[]): Observable<boolean> {
+    return this.#http.put<boolean>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/reject`, { ids });
   }
 
   deleteActsAsync(ids: number[]): Observable<AttoResponse[]> {
@@ -55,8 +56,8 @@ export class AttoHttpService {
     });
   }
 
-  rejectActAsync(id: number): Observable<boolean> {
-    return this.#http.put<boolean>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/${id}/reject`, {});
+  rejectActAsync(act: RifiutaAtto): Observable<boolean> {
+    return this.#http.put<boolean>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/rejectSingle`, act);
   }
 
   deleteActAsync(id: number): Observable<boolean> {

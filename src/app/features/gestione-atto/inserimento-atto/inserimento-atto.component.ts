@@ -301,7 +301,7 @@ export default class InserimentoAttoComponent implements OnInit {
       return;
     }
 
-    const attoRequest = this.getAttoRequest() as AttoRequest;
+    const attoRequest = this.getAttoRequest(5) as AttoRequest;
     const { numAtto, dtDataAtto } = attoRequest;
     const atto = { numAtto, dtDataAtto, dsOggettoTxt: this.attoDetail?.()?.dS_OGGETTO_TXT ?? '', dsTipoAtto: this.tipo_atto?.text } as AttoResponse;
     this.dialogRef = this.#dialogService.open(ValidaAssociaComponent, {
@@ -311,7 +311,7 @@ export default class InserimentoAttoComponent implements OnInit {
           // TO DO => passare bollettino al servizio per la validazione
           // atto.fk = numBollettino;
           console.log('Valida e Associa atto al bollettino', numBollettino);
-          this.#store.dispatch(AttoActions.saveAct({ atto: attoRequest }));
+          this.#store.dispatch(GestioneAttoActions.saveAtto({ atto_request: attoRequest, attachments: this.fileItems }));
         },
         onClose: () => {
           this.dialogRef?.close();
@@ -359,12 +359,12 @@ export default class InserimentoAttoComponent implements OnInit {
     this.#store.dispatch(GestioneAttoActions.getTariffarioAtto({ atto_request: atto as AttoRequest, attachments: this.fileItems }));
   }
 
-  private getAttoRequest(): AttoRequest | null {
+  private getAttoRequest(fkStato: number | null = null): AttoRequest | null {
     return this.#viewService.buildRequest(
       this.tipo_atto as ListItem,
       this.form as FormGroup<AttoForm>,
       this.fileItems,
-      this.attoDetail?.()?.fK_STATO,
+      fkStato ?? this.attoDetail?.()?.fK_STATO,
       this.act_id,
     );
   }
@@ -401,7 +401,7 @@ export default class InserimentoAttoComponent implements OnInit {
       }
     }
 
-    return false;
+    return true;
   }
 
   private formHasFieldAndIsEmpty(fieldName: string): boolean {
