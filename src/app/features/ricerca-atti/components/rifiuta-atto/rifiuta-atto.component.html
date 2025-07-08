@@ -21,7 +21,13 @@
       <section class="col-12">
         <article class="inserimento-atto-ndr mb-3">
           <label class="title-in-line">Messaggio rifiuto</label>
-          <app-ckeditor4-wrapper [form]="form" fieldName="body" />
+          <textarea type="text" class="form-control" (input)="updateAnteprimaMail()" formControlName="motivo_rifiuto"></textarea>
+        </article>
+      </section>
+      <section class="col-12">
+        <article class="inserimento-atto-ndr mb-3">
+          <label class="title-in-line">Anteprima Mail</label>
+          <div class="anteprima-mail" #contenitoreHtml [innerHTML]="htmlSanificato"></div>
         </article>
       </section>
     </form>
@@ -31,7 +37,7 @@
   <footer>
     <section class="action-groups">
       <button type="button" class="btn btn-custom btn-outline-secondary" (click)="dialogRef.close()">Annulla</button>
-      <button type="button" [disabled]="!form.valid" class="btn btn-custom btn-danger" (click)="confermaRifiuto()" title="Conferma">Conferma</button>
+      <button type="button" [disabled]="!form.valid" class="btn btn-custom btn-success" (click)="confermaRifiuto()" title="Conferma">Conferma</button>
     </section>
   </footer>
 }

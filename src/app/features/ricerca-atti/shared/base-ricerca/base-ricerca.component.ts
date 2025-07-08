@@ -122,6 +122,14 @@ export class BaseRicercaComponent {
   }
 
   rejectMany(atto?: AttoResponse): void {
+    if (
+      !this.tableRef()?.getSelectedItems() ||
+      this.tableRef()
+        ?.getSelectedItems()
+        .filter((x) => x.isInserzionista)
+    ) {
+      return;
+    }
     const atti: AttoResponse[] = structuredClone(this.tableRef()?.getSelectedItems()) || [];
 
     if (atti.length === 0) {

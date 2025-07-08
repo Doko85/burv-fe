@@ -14,4 +14,5 @@ export type RifiutaAtto = {
   email: string;
   is_ente_interno: boolean;
   ente: string;
+  motivo_rifiuto: string;
 } & MailTemplate;

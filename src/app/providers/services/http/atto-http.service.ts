@@ -37,8 +37,8 @@ export class AttoHttpService {
     return this.#http.put<AttoResponse[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/validate`, { ids, numBollettino });
   }
 
-  rejectActsAsync(ids: number[]): Observable<AttoResponse[]> {
-    return this.#http.put<AttoResponse[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/reject`, { ids });
+  rejectActsAsync(ids: number[]): Observable<boolean> {
+    return this.#http.put<boolean>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/reject`, { ids });
   }
 
   deleteActsAsync(ids: number[]): Observable<AttoResponse[]> {
