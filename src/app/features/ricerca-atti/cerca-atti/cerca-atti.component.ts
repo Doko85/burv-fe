@@ -40,6 +40,10 @@ export default class CercaAttiComponent extends BaseRicercaComponent implements 
   strutture$: Observable<ListItem[]>;
   entiInserzionista$: Observable<Record<string, ListItem[]>>;
 
+  get formIsEmpty(): boolean {
+    return Object.entries(this.form.value).every(([, value]) => !value);
+  }
+
   constructor(dialogService: DialogService) {
     super(dialogService);
     this.attoSearchType = AttoSearchType.CERCA_ATTO;
@@ -60,7 +64,6 @@ export default class CercaAttiComponent extends BaseRicercaComponent implements 
   ngAfterViewInit(): void {
     this.columns = this.#viewService.getColumns(this.dataAttoTpl()!, this.dataInvioAttoTpl()!);
     this.cercaAtto$ = this.store.select(selectCercaAtto);
-    // this.onPageChanged(createPaginator());
   }
 
   override setRequest(): CercaAttoRequest {
@@ -84,6 +87,5 @@ export default class CercaAttiComponent extends BaseRicercaComponent implements 
 
   reset() {
     this.form = this.#viewService.getEmptyForm();
-    this.search();
   }
 }

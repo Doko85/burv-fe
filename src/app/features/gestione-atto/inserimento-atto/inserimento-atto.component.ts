@@ -47,8 +47,9 @@ import { FormDscrDdcrPcrComponent } from './components/form-dscr-ddcr-pcr/form-d
 import { FormDupcrComponent } from './components/form-dupcr/form-dupcr.component';
 import { FormEcarComponent } from './components/form-ecar/form-ecar.component';
 import { FormEsitiGaraComponent } from './components/form-esiti-gara/form-esiti-gara.component';
-import { FormLrLsRcrRgrComponent } from './components/form-lr-ls-rcr-rgr/form-lr-ls-rcr-rgr.component';
+import { FormLeggiComponent } from './components/form-leggi/form-leggi.component';
 import { FormPasPviaComponent } from './components/form-pas-pvia/form-pas-pvia.component';
+import { FormRegolamentiComponent } from './components/form-regolamenti/form-regolamenti.component';
 import { FormSorComponent } from './components/form-sor/form-sor.component';
 
 @Component({
@@ -56,7 +57,8 @@ import { FormSorComponent } from './components/form-sor/form-sor.component';
   imports: [
     ReactiveFormsModule,
     CKEditorModule,
-    FormLrLsRcrRgrComponent,
+    FormLeggiComponent,
+    FormRegolamentiComponent,
     FormCircolariComponent,
     FormDpgrOpgrComponent,
     ShowFieldDirective,
@@ -120,10 +122,7 @@ export default class InserimentoAttoComponent implements OnInit {
   canViewPromulgaButton = computed(() => {
     const tipo_atto = this.tipo_atto?.text;
     return (
-      (tipo_atto === TipoAtto.LEGGI_REGIONALI ||
-        tipo_atto === TipoAtto.LEGGI_REGIONALI_STATUTARIE ||
-        tipo_atto === TipoAtto.REGOLAMENTI_DEL_CONSIGLIO_REGIONALE ||
-        tipo_atto === TipoAtto.REGOLAMENTI_DELLA_GIUNTA_REGIONALE) &&
+      (tipo_atto === TipoAtto.LEGGI_REGIONALI || tipo_atto === TipoAtto.LEGGI_REGIONALI_STATUTARIE || tipo_atto === TipoAtto.REGOLAMENTI) &&
       !!this.act_id &&
       // id 5 => Validato
       this.attoDetail?.()?.fK_STATO === 5
@@ -134,10 +133,12 @@ export default class InserimentoAttoComponent implements OnInit {
     const tipo_atto = this.tipo_atto?.text;
     return tipo_atto === TipoAtto.LEGGI_REGIONALI || tipo_atto === TipoAtto.LEGGI_REGIONALI_STATUTARIE
       ? 'Promulga'
-      : tipo_atto === TipoAtto.REGOLAMENTI_DEL_CONSIGLIO_REGIONALE || tipo_atto === TipoAtto.REGOLAMENTI_DELLA_GIUNTA_REGIONALE
+      : tipo_atto === TipoAtto.REGOLAMENTI
         ? 'Emanazione'
         : '';
   });
+
+  isRejectedOrDeleted = computed(() => this.attoDetail?.()?.fK_STATO === 12 || this.attoDetail?.()?.fK_STATO === 13);
 
   get isAdmin(): boolean {
     return this.#userSessionService.selectedRole()?.code.toLocaleLowerCase() === Roles.NEW_AMMINISTRATORE.toLocaleLowerCase();
