@@ -47,7 +47,7 @@ export class PaginatorComponent {
     const newSize = parseInt((event.target as HTMLSelectElement).value, 10);
     if (!isNaN(newSize) && newSize > 0) {
       this.paginator().pageSize = newSize;
-      this.paginator().currentPage = 1;
+      this.paginator().currentPage = 0;
       this.paginatorChange.emit(this.paginator());
     }
   }

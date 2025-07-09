@@ -8,7 +8,7 @@
   </h3>
 
   @if (form) {
-    <form [formGroup]="form" (ngSubmit)="save()" class="inserimento-atto-form">
+    <form [formGroup]="form" class="inserimento-atto-form">
       <article class="form-group">
         <h6>Tipo Atto</h6>
         <section class="select-wrapper w-25">
@@ -265,7 +265,13 @@
                 [disabled]="isRejectedOrDeleted()">
                 ANNULLA
               </button>
-              <button type="submit" *appHasFunctionality="'Azione_Atto_Salva'" class="btn btn-primary me-3" title="Salva" [disabled]="isRejectedOrDeleted()">
+              <button
+                type="button"
+                *appHasFunctionality="'Azione_Atto_Salva'"
+                class="btn btn-primary me-3"
+                title="Salva"
+                (click)="save()"
+                [disabled]="isRejectedOrDeleted()">
                 SALVA
               </button>
               @if (isAdmin) {

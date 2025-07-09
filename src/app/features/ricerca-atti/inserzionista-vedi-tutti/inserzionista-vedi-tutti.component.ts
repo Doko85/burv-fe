@@ -1,4 +1,3 @@
-import { createPaginator } from '@components/layout/paginator/models/paginator.view';
 import { TableComponent } from '@components/layout/table/table.component';
 import { selectStati_atto, selectStrutture, selectTypes } from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
@@ -55,7 +54,6 @@ export default class InserzionistaVediTuttiComponent extends BaseRicercaComponen
   ngAfterViewInit(): void {
     this.columns = this.#viewService.getColumns(this.dataAttoTpl()!);
     this.cercaAtto$ = this.store.select(selectCercaAtto);
-    this.onPageChanged(createPaginator());
   }
 
   override setRequest(): CercaAttoRequest {
