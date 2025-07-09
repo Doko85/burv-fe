@@ -29,6 +29,7 @@ import { AttoForm, AttoFormExtraFieldType } from '../models/atto-form.type';
 import { BaseExtraFieldsType } from '../models/atto-form.type';
 import { AttoRequest } from '../models/atto-request.type';
 import { TipoAtto } from '../models/tipo-atto';
+import { CKEditorUtilsService } from '../services/ckeditor-utils.service';
 import { GestioneAttoViewService } from '../services/gestione-atto-view.service';
 import { ResetFieldEvent } from '../shared/reset-field/reset-field-event.type';
 import { selectAtto_id, selectTariffario_atto } from '../store';
@@ -82,7 +83,7 @@ import { FormSorComponent } from './components/form-sor/form-sor.component';
   ],
   templateUrl: './inserimento-atto.component.html',
   styleUrl: './inserimento-atto.component.scss',
-  providers: [GestioneAttoViewService, UserSessionService, DialogService],
+  providers: [GestioneAttoViewService, UserSessionService, DialogService, CKEditorUtilsService],
 })
 export default class InserimentoAttoComponent implements OnInit {
   types = input.required<ListItem[]>();
@@ -94,6 +95,7 @@ export default class InserimentoAttoComponent implements OnInit {
   readonly #store = inject(Store);
   readonly #userSessionService = inject(UserSessionService);
   readonly #dialogService = inject(DialogService);
+  readonly #ckEditorUtilsService = inject(CKEditorUtilsService);
 
   act_id?: number;
 
@@ -241,7 +243,10 @@ export default class InserimentoAttoComponent implements OnInit {
 
   resetFields(): void {
     const extra_fields = this.form?.get('extra_fields');
-    this.fieldsToReset().forEach((field) => extra_fields?.get(field)?.reset());
+    this.fieldsToReset().forEach((field) => {
+      const fieldCtrl = extra_fields?.get(field);
+      fieldCtrl?.setValue(this.#ckEditorUtilsService.cleanText(fieldCtrl?.value));
+    });
   }
 
   downloadPromulga() {
