@@ -16,6 +16,7 @@ export const environment = {
     subtitle: 'Bollettino Ufficiale Regione Veneto',
     imageUrl: 'assets/img/company_logo.png',
     imagePdfUrl: 'assets/img/logo.png',
+    breadcrumbEnable: 'true',
     oldUrl: 'https://bur.collaudo.regione.veneto.it/BurvServices/pubblica/HomeConsultazione.aspx',
     customItems: {
       urls: {
