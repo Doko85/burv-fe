@@ -16,7 +16,7 @@ import { Component, DestroyRef, inject, input, OnInit, output } from '@angular/c
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
-import { Observable } from 'rxjs';
+import { Observable, withLatestFrom } from 'rxjs';
 
 @Component({
   selector: 'app-form-pas-pvia',
@@ -39,7 +39,6 @@ export class FormPasPviaComponent implements OnInit {
   readonly #destroyRef = inject(DestroyRef);
 
   codice_fatturazione$: Observable<CodiceFatturazione[]>;
-  codice_fatturazione?: CodiceFatturazione[];
 
   constructor() {
     this.codice_fatturazione$ = this.#store.select(selectCodice_fatturazione);
@@ -49,17 +48,13 @@ export class FormPasPviaComponent implements OnInit {
     this.#store.dispatch(GestioneAttoActions.getMateria());
     this.#store.dispatch(GestioneAttoActions.getCodiceFatturazione({ idTipologiaAtto: this.tipo_atto().value as number }));
 
-    this.codice_fatturazione$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((prefisso_strutture) => {
-      this.codice_fatturazione = prefisso_strutture;
-    });
-
     this.form()
       .get('codice_fatturazione')
-      ?.valueChanges.pipe(takeUntilDestroyed(this.#destroyRef))
+      ?.valueChanges.pipe(withLatestFrom(this.codice_fatturazione$), takeUntilDestroyed(this.#destroyRef))
       .subscribe({
-        next: (value: number) => {
+        next: ([value, codice_fatturazione]) => {
           if (value != undefined) {
-            this.selectedFatt = this.codice_fatturazione?.find((x) => x.id == value);
+            this.selectedFatt = codice_fatturazione?.find((x) => x.id == value);
           }
         },
       });

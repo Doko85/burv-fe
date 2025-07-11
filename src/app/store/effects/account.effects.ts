@@ -35,10 +35,17 @@ export class AccountEffects {
     );
   });
 
-  logout$ = createEffect(
+  logout$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(AccountActions.logout),
+      switchMap(() => this.#httpService.logout().pipe(map(() => AccountActions.logoutSuccess()))),
+    );
+  });
+
+  logoutSuccess$ = createEffect(
     () => {
       return this.#actions.pipe(
-        ofType(AccountActions.logout),
+        ofType(AccountActions.logoutSuccess),
         tap(() => {
           sessionStorage.removeItem('access_token');
           sessionStorage.removeItem('account');
