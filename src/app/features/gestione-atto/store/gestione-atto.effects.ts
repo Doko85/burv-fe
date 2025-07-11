@@ -102,7 +102,14 @@ export class GestioneAttoEffects {
 
               return dialogRef.onClose.pipe(
                 filter((value) => !!value),
-                map(() => GestioneAttoActions.saveAttoSuccess({ atto_id })),
+                // map(() => GestioneAttoActions.saveAttoSuccess({ atto_id })),
+                map(() => {
+                  if (request.atto_request.fkStato > 1) {
+                    return AttoActions.setActionExecuted({ actionExecuted: true });
+                  } else {
+                    return GestioneAttoActions.saveAttoSuccess({ atto_id });
+                  }
+                }),
               );
             } else {
               this.#notifService.addNotification('Atto salvato con successo e visibile all\'interno della sezione "Gestione Inserzioni"');

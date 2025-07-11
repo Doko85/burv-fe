@@ -123,9 +123,10 @@ export default class InserimentoAttoComponent implements OnInit {
 
   canViewPromulgaButton = computed(() => {
     const tipo_atto = this.tipo_atto?.text;
+    const actId = this.act_id;
     return (
       (tipo_atto === TipoAtto.LEGGI_REGIONALI || tipo_atto === TipoAtto.LEGGI_REGIONALI_STATUTARIE || tipo_atto === TipoAtto.REGOLAMENTI) &&
-      !!this.act_id &&
+      !!actId &&
       // id 5 => Validato
       this.attoDetail?.()?.fK_STATO === 5
     );
@@ -143,7 +144,10 @@ export default class InserimentoAttoComponent implements OnInit {
   isRejectedOrDeleted = computed(() => this.attoDetail?.()?.fK_STATO === 12 || this.attoDetail?.()?.fK_STATO === 13);
 
   get isAdmin(): boolean {
-    return this.#userSessionService.selectedRole()?.code.toLocaleLowerCase() === Roles.NEW_AMMINISTRATORE.toLocaleLowerCase();
+    return (
+      this.#userSessionService.selectedRole()?.code.toLocaleLowerCase() === Roles.NEW_AMMINISTRATORE.toLocaleLowerCase() ||
+      this.#userSessionService.selectedRole()?.code.toLocaleLowerCase() === Roles.NEW_AMM_FIRMA.toLocaleLowerCase()
+    );
   }
 
   get isInserzionista(): boolean {
@@ -225,7 +229,9 @@ export default class InserimentoAttoComponent implements OnInit {
       .select(selectAtto_id)
       .pipe(takeUntilDestroyed(this.#destroyRef))
       .subscribe({
-        next: (act_id) => (this.act_id = act_id),
+        next: (act_id) => {
+          if (!this.act_id && act_id) this.act_id = act_id;
+        },
       });
   }
 
@@ -256,7 +262,7 @@ export default class InserimentoAttoComponent implements OnInit {
       confirmLabel: 'Conferma',
       rejectLabel: 'Annulla',
       confirm: () => {
-        this.#store.dispatch(AttoActions.pDFPreview({ atto }));
+        this.#store.dispatch(AttoActions.downloadPromulga({ atto }));
       },
     };
 
@@ -308,7 +314,7 @@ export default class InserimentoAttoComponent implements OnInit {
 
     const attoRequest = this.getAttoRequest(5) as AttoRequest;
     const { numAtto, dtDataAtto } = attoRequest;
-    const atto = { numAtto, dtDataAtto, dsOggettoTxt: this.attoDetail?.()?.dS_OGGETTO_TXT ?? '', dsTipoAtto: this.tipo_atto?.text } as AttoResponse;
+    const atto = { numAtto, dtDataAtto, dsOggetto: attoRequest?.dsOggetto, dsTipoAtto: this.tipo_atto?.text } as AttoResponse;
     this.dialogRef = this.#dialogService.open(ValidaAssociaComponent, {
       data: {
         atti: [atto],
@@ -342,7 +348,11 @@ export default class InserimentoAttoComponent implements OnInit {
       },
     };
 
-    this.dialogRef = this.#dialogService.open(ConfirmDialogComponent, { data, header: `Download anteprima PDF atto n°${atto.numAtto}`, width: '30%' });
+    this.dialogRef = this.#dialogService.open(ConfirmDialogComponent, {
+      data,
+      header: `Download anteprima PDF atto ${atto.numAtto ? 'n°' + atto.numAtto : ''}`,
+      width: '30%',
+    });
   }
 
   htmlPreview(): void {
@@ -356,7 +366,11 @@ export default class InserimentoAttoComponent implements OnInit {
       },
     };
 
-    this.dialogRef = this.#dialogService.open(ConfirmDialogComponent, { data, header: `Download anteprima WEB atto n°${atto.numAtto}`, width: '30%' });
+    this.dialogRef = this.#dialogService.open(ConfirmDialogComponent, {
+      data,
+      header: `Download anteprima WEB atto ${atto.numAtto ? 'n°' + atto.numAtto : ''}`,
+      width: '30%',
+    });
   }
 
   calcolaTariffario() {
