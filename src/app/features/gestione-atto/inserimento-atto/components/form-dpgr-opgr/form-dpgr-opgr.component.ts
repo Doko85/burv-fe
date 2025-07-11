@@ -16,7 +16,7 @@ import { Component, DestroyRef, inject, input, OnInit, output } from '@angular/c
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
-import { Observable } from 'rxjs';
+import { Observable, withLatestFrom } from 'rxjs';
 
 /**
  * This component is for the unique form for the following types
@@ -61,11 +61,12 @@ export class FormDpgrOpgrComponent implements OnInit {
 
     this.form()
       .get('atto_integrale')
-      ?.valueChanges.pipe(takeUntilDestroyed(this.#destroyRef))
+      ?.valueChanges.pipe(withLatestFrom(this.azione$), takeUntilDestroyed(this.#destroyRef))
       .subscribe({
-        next: (value: string) => {
+        next: ([value, azione]) => {
           if (value === 'S') {
             this.form().addControl('dirigente', new FormControl<string>('Il Presidente', { nonNullable: true, validators: [Validators.required] }));
+            this.form().addControl('azione', new FormControl<string>({ value: azione?.defaultField ?? '', disabled: true }, { nonNullable: true }));
             this.form().addControl('ndr', new FormControl<string | null>(null));
             this.form().addControl('note_trasparenza', new FormControl<string | null>(null));
             this.form().addControl('art_23', new FormControl<boolean>(false));
@@ -73,7 +74,9 @@ export class FormDpgrOpgrComponent implements OnInit {
             this.form().addControl('premessa', new FormControl<string | null>(null));
             this.form().addControl('dispositivo', new FormControl<string | null>(null));
           } else {
-            ['ndr', 'dirigente', 'premessa', 'dispositivo', 'note_trasparenza', ' art_23', 'art_26'].forEach((field) => this.form().removeControl(field));
+            ['ndr', 'dirigente', 'azione', 'premessa', 'dispositivo', 'note_trasparenza', 'art_23', 'art_26'].forEach((field) =>
+              this.form().removeControl(field),
+            );
           }
         },
       });

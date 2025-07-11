@@ -2,6 +2,7 @@ import { ConfirmDialogComponent } from '@components/layout/confirm-dialog/confir
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { GestioneAttoHttpService } from '@providers/services/http/gestione-atto-http.service';
 import { NotifService } from '@providers/services/notif.service';
+import { AttoActions } from '@store/actions/atto.actions';
 
 import { inject, Injectable } from '@angular/core';
 
@@ -92,10 +93,7 @@ export class GestioneAttoEffects {
             if (!request.atto_request.idAtto && !!atto_id) {
               const dialogRef = this.#dialogService.open(ConfirmDialogComponent, {
                 data: {
-                  message:
-                    "L'atto è stato inserito ed ha codice interno <strong>" +
-                    atto_id +
-                    '</strong>.<br>Si consiglia di annotarlo per utilizzarlo nelle ricerche future.',
+                  message: "L'atto è stato inserito ed ha codice interno <strong>" + atto_id + '</strong>',
                   showReject: false,
                   confirmLabel: 'Ok',
                 },
@@ -104,11 +102,22 @@ export class GestioneAttoEffects {
 
               return dialogRef.onClose.pipe(
                 filter((value) => !!value),
-                map(() => GestioneAttoActions.saveAttoSuccess({ atto_id })),
+                // map(() => GestioneAttoActions.saveAttoSuccess({ atto_id })),
+                map(() => {
+                  if (request.atto_request.fkStato > 1) {
+                    return AttoActions.setActionExecuted({ actionExecuted: true });
+                  } else {
+                    return GestioneAttoActions.saveAttoSuccess({ atto_id });
+                  }
+                }),
               );
             } else {
               this.#notifService.addNotification('Atto salvato con successo e visibile all\'interno della sezione "Gestione Inserzioni"');
-              return of(GestioneAttoActions.saveAttoSuccess({ atto_id }));
+              if (request.atto_request.fkStato > 1) {
+                return of(AttoActions.setActionExecuted({ actionExecuted: true }));
+              } else {
+                return of(GestioneAttoActions.saveAttoSuccess({ atto_id }));
+              }
             }
           }),
         ),
@@ -201,6 +210,19 @@ export class GestioneAttoEffects {
         this.#httpService.getTariffarioAtto(request.atto_request, request.attachments).pipe(
           map((tariffario_atto) => {
             return GestioneAttoActions.getTariffarioAttoSuccess({ tariffario_atto });
+          }),
+        ),
+      ),
+    );
+  });
+
+  rifiuta_atto_get$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(GestioneAttoActions.getRifiutaAtto),
+      switchMap((request) =>
+        this.#httpService.getRifiutaAtto(request.id_atto).pipe(
+          map((rifiuta_atto) => {
+            return GestioneAttoActions.getRifiutaAttoSuccess({ rifiuta_atto });
           }),
         ),
       ),

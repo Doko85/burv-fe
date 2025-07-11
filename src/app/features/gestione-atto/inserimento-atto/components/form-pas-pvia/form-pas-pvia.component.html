@@ -5,7 +5,8 @@
         <h6 appRequiredAsterisk="codice_fatturazione">Codice Fatturazione</h6>
         <section class="select-wrapper w-100">
           <select formControlName="codice_fatturazione">
-            @for (codFat of codice_fatturazione$ | async; track codFat.id) {
+            @let codice_fatturazione = codice_fatturazione$ | async;
+            @for (codFat of codice_fatturazione; track codFat.id) {
               <option [value]="codFat.id">{{ codFat.descrizione }}</option>
             }
           </select>

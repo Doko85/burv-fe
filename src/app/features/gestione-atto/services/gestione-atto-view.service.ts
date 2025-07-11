@@ -427,7 +427,7 @@ export class GestioneAttoViewService {
     request.deTesto = atto.testo;
     request.fkSottotipologiaAtto = atto.sottotipo;
     request.deNdr = atto.ndr;
-    request.numAtto = atto.numero_atto;
+    // request.numAtto = atto.numero_atto;
     request.dtDataAtto = atto.data_atto;
     request.dsOggetto = atto.oggetto;
     request.lst_elencoAllegati = fileItems;
@@ -468,7 +468,8 @@ export class GestioneAttoViewService {
 
     request.codEnteInserzionista = atto.ente_inserzionista_code;
     request.fK_ENTE_INSERZIONISTA_TIPO = atto.ente_inserzionista_type;
-    request.fkEnte = atto.ente_autore;
+    request.fk_ENTE_TIPO = atto.tipo_ente;
+    request.codEnte = atto.ente_autore;
     request.fkIpaOu = atto.codice_fatturazione;
     request.codUniOu = atto.cod_uni;
     request.noteOu = atto.note_ou;
@@ -873,6 +874,7 @@ export class GestioneAttoViewService {
     return new FormGroup({
       dirigente: new FormControl<string>(data ? data.dS_DIRIGENTE : 'Il Presidente', { nonNullable: true }),
       premessa: new FormControl<string | null>(data?.dE_PREMESSA ?? null),
+      azione: new FormControl<string>({ value: data?.dS_AZIONE ?? '', disabled: true }, { nonNullable: true }),
       note_trasparenza: new FormControl<string | null>(data?.dE_FORMULAZIONE ?? null),
       art_23: new FormControl<boolean>(data?.fG_ART23 ?? false, { nonNullable: true }),
       art_26: new FormControl<boolean>(data?.fG_ART23 ?? false, { nonNullable: true }),

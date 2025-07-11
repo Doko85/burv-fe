@@ -66,7 +66,7 @@ export class AttoEffects {
   rejectAct$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(AttoActions.rejectAct),
-      exhaustMap(({ id }) => this.#httpService.rejectActAsync(id).pipe(map(() => AttoActions.setActionExecuted({ actionExecuted: true })))),
+      exhaustMap((request) => this.#httpService.rejectActAsync(request.reject_act).pipe(map(() => AttoActions.setActionExecuted({ actionExecuted: true })))),
     );
   });
 
@@ -153,7 +153,9 @@ export class AttoEffects {
   sendAct$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(AttoActions.sendAct),
-      exhaustMap(({ atto, attachments }) => this.#httpService.sendAct(atto, attachments).pipe(map(() => AttoActions.setActionExecuted({ actionExecuted: true })))),
+      exhaustMap(({ atto, attachments }) =>
+        this.#httpService.sendAct(atto, attachments).pipe(map(() => AttoActions.setActionExecuted({ actionExecuted: true }))),
+      ),
     );
   });
 

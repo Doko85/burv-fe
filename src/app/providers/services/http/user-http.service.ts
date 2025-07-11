@@ -20,4 +20,8 @@ export class UserHttpService {
   getMenu(): Observable<MenuItem[]> {
     return this.#http.post<MenuItem[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Home/GetMenuItemsByProfile`, null);
   }
+
+  logout(): Observable<User> {
+    return this.#http.delete<User>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Profile/logout`);
+  }
 }

@@ -5,7 +5,8 @@
         <h6 appRequiredAsterisk="">Tipologia di Pubblicazione</h6>
         <section class="select-wrapper w-25">
           <select formControlName="atto_integrale">
-            @for (type of integrale$ | async; track type.value) {
+            @let integrale = integrale$ | async;
+            @for (type of integrale; track type.value) {
               <option [value]="type.value">{{ type.description }}</option>
             }
           </select>
@@ -38,7 +39,8 @@
           <h6 appRequiredAsterisk="materia">Materia</h6>
           <section class="select-wrapper w-100">
             <select formControlName="materia">
-              @for (materia of materia$ | async; track materia.value) {
+              @let materias = materia$ | async;
+              @for (materia of materias; track materia.value) {
                 <option [value]="materia.value">{{ materia.text }}</option>
               }
             </select>
@@ -85,10 +87,10 @@
           </article>
         </section>
         <section class="col-4">
-          <article class="inserimento-atto-premessa mb-3">
+          <article class="inserimento-atto-azione mb-3">
             <h6>Dicitura</h6>
             @if (azione$ | async; as azione) {
-              <input type="text" disabled class="form-control" [value]="azione.defaultField" />
+              <input type="text" class="form-control" [value]="azione.defaultField" formControlName="azione" />
             }
           </article>
         </section>
@@ -122,7 +124,8 @@
           <h6 appRequiredAsterisk="sottoscrivente">Sottoscrivente</h6>
           <section class="select-wrapper w-100">
             <select formControlName="sottoscrivente">
-              @for (sottoscrivente of sottoscrivente$ | async; track sottoscrivente.value) {
+              @let sottoscrivente_ = sottoscrivente$ | async;
+              @for (sottoscrivente of sottoscrivente_; track sottoscrivente.value) {
                 <option [value]="sottoscrivente.value">{{ sottoscrivente.text }}</option>
               }
             </select>
