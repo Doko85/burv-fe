@@ -15,6 +15,7 @@ export const DASHBOARD_ROUTES: Routes = [
     data: {
       authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_AMM_FIRMA],
       filter: { firstLevelKey: null, secondLevelKey: null },
+      breadcrumb: 'Dashboard',
     },
     canActivate: [authorizedRolesGuard],
     resolve: {
@@ -38,6 +39,7 @@ export const DASHBOARD_ROUTES: Routes = [
     data: {
       authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_AMM_FIRMA],
       filter: { firstLevelKey: 2, secondLevelKey: null, key: 'VALIDATI' },
+      breadcrumb: 'Validati',
     },
     canActivate: [authorizedRolesGuard, AutoLoginPartialRoutesGuard],
     resolve: {
@@ -51,6 +53,7 @@ export const DASHBOARD_ROUTES: Routes = [
         data: {
           authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_AMM_FIRMA],
           filter: { firstLevelKey: 2, secondLevelKey: 1, key: 'VALIDATI' },
+          breadcrumb: 'parte I e II',
         },
         canActivate: [authorizedRolesGuard, AutoLoginPartialRoutesGuard],
         resolve: {
@@ -78,6 +81,7 @@ export const DASHBOARD_ROUTES: Routes = [
     data: {
       authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_AMM_FIRMA],
       filter: { firstLevelKey: 1, secondLevelKey: null, key: 'NON_VALIDATI' },
+      breadcrumb: 'Non validati',
     },
     canActivate: [authorizedRolesGuard, AutoLoginPartialRoutesGuard],
     resolve: {
@@ -91,6 +95,7 @@ export const DASHBOARD_ROUTES: Routes = [
         data: {
           authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_AMM_FIRMA],
           filter: { firstLevelKey: 1, secondLevelKey: 1, key: 'NON_VALIDATI' },
+          breadcrumb: 'atti-parte-I-II',
         },
         canActivate: [authorizedRolesGuard, AutoLoginPartialRoutesGuard],
         resolve: {
@@ -104,6 +109,7 @@ export const DASHBOARD_ROUTES: Routes = [
         data: {
           authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_AMM_FIRMA],
           filter: { firstLevelKey: 1, secondLevelKey: 2, key: 'NON_VALIDATI' },
+          breadcrumb: 'atti-parte-III-IV',
         },
         canActivate: [authorizedRolesGuard, AutoLoginPartialRoutesGuard],
         resolve: {

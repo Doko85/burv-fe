@@ -1,5 +1,6 @@
 import { LoaderComponent } from '@components/core/loader/loader.component';
 import { NotifComponent } from '@components/core/notif/notif.component';
+import { BreadcrumbComponent } from '@components/layout/breadcrumb/breadcrumb.component';
 import { HeaderComponent } from '@components/layout/header/header.component';
 import { MenuComponent } from '@components/layout/menu/menu.component';
 import { MenuItem } from '@components/layout/menu/models/menu-items.type';
@@ -23,7 +24,7 @@ type WindowEnv = Window & typeof globalThis & { env: unknown };
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
-  imports: [AsyncPipe, RouterOutlet, HeaderComponent, MenuComponent, LoaderComponent, NotifComponent],
+  imports: [AsyncPipe, RouterOutlet, HeaderComponent, MenuComponent, LoaderComponent, NotifComponent, BreadcrumbComponent],
   providers: [AutosaveAttiService, OidcSecurityService],
 })
 export class AppComponent {
