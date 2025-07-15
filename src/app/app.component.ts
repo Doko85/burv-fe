@@ -15,6 +15,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterOutlet } from '@angular/router';
 
 import { OidcSecurityService } from 'angular-auth-oidc-client';
+import { environment } from 'environments/environment';
 import { Observable } from 'rxjs';
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -33,6 +34,8 @@ export class AppComponent {
   menu$?: Observable<MenuItem[]>;
 
   connection: Promise<void> | undefined;
+
+  useBreadcrumbEnabled = environment.app.breadcrumbEnabled;
 
   constructor() {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
