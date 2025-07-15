@@ -10,14 +10,13 @@ import { DefaultField } from '@models/types/default-field.type';
 import { ListItem } from '@models/types/list-item.type';
 import { Store } from '@ngrx/store';
 import { RequiredAsteriskDirective } from '@providers/directives/required-asterisk.directive';
-import { selectUser } from '@store/selectors/account.selectors';
 
 import { AsyncPipe } from '@angular/common';
 import { Component, DestroyRef, inject, input, OnInit, output } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
-import { Observable, withLatestFrom } from 'rxjs';
+import { combineLatest, Observable, withLatestFrom } from 'rxjs';
 
 @Component({
   selector: 'app-form-dscr-ddcr-pcr',
@@ -65,11 +64,15 @@ export class FormDscrDdcrPcrComponent implements OnInit {
       .subscribe({
         next: (atto_integrale_value: string) => {
           if (atto_integrale_value === 'S') {
+            const soggetto_adottante = this.form().get('soggetto_adottante');
             this.form().addControl('materia', new FormControl<number | undefined>(undefined, { nonNullable: true, validators: [Validators.required] }));
             this.form().addControl('note_trasparenza', new FormControl<string | null>(null));
             this.form().addControl('art_23', new FormControl<boolean>(false));
             this.form().addControl('art_26', new FormControl<boolean>(false));
-            this.form().addControl('dirigente', new FormControl<string | null>(null, { nonNullable: true, validators: [Validators.required] }));
+            this.form().addControl(
+              'dirigente',
+              new FormControl<string | null>(soggetto_adottante?.value, { nonNullable: true, validators: [Validators.required] }),
+            );
             this.form().addControl('premessa', new FormControl<string | null>(null));
             this.form().addControl('azione', new FormControl<string | null>(null));
             this.form().addControl('dispositivo', new FormControl<string | null>(null));
@@ -92,20 +95,20 @@ export class FormDscrDdcrPcrComponent implements OnInit {
         },
       });
 
-    this.strutture$.pipe(withLatestFrom(this.#store.select(selectUser)), takeUntilDestroyed(this.#destroyRef)).subscribe({
-      next: ([strutture, user]) => {
-        if (strutture && strutture.length > 0 && user?.codiceEnte) {
+    this.strutture$.pipe(withLatestFrom(this.#store.select(selectFormule)), takeUntilDestroyed(this.#destroyRef)).subscribe({
+      next: ([strutture, formule]) => {
+        if (strutture?.length) {
           this.strutture = strutture;
 
           const struttura_field = this.form().get('struttura_ente_autore_code');
-          struttura_field?.setValue(user.codiceEnte);
+          const struttura_default = formule?.find((x) => x.codeField == 'IDSTRUTTURA_DEFAULT');
+          struttura_field?.setValue(struttura_default?.defaultField);
         }
       },
     });
 
-    this.#store
-      .select(selectPrefisso_strutture)
-      .pipe(withLatestFrom(this.#store.select(selectFormule)), takeUntilDestroyed(this.#destroyRef))
+    combineLatest<[ListItem[], DefaultField[]]>([this.#store.select(selectPrefisso_strutture), this.#store.select(selectFormule)])
+      .pipe(takeUntilDestroyed(this.#destroyRef))
       .subscribe({
         next: ([prefisso_strutture, formule]) => {
           if (prefisso_strutture && prefisso_strutture.length) {
@@ -114,7 +117,7 @@ export class FormDscrDdcrPcrComponent implements OnInit {
               const soggetto_adottante = this.form().get('soggetto_adottante');
               const formula = formule.find((x) => x.codeField == 'SOGGETTOADOTTANTE');
 
-              if (!soggetto_adottante?.value && formula) {
+              if (!soggetto_adottante?.value && formula?.defaultField) {
                 soggetto_adottante!.setValue(formula.defaultField);
               }
 
@@ -122,8 +125,6 @@ export class FormDscrDdcrPcrComponent implements OnInit {
               if (!this.azione && azione) {
                 this.azione = azione;
               }
-
-              this.updateDirigente(soggetto_adottante?.value);
             }
           }
         },
