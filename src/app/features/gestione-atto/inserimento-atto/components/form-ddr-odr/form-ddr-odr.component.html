@@ -55,7 +55,6 @@
           <h6 appRequiredAsterisk="oggetto">Oggetto</h6>
           <app-reset-field (changed)="resetField.emit($event)" fieldName="oggetto" [fieldsToReset]="fieldsToReset()" />
           <app-ckeditor4-wrapper [form]="form()" fieldName="oggetto" [wordcountConfig]="wordcountConfigOggetto()" />
-          />
         </article>
       </section>
 
@@ -109,9 +108,7 @@
         <section class="col-4">
           <article class="inserimento-atto-premessa mb-3">
             <h6>Dicitura</h6>
-            @if (azione$ | async; as azione) {
-              <input type="text" disabled class="form-control" [value]="azione.defaultField" />
-            }
+            <input type="text" class="form-control" formControlName="azione" />
           </article>
         </section>
         <section class="col-12">

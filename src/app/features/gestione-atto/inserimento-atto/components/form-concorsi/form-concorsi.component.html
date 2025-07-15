@@ -5,7 +5,8 @@
         <h6 appRequiredAsterisk="tipo_Concorso">Tipo Concorso</h6>
         <section class="select-wrapper w-100">
           <select formControlName="tipo_Concorso">
-            @for (tipo_concorso of sottotipo$ | async; track tipo_concorso.value) {
+            @let sottotipo = sottotipo$ | async;
+            @for (tipo_concorso of sottotipo; track tipo_concorso.value) {
               <option [value]="tipo_concorso.value">{{ tipo_concorso.text }}</option>
             }
           </select>
@@ -24,7 +25,8 @@
         <h6>Tipo Ente Autore</h6>
         <section class="select-wrapper w-100">
           <select formControlName="tipo_ente">
-            @for (tipoEnte of tipologieEnti$ | async; track tipoEnte.value) {
+            @let tipologieEnti = tipologieEnti$ | async;
+            @for (tipoEnte of tipologieEnti; track tipoEnte.value) {
               <option [value]="tipoEnte.value">{{ tipoEnte.text }}</option>
             }
           </select>
@@ -36,7 +38,8 @@
         <h6 appRequiredAsterisk="ente_autore">Ente Autore</h6>
         <section class="select-wrapper w-100">
           <select formControlName="ente_autore">
-            @for (ente_autore of enti_autore$ | async; track ente_autore.value) {
+            @let enti_autore = enti_autore$ | async;
+            @for (ente_autore of enti_autore; track ente_autore.value) {
               <option [value]="ente_autore.value">{{ ente_autore.text }}</option>
             }
           </select>
@@ -49,7 +52,8 @@
         <h6 appRequiredAsterisk="codice_fatturazione">Codice Fatturazione</h6>
         <section class="select-wrapper w-100">
           <select formControlName="codice_fatturazione">
-            @for (cod_fatt of codice_fatturazione$ | async; track cod_fatt.id) {
+            @let codice_fatturazione = codice_fatturazione$ | async;
+            @for (cod_fatt of codice_fatturazione; track cod_fatt.id) {
               <option [value]="cod_fatt.id">{{ cod_fatt.descrizione }}</option>
             }
           </select>
@@ -123,7 +127,8 @@
         <h6 appRequiredAsterisk="tipo_pagamento">Modalità di Pagamento</h6>
         <section class="select-wrapper w-100">
           <select formControlName="tipo_pagamento">
-            @for (item of tipo_pagamento$ | async; track item.value) {
+            @let tipo_pagamento = tipo_pagamento$ | async;
+            @for (item of tipo_pagamento; track item.value) {
               <option [value]="item.value">{{ item.text }}</option>
             }
           </select>

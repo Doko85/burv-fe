@@ -16,7 +16,7 @@ import { Component, DestroyRef, inject, input, OnInit, output } from '@angular/c
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 
-import { Observable } from 'rxjs';
+import { Observable, withLatestFrom } from 'rxjs';
 
 @Component({
   selector: 'app-form-dcr',
@@ -56,14 +56,14 @@ export class FormDcrComponent implements OnInit {
 
     this.form()
       .get('atto_integrale')
-      ?.valueChanges.pipe(takeUntilDestroyed(this.#destroyRef))
+      ?.valueChanges.pipe(withLatestFrom(this.azione$), takeUntilDestroyed(this.#destroyRef))
       .subscribe({
-        next: (value: string) => {
+        next: ([value, azione]) => {
           if (value === 'S') {
             this.form().addControl('note_trasparenza', new FormControl<string | null>(null));
             this.form().addControl('dispositivo', new FormControl<string | null>(null));
             this.form().addControl('premessa', new FormControl<string | null>(null));
-            this.form().addControl('azione', new FormControl<string | null>(null));
+            this.form().addControl('azione', new FormControl<string | null>({ value: azione?.defaultField ?? null, disabled: true }));
             this.form().addControl('ndr', new FormControl<string | null>(null));
           } else {
             ['note_trasparenza', 'dispositivo', 'premessa', 'azione', 'ndr'].forEach((field) => this.form().removeControl(field));
