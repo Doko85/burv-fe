@@ -4,13 +4,13 @@ import { DashboardInserzioniComponent } from '@features/dashboard/shared/dashboa
 import { DashboardData, DashboardDataItemKey } from '@models/types/dashboard-data.type';
 
 import { AfterViewInit, Component, inject, Input, TemplateRef, ViewChild } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 
 import { DashboardBurvViewService } from './services/dashboard-burv-view.service';
 
 @Component({
   selector: 'app-dashboard-burv',
-  imports: [DashboardInserzioniComponent, DashboardBollettiniComponent],
+  imports: [DashboardInserzioniComponent, DashboardBollettiniComponent, RouterModule],
   templateUrl: './dashboard-burv.component.html',
   styleUrl: './dashboard-burv.component.scss',
   providers: [DashboardBurvViewService],
