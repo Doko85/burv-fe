@@ -74,9 +74,9 @@ export class BreadcrumbComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    const breadcrumbEnabled = environment.app['breadcrumbEnable'] === 'true';
+    const breadcrumbEnabled = environment.app['breadcrumbEnabled'];
 
-    if (breadcrumbEnabled) {
+    if (breadcrumbEnabled == 'false') {
       return;
     }
 
