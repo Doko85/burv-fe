@@ -102,7 +102,9 @@ export class FormDscrDdcrPcrComponent implements OnInit {
 
           const struttura_field = this.form().get('struttura_ente_autore_code');
           const struttura_default = formule?.find((x) => x.codeField == 'IDSTRUTTURA_DEFAULT');
-          struttura_field?.setValue(struttura_default?.defaultField);
+          if (struttura_default) {
+            struttura_field?.setValue(struttura_default?.defaultField);
+          }
         }
       },
     });
@@ -124,6 +126,11 @@ export class FormDscrDdcrPcrComponent implements OnInit {
               const azione = formule.find((x) => x.codeField == 'AZIONE');
               if (!this.azione && azione) {
                 this.azione = azione;
+              }
+
+              const struttura_default = formule?.find((x) => x.codeField == 'IDSTRUTTURA_DEFAULT');
+              if (struttura_default && struttura_default.defaultField && this.strutture.some((x) => x.value === struttura_default?.defaultField)) {
+                this.form().get('struttura_ente_autore_code')?.setValue(struttura_default?.defaultField);
               }
             }
           }

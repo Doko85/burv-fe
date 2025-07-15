@@ -21,4 +21,9 @@ export class BollettinoHttpService {
   getTipologiaBollettino(): Observable<ListItem[]> {
     return of(TIPOLOGIA_BOLLETTINO);
   }
+
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  getSottoTipoBollettino(idTipoBollettin: number): Observable<ListItem[]> {
+    return of(TIPOLOGIA_BOLLETTINO);
+  }
 }
