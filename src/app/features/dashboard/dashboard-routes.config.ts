@@ -141,4 +141,14 @@ export const DASHBOARD_ROUTES: Routes = [
       data: dashboardMainDataResolver,
     },
   },
+  {
+    path: 'Bollettino/Composizione',
+    loadComponent: () => import('./components/creazione-bollettino/creazione-bollettino.component'),
+    title: `${environment.app.title} - Creazione Bollettino`,
+    data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_AMM_FIRMA], filter: { firstLevelKey: null, secondLevelKey: null } },
+    canActivate: [authorizedRolesGuard, AutoLoginPartialRoutesGuard],
+    resolve: {
+      data: dashboardMainDataResolver,
+    },
+  },
 ];
