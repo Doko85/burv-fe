@@ -3,7 +3,6 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { RouterModule } from '@angular/router';
 
-import { environment } from 'environments/environment';
 import { filter } from 'rxjs';
 
 @Component({
@@ -74,12 +73,6 @@ export class BreadcrumbComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    const breadcrumbEnabled = environment.app['breadcrumbEnabled'];
-
-    if (breadcrumbEnabled == 'false') {
-      return;
-    }
-
     this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe((event: NavigationEnd) => {
       const currentUrl = event.urlAfterRedirects.split('?')[0];
       const fullUrl = event.urlAfterRedirects;

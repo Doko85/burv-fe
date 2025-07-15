@@ -14,7 +14,9 @@
     </div>
   </div>
   <div class="main-body">
-    <app-breadcrumb></app-breadcrumb>
+    @if (useBreadcrumbEnabled) {
+      <app-breadcrumb></app-breadcrumb>
+    }
     <router-outlet></router-outlet>
   </div>
   <app-loader />
