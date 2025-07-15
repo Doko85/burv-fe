@@ -153,7 +153,9 @@ export class AttoEffects {
   sendAct$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(AttoActions.sendAct),
-      exhaustMap(({ atto, attachments }) => this.#httpService.sendAct(atto, attachments).pipe(map(() => AttoActions.setActionExecuted({ actionExecuted: true })))),
+      exhaustMap(({ atto, attachments }) =>
+        this.#httpService.sendAct(atto, attachments).pipe(map(() => AttoActions.setActionExecuted({ actionExecuted: true }))),
+      ),
     );
   });
 

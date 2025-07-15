@@ -275,6 +275,7 @@ export class GestioneAttoViewService {
       request.deDispositivo = atto.dispositivo;
       request.deNdr = atto.ndr ?? '';
       request.lst_elencoAllegati = fileItems;
+      request.dsAzione = atto.azione;
     }
     return request;
   }
