@@ -1,5 +1,6 @@
 import { LoaderComponent } from '@components/core/loader/loader.component';
 import { NotifComponent } from '@components/core/notif/notif.component';
+import { BreadcrumbComponent } from '@components/layout/breadcrumb/breadcrumb.component';
 import { HeaderComponent } from '@components/layout/header/header.component';
 import { MenuComponent } from '@components/layout/menu/menu.component';
 import { MenuItem } from '@components/layout/menu/models/menu-items.type';
@@ -14,6 +15,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterOutlet } from '@angular/router';
 
 import { OidcSecurityService } from 'angular-auth-oidc-client';
+import { environment } from 'environments/environment';
 import { Observable } from 'rxjs';
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -23,7 +25,7 @@ type WindowEnv = Window & typeof globalThis & { env: unknown };
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
-  imports: [AsyncPipe, RouterOutlet, HeaderComponent, MenuComponent, LoaderComponent, NotifComponent],
+  imports: [AsyncPipe, RouterOutlet, HeaderComponent, MenuComponent, LoaderComponent, NotifComponent, BreadcrumbComponent],
   providers: [AutosaveAttiService, OidcSecurityService],
 })
 export class AppComponent {
@@ -32,6 +34,8 @@ export class AppComponent {
   menu$?: Observable<MenuItem[]>;
 
   connection: Promise<void> | undefined;
+
+  useBreadcrumbEnabled = environment.app.breadcrumbEnabled;
 
   constructor() {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any

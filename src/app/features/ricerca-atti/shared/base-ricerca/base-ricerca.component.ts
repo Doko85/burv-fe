@@ -4,6 +4,7 @@ import { Paginator } from '@components/layout/paginator/models/paginator.view';
 import { TableColumn } from '@components/layout/table/models/table-column.type';
 import { TableComponent } from '@components/layout/table/table.component';
 import { ConsultaStoricoComponent } from '@features/ricerca-atti/components/consulta-storico/consulta-storico.component';
+import { RifiutaAttoComponent } from '@features/ricerca-atti/components/rifiuta-atto/rifiuta-atto.component';
 import { SendActModalComponent } from '@features/ricerca-atti/components/send-act-modal/send-act-modal.component';
 import { SendActModalData } from '@features/ricerca-atti/components/send-act-modal/types/send-act-data.type';
 import { ValidaAssociaComponent } from '@features/ricerca-atti/components/valida-associa/valida-associa.component';
@@ -121,6 +122,14 @@ export class BaseRicercaComponent {
   }
 
   rejectMany(atto?: AttoResponse): void {
+    if (
+      !this.tableRef()?.getSelectedItems() ||
+      this.tableRef()
+        ?.getSelectedItems()
+        .filter((x) => x.isInserzionista)
+    ) {
+      return;
+    }
     const atti: AttoResponse[] = structuredClone(this.tableRef()?.getSelectedItems()) || [];
 
     if (atti.length === 0) {
@@ -145,6 +154,16 @@ export class BaseRicercaComponent {
       header: 'Conferma rifiuto atti selezionati',
       width: '30%',
     });
+  }
+
+  rejectItem(atto: AttoResponse) {
+    if (this.actions.includes(AttoUserActions.Rifiuta)) {
+      this.dialogRef = this.dialogService.open(RifiutaAttoComponent, {
+        inputValues: { id_atto: atto.idAtto },
+        header: `Rifiuta Atto ${atto.numAtto}`,
+        width: '80%',
+      });
+    }
   }
 
   removeMany(): void {

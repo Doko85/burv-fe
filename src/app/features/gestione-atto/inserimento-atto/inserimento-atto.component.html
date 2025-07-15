@@ -232,7 +232,13 @@
               <button *appHasFunctionality="'Azione_Atto_Anteprima'" type="button" class="btn btn-warning me-3" title="Anteprima PDF" (click)="pdfPreview()">
                 ANTEPRIMA PDF
               </button>
-              <button *appHasFunctionality="'Azione_Atto_Anteprima'" type="button" class="btn btn-warning me-3" title="Anteprima WEB" (click)="htmlPreview()">
+              <button
+                *appHasFunctionality="'Azione_Atto_Anteprima'"
+                disabled
+                type="button"
+                class="btn btn-warning me-3"
+                title="Anteprima WEB"
+                (click)="htmlPreview()">
                 ANTEPRIMA WEB
               </button>
             </div>
@@ -241,7 +247,6 @@
                 <button
                   type="button"
                   *appHasFunctionality="'Azione_Atto_ScaricaPromulga'"
-                  disabled
                   class="btn btn-warning me-3 text-uppercase"
                   (click)="downloadPromulga()"
                   title="Scarica Promulga">

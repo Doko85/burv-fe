@@ -5,7 +5,8 @@ export type AttoResponse = {
   numAtto?: number;
   fkTipoAtto: number;
   dsTipoAtto: string;
-  dsOggettoTxt: string;
+  dsOggettoTxt?: string;
+  dsOggetto?: string;
   fgBollettinoPersonale: boolean;
   fgIntegrale: boolean;
   strutturaFk?: number;
@@ -21,4 +22,5 @@ export type AttoResponse = {
   dsStato?: string;
   canDelete: boolean;
   canReject: boolean;
+  isInserzionista: boolean;
 };
