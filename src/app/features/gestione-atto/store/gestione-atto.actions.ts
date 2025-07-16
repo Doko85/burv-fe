@@ -31,6 +31,8 @@ export const GestioneAttoActions = createActionGroup({
     GetTipoPagamentoSuccess: props<{ tipo_pagamento: ListItem[] }>(),
     GetEstrattoConcorso: emptyProps(),
     GetEstrattoConcorsoSuccess: props<{ estratto_concorso: ListItem[] }>(),
+    CheckActNumber: props<{ atto_request: AttoRequest; attachments: FileItem[] }>(),
+    CheckActNumberIsValid: props<{ act_number_valid: boolean }>(),
     SaveAtto: props<{ atto_request: AttoRequest; attachments: FileItem[] }>(),
     SaveAttoSuccess: props<{ atto_id: number }>(),
     GetFormule: props<{ filter: AzioneFormureRequest }>(),

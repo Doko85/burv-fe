@@ -6,8 +6,8 @@ import { AttoActions } from '@store/actions/atto.actions';
 
 import { inject, Injectable } from '@angular/core';
 
-import { DialogService } from 'primeng/dynamicdialog';
-import { exhaustMap, filter, map, of, switchMap } from 'rxjs';
+import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
+import { catchError, exhaustMap, filter, map, of, switchMap } from 'rxjs';
 
 import { GestioneAttoActions } from './gestione-atto.actions';
 
@@ -17,6 +17,7 @@ export class GestioneAttoEffects {
   readonly #httpService = inject(GestioneAttoHttpService);
   readonly #notifService = inject(NotifService);
   readonly #dialogService = inject(DialogService);
+  dialogRef?: DynamicDialogRef;
 
   types$ = createEffect(() => {
     return this.#actions.pipe(
@@ -78,6 +79,21 @@ export class GestioneAttoEffects {
         this.#httpService
           .getFormule(request.filter)
           .pipe(map((azioni) => GestioneAttoActions.getAzioneSuccess({ azione: azioni?.length > 0 ? azioni[0] : undefined }))),
+      ),
+    );
+  });
+
+  chackNumAtto$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(GestioneAttoActions.checkActNumber),
+      switchMap((request) =>
+        this.#httpService.CheckActNumber(request.atto_request).pipe(
+          map((isValid) => GestioneAttoActions.checkActNumberIsValid({ act_number_valid: isValid })),
+          catchError(() => {
+            return of(GestioneAttoActions.checkActNumberIsValid({ act_number_valid: false }));
+            // Oppure emetti una action dedicata tipo checkActNumberError
+          }),
+        ),
       ),
     );
   });

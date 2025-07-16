@@ -112,6 +112,22 @@ export class GestioneAttoHttpService {
     return this.#http.post<ActionResult>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/SaveActAsync`, form_data);
   }
 
+  CheckActNumber(atto_request: AttoRequest): Observable<boolean> {
+    const form_data = new FormData();
+    for (const [key, value] of Object.entries(atto_request)) {
+      if (Array.isArray(value)) {
+        value.forEach((item) => {
+          form_data.append(key, JSON.stringify(item));
+        });
+      } else if (typeof value === 'object' && value !== null) {
+        form_data.append(key, JSON.stringify(value));
+      } else {
+        form_data.append(key, value !== null && value !== undefined ? value.toString() : '');
+      }
+    }
+    return this.#http.post<boolean>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/CheckActNumber`, form_data);
+  }
+
   getAllEntiInserzionista(query = ''): Observable<Record<string, ListItem[]>> {
     const params = new HttpParams().append('query', query);
     return this.#http.get<Record<string, ListItem[]>>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/GetAllEntiAsync`, { params });
