@@ -185,8 +185,9 @@ export type PasPviaForm = {
   // sottoscrivente: FormControl<number | undefined>;
   dsSottoscrivente: FormControl<string | null>;
   ndr: FormControl<string | null>;
+  oggetto: FormControl<string>;
   // importo_con_iva: FormControl<number | undefined>;
-} & BaseExtraFieldsType;
+};
 
 export type ConcorsoForm = {
   // sottotipo

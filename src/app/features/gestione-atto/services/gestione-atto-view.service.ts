@@ -486,6 +486,7 @@ export class GestioneAttoViewService {
     request.dsUfficioRiferimento = atto.ufficio_referente;
     request.numTelefono = atto.numero_telefono;
     request.dsEmail = atto.indirizzo_email;
+    request.split_payment = atto.split_payment;
     request.lst_elencoAllegati = fileItems;
     return request;
   }
@@ -512,6 +513,7 @@ export class GestioneAttoViewService {
     request.numTelefono = atto.numero_telefono;
     request.dsEmail = atto.indirizzo_email;
     request.lst_elencoAllegati = fileItems;
+    request.split_payment = atto.split_payment;
     return request;
   }
 
@@ -540,6 +542,7 @@ export class GestioneAttoViewService {
     request.numTelefono = atto.numero_telefono;
     request.dsEmail = atto.indirizzo_email;
     request.lst_elencoAllegati = fileItems;
+    request.split_payment = atto.split_payment;
     return request;
   }
 
@@ -568,6 +571,7 @@ export class GestioneAttoViewService {
     request.numTelefono = atto.numero_telefono;
     request.dsEmail = atto.indirizzo_email;
     request.dsSottoscrivente = atto.dsSottoscrivente;
+    request.split_payment = atto.split_payment;
     return request;
   }
 
@@ -839,11 +843,6 @@ export class GestioneAttoViewService {
       testo: new FormControl<string>(data?.dE_TESTO ?? '', { nonNullable: true, validators: [Validators.required] }),
       dsSottoscrivente: new FormControl<string | null>(data?.dS_SOTTOSCRIVENTE ?? null),
       ndr: new FormControl<string | null>(data?.dE_NDR ?? null),
-      numero_atto: new FormControl<string>(data?.nuM_ATTO?.toString() ?? '', { nonNullable: true, validators: [Validators.required] }),
-      data_atto: new FormControl<string | null>(data?.dT_DATA_ATTO ? (data?.dT_DATA_ATTO?.toString().substring(0, 10) ?? null) : null, {
-        nonNullable: true,
-        validators: [Validators.required],
-      }),
       oggetto: new FormControl<string>(data?.dS_OGGETTO ?? '', { nonNullable: true, validators: [Validators.required, Validators.maxLength(2000)] }),
     });
   }
