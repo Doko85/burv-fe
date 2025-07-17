@@ -1,44 +1,62 @@
-import { Directive, ElementRef, inject, Input, OnInit, Renderer2 } from '@angular/core';
-import { FormGroupDirective } from '@angular/forms';
+import { Directive, ElementRef, inject, Input, OnDestroy, OnInit, Renderer2 } from '@angular/core';
+import { AbstractControl, FormGroupDirective } from '@angular/forms';
+
+import { Subscription } from 'rxjs';
 
 @Directive({
   selector: '[appRequiredAsterisk]',
 })
-export class RequiredAsteriskDirective implements OnInit {
+export class RequiredAsteriskDirective implements OnInit, OnDestroy {
   @Input('appRequiredAsterisk') controlName!: string;
 
   readonly #el = inject(ElementRef);
   readonly #renderer = inject(Renderer2);
   readonly #formGroupDir = inject(FormGroupDirective);
 
+  #subscriptions: Subscription[] = [];
+  #span: HTMLElement | null = null;
+
   ngOnInit(): void {
     const control = this.#formGroupDir.form.get(this.controlName);
-
     if (!control) return;
 
-    const isRequired = control.validator?.({} as never)?.['required'] ?? false;
-    if (!isRequired) return;
+    const updateAsterisk = () => {
+      const isRequired = this.#hasRequiredValidator(control);
 
-    // Crea elemento <span>*</span>
-    const span = this.#renderer.createElement('span');
-    this.#renderer.setProperty(span, 'textContent', ' *');
+      if (isRequired && !this.#span) {
+        this.#span = this.#renderer.createElement('span');
+        this.#renderer.setProperty(this.#span, 'textContent', ' *');
+        this.#renderer.appendChild(this.#el.nativeElement, this.#span);
+      } else if (!isRequired && this.#span) {
+        this.#renderer.removeChild(this.#el.nativeElement, this.#span);
+        this.#span = null;
+      }
 
-    const updateClass = () => {
-      if (control.invalid && (control.touched || control.dirty)) {
-        this.#renderer.addClass(span, 'text-danger');
-      } else {
-        this.#renderer.removeClass(span, 'text-danger');
+      if (this.#span) {
+        if (control.invalid && (control.touched || control.dirty)) {
+          this.#renderer.addClass(this.#span, 'text-danger');
+        } else {
+          this.#renderer.removeClass(this.#span, 'text-danger');
+        }
       }
     };
 
-    // Prima valutazione
-    updateClass();
+    // Sub agli eventi
+    this.#subscriptions.push(
+      control.statusChanges?.subscribe(() => updateAsterisk()) || new Subscription(),
+      control.valueChanges?.subscribe(() => updateAsterisk()) || new Subscription(),
+    );
 
-    // Inserisci lo span nel DOM
-    this.#renderer.appendChild(this.#el.nativeElement, span);
+    // Primo run
+    updateAsterisk();
+  }
 
-    // Riascolta ogni cambiamento
-    control.statusChanges?.subscribe(() => updateClass());
-    control.valueChanges?.subscribe(() => updateClass());
+  #hasRequiredValidator(control: AbstractControl): boolean {
+    const validator = control.validator?.({} as AbstractControl);
+    return !!validator?.['required'];
+  }
+
+  ngOnDestroy(): void {
+    this.#subscriptions.forEach((s) => s.unsubscribe());
   }
 }

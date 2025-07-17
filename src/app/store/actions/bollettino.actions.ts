@@ -11,5 +11,7 @@ export const BollettinoActions = createActionGroup({
     GetBollettiniDaFirmareSuccess: props<{ bollettiniDaFirmare: GridData<BollettinoDaFirmare> }>(),
     GetTipologiaBollettino: emptyProps(),
     GetTipologiaBollettinoSuccess: props<{ tipologiaBollettino: ListItem[] }>(),
+    GetSottoTipoBollettino: props<{ idTipoBollettino: number }>(),
+    GetSottoTipoBollettinoSuccess: props<{ sottoTipoBollettino: ListItem[] }>(),
   },
 });

@@ -18,7 +18,9 @@ export class NotifService {
     };
     this.notificationsSubject.next([...this.notificationsSubject.value, newNotification]);
 
-    setTimeout(() => this.removeNotification(newNotification.id), duration);
+    if (duration > 0) {
+      setTimeout(() => this.removeNotification(newNotification.id), duration);
+    }
   }
 
   removeNotification(id: number) {

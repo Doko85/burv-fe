@@ -28,4 +28,5 @@ export type GestioneAttoState = {
   enti_inserzionista: Record<string, ListItem[]>;
   tariffario_atto: TariffarioAtto | undefined;
   rifiuta_atto: RifiutaAtto | undefined;
+  act_number_valid: boolean;
 };

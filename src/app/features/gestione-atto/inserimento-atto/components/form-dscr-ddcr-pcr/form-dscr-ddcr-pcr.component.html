@@ -108,9 +108,7 @@
         <section class="col-4">
           <article class="inserimento-atto-premessa mb-3">
             <h6>Dicitura</h6>
-            @if (azione) {
-              <input type="text" disabled class="form-control" [value]="azione.defaultField" />
-            }
+            <input type="text" class="form-control" formControlName="azione" />
           </article>
         </section>
         <section class="col-12">

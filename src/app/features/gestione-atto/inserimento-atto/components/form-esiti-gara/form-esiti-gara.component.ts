@@ -96,6 +96,7 @@ export class FormEsitiGaraComponent implements OnInit {
 
     this.codice_fatturazione$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((prefisso_strutture) => {
       this.codice_fatturazione = prefisso_strutture;
+      this.selectedFatt = this.codice_fatturazione?.find((x) => x.id == this.form().get('codice_fatturazione')!.value);
     });
 
     this.form()
@@ -105,8 +106,17 @@ export class FormEsitiGaraComponent implements OnInit {
         next: (value: number) => {
           if (value != undefined) {
             this.selectedFatt = this.codice_fatturazione?.find((x) => x.id == value);
+            this.form().get('cod_uni')?.reset();
+            this.form().get('note_ou')?.reset();
           }
         },
       });
+
+    if (this.form().get('codice_fatturazione') && this.codice_fatturazione) {
+      this.selectedFatt = this.codice_fatturazione?.find((x) => x.id == this.form().get('codice_fatturazione')!.value);
+    }
+  }
+  get tipo_pagamento() {
+    return this.form().get('tipo_pagamento');
   }
 }

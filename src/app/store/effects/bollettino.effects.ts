@@ -35,4 +35,15 @@ export class BollettinoEffects {
       ),
     );
   });
+
+  sottoTipoBollettino$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(BollettinoActions.getSottoTipoBollettino),
+      switchMap((request) =>
+        this.#httpService
+          .getSottoTipoBollettino(request.idTipoBollettino)
+          .pipe(map((sottoTipoBollettino) => BollettinoActions.getSottoTipoBollettinoSuccess({ sottoTipoBollettino }))),
+      ),
+    );
+  });
 }

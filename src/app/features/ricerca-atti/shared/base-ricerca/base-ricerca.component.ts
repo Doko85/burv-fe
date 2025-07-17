@@ -1,6 +1,6 @@
 import { ConfirmDialogComponent } from '@components/layout/confirm-dialog/confirm-dialog.component';
 import { ConfirmDialogConfig } from '@components/layout/confirm-dialog/types/confirm-dialog-config.type';
-import { Paginator } from '@components/layout/paginator/models/paginator.view';
+import { createPaginator, Paginator } from '@components/layout/paginator/models/paginator.view';
 import { TableColumn } from '@components/layout/table/models/table-column.type';
 import { TableComponent } from '@components/layout/table/table.component';
 import { ConsultaStoricoComponent } from '@features/ricerca-atti/components/consulta-storico/consulta-storico.component';
@@ -85,13 +85,28 @@ export class BaseRicercaComponent {
   }
 
   getRequest(): CercaAttoRequest {
+    this.handlePagingFilter();
+
     if (!this.attoRequest) {
       this.attoRequest = {
         attoSearchType: this.attoSearchType,
-        ...this.pagingFilter,
       };
     }
-    return this.attoRequest;
+
+    return {
+      ...this.attoRequest,
+      ...this.pagingFilter,
+    };
+  }
+
+  handlePagingFilter() {
+    if (!this.pagingFilter) {
+      this.pagingFilter = createPaginator();
+    } else if (!this.pagingFilter.pageIndex) {
+      this.pagingFilter.pageIndex = 0;
+    } else if (!this.pagingFilter.pageSize) {
+      this.pagingFilter.pageSize = 10;
+    }
   }
 
   // #region Massive Actions
