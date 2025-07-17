@@ -93,8 +93,17 @@ export class FormAvvisiComponent implements OnInit {
               idEnte: tipo_Avviso as number,
             }),
           );
+          this.enabledCodiceFatturazione();
         },
       });
+    if (this.form().get('tipo_Avviso')?.value) {
+      this.#store.dispatch(
+        GestioneAttoActions.getCodiceFatturazione({
+          idTipologiaAtto: this.tipo_atto().value as number,
+          idSottoTipologiaAtto: this.form().get('tipo_Avviso')?.value as number,
+        }),
+      );
+    }
 
     this.form()
       .get('tipo_ente')
@@ -123,6 +132,15 @@ export class FormAvvisiComponent implements OnInit {
           }
         },
       });
+    this.enabledCodiceFatturazione();
+  }
+
+  enabledCodiceFatturazione() {
+    if (this.sottotipo) {
+      this.form().get('codice_fatturazione')?.enable();
+    } else {
+      this.form().get('codice_fatturazione')?.disable();
+    }
   }
 
   get showCodUfficio() {
@@ -130,6 +148,10 @@ export class FormAvvisiComponent implements OnInit {
   }
 
   get sottotipo() {
-    return this.form().get('tipo_Concorso')?.value;
+    return this.form().get('tipo_Avviso')?.value;
+  }
+
+  get tipo_pagamento() {
+    return this.form().get('tipo_pagamento');
   }
 }
