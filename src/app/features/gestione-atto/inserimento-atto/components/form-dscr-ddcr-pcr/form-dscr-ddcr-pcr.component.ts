@@ -4,7 +4,7 @@ import { Ckeditor4WrapperComponent } from '@components/form/ckeditor4-wrapper/ck
 import { WordCountConfig } from '@components/form/ckeditor4-wrapper/types/wordcount-config.type';
 import { ResetFieldEvent } from '@features/gestione-atto/shared/reset-field/reset-field-event.type';
 import { ResetFieldComponent } from '@features/gestione-atto/shared/reset-field/reset-field.component';
-import { selectAtto_integrale, selectFormule, selectMateria, selectPrefisso_strutture, selectStrutture } from '@features/gestione-atto/store';
+import { selectAtto_integrale, selectAzione, selectFormule, selectMateria, selectPrefisso_strutture, selectStrutture } from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { DefaultField } from '@models/types/default-field.type';
 import { ListItem } from '@models/types/list-item.type';
@@ -40,8 +40,8 @@ export class FormDscrDdcrPcrComponent implements OnInit {
   materia$: Observable<ListItem[]>;
   strutture$: Observable<ListItem[]>;
   formule$!: Observable<DefaultField[]>;
+  azione$: Observable<DefaultField | undefined>;
 
-  azione!: DefaultField | undefined;
   prefisso_strutture: ListItem[] = [];
   strutture: ListItem[] = [];
 
@@ -49,6 +49,7 @@ export class FormDscrDdcrPcrComponent implements OnInit {
     this.integrale$ = this.#store.select(selectAtto_integrale);
     this.materia$ = this.#store.select(selectMateria);
     this.strutture$ = this.#store.select(selectStrutture);
+    this.azione$ = this.#store.select(selectAzione);
   }
 
   ngOnInit(): void {
@@ -57,12 +58,13 @@ export class FormDscrDdcrPcrComponent implements OnInit {
     this.#store.dispatch(GestioneAttoActions.getPrefissoStrutture());
     this.#store.dispatch(GestioneAttoActions.getStrutture({ tipoAtto: this.tipo_atto()?.value as number }));
     this.#store.dispatch(GestioneAttoActions.getFormule({ filter: { idtipoAtto: this.tipo_atto().value as number } }));
+    this.#store.dispatch(GestioneAttoActions.getAzione({ filter: { idtipoAtto: this.tipo_atto().value as number, codeFiled: 'AZIONE' } }));
 
     this.form()
       .get('atto_integrale')
-      ?.valueChanges.pipe(takeUntilDestroyed(this.#destroyRef))
+      ?.valueChanges.pipe(withLatestFrom(this.azione$), takeUntilDestroyed(this.#destroyRef))
       .subscribe({
-        next: (atto_integrale_value: string) => {
+        next: ([atto_integrale_value, azione]) => {
           if (atto_integrale_value === 'S') {
             const soggetto_adottante = this.form().get('soggetto_adottante');
             this.form().addControl('materia', new FormControl<number | undefined>(undefined, { nonNullable: true, validators: [Validators.required] }));
@@ -74,7 +76,7 @@ export class FormDscrDdcrPcrComponent implements OnInit {
               new FormControl<string | null>(soggetto_adottante?.value, { nonNullable: true, validators: [Validators.required] }),
             );
             this.form().addControl('premessa', new FormControl<string | null>(null));
-            this.form().addControl('azione', new FormControl<string | null>(null));
+            this.form().addControl('azione', new FormControl<string | null>({ value: azione?.defaultField ?? null, disabled: true }));
             this.form().addControl('dispositivo', new FormControl<string | null>(null));
             this.form().addControl('dsSottoscrivente', new FormControl<number | null>(null, { nonNullable: true, validators: [Validators.required] }));
             this.form().addControl('ndr', new FormControl<string | null>(null));
@@ -102,7 +104,9 @@ export class FormDscrDdcrPcrComponent implements OnInit {
 
           const struttura_field = this.form().get('struttura_ente_autore_code');
           const struttura_default = formule?.find((x) => x.codeField == 'IDSTRUTTURA_DEFAULT');
-          struttura_field?.setValue(struttura_default?.defaultField);
+          if (struttura_default) {
+            struttura_field?.setValue(struttura_default?.defaultField);
+          }
         }
       },
     });
@@ -121,9 +125,9 @@ export class FormDscrDdcrPcrComponent implements OnInit {
                 soggetto_adottante!.setValue(formula.defaultField);
               }
 
-              const azione = formule.find((x) => x.codeField == 'AZIONE');
-              if (!this.azione && azione) {
-                this.azione = azione;
+              const struttura_default = formule?.find((x) => x.codeField == 'IDSTRUTTURA_DEFAULT');
+              if (struttura_default && struttura_default.defaultField && this.strutture.some((x) => x.value === struttura_default?.defaultField)) {
+                this.form().get('struttura_ente_autore_code')?.setValue(struttura_default?.defaultField);
               }
             }
           }

@@ -6,8 +6,8 @@ import { AttoActions } from '@store/actions/atto.actions';
 
 import { inject, Injectable } from '@angular/core';
 
-import { DialogService } from 'primeng/dynamicdialog';
-import { exhaustMap, filter, map, of, switchMap } from 'rxjs';
+import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
+import { catchError, exhaustMap, filter, map, of, switchMap } from 'rxjs';
 
 import { GestioneAttoActions } from './gestione-atto.actions';
 
@@ -17,6 +17,7 @@ export class GestioneAttoEffects {
   readonly #httpService = inject(GestioneAttoHttpService);
   readonly #notifService = inject(NotifService);
   readonly #dialogService = inject(DialogService);
+  dialogRef?: DynamicDialogRef;
 
   types$ = createEffect(() => {
     return this.#actions.pipe(
@@ -82,6 +83,21 @@ export class GestioneAttoEffects {
     );
   });
 
+  chackNumAtto$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(GestioneAttoActions.checkActNumber),
+      switchMap((request) =>
+        this.#httpService.CheckActNumber(request.atto_request).pipe(
+          map((isValid) => GestioneAttoActions.checkActNumberIsValid({ act_number_valid: isValid })),
+          catchError(() => {
+            return of(GestioneAttoActions.checkActNumberIsValid({ act_number_valid: false }));
+            // Oppure emetti una action dedicata tipo checkActNumberError
+          }),
+        ),
+      ),
+    );
+  });
+
   salvaAtto$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(GestioneAttoActions.saveAtto),
@@ -104,19 +120,26 @@ export class GestioneAttoEffects {
                 filter((value) => !!value),
                 // map(() => GestioneAttoActions.saveAttoSuccess({ atto_id })),
                 map(() => {
-                  if (request.atto_request.fkStato > 1) {
-                    return AttoActions.setActionExecuted({ actionExecuted: true });
-                  } else {
-                    return GestioneAttoActions.saveAttoSuccess({ atto_id });
+                  switch (request.action) {
+                    case 'validate':
+                      return AttoActions.setActionExecuted({ actionExecuted: true });
+                    case 'save':
+                      return GestioneAttoActions.saveAttoSuccess({ atto_id });
+                    default:
+                      return GestioneAttoActions.saveAttoSuccess({ atto_id });
                   }
                 }),
               );
             } else {
               this.#notifService.addNotification('Atto salvato con successo e visibile all\'interno della sezione "Gestione Inserzioni"');
-              if (request.atto_request.fkStato > 1) {
-                return of(AttoActions.setActionExecuted({ actionExecuted: true }));
-              } else {
-                return of(GestioneAttoActions.saveAttoSuccess({ atto_id }));
+
+              switch (request.action) {
+                case 'validate':
+                  return of(AttoActions.setActionExecuted({ actionExecuted: true }));
+                case 'save':
+                  return of(GestioneAttoActions.saveAttoSuccess({ atto_id }));
+                default:
+                  return of(GestioneAttoActions.saveAttoSuccess({ atto_id }));
               }
             }
           }),

@@ -179,14 +179,15 @@ export type PasPviaForm = {
   cig: FormControl<string | null>;
   cup: FormControl<string | null>;
   numero_determina: FormControl<number | null>;
-  data_determina: FormControl<Date | null>;
+  data_determina: FormControl<string | null>;
   proponente: FormControl<string | null>;
   testo: FormControl<string>;
   // sottoscrivente: FormControl<number | undefined>;
   dsSottoscrivente: FormControl<string | null>;
   ndr: FormControl<string | null>;
+  oggetto: FormControl<string>;
   // importo_con_iva: FormControl<number | undefined>;
-} & BaseExtraFieldsType;
+};
 
 export type ConcorsoForm = {
   // sottotipo
@@ -194,7 +195,7 @@ export type ConcorsoForm = {
   ente_inserzionista: FormControl<string | null>;
   ente_inserzionista_code: FormControl<string | null>;
   ente_inserzionista_type: FormControl<number | null>;
-  tipo_ente: FormControl<number | undefined>;
+  tipo_ente: FormControl<number | null>;
   ente_autore: FormControl<string | null>;
   codice_fatturazione: FormControl<number | undefined>;
   // Codice ufficio
@@ -234,7 +235,7 @@ export type AppaltiForm = {
   cig: FormControl<string | null>;
   cup: FormControl<string | null>;
   numero_determina: FormControl<number | null>;
-  data_determina: FormControl<Date | null>;
+  data_determina: FormControl<string | null>;
   tipo_pagamento: FormControl<number | undefined>;
   oggetto: FormControl<string>;
   testo: FormControl<string | null>;
@@ -262,7 +263,7 @@ export type EsitiGaraForm = {
   cig: FormControl<string | null>;
   cup: FormControl<string | null>;
   numero_determina: FormControl<number | null>;
-  data_determina: FormControl<Date | null>;
+  data_determina: FormControl<string | null>;
   tipo_pagamento: FormControl<number | undefined>;
   oggetto: FormControl<string>;
   testo: FormControl<string | null>;
@@ -282,8 +283,8 @@ export type AvvisiForm = {
   ente_inserzionista: FormControl<string | null>;
   ente_inserzionista_code: FormControl<string | null>;
   ente_inserzionista_type: FormControl<number | null>;
-  tipo_ente: FormControl<number | undefined>;
-  ente_autore: FormControl<string | undefined>;
+  tipo_ente: FormControl<number | null>;
+  ente_autore: FormControl<string | null>;
   codice_fatturazione: FormControl<number | undefined>;
   // Codice ufficio
   cod_uni: FormControl<string | null>;
@@ -292,7 +293,7 @@ export type AvvisiForm = {
   cig: FormControl<string | null>;
   cup: FormControl<string | null>;
   numero_determina: FormControl<number | null>;
-  data_determina: FormControl<Date | null>;
+  data_determina: FormControl<string | null>;
   tipo_pagamento: FormControl<number | undefined>;
   testo: FormControl<string | null>;
   // sottoscrivente: FormControl<number | null>;
@@ -303,7 +304,10 @@ export type AvvisiForm = {
   indirizzo_email: FormControl<string | null>;
   split_payment: FormControl<boolean | null>;
   // importo_con_iva: FormControl<number | undefined>;
-} & BaseExtraFieldsType;
+  numero_atto: FormControl<string | null>;
+  data_atto: FormControl<string | null>;
+  oggetto: FormControl<string>;
+};
 
 export type AttiEntiVariForm = {
   ente_inserzionista: FormControl<string | null>;
@@ -319,7 +323,7 @@ export type AttiEntiVariForm = {
   cig: FormControl<string | null>;
   cup: FormControl<string | null>;
   numero_determina: FormControl<number | null>;
-  data_determina: FormControl<Date | null>;
+  data_determina: FormControl<string | null>;
   tipo_pagamento: FormControl<number | undefined>;
   materia: FormControl<number | undefined>;
   testo: FormControl<string | null>;
