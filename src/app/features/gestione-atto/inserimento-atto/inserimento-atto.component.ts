@@ -250,7 +250,7 @@ export default class InserimentoAttoComponent implements OnInit {
                   // TO DO => passare bollettino al servizio per la validazione
                   // atto.fk = numBollettino;
                   console.log('Valida e Associa atto al bollettino', numBollettino);
-                  this.#store.dispatch(GestioneAttoActions.saveAtto({ atto_request: attoRequest, attachments: this.fileItems }));
+                  this.#store.dispatch(GestioneAttoActions.saveAtto({ atto_request: attoRequest, attachments: this.fileItems, action: 'validate' }));
                 },
                 onClose: () => {
                   this.dialogRef?.close();
@@ -333,7 +333,7 @@ export default class InserimentoAttoComponent implements OnInit {
       return;
     }
 
-    this.#store.dispatch(GestioneAttoActions.saveAtto({ atto_request: atto as AttoRequest, attachments: this.fileItems }));
+    this.#store.dispatch(GestioneAttoActions.saveAtto({ atto_request: atto as AttoRequest, attachments: this.fileItems, action: 'save' }));
   }
 
   async validate() {

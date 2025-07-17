@@ -110,4 +110,8 @@ export class FormAppaltiComponent implements OnInit {
         },
       });
   }
+
+  get tipo_pagamento() {
+    return this.form().get('tipo_pagamento');
+  }
 }

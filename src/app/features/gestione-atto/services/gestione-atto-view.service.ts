@@ -496,7 +496,8 @@ export class GestioneAttoViewService {
 
     request.codEnteInserzionista = atto.ente_inserzionista_code;
     request.fK_ENTE_INSERZIONISTA_TIPO = atto.ente_inserzionista_type;
-    request.fkEnte = atto.ente_autore;
+    request.fk_ENTE_TIPO = atto.tipo_ente;
+    request.codEnte = atto.ente_autore;
     request.fkIpaOu = atto.codice_fatturazione;
     request.codUniOu = atto.cod_uni;
     request.noteOu = atto.note_ou;
@@ -693,7 +694,7 @@ export class GestioneAttoViewService {
       cig: new FormControl<string | null>(data?.cig ?? null),
       cup: new FormControl<string | null>(data?.cup ?? null),
       numero_determina: new FormControl<number | null>(data?.nuM_DETERMINA ?? null),
-      data_determina: new FormControl<Date | null>(data?.dT_DATA_DETERMINA ?? null),
+      data_determina: new FormControl<string | null>(data?.dT_DATA_DETERMINA ? (data?.dT_DATA_DETERMINA?.toString().substring(0, 10) ?? null) : null),
       tipo_pagamento: new FormControl<number | undefined>(data?.fk_modalitaPagamento, { nonNullable: true, validators: [Validators.required] }),
       oggetto: new FormControl<string>(data?.dS_OGGETTO ?? '', { nonNullable: true, validators: [Validators.required, Validators.maxLength(2000)] }),
       testo: new FormControl<string | null>(data?.dE_TESTO ?? '', { nonNullable: true, validators: [Validators.required, Validators.maxLength(2000)] }),
@@ -725,7 +726,7 @@ export class GestioneAttoViewService {
       cig: new FormControl<string | null>(data?.cig ?? null),
       cup: new FormControl<string | null>(data?.cup ?? null),
       numero_determina: new FormControl<number | null>(data?.nuM_DETERMINA ?? null),
-      data_determina: new FormControl<Date | null>(data?.dT_DATA_DETERMINA ?? null),
+      data_determina: new FormControl<string | null>(data?.dT_DATA_DETERMINA ? (data?.dT_DATA_DETERMINA?.toString().substring(0, 10) ?? null) : null),
       tipo_pagamento: new FormControl<number | undefined>(data?.fk_modalitaPagamento, { nonNullable: true, validators: [Validators.required] }),
       oggetto: new FormControl<string>(data?.dS_OGGETTO ?? '', { nonNullable: true, validators: [Validators.required, Validators.maxLength(2000)] }),
       testo: new FormControl<string | null>(data?.dE_TESTO ?? '', { nonNullable: true, validators: [Validators.required, Validators.maxLength(2000)] }),
@@ -758,7 +759,7 @@ export class GestioneAttoViewService {
       cig: new FormControl<string | null>(data?.cig ?? null),
       cup: new FormControl<string | null>(data?.cup ?? null),
       numero_determina: new FormControl<number | null>(data?.nuM_DETERMINA ?? null),
-      data_determina: new FormControl<Date | null>(data?.dT_DATA_DETERMINA ?? null),
+      data_determina: new FormControl<string | null>(data?.dT_DATA_DETERMINA ? (data?.dT_DATA_DETERMINA?.toString().substring(0, 10) ?? null) : null),
       tipo_pagamento: new FormControl<number | undefined>(data?.fk_modalitaPagamento, { nonNullable: true, validators: [Validators.required] }),
       testo: new FormControl<string | null>(data?.dE_TESTO ?? ''),
       dsSottoscrivente: new FormControl<string | null>(data?.dS_SOTTOSCRIVENTE ?? null),
@@ -795,7 +796,7 @@ export class GestioneAttoViewService {
       cig: new FormControl<string | null>(data?.cig ?? null),
       cup: new FormControl<string | null>(data?.cup ?? null),
       numero_determina: new FormControl<number | null>(data?.nuM_DETERMINA ?? null),
-      data_determina: new FormControl<Date | null>(data?.dT_DATA_DETERMINA ?? null),
+      data_determina: new FormControl<string | null>(data?.dT_DATA_DETERMINA ? (data?.dT_DATA_DETERMINA?.toString().substring(0, 10) ?? null) : null),
       tipo_pagamento: new FormControl<number | undefined>(data?.fk_modalitaPagamento, { nonNullable: true, validators: [Validators.required] }),
       testo: new FormControl<string | null>(data?.dE_TESTO ?? '', { nonNullable: true, validators: [Validators.required] }),
       dsSottoscrivente: new FormControl<string | null>(data?.dS_SOTTOSCRIVENTE ?? null),
@@ -832,7 +833,7 @@ export class GestioneAttoViewService {
       cig: new FormControl<string | null>(data?.cig ?? ''),
       cup: new FormControl<string | null>(data?.cup ?? ''),
       numero_determina: new FormControl<number | null>(data?.nuM_DETERMINA ?? null),
-      data_determina: new FormControl<Date | null>(data?.dT_DATA_DETERMINA ?? null),
+      data_determina: new FormControl<string | null>(data?.dT_DATA_DETERMINA ? (data?.dT_DATA_DETERMINA?.toString().substring(0, 10) ?? null) : null),
       proponente: new FormControl<string>(data?.dE_PREMESSA ?? '', { validators: [Validators.required] }),
       testo: new FormControl<string>(data?.dE_TESTO ?? '', { nonNullable: true, validators: [Validators.required] }),
       dsSottoscrivente: new FormControl<string | null>(data?.dS_SOTTOSCRIVENTE ?? null),

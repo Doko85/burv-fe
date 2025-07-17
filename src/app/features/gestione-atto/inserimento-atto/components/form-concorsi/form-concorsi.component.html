@@ -127,9 +127,9 @@
         <h6 appRequiredAsterisk="tipo_pagamento">Modalità Pagamento</h6>
         <section class="select-wrapper w-100">
           <select formControlName="tipo_pagamento">
-            @let tipo_pagamento = tipo_pagamento$ | async;
-            <option (select)="tipo_pagamento_form?.reset()"></option>
-            @for (item of tipo_pagamento; track item.value) {
+            @let tipo_pagamento_list = tipo_pagamento$ | async;
+            <option (select)="tipo_pagamento?.reset()"></option>
+            @for (item of tipo_pagamento_list; track item.value) {
               <option [value]="item.value">{{ item.text }}</option>
             }
           </select>
