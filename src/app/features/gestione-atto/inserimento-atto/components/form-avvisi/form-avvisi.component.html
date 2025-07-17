@@ -5,7 +5,8 @@
         <h6 appRequiredAsterisk="tipo_Avviso">Tipo Avviso</h6>
         <section class="select-wrapper w-100">
           <select formControlName="tipo_Avviso">
-            @for (tipo_concorso of sottotipo$ | async; track tipo_concorso.value) {
+            @let tipo_concorso_list = sottotipo$ | async;
+            @for (tipo_concorso of tipo_concorso_list; track tipo_concorso.value) {
               <option [value]="tipo_concorso.value">{{ tipo_concorso.text }}</option>
             }
           </select>
@@ -49,7 +50,8 @@
         <h6 appRequiredAsterisk="codice_fatturazione">Codice Fatturazione</h6>
         <section class="select-wrapper w-100">
           <select formControlName="codice_fatturazione">
-            @for (cod_fatt of codice_fatturazione$ | async; track cod_fatt.id) {
+            @let codice_fatturazione_list = codice_fatturazione$ | async;
+            @for (cod_fatt of codice_fatturazione_list; track cod_fatt.id) {
               <option [value]="cod_fatt.id">{{ cod_fatt.descrizione }}</option>
             }
           </select>
@@ -118,10 +120,12 @@
     </section>
     <section class="col-2">
       <article class="inserimento-atto-materia mb-3">
-        <h6 appRequiredAsterisk="tipo_pagamento">Modalità di Pagamento</h6>
+        <h6 appRequiredAsterisk="tipo_pagamento">Modalità Pagamento</h6>
         <section class="select-wrapper w-100">
           <select formControlName="tipo_pagamento">
-            @for (item of tipo_pagamento$ | async; track item.value) {
+            @let tipo_pagamento_list = tipo_pagamento$ | async;
+            <option (select)="tipo_pagamento?.reset()"></option>
+            @for (item of tipo_pagamento_list; track item.value) {
               <option [value]="item.value">{{ item.text }}</option>
             }
           </select>
@@ -149,7 +153,7 @@
     </section>
     <section class="col-12">
       <article class="inserimento-atto-text mb-3">
-        <h6>Testo</h6>
+        <h6 appRequiredAsterisk="testo">Testo</h6>
         <app-reset-field (changed)="resetField.emit($event)" fieldName="testo" [fieldsToReset]="fieldsToReset()" />
       </article>
       <app-ckeditor4-wrapper [form]="form()" fieldName="testo" />

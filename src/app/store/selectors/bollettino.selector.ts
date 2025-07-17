@@ -11,3 +11,4 @@ export const selectBollettiniDaFirmare = createSelector(
   (state: BollettinoState): GridData<BollettinoDaFirmare> | undefined => state.bollettiniDaFirmare,
 );
 export const selectTipologiaBollettino = createSelector(bollettinoState, (state: BollettinoState): ListItem[] | undefined => state.tipologiaBollettino);
+export const selectsottoTipoBollettino = createSelector(bollettinoState, (state: BollettinoState): ListItem[] | undefined => state.sottoTipoBollettino);

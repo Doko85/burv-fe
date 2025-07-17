@@ -30,6 +30,7 @@ export const {
   selectEnti_inserzionista,
   selectTariffario_atto,
   selectRifiuta_atto,
+  selectAct_number_valid,
 } = feature;
 
 export const effects = [GestioneAttoEffects];
