@@ -179,7 +179,7 @@ export type PasPviaForm = {
   cig: FormControl<string | null>;
   cup: FormControl<string | null>;
   numero_determina: FormControl<number | null>;
-  data_determina: FormControl<Date | null>;
+  data_determina: FormControl<string | null>;
   proponente: FormControl<string | null>;
   testo: FormControl<string>;
   // sottoscrivente: FormControl<number | undefined>;
@@ -235,7 +235,7 @@ export type AppaltiForm = {
   cig: FormControl<string | null>;
   cup: FormControl<string | null>;
   numero_determina: FormControl<number | null>;
-  data_determina: FormControl<Date | null>;
+  data_determina: FormControl<string | null>;
   tipo_pagamento: FormControl<number | undefined>;
   oggetto: FormControl<string>;
   testo: FormControl<string | null>;
@@ -263,7 +263,7 @@ export type EsitiGaraForm = {
   cig: FormControl<string | null>;
   cup: FormControl<string | null>;
   numero_determina: FormControl<number | null>;
-  data_determina: FormControl<Date | null>;
+  data_determina: FormControl<string | null>;
   tipo_pagamento: FormControl<number | undefined>;
   oggetto: FormControl<string>;
   testo: FormControl<string | null>;
@@ -293,7 +293,7 @@ export type AvvisiForm = {
   cig: FormControl<string | null>;
   cup: FormControl<string | null>;
   numero_determina: FormControl<number | null>;
-  data_determina: FormControl<Date | null>;
+  data_determina: FormControl<string | null>;
   tipo_pagamento: FormControl<number | undefined>;
   testo: FormControl<string | null>;
   // sottoscrivente: FormControl<number | null>;
@@ -320,7 +320,7 @@ export type AttiEntiVariForm = {
   cig: FormControl<string | null>;
   cup: FormControl<string | null>;
   numero_determina: FormControl<number | null>;
-  data_determina: FormControl<Date | null>;
+  data_determina: FormControl<string | null>;
   tipo_pagamento: FormControl<number | undefined>;
   materia: FormControl<number | undefined>;
   testo: FormControl<string | null>;

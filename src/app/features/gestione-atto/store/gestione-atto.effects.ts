@@ -120,19 +120,26 @@ export class GestioneAttoEffects {
                 filter((value) => !!value),
                 // map(() => GestioneAttoActions.saveAttoSuccess({ atto_id })),
                 map(() => {
-                  if (request.atto_request.fkStato > 1) {
-                    return AttoActions.setActionExecuted({ actionExecuted: true });
-                  } else {
-                    return GestioneAttoActions.saveAttoSuccess({ atto_id });
+                  switch (request.action) {
+                    case 'validate':
+                      return AttoActions.setActionExecuted({ actionExecuted: true });
+                    case 'save':
+                      return GestioneAttoActions.saveAttoSuccess({ atto_id });
+                    default:
+                      return GestioneAttoActions.saveAttoSuccess({ atto_id });
                   }
                 }),
               );
             } else {
               this.#notifService.addNotification('Atto salvato con successo e visibile all\'interno della sezione "Gestione Inserzioni"');
-              if (request.atto_request.fkStato > 1) {
-                return of(AttoActions.setActionExecuted({ actionExecuted: true }));
-              } else {
-                return of(GestioneAttoActions.saveAttoSuccess({ atto_id }));
+
+              switch (request.action) {
+                case 'validate':
+                  return of(AttoActions.setActionExecuted({ actionExecuted: true }));
+                case 'save':
+                  return of(GestioneAttoActions.saveAttoSuccess({ atto_id }));
+                default:
+                  return of(GestioneAttoActions.saveAttoSuccess({ atto_id }));
               }
             }
           }),

@@ -166,7 +166,7 @@ export class FormConcorsiComponent implements OnInit {
     return this.form().get('tipo_Concorso')?.value;
   }
 
-  get tipo_pagamento_form() {
+  get tipo_pagamento() {
     return this.form().get('tipo_pagamento');
   }
 }

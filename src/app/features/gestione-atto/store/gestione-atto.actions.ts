@@ -33,7 +33,7 @@ export const GestioneAttoActions = createActionGroup({
     GetEstrattoConcorsoSuccess: props<{ estratto_concorso: ListItem[] }>(),
     CheckActNumber: props<{ atto_request: AttoRequest; attachments: FileItem[] }>(),
     CheckActNumberIsValid: props<{ act_number_valid: boolean }>(),
-    SaveAtto: props<{ atto_request: AttoRequest; attachments: FileItem[] }>(),
+    SaveAtto: props<{ atto_request: AttoRequest; attachments: FileItem[]; action?: 'save' | 'validate' | null }>(),
     SaveAttoSuccess: props<{ atto_id: number }>(),
     GetFormule: props<{ filter: AzioneFormureRequest }>(),
     GetFormuleSuccess: props<{ formule: DefaultField[] }>(),
