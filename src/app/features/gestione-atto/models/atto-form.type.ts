@@ -195,7 +195,7 @@ export type ConcorsoForm = {
   ente_inserzionista: FormControl<string | null>;
   ente_inserzionista_code: FormControl<string | null>;
   ente_inserzionista_type: FormControl<number | null>;
-  tipo_ente: FormControl<number | undefined>;
+  tipo_ente: FormControl<number | null>;
   ente_autore: FormControl<string | null>;
   codice_fatturazione: FormControl<number | undefined>;
   // Codice ufficio
