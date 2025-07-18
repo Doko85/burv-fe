@@ -54,10 +54,17 @@
       *appHasFunctionality="'Azione_Atto_Elimina_Massivo'"
       class="btn btn-custom btn-outline-secondary"
       (click)="removeMany()"
+      [disabled]="!selectedItems.length"
       title="Elimina">
       Rifiuta
     </button>
-    <button type="button" *appHasFunctionality="'Azione_Atto_Valida_Massivo'" class="btn btn-custom btn-action" (click)="validateMany()" title="Valida">
+    <button
+      type="button"
+      *appHasFunctionality="'Azione_Atto_Valida_Massivo'"
+      class="btn btn-custom btn-action"
+      (click)="validateMany()"
+      [disabled]="!selectedItems.length"
+      title="Valida">
       Valida
     </button>
     <button
@@ -65,6 +72,7 @@
       *appHasFunctionality="'Azione_Atto_AssociaAlPersonale'"
       class="btn btn-custom btn-action"
       (click)="toggleAttachableStatus()"
+      [disabled]="!selectedItems.length"
       title="Cerca">
       Associabili al Bollettino del Personale
     </button>

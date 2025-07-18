@@ -48,6 +48,10 @@ export class BaseRicercaComponent {
 
   tableRef = viewChild(TableComponent, { read: TableComponent });
 
+  get selectedItems(): AttoResponse[] {
+    return this.tableRef()?.selectedItems || [];
+  }
+
   constructor(protected dialogService: DialogService) {
     this.store
       .select(selectActionExecuted)
