@@ -283,8 +283,8 @@ export type AvvisiForm = {
   ente_inserzionista: FormControl<string | null>;
   ente_inserzionista_code: FormControl<string | null>;
   ente_inserzionista_type: FormControl<number | null>;
-  tipo_ente: FormControl<number | undefined>;
-  ente_autore: FormControl<string | undefined>;
+  tipo_ente: FormControl<number | null>;
+  ente_autore: FormControl<string | null>;
   codice_fatturazione: FormControl<number | undefined>;
   // Codice ufficio
   cod_uni: FormControl<string | null>;
@@ -304,7 +304,10 @@ export type AvvisiForm = {
   indirizzo_email: FormControl<string | null>;
   split_payment: FormControl<boolean | null>;
   // importo_con_iva: FormControl<number | undefined>;
-} & BaseExtraFieldsType;
+  numero_atto: FormControl<string | null>;
+  data_atto: FormControl<string | null>;
+  oggetto: FormControl<string>;
+};
 
 export type AttiEntiVariForm = {
   ente_inserzionista: FormControl<string | null>;
