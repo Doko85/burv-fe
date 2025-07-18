@@ -23,7 +23,7 @@ export class TableComponent {
   actionsTemplate = input<TemplateRef<unknown> | null>(null);
   clickableRows = input<boolean>(false);
   dblClickableRows = input<boolean>(false);
-  labelOperazioni = input<string>('Operazioni');
+  labelOperazioni = input<string>('OPERAZIONI');
   clickedRow = output<any>();
   dblClickedRow = output<any>();
   paginatorChange = output<Paginator>();
