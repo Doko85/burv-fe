@@ -185,6 +185,7 @@ export default class InserimentoAttoComponent implements OnInit {
   wordcountConfigOggetto: Partial<WordCountConfig> = this.#viewService.wordcountOggettoConfig();
 
   ngOnInit(): void {
+    console.log(this.types());
     this.act_id = this.attoDetail?.()?.iD_ATTO;
     this.form = this.#viewService.initForm(this.data());
     this.tariffario_atto$ = this.#store.select(selectTariffario_atto);
