@@ -236,7 +236,10 @@ export default class InserimentoAttoComponent implements OnInit {
 
     this.#store
       .select(selectAct_number_valid)
-      .pipe(takeUntilDestroyed(this.#destroyRef))
+      .pipe(
+        distinctUntilChanged(() => false),
+        takeUntilDestroyed(this.#destroyRef),
+      )
       .subscribe({
         next: (act_number_valid) => {
           if (act_number_valid) {
@@ -337,6 +340,7 @@ export default class InserimentoAttoComponent implements OnInit {
   }
 
   async validate() {
+    this.#store.dispatch(GestioneAttoActions.checkActNumberIsValid({ act_number_valid: false }));
     if (!(await this.handlePartIII_IVDialogMessages())) {
       return;
     }

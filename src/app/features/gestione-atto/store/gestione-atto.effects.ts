@@ -88,7 +88,9 @@ export class GestioneAttoEffects {
       ofType(GestioneAttoActions.checkActNumber),
       switchMap((request) =>
         this.#httpService.CheckActNumber(request.atto_request).pipe(
-          map((isValid) => GestioneAttoActions.checkActNumberIsValid({ act_number_valid: isValid })),
+          map((isValid) => {
+            return GestioneAttoActions.checkActNumberIsValid({ act_number_valid: isValid });
+          }),
           catchError(() => {
             return of(GestioneAttoActions.checkActNumberIsValid({ act_number_valid: false }));
             // Oppure emetti una action dedicata tipo checkActNumberError

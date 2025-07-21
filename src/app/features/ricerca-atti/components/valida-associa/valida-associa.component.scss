@@ -1,0 +1,18 @@
+.oggetto {
+  max-height: 20%;
+  label {
+    vertical-align: top;
+  }
+  span {
+    max-height: 6em;
+    width: 90%;
+    border: 1px solid !important;
+    border-radius: 5px !important;
+    overflow: scroll;
+    overflow-block: auto;
+    overflow-inline: auto; 
+  }
+  textarea {
+    width: 90%;
+  }
+}
