@@ -9,7 +9,7 @@
             <input type="number" class="form-control hide-arrows" formControlName="idAtto" />
           </div>
           <div class="col-md-4">
-            <label class="input-title">Tipologia di Atto</label>
+            <label class="input-title">Tipologia Atto</label>
             <select formControlName="attoType" class="form-select burv-filter-select">
               @for (tipologia of attoTypes$ | async; track tipologia.value) {
                 <option [ngValue]="tipologia.value">{{ tipologia.text }}</option>
@@ -51,12 +51,12 @@
                     <input type="text" class="form-control" formControlName="oggetto" />
                   </div>
                   <div class="col-md-4">
-                    <label class="input-title">Data Atto</label>
-                    <input type="date" class="form-control" formControlName="dataAtto" />
-                  </div>
-                  <div class="col-md-4">
                     <label class="input-title">Data invio Atto</label>
                     <input type="date" class="form-control" formControlName="dataInvioAtto" />
+                  </div>
+                  <div class="col-md-4">
+                    <label class="input-title">Data Atto</label>
+                    <input type="date" class="form-control" formControlName="dataAtto" />
                   </div>
                   <div class="col-md-4">
                     <label class="input-title">Struttura</label>
@@ -95,27 +95,13 @@
       [data]="cercaAtto.values"
       [totalCount]="cercaAtto.totalCount"
       [actionsTemplate]="actionsTemplate"
-      [selectable]="userSessionService.userHasFunctionalities(['Azione_Atto_Valida_Massivo'])"
+      [selectable]="false"
       elementDiscriminator="idAtto"
       [dblClickableRows]="userSessionService.userHasFunctionalities(['Azione_Atto_Modifica'])"
       (dblClickedRow)="edit($event)"
       (paginatorChange)="onPageChanged($event)" />
   }
 </section>
-
-<footer>
-  <section class="action-groups">
-    <button
-      type="button"
-      *appHasFunctionality="'Azione_Atto_Valida_Massivo'"
-      class="btn btn-custom btn-action"
-      (click)="validateMany()"
-      [disabled]="!selectedItems.length"
-      title="Valida">
-      Valida
-    </button>
-  </section>
-</footer>
 
 <!-- #region templates -->
 <ng-template #dataAttoTpl let-row>
