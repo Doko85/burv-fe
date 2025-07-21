@@ -28,11 +28,11 @@ export default class AttiValidati34Component implements OnInit {
   handleClick(key: DashboardDataItemKey | string): void {
     switch (key) {
       case 'ATTI_VALIDATI': {
-        this.#router.navigateByUrl('validati-I-II/validati');
+        this.#router.navigateByUrl('validati-III-IV/validati');
         break;
       }
       case 'ATTI_ASSOCIATI': {
-        this.#router.navigateByUrl('validati-I-II/associati');
+        this.#router.navigateByUrl('validati-III-IV/associati');
         break;
       }
     }
