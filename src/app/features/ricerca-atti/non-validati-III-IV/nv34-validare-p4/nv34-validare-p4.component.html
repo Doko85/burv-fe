@@ -50,15 +50,6 @@
   <section class="action-groups">
     <button
       type="button"
-      *appHasFunctionality="'Azione_Atto_Rifiuta_Massivo'"
-      class="btn btn-custom btn-outline-secondary"
-      (click)="rejectMany()"
-      [disabled]="!selectedItems.length"
-      title="Rifiuta">
-      Rifiuta
-    </button>
-    <button
-      type="button"
       *appHasFunctionality="'Azione_Atto_Valida_Massivo'"
       class="btn btn-custom btn-action"
       (click)="validateMany()"
