@@ -7,11 +7,7 @@
         <div class="col-4"><label class="title-in-line">Tipologia Atto:</label> {{ atto.dsTipoAtto }}</div>
         <div class="col-4"><label class="title-in-line">Data Atto:</label> {{ atto.dtDataAtto | customDate }}</div>
         <div class="col-4"><label class="title-in-line">Numero:</label> {{ atto.numAtto }}</div>
-        <div class="oggetto col-12">
-          <label class="title-in-line">Oggetto:</label>
-          <!-- <textarea disabled [innerHTML]="atto.dsOggetto ?? atto.dsOggettoTxt" rows="2"></textarea> -->
-          <span class="d-inline-flex" [innerHTML]="atto.dsOggetto ?? atto.dsOggettoTxt"></span>
-        </div>
+        <div class="oggetto col-12"><label class="title-in-line">Oggetto:</label><span [innerHTML]="atto.dsOggetto ?? atto.dsOggettoTxt"></span></div>
         <div class="col-4"><label class="title-in-line">Ente:</label> {{ atto.enteInserzionistaName }}</div>
       </div>
     </div>
