@@ -36,6 +36,9 @@ export const metaReducers = [
       {
         bollettino: ['tipologiaBollettino'],
       },
+      {
+        'gestione-atto': ['materia', 'atto_integrale', 'prefisso_strutture', 'types', 'tipologie_enti'],
+      },
     ],
     storage: window.sessionStorage,
     rehydrate: true,

@@ -9,7 +9,7 @@ export class Nv12DdrOdrOggValidareViewService {
     return [
       { propName: 'idAtto', label: 'codice interno', template: null },
       { propName: 'dsTipoAtto', label: 'tipologia', template: null },
-      { propName: 'struttura', label: 'struttura', template: null },
+      { propName: 'strutturaName', label: 'struttura', template: null },
       { propName: 'numAtto', label: 'n. atto', template: null },
       { propName: 'dtDataAtto', label: 'data atto', template: dataAttoTpl },
       { propName: 'dsOggettoTxt', label: 'oggetto', template: null, isClampable: true, bodyClass: 'w-500px' },
