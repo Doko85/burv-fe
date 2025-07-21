@@ -88,20 +88,6 @@
   }
 </section>
 
-<footer>
-  <section class="action-groups">
-    <button
-      type="button"
-      *appHasFunctionality="'Azione_Atto_Valida_Massivo'"
-      class="btn btn-custom btn-action"
-      (click)="validateMany()"
-      [disabled]="!selectedItems.length"
-      title="Valida">
-      Valida
-    </button>
-  </section>
-</footer>
-
 <!-- #region templates -->
 <ng-template #dataAttoTpl let-row>
   {{ row.dtDataAtto | date }}

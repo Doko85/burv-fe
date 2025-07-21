@@ -16,7 +16,7 @@ export class NV34VediTuttiViewService {
       { propName: 'numAtto', label: 'n. atto', template: null },
       { propName: 'dtDataAtto', label: 'data atto', template: dataAttoTpl },
       { propName: 'dataInvioAtto', label: 'data invio atto', template: dataInvioAttoTpl },
-      { propName: 'dsStato', label: 'stato', template: null },
+      { propName: 'dsStato', label: 'stato atto', template: null },
     ];
   }
 
