@@ -37,6 +37,7 @@ export class FormDpgrOpgrComponent implements OnInit {
   filesChanged = output<FileItem[]>();
   tipo_atto = input.required<ListItem>();
   wordcountConfigOggetto = input.required<Partial<WordCountConfig> | undefined>();
+  id_act = input<number>();
 
   readonly #destroyRef = inject(DestroyRef);
   readonly #store = inject(Store);

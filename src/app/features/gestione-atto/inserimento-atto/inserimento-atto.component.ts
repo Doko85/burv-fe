@@ -277,7 +277,7 @@ export default class InserimentoAttoComponent implements OnInit {
   }
 
   updateAttachments(attachments: FileItem[]) {
-    this.fileItems = attachments;
+    this.fileItems = structuredClone(attachments);
   }
 
   resetFields(): void {
@@ -385,7 +385,8 @@ export default class InserimentoAttoComponent implements OnInit {
       confirmLabel: 'Conferma',
       rejectLabel: 'Annulla',
       confirm: () => {
-        this.#store.dispatch(AttoActions.pDFPreview({ atto }));
+        const atto = this.getAttoRequest() as AttoRequest;
+        this.#store.dispatch(AttoActions.pDFPreview({ atto_request: atto as AttoRequest, attachments: this.fileItems }));
       },
     };
 
@@ -403,7 +404,7 @@ export default class InserimentoAttoComponent implements OnInit {
       confirmLabel: 'Conferma',
       rejectLabel: 'Annulla',
       confirm: () => {
-        this.#store.dispatch(AttoActions.hTMLPreview({ atto }));
+        this.#store.dispatch(AttoActions.hTMLPreview({ atto_request: atto as AttoRequest, attachments: this.fileItems }));
       },
     };
 

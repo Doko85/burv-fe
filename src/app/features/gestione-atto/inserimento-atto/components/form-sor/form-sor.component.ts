@@ -30,6 +30,7 @@ export class FormSorComponent implements OnInit {
   filesChanged = output<FileItem[]>();
   tipo_atto = input.required<ListItem>();
   wordcountConfigOggetto = input.required<Partial<WordCountConfig>>();
+  id_act = input<number>();
 
   readonly #store = inject(Store);
 

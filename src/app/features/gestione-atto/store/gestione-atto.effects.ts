@@ -135,7 +135,7 @@ export class GestioneAttoEffects {
             if (!request.atto_request.idAtto && !!atto_id) {
               const dialogRef = this.#dialogService.open(ConfirmDialogComponent, {
                 data: {
-                  message: "L'atto è stato inserito ed ha codice interno <strong>" + atto_id + '</strong>',
+                  message: 'Atto inserito con successo <br> Codice interno: <strong>' + atto_id + '</strong>',
                   showReject: false,
                   confirmLabel: 'Ok',
                 },
