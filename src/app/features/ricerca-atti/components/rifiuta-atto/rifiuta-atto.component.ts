@@ -76,8 +76,6 @@ export class RifiutaAttoComponent implements AfterViewInit {
       ...{ body: this.getHtmlFinale() },
     };
 
-    console.log(request);
-
     this.store.dispatch(AttoActions.rejectAct({ reject_act: request }));
 
     this.dialogRef.close();

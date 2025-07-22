@@ -24,7 +24,7 @@ export class Nv34BozzaViewService {
 
   handleEnteInserzionistaColumn(): TableColumn[] {
     if (this.userSessionService.selectedRole()?.description === Roles.NEW_AMMINISTRATORE) {
-      return [{ propName: 'enteInserzionista', label: 'ente inserzionista', template: null }];
+      return [{ propName: 'enteInserzionistaName', label: 'ente inserzionista', template: null }];
     } else {
       return [];
     }

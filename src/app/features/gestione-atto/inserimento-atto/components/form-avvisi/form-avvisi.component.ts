@@ -42,6 +42,7 @@ export class FormAvvisiComponent implements OnInit {
   filesChanged = output<FileItem[]>();
 
   tipo_atto = input.required<ListItem>();
+  id_act = input<number>();
 
   splitPaymentList: ListItem[] = SPLIT_PAYMENT;
 
