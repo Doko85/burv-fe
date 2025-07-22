@@ -103,7 +103,13 @@
 
 <footer>
   <section class="action-groups">
-    <button type="button" *appHasFunctionality="'Azione_Atto_Valida_Massivo'" class="btn btn-custom btn-action" (click)="validateMany()" title="Valida/Associa">
+    <button
+      type="button"
+      *appHasFunctionality="'Azione_Atto_Valida_Massivo'"
+      class="btn btn-custom btn-action"
+      (click)="validateMany()"
+      [disabled]="!selectedItems.length"
+      title="Valida/Associa">
       Valida/Associa
     </button>
   </section>

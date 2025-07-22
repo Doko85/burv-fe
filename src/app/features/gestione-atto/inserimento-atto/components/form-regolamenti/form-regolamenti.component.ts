@@ -45,6 +45,7 @@ export class FormRegolamentiComponent implements OnInit {
   fileItems = input<FileItem[]>([]);
   filesChanged = output<FileItem[]>();
   wordcountConfigOggetto = input.required<Partial<WordCountConfig> | undefined>();
+  id_act = input<number>();
 
   readonly #store = inject(Store);
   readonly #destroyRef = inject(DestroyRef);

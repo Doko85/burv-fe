@@ -71,8 +71,32 @@ export class AttoHttpService {
     });
   }
 
-  downloadHTMLPreview(atto: AttoRequest): Observable<HttpResponse<Blob>> {
-    return this.#http.post(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/htmlPreview`, atto, {
+  downloadAnnesso(id_act: number, id_attachment: number): Observable<HttpResponse<Blob>> {
+    return this.#http.get(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/${id_act}/DownloadAttachmentAtto/${id_attachment}`, {
+      observe: 'response',
+      responseType: 'blob',
+    });
+  }
+
+  downloadHTMLPreview(atto_request: AttoRequest, attachments: FileItem[]): Observable<HttpResponse<Blob>> {
+    const form_data = new FormData();
+
+    attachments.forEach((item) => {
+      if (item.file) form_data.append('files', item.file, item.file.name);
+    });
+
+    for (const [key, value] of Object.entries(atto_request)) {
+      if (Array.isArray(value)) {
+        value.forEach((item) => {
+          form_data.append(key, JSON.stringify(item));
+        });
+      } else if (typeof value === 'object' && value !== null) {
+        form_data.append(key, JSON.stringify(value));
+      } else {
+        form_data.append(key, value !== null && value !== undefined ? value.toString() : '');
+      }
+    }
+    return this.#http.post(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/htmlPreview`, form_data, {
       observe: 'response',
       responseType: 'blob',
     });
@@ -87,8 +111,25 @@ export class AttoHttpService {
     });
   }
 
-  downloadPDFPreview(atto: AttoRequest): Observable<HttpResponse<Blob>> {
-    return this.#http.post(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/pdfPreview`, atto, {
+  downloadPDFPreview(atto_request: AttoRequest, attachments: FileItem[]): Observable<HttpResponse<Blob>> {
+    const form_data = new FormData();
+
+    attachments.forEach((item) => {
+      if (item.file) form_data.append('files', item.file, item.file.name);
+    });
+
+    for (const [key, value] of Object.entries(atto_request)) {
+      if (Array.isArray(value)) {
+        value.forEach((item) => {
+          form_data.append(key, JSON.stringify(item));
+        });
+      } else if (typeof value === 'object' && value !== null) {
+        form_data.append(key, JSON.stringify(value));
+      } else {
+        form_data.append(key, value !== null && value !== undefined ? value.toString() : '');
+      }
+    }
+    return this.#http.post(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/pdfPreview`, form_data, {
       observe: 'response',
       responseType: 'blob',
     });

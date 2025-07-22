@@ -5,147 +5,138 @@
  * @history v1.0 at 2013-05-09 by onderceylan, v1.1 at 2013-08-27 by ppkrauss.
  */
 
-CKEDITOR.plugins.add('texttransform',
-    {
+CKEDITOR.plugins.add('texttransform', {
+  // define lang codes for available lang files here
+  lang: 'en,tr',
 
-        // define lang codes for available lang files here
-        lang: 'en,tr',
+  // plugin initialise
+  init: function (editor) {
+    // set num for switcher loop
+    var num = 0;
 
-        // plugin initialise
-        init: function(editor)
-        {
-            // set num for switcher loop
-            var num = 0;
+    var transformSelectedText = function (editor, transformFunc) {
+      var selection = editor.getSelection();
+      length = selection.getSelectedText().length;
+      if (length > 0) {
+        selection.lock();
+        var range = selection.getRanges()[0],
+          walker = new CKEDITOR.dom.walker(range),
+          node,
+          nodeText;
 
-            // add transformTextSwitch command to be used with button
-            editor.addCommand('transformTextSwitch',
-                {
-                    exec : function()
-                    {
-                        var selection = editor.getSelection();
-                        var commandArray = ['transformTextToUppercase', 'transformTextToLowercase', 'transformTextCapitalize'];
-
-                        if (selection.getSelectedText().length > 0) {
-
-                            selection.lock();
-
-                            editor.execCommand( commandArray[num] );
-
-                            selection.unlock(true);
-
-                            if (num < commandArray.length - 1) {
-                                num++;
-                            } else {
-                                num = 0;
-                            }
-
-                        }
-                    }
-                });
-
-            // add transformTextToUppercase command to be used with buttons and 'execCommand' method
-            editor.addCommand('transformTextToUppercase',
-                {
-                    exec : function()
-                    {
-                        var selection = editor.getSelection();
-                        if (selection.getSelectedText().length > 0) {
-				var ranges = selection.getRanges(),
-				    walker = new CKEDITOR.dom.walker( ranges[0] ), 
-				    node;
-				while ( ( node = walker.next() ) ) 
-					if ( node.type == CKEDITOR.NODE_TEXT && node.getText() ) 
-						if (editor.langCode == "tr") {
-							node.$.textContent = node.$.textContent.trToUpperCase();
-						} else {
-							node.$.textContent = node.$.textContent.toLocaleUpperCase();		
-						}
-                        }//if
-                    } //func
-                });
-
-            // add transformTextToUppercase command to be used with buttons and 'execCommand' method
-            editor.addCommand('transformTextToLowercase',
-                {
-                    exec : function()
-                    {
-                        var selection = editor.getSelection();
-                        if (selection.getSelectedText().length > 0) {
-				var ranges = selection.getRanges(),
-				    walker = new CKEDITOR.dom.walker( ranges[0] ), 
-				    node;
-				while ( ( node = walker.next() ) ) 
-					if ( node.type == CKEDITOR.NODE_TEXT && node.getText() ) 
-						if (editor.langCode == "tr") {
-							node.$.textContent = node.$.textContent.trToLowerCase();
-						} else {
-							node.$.textContent = node.$.textContent.toLocaleLowerCase();		
-						}
-						
-                        }//if
-
-                    }
-                });
-
-            // add transformTextCapitalize command to be used with buttons and 'execCommand' method
-            editor.addCommand( 'transformTextCapitalize',
-                {
-                    exec : function()
-                    {
-                        var selection = editor.getSelection();
-                        if (selection.getSelectedText().length > 0) {
-				var ranges = selection.getRanges(),
-				    walker = new CKEDITOR.dom.walker( ranges[0] ), 
-				    node;
-				while ( ( node = walker.next() ) ) 
-					if ( node.type == CKEDITOR.NODE_TEXT && node.getText() )
-						node.$.textContent = node.$.textContent.replace(
-							/[^\s]\S*/g, 
-							function(txt){
-								if (editor.langCode == "tr") {
-									return  txt.charAt(0).trToUpperCase() + 
-										txt.substr(1).trToLowerCase();
-								} else {
-									return  txt.charAt(0).toLocaleUpperCase() + 
-										txt.substr(1).toLocaleLowerCase();
-								}
-							
-							}
-						);
-                        }//if
-                    }
-                });
-
-            // add TransformTextSwitcher button to editor
-            editor.ui.addButton('TransformTextSwitcher',
-                {
-                    label: editor.lang.texttransform.transformTextSwitchLabel,
-                    command: 'transformTextSwitch',
-                    icon: this.path + 'images/transformSwitcher.png'
-                } );
-
-            // add TransformTextToLowercase button to editor
-            editor.ui.addButton('TransformTextToLowercase',
-                {
-                    label: editor.lang.texttransform.transformTextToLowercaseLabel,
-                    command: 'transformTextToLowercase',
-                    icon: this.path + 'images/transformToLower.png'
-                } );
-
-            // add TransformTextToUppercase button to editor
-            editor.ui.addButton('TransformTextToUppercase',
-                {
-                    label: editor.lang.texttransform.transformTextToUppercaseLabel,
-                    command: 'transformTextToUppercase',
-                    icon: this.path + 'images/transformToUpper.png'
-                } );
-
-            // add TransformTextCapitalize button to editor
-            editor.ui.addButton('TransformTextCapitalize',
-                {
-                    label: editor.lang.texttransform.transformTextCapitalizeLabel,
-                    command: 'transformTextCapitalize',
-                    icon: this.path + 'images/transformCapitalize.png'
-                } );
+        while ((node = walker.next())) {
+          if (node.type == CKEDITOR.NODE_TEXT && node.getText()) {
+            nodeText = node.$.textContent;
+            if (node.equals(range.startContainer)) {
+              nodeText =
+                nodeText.substr(0, range.startOffset) +
+                transformFunc(nodeText.substr(range.startOffset, length)) +
+                nodeText.substr(range.startOffset + length);
+            } else if (node.equals(range.endContainer)) {
+              nodeText = transformFunc(nodeText.substr(0, range.endOffset)) + nodeText.substr(range.endOffset);
+            } else {
+              nodeText = transformFunc(nodeText);
+            }
+            node.$.textContent = nodeText;
+          }
         }
-    } );
+        selection.unlock(true);
+      }
+    };
+
+    // add transformTextSwitch command to be used with button
+    editor.addCommand('transformTextSwitch', {
+      exec: function () {
+        var selection = editor.getSelection();
+        var commandArray = ['transformTextToUppercase', 'transformTextToLowercase', 'transformTextCapitalize'];
+
+        if (selection.getSelectedText().length > 0) {
+          selection.lock();
+
+          editor.execCommand(commandArray[num]);
+
+          selection.unlock(true);
+
+          if (num < commandArray.length - 1) {
+            num++;
+          } else {
+            num = 0;
+          }
+        }
+      },
+    });
+
+    // add transformTextToUppercase command to be used with buttons and 'execCommand' method
+    editor.addCommand('transformTextToUppercase', {
+      exec: function () {
+        transformSelectedText(editor, function (text) {
+          if (editor.langCode == 'tr') {
+            return text.trToUpperCase();
+          } else {
+            return text.toLocaleUpperCase();
+          }
+        });
+      },
+    });
+
+    // add transformTextToUppercase command to be used with buttons and 'execCommand' method
+    editor.addCommand('transformTextToLowercase', {
+      exec: function () {
+        transformSelectedText(editor, function (text) {
+          if (editor.langCode == 'tr') {
+            return text.trToLowerCase();
+          } else {
+            return text.toLocaleLowerCase();
+          }
+        });
+      },
+    });
+
+    // add transformTextCapitalize command to be used with buttons and 'execCommand' method
+    editor.addCommand('transformTextCapitalize', {
+      exec: function () {
+        transformSelectedText(editor, function (text) {
+          return text.replace(/[^\s]\S*/g, function (word) {
+            if (editor.langCode == 'tr') {
+              return word.charAt(0).trToUpperCase() + word.substr(1).trToLowerCase();
+            } else {
+              return word.charAt(0).toLocaleUpperCase() + word.substr(1).toLocaleLowerCase();
+            }
+          });
+        });
+      },
+    });
+
+    // add TransformTextSwitcher button to editor
+    editor.ui.addButton('TransformTextSwitcher', {
+      label: editor.lang.texttransform.transformTextSwitchLabel,
+      command: 'transformTextSwitch',
+      icon: this.path + 'images/transformSwitcher.png',
+      toolbar: 'texttransform',
+    });
+
+    // add TransformTextToLowercase button to editor
+    editor.ui.addButton('TransformTextToLowercase', {
+      label: editor.lang.texttransform.transformTextToLowercaseLabel,
+      command: 'transformTextToLowercase',
+      icon: this.path + 'images/transformToLower.png',
+      toolbar: 'texttransform',
+    });
+
+    // add TransformTextToUppercase button to editor
+    editor.ui.addButton('TransformTextToUppercase', {
+      label: editor.lang.texttransform.transformTextToUppercaseLabel,
+      command: 'transformTextToUppercase',
+      icon: this.path + 'images/transformToUpper.png',
+      toolbar: 'texttransform',
+    });
+
+    // add TransformTextCapitalize button to editor
+    editor.ui.addButton('TransformTextCapitalize', {
+      label: editor.lang.texttransform.transformTextCapitalizeLabel,
+      command: 'transformTextCapitalize',
+      icon: this.path + 'images/transformCapitalize.png',
+      toolbar: 'texttransform',
+    });
+  },
+});

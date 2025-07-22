@@ -48,6 +48,10 @@ export class BaseRicercaComponent {
 
   tableRef = viewChild(TableComponent, { read: TableComponent });
 
+  get selectedItems(): AttoResponse[] {
+    return this.tableRef()?.selectedItems || [];
+  }
+
   constructor(protected dialogService: DialogService) {
     this.store
       .select(selectActionExecuted)
@@ -131,7 +135,7 @@ export class BaseRicercaComponent {
           this.search();
         },
       },
-      header: 'Valida Atto',
+      header: 'Valida/Associa Atto',
       width: '70%',
     });
   }

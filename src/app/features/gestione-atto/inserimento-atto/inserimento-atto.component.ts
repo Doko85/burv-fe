@@ -185,6 +185,7 @@ export default class InserimentoAttoComponent implements OnInit {
   wordcountConfigOggetto: Partial<WordCountConfig> = this.#viewService.wordcountOggettoConfig();
 
   ngOnInit(): void {
+    console.log(this.types());
     this.act_id = this.attoDetail?.()?.iD_ATTO;
     this.form = this.#viewService.initForm(this.data());
     this.tariffario_atto$ = this.#store.select(selectTariffario_atto);
@@ -236,7 +237,10 @@ export default class InserimentoAttoComponent implements OnInit {
 
     this.#store
       .select(selectAct_number_valid)
-      .pipe(takeUntilDestroyed(this.#destroyRef))
+      .pipe(
+        distinctUntilChanged(() => false),
+        takeUntilDestroyed(this.#destroyRef),
+      )
       .subscribe({
         next: (act_number_valid) => {
           if (act_number_valid) {
@@ -256,7 +260,7 @@ export default class InserimentoAttoComponent implements OnInit {
                   this.dialogRef?.close();
                 },
               },
-              header: 'Valida Atto',
+              header: 'Valida/Associa Atto',
               width: '70%',
             });
           }
@@ -273,7 +277,7 @@ export default class InserimentoAttoComponent implements OnInit {
   }
 
   updateAttachments(attachments: FileItem[]) {
-    this.fileItems = attachments;
+    this.fileItems = structuredClone(attachments);
   }
 
   resetFields(): void {
@@ -337,6 +341,7 @@ export default class InserimentoAttoComponent implements OnInit {
   }
 
   async validate() {
+    this.#store.dispatch(GestioneAttoActions.checkActNumberIsValid({ act_number_valid: false }));
     if (!(await this.handlePartIII_IVDialogMessages())) {
       return;
     }
@@ -380,7 +385,8 @@ export default class InserimentoAttoComponent implements OnInit {
       confirmLabel: 'Conferma',
       rejectLabel: 'Annulla',
       confirm: () => {
-        this.#store.dispatch(AttoActions.pDFPreview({ atto }));
+        const atto = this.getAttoRequest() as AttoRequest;
+        this.#store.dispatch(AttoActions.pDFPreview({ atto_request: atto as AttoRequest, attachments: this.fileItems }));
       },
     };
 
@@ -398,7 +404,7 @@ export default class InserimentoAttoComponent implements OnInit {
       confirmLabel: 'Conferma',
       rejectLabel: 'Annulla',
       confirm: () => {
-        this.#store.dispatch(AttoActions.hTMLPreview({ atto }));
+        this.#store.dispatch(AttoActions.hTMLPreview({ atto_request: atto as AttoRequest, attachments: this.fileItems }));
       },
     };
 
