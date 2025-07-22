@@ -18,7 +18,7 @@ export class Nv12DpgrOpgr143ViewService {
 
   getEmptyForm(): FormGroup {
     return new FormGroup({
-      idAtto: new FormControl(),
+      struttura: new FormControl(),
       tipologia: new FormControl(),
       oggetto: new FormControl(),
       dataAtto: new FormControl(),

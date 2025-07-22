@@ -12,9 +12,9 @@ export class Nv34ValidareP4ViewService {
       { propName: 'idAtto', label: 'codice interno', template: null },
       { propName: 'enteInserzionista', label: 'ente inserzionista', template: null },
       { propName: 'dsOggettoTxt', label: 'oggetto', template: null, isClampable: true, bodyClass: 'w-500px' },
+      { propName: 'numAtto', label: 'n. atto', template: null },
       { propName: 'dtDataAtto', label: 'data atto', template: dataAttoTpl },
       { propName: 'dtDataInvioAtto', label: 'data invio atto', template: dataInvioAttoTpl },
-      { propName: 'numAtto', label: 'n. atto', template: null },
     ];
   }
 
