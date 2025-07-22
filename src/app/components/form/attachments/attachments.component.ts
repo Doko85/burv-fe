@@ -1,6 +1,9 @@
+import { Store } from '@ngrx/store';
+import { AttoActions } from '@store/actions/atto.actions';
+
 import { CdkDragDrop, DragDropModule, moveItemInArray } from '@angular/cdk/drag-drop';
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, input, OnInit, output, ViewEncapsulation } from '@angular/core';
+import { Component, inject, input, OnInit, output, ViewEncapsulation } from '@angular/core';
 
 import { AlertType } from './models/alert.type';
 import { FileItem } from './models/file';
@@ -16,7 +19,7 @@ import { FileSizePipe } from './pipes/file-size.pipe';
 export class AttachmentsComponent implements OnInit {
   ngOnInit(): void {
     if (this.fileItems()) {
-      this.fileItemsInternal = this.fileItems();
+      this.fileItemsInternal = structuredClone(this.fileItems());
     }
     if (this.fileItemsInternal && this.fileItemsInternal.length > 0) {
       this.sortByPosition();
@@ -24,7 +27,9 @@ export class AttachmentsComponent implements OnInit {
       this.fileItemsInternal = [];
     }
   }
+  readonly #store = inject(Store);
   fileItems = input<FileItem[]>([]);
+  id_act = input<number>();
   fileItemsInternal: FileItem[] = [];
   fieldName = input.required<string, string>({ transform: (value: string) => `file_upload_${value}` });
   maxFileSize = input.required<number>();
@@ -40,7 +45,7 @@ export class AttachmentsComponent implements OnInit {
     const { files } = event.target as HTMLInputElement;
     if (files) {
       Array.from(files).forEach((file) => {
-        const item = { file, nomeFile: file.name, ordinamento: 0, dimensione: file.size };
+        const item = { file, nomeFile: file.name, nomeFileOriginale: file.name, ordinamento: 0, dimensione: file.size };
         if (this.fileHasError(file)) {
           this.handleError(item);
         } else {
@@ -53,22 +58,27 @@ export class AttachmentsComponent implements OnInit {
   }
 
   sortByPosition(): void {
-    this.fileItemsInternal.sort((a, b) => a.ordinamento - b.ordinamento);
+    this.fileItemsInternal = this.fileItemsInternal.toSorted((a, b) => a.ordinamento - b.ordinamento);
     this.updatePositions();
+    // this.fileItemsInternal.sort((a, b) => a.ordinamento - b.ordinamento);
   }
 
   sortByDefault(): void {
-    this.fileItemsInternal.sort((a, b) => a.nomeFile!.localeCompare(b.nomeFile!, undefined, { numeric: true, sensitivity: 'base' }));
+    this.fileItemsInternal = this.fileItemsInternal.toSorted((a, b) =>
+      a.nomeFile!.localeCompare(b.nomeFile!, undefined, { numeric: true, sensitivity: 'base' }),
+    );
     this.updatePositions();
   }
 
   updatePositions(): void {
-    this.fileItemsInternal.forEach((f, i) => (f.ordinamento = i));
+    // this.fileItemsInternal.forEach((f, i) => (f.ordinamento = i));
+    this.fileItemsInternal = this.fileItemsInternal.map((el, i) => ({ ...el, ordinamento: i }));
     this.filesChanged.emit(this.fileItemsInternal);
   }
 
   onRemoveFile(index: number): void {
-    this.fileItemsInternal.splice(index, 1);
+    // this.fileItemsInternal.splice(index, 1);
+    this.fileItemsInternal = this.fileItemsInternal.toSpliced(index, 1);
     this.updatePositions();
   }
 
@@ -96,7 +106,7 @@ export class AttachmentsComponent implements OnInit {
 
   downloadFile(file: FileItem): void {
     if (file.idAllegato) {
-      console.log('Chiamata scarica allegato by id da implementare: ', file);
+      this.#store.dispatch(AttoActions.downloadAnnesso({ id_act: this.id_act()!, id_attachment: file.idAllegato }));
     } else if (file.file) {
       const url = URL.createObjectURL(file.file);
       const a = document.createElement('a');

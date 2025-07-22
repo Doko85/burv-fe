@@ -28,6 +28,7 @@
               [fileItems]="fileItems"
               [tipo_atto]="tipo_atto!"
               [form]="form.controls.extra_fields"
+              [id_act]="this.attoDetail?.()?.iD_ATTO"
               [fieldsToReset]="fieldsToReset()"
               (resetField)="toggleFieldToReset($event)"
               (filesChanged)="updateAttachments($event)"
@@ -37,6 +38,7 @@
               [fileItems]="fileItems"
               [tipo_atto]="tipo_atto!"
               [form]="form.controls.extra_fields"
+              [id_act]="this.attoDetail?.()?.iD_ATTO"
               [fieldsToReset]="fieldsToReset()"
               (resetField)="toggleFieldToReset($event)"
               (filesChanged)="updateAttachments($event)"
@@ -45,6 +47,7 @@
               *showField="[tipi_atto.CIRCOLARI]; tipoAtto: tipo_atto?.text"
               [fileItems]="fileItems"
               [form]="form.controls.extra_fields"
+              [id_act]="this.attoDetail?.()?.iD_ATTO"
               [fieldsToReset]="fieldsToReset()"
               (resetField)="toggleFieldToReset($event)"
               (filesChanged)="updateAttachments($event)"
@@ -55,6 +58,7 @@
                 tipoAtto: tipo_atto?.text
               "
               [form]="form.controls.extra_fields"
+              [id_act]="this.attoDetail?.()?.iD_ATTO"
               [fieldsToReset]="fieldsToReset()"
               [fileItems]="fileItems"
               [tipo_atto]="tipo_atto!"
@@ -66,6 +70,7 @@
               *showField="[tipi_atto.DECRETI_DEI_DIRIGENTI_REGIONALI, tipi_atto.ORDINANZE_DIRIGENTI_REGIONALI]; tipoAtto: tipo_atto?.text"
               [tipo_atto]="tipo_atto!"
               [form]="form.controls.extra_fields"
+              [id_act]="this.attoDetail?.()?.iD_ATTO"
               [fieldsToReset]="fieldsToReset()"
               [fileItems]="fileItems"
               (resetField)="toggleFieldToReset($event)"
@@ -83,6 +88,7 @@
               "
               [tipo_atto]="tipo_atto!"
               [form]="form.controls.extra_fields"
+              [id_act]="this.attoDetail?.()?.iD_ATTO"
               [fieldsToReset]="fieldsToReset()"
               [fileItems]="fileItems"
               (resetField)="toggleFieldToReset($event)"
@@ -93,6 +99,7 @@
               *showField="[tipi_atto.DELIBERAZIONI_UFFICIO_DI_PRESIDENZA_DEL_CONSIGLIO_REGIONALE]; tipoAtto: tipo_atto?.text"
               [tipo_atto]="tipo_atto!"
               [form]="form.controls.extra_fields"
+              [id_act]="this.attoDetail?.()?.iD_ATTO"
               [fieldsToReset]="fieldsToReset()"
               [fileItems]="fileItems"
               (resetField)="toggleFieldToReset($event)"
@@ -103,6 +110,7 @@
               *showField="[tipi_atto.DELIBERAZIONI_DEL_CONSIGLIO_REGIONALE]; tipoAtto: tipo_atto?.text"
               [tipo_atto]="tipo_atto!"
               [form]="form.controls.extra_fields"
+              [id_act]="this.attoDetail?.()?.iD_ATTO"
               [fieldsToReset]="fieldsToReset()"
               [fileItems]="fileItems"
               (resetField)="toggleFieldToReset($event)"
@@ -113,6 +121,7 @@
               *showField="[tipi_atto.DELIBERAZIONI_DELLA_GIUNTA_REGIONALE]; tipoAtto: tipo_atto?.text"
               [tipo_atto]="tipo_atto!"
               [form]="form.controls.extra_fields"
+              [id_act]="this.attoDetail?.()?.iD_ATTO"
               [fieldsToReset]="fieldsToReset()"
               [fileItems]="fileItems"
               (resetField)="toggleFieldToReset($event)"
@@ -123,6 +132,7 @@
               *showField="[tipi_atto.SENTENZE_ORDINANZE_RICORSI]; tipoAtto: tipo_atto?.text"
               [tipo_atto]="tipo_atto!"
               [form]="form.controls.extra_fields"
+              [id_act]="this.attoDetail?.()?.iD_ATTO"
               [fieldsToReset]="fieldsToReset()"
               [fileItems]="fileItems"
               (resetField)="toggleFieldToReset($event)"
@@ -133,6 +143,7 @@
               *showField="[tipi_atto.PROCEDURA_ABILITATIVA_SEMPLIFICATA, tipi_atto.PROCEDIMENTI_VIA]; tipoAtto: tipo_atto?.text"
               [tipo_atto]="tipo_atto!"
               [form]="form.controls.extra_fields"
+              [id_act]="this.attoDetail?.()?.iD_ATTO"
               [fileItems]="fileItems"
               (resetField)="toggleFieldToReset($event)"
               [fieldsToReset]="fieldsToReset()"
@@ -144,6 +155,7 @@
               *showField="[tipi_atto.CONCORSI]; tipoAtto: tipo_atto?.text"
               [tipo_atto]="tipo_atto!"
               [form]="form.controls.extra_fields"
+              [id_act]="this.attoDetail?.()?.iD_ATTO"
               [fileItems]="fileItems"
               (resetField)="toggleFieldToReset($event)"
               [fieldsToReset]="fieldsToReset()"
@@ -155,6 +167,7 @@
               *showField="[tipi_atto.APPALTI]; tipoAtto: tipo_atto?.text"
               [tipo_atto]="tipo_atto!"
               [form]="form.controls.extra_fields"
+              [id_act]="this.attoDetail?.()?.iD_ATTO"
               [fileItems]="fileItems"
               (resetField)="toggleFieldToReset($event)"
               [fieldsToReset]="fieldsToReset()"
@@ -166,6 +179,7 @@
               *showField="[tipi_atto.ESITI_DI_GARA]; tipoAtto: tipo_atto?.text"
               [tipo_atto]="tipo_atto!"
               [form]="form.controls.extra_fields"
+              [id_act]="this.attoDetail?.()?.iD_ATTO"
               [fileItems]="fileItems"
               (resetField)="toggleFieldToReset($event)"
               [fieldsToReset]="fieldsToReset()"
@@ -177,6 +191,7 @@
               *showField="[tipi_atto.AVVISI]; tipoAtto: tipo_atto?.text"
               [tipo_atto]="tipo_atto!"
               [form]="form.controls.extra_fields"
+              [id_act]="this.attoDetail?.()?.iD_ATTO"
               [fileItems]="fileItems"
               (resetField)="toggleFieldToReset($event)"
               [fieldsToReset]="fieldsToReset()"
@@ -187,6 +202,7 @@
             <app-form-atti-enti-vari
               *showField="[tipi_atto.ATTI_DI_ENTI_VARI]; tipoAtto: tipo_atto?.text"
               [form]="form.controls.extra_fields"
+              [id_act]="this.attoDetail?.()?.iD_ATTO"
               [tipo_atto]="tipo_atto!"
               [fileItems]="fileItems"
               (resetField)="toggleFieldToReset($event)"
@@ -199,6 +215,7 @@
               *showField="[tipi_atto.ERRATA_CORRIGE_AVVISI_DI_RETTIFICA]; tipoAtto: tipo_atto?.text"
               [tipo_atto]="tipo_atto!"
               [form]="form.controls.extra_fields"
+              [id_act]="this.attoDetail?.()?.iD_ATTO"
               [fieldsToReset]="fieldsToReset()"
               [fileItems]="fileItems"
               (resetField)="toggleFieldToReset($event)"
@@ -229,16 +246,16 @@
         <article class="col-12">
           <div class="row">
             <div class="col-4">
-              <button *appHasFunctionality="'Azione_Atto_Anteprima'" type="button" class="btn btn-warning me-3" title="Anteprima PDF" (click)="pdfPreview()">
-                ANTEPRIMA PDF
-              </button>
               <button
                 *appHasFunctionality="'Azione_Atto_Anteprima'"
-                disabled
+                [disabled]="!act_id"
                 type="button"
                 class="btn btn-warning me-3"
-                title="Anteprima WEB"
-                (click)="htmlPreview()">
+                title="Anteprima PDF"
+                (click)="pdfPreview()">
+                ANTEPRIMA PDF
+              </button>
+              <button *appHasFunctionality="'Azione_Atto_Anteprima'" type="button" class="btn btn-warning me-3" title="Anteprima WEB" (click)="htmlPreview()">
                 ANTEPRIMA WEB
               </button>
             </div>

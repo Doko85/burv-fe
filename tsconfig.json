@@ -16,7 +16,8 @@
     "experimentalDecorators": true,
     "moduleResolution": "bundler",
     "importHelpers": true,
-    "target": "ES2022",
+    "target": "ES2024",
+    "lib": ["ESNext", "dom", "dom.iterable"],
     "module": "ES2022",
     "paths": {
       "@assets/*": ["assets/*"],
