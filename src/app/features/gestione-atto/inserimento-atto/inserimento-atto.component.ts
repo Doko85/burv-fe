@@ -260,7 +260,7 @@ export default class InserimentoAttoComponent implements OnInit {
                   this.dialogRef?.close();
                 },
               },
-              header: 'Valida Atto',
+              header: 'Valida/Associa Atto',
               width: '70%',
             });
           }

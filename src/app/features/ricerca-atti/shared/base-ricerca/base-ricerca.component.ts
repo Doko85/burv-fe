@@ -135,7 +135,7 @@ export class BaseRicercaComponent {
           this.search();
         },
       },
-      header: 'Valida Atto',
+      header: 'Valida/Associa Atto',
       width: '70%',
     });
   }
