@@ -46,4 +46,59 @@ export class BollettinoEffects {
       ),
     );
   });
+
+  tipoBollettino$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(BollettinoActions.getTipologiaBollettinoCreate),
+      switchMap(() =>
+        this.#httpService
+          .getTipologiaBollettinoCreate()
+          .pipe(map((tipologiaBollettinoCreate) => BollettinoActions.getTipologiaBollettinoCreateSuccess({ tipologiaBollettinoCreate }))),
+      ),
+    );
+  });
+
+  copertina$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(BollettinoActions.getCopertinaBollettino),
+      switchMap((request) =>
+        this.#httpService
+          .getCopertinaBollettino(request.getCopertinaRequest)
+          .pipe(map((copertinaBollettino) => BollettinoActions.getCopertinaBollettinoSuccess({ copertinaBollettino }))),
+      ),
+    );
+  });
+
+  bollettiniAssociabili$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(BollettinoActions.getBollettiniAssociabili),
+      switchMap((request) =>
+        this.#httpService
+          .getBollettiniAssociabili(request.getBollettiniAssociabiliRequest)
+          .pipe(map((bollettiniAssociabili) => BollettinoActions.getBollettiniAssociabiliSuccess({ bollettiniAssociabili }))),
+      ),
+    );
+  });
+
+  numeroBollettino$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(BollettinoActions.getBollettinoNewNumero),
+      switchMap((request) =>
+        this.#httpService
+          .getBollettinoNewNumero(request.getNewNumeroBollettinoRequest)
+          .pipe(map((newNumeroBollettino) => BollettinoActions.getBollettinoNewNumeroSuccess({ newNumeroBollettino }))),
+      ),
+    );
+  });
+
+  saveBollettino$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(BollettinoActions.saveBollettino),
+      switchMap((request) =>
+        this.#httpService
+          .saveBollettino(request.saveBollettinoRequest)
+          .pipe(map((saveBollettinoResponse) => BollettinoActions.saveBollettinoSuccess({ saveBollettinoResponse }))),
+      ),
+    );
+  });
 }
