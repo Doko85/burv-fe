@@ -41,7 +41,9 @@
       <tfoot></tfoot>
     </table>
   </article>
-  <app-paginator [paginatorInput]="{ totalCount: totalCount() }" (paginatorChange)="paginatorChange.emit($event)" />
+  @if (pagination()) {
+    <app-paginator [paginatorInput]="{ totalCount: totalCount() }" (paginatorChange)="paginatorChange.emit($event)" />
+  }
 }
 
 <ng-template #rowTemplate let-row>

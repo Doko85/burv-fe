@@ -3,8 +3,13 @@
     <div>
       <section class="row">
         <div class="col-4">
-          <label class="title-in-line">Operazione</label>
-          <input type="text" class="form-control" formControlName="operation" />
+          <label class="input-title">Operazione</label>
+          <select formControlName="operation" class="form-select burv-filter-select">
+            @let operations = operations$ | async;
+            @for (operation of operations; track operation.value) {
+              <option [value]="operation.value">{{ operation.text }}</option>
+            }
+          </select>
         </div>
         <div class="col-4">
           <label class="input-title">Data Operazione</label>
@@ -21,15 +26,12 @@
 </section>
 
 <section>
-  @if (storicoAtto$ | async; as storicoAtto) {
-    <app-table
-      [columns]="columns"
-      [data]="storicoAtto.values"
-      [totalCount]="storicoAtto.totalCount"
-      elementDiscriminator="idAtto"
-      (paginatorChange)="onPageChanged($event)" />
+  @let storicoAtto = storicoAtto$ | async;
+  @if (storicoAtto) {
+    <app-table [columns]="columns" [data]="storicoAtto" [totalCount]="storicoAtto.length" elementDiscriminator="idAtto" [pagination]="false" />
   }
 </section>
+
 <footer>
   <section class="action-groups">
     <button type="button" class="btn btn-custom btn-outline-secondary" (click)="dialogRef.close()">Chiudi</button>
@@ -38,5 +40,5 @@
 </footer>
 
 <ng-template #dataAttoTpl let-row>
-  {{ row.dtDataAtto | date }}
+  {{ row.dataInserimento | date: 'dd/MM/yyyy HH:mm' }}
 </ng-template>
