@@ -1,6 +1,11 @@
+import { GetBollettiniAssociabiliResponse } from '@features/dashboard/components/creazione-bollettino/Models/get-bollettini-associabili-models';
+import { GetCopertinaResponse } from '@features/dashboard/components/creazione-bollettino/Models/get-copertina-models';
+import { SaveBollettinoResponse } from '@features/dashboard/components/creazione-bollettino/Models/save-bollettino-models';
 import { BollettinoDaFirmare } from '@models/types/bollettino-da-firmare.type';
 import { GridData } from '@models/types/grid-data.type';
 import { ListItem } from '@models/types/list-item.type';
+import { SottoTipologiaBollettino } from '@models/types/sotto-tipologia-bollettino';
+import { TipologiaBollettino } from '@models/types/tipologia-bollettino';
 import { createSelector } from '@ngrx/store';
 import { AppState } from '@store/states/app.state';
 import { BollettinoState } from '@store/states/bollettino.state';
@@ -11,4 +16,21 @@ export const selectBollettiniDaFirmare = createSelector(
   (state: BollettinoState): GridData<BollettinoDaFirmare> | undefined => state.bollettiniDaFirmare,
 );
 export const selectTipologiaBollettino = createSelector(bollettinoState, (state: BollettinoState): ListItem[] | undefined => state.tipologiaBollettino);
-export const selectsottoTipoBollettino = createSelector(bollettinoState, (state: BollettinoState): ListItem[] | undefined => state.sottoTipoBollettino);
+export const selectTipologiaBollettinoCreate = createSelector(
+  bollettinoState,
+  (state: BollettinoState): TipologiaBollettino[] | undefined => state.tipologiaBollettinoCreate,
+);
+export const selectsottoTipoBollettino = createSelector(
+  bollettinoState,
+  (state: BollettinoState): SottoTipologiaBollettino[] | undefined => state.sottoTipoBollettino,
+);
+export const selectCopertinaBollettino = createSelector(
+  bollettinoState,
+  (state: BollettinoState): GetCopertinaResponse[] | undefined => state.copertinaBollettino,
+);
+export const selectBollettiniAssociabili = createSelector(
+  bollettinoState,
+  (state: BollettinoState): GetBollettiniAssociabiliResponse[] | undefined => state.bollettiniAssociabili,
+);
+export const selectBollettinoNewNumero = createSelector(bollettinoState, (state: BollettinoState): string | undefined => state.newNumeroBollettino);
+export const SaveBollettino = createSelector(bollettinoState, (state: BollettinoState): SaveBollettinoResponse | undefined => state.saveBollettinoResponse);

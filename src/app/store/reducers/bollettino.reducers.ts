@@ -6,11 +6,20 @@ const INIT_STATE: BollettinoState = {
   bollettiniDaFirmare: undefined,
   tipologiaBollettino: undefined,
   sottoTipoBollettino: undefined,
+  copertinaBollettino: undefined,
+  saveBollettinoResponse: undefined,
+  newNumeroBollettino: undefined,
+  bollettiniAssociabili: undefined,
 };
 
 export const bollettinoReducers = createReducer(
   INIT_STATE,
   on(BollettinoActions.getBollettiniDaFirmareSuccess, (state, { bollettiniDaFirmare }) => ({ ...state, bollettiniDaFirmare })),
   on(BollettinoActions.getTipologiaBollettinoSuccess, (state, { tipologiaBollettino }) => ({ ...state, tipologiaBollettino })),
+  on(BollettinoActions.getTipologiaBollettinoCreateSuccess, (state, { tipologiaBollettinoCreate }) => ({ ...state, tipologiaBollettinoCreate })),
   on(BollettinoActions.getSottoTipoBollettinoSuccess, (state, { sottoTipoBollettino }) => ({ ...state, sottoTipoBollettino })),
+  on(BollettinoActions.getCopertinaBollettinoSuccess, (state, { copertinaBollettino }) => ({ ...state, copertinaBollettino })),
+  on(BollettinoActions.getBollettiniAssociabiliSuccess, (state, { bollettiniAssociabili }) => ({ ...state, bollettiniAssociabili })),
+  on(BollettinoActions.getBollettinoNewNumeroSuccess, (state, { newNumeroBollettino }) => ({ ...state, newNumeroBollettino })),
+  on(BollettinoActions.saveBollettinoSuccess, (state, { saveBollettinoResponse }) => ({ ...state, saveBollettinoResponse })),
 );

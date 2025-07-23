@@ -6,12 +6,25 @@
       <div class="col-md-6">
         <div class="mb-3">
           <label for="dataPubblicazione" class="form-label">Data di pubblicazione</label>
-          <input type="date" class="form-control" id="dataPubblicazione" [(ngModel)]="dataPubblicazione" name="dataPubblicazione" />
+          <input
+            type="date"
+            class="form-control"
+            id="dataPubblicazione"
+            [(ngModel)]="dataPubblicazione"
+            name="dataPubblicazione"
+            (change)="onDataPubblicazioneChange()" />
         </div>
 
         <div class="mb-3">
           <label for="numeroBollettino" class="form-label">Numero del Bollettino</label>
-          <input type="text" class="form-control" id="numeroBollettino" placeholder="Numero" [(ngModel)]="numeroBollettino" name="numeroBollettino" />
+          <input
+            [disabled]="true"
+            type="text"
+            class="form-control"
+            id="numeroBollettino"
+            placeholder="Numero"
+            [(ngModel)]="numeroBollettino"
+            name="numeroBollettino" />
         </div>
 
         <div class="mb-3">
@@ -29,7 +42,10 @@
           <label for="copertina" class="form-label">Tipologia di Copertina</label>
           <select class="form-select" id="copertina" [(ngModel)]="selectedCopertina" name="copertina">
             <option [ngValue]="''" disabled selected>Seleziona tipologia di copertina</option>
-            <option *ngFor="let copertina of copertinaOptions" [ngValue]="copertina">{{ copertina }}</option>
+            <!--<option *ngFor="let copertina of copertinaOptions" [ngValue]="copertina">{{ copertina }}</option>-->
+            @for (copertina of copertina; track copertina.id) {
+              <option [ngValue]="copertina">{{ copertina.nomeCopertina }}</option>
+            }
           </select>
         </div>
       </div>
@@ -44,40 +60,42 @@
             name="tipologiaBollettino"
             (change)="onTipologiaBollettinoChange()">
             <option [ngValue]="''" disabled selected>Inserisci tipologia</option>
-            @for (tipologia of tipologieBollettino; track tipologia) {
-              <option [ngValue]="tipologia">{{ tipologia }}</option>
+            @for (tipologia of tipologieBollettino; track tipologia.id) {
+              <option [ngValue]="tipologia">{{ tipologia.descrizioneTipologia }}</option>
             }
           </select>
         </div>
 
-        @if (selectedTipologiaBollettino === 'Bollettino in Supplemento') {
+        @if (selectedTipologiaBollettino?.hasSottotipologia) {
           <div class="mb-3">
             <label for="tipologiaSupplemento" class="form-label">Tipologia Supplemento</label>
-            <select class="form-select" id="tipologiaSupplemento" [(ngModel)]="selectedTipologiaSupplemento" name="tipologiaSupplemento">
+            <select
+              class="form-select"
+              id="tipologiaSupplemento"
+              [(ngModel)]="selectedSottoTipologiaBollettino"
+              name="tipologiaSupplemento"
+              (change)="onSottoTipologiaBollettinoChange()">
               <option [ngValue]="''" disabled>Seleziona tipologia supplemento</option>
-              @for (supplemento of tipologieSupplemento; track supplemento) {
-                <option [ngValue]="supplemento">{{ supplemento }}</option>
+              @for (supplemento of sottoTipologieBollettino; track supplemento) {
+                <option [ngValue]="supplemento">{{ supplemento.nomeSottoTipologia }}</option>
               }
             </select>
           </div>
         }
 
-        @if (selectedTipologiaSupplemento === 'Bollettino in solo oggetto' || selectedTipologiaSupplemento === 'Bollettino del Personale') {
+        @if (selectedTipologiaBollettino?.hasTipologiaAssociabile) {
           <div class="mb-3">
             <label for="associaBollettinoOrdinario" class="form-label">Associa a Bollettino Ordinario</label>
             <select class="form-select" id="associaBollettinoOrdinario">
               <option selected disabled>Seleziona Bollettino Ordinario</option>
-              <option>Bollettino Ordinario 1</option>
-              <option>Bollettino Ordinario 2</option>
+              @for (atti of AttiAssociabili; track atti) {
+                <option [ngValue]="atti.value">{{ atti.text }}</option>
+              }
             </select>
           </div>
         }
 
-        @if (
-          selectedTipologiaBollettino === 'Bollettino Ordinario' ||
-          selectedTipologiaBollettino === 'Bollettino in edizione Straordinaria' ||
-          selectedTipologiaBollettino === 'Bollettino in edizione Speciale'
-        ) {
+        @if (selectedTipologiaBollettino?.hasMultiVolume) {
           <div class="mb-3">
             <div class="form-check">
               <input
@@ -92,12 +110,7 @@
           </div>
         }
 
-        @if (
-          (selectedTipologiaBollettino === 'Bollettino Ordinario' ||
-            selectedTipologiaBollettino === 'Bollettino in edizione Straordinaria' ||
-            selectedTipologiaBollettino === 'Bollettino in edizione Speciale') &&
-          isBollettinoMultiVolume
-        ) {
+        @if (selectedTipologiaBollettino?.hasMultiVolume && isBollettinoMultiVolume) {
           <div class="mb-3">
             <label for="volumeBollettino" class="form-label">Volume (da compilare nel caso di flag attivato)</label>
             <input
@@ -110,7 +123,7 @@
           </div>
         }
 
-        @if (selectedTipologiaSupplemento === 'Bollettino del Personale') {
+        @if (selectedSottoTipologiaBollettino?.hasTrimestre) {
           <div class="mb-3">
             <label for="trimestre" class="form-label">Trimestre</label>
             <select class="form-select" id="trimestre">

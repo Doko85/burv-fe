@@ -1,7 +1,24 @@
+import { SottoTipologiaBollettino } from '@models/types/sotto-tipologia-bollettino';
+import { TipologiaBollettino } from '@models/types/tipologia-bollettino';
+import { Store } from '@ngrx/store';
+import { BollettinoActions } from '@store/actions/bollettino.actions';
+import {
+  selectBollettiniAssociabili,
+  selectBollettinoNewNumero,
+  selectCopertinaBollettino,
+  selectsottoTipoBollettino,
+  selectTipologiaBollettinoCreate,
+} from '@store/selectors/bollettino.selector';
+
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
+import { Observable } from 'rxjs';
+
+import { GetBollettiniAssociabiliRequest, GetBollettiniAssociabiliResponse } from './Models/get-bollettini-associabili-models';
+import { GetNewNumeroBollettinoRequest, GetNewNumeroBollettinoResponse } from './Models/get-bollettino-new-numero-models';
+import { GetCopertinaRequest, GetCopertinaResponse } from './Models/get-copertina-models';
 import { RicercaAttiBollettinoComponent } from './ricerca-atti-bollettino/ricerca-atti-bollettino/ricerca-atti-bollettino.component';
 
 @Component({
@@ -10,31 +27,49 @@ import { RicercaAttiBollettinoComponent } from './ricerca-atti-bollettino/ricerc
   templateUrl: './creazione-bollettino.component.html',
   styleUrl: './creazione-bollettino.component.scss',
 })
-export default class CreazioneBollettinoComponent {
+export default class CreazioneBollettinoComponent implements OnInit {
+  readonly #store = inject(Store);
+
   dataPubblicazione = '';
   numeroBollettino = '';
   descrizioneBollettino = '';
   selectedCopertina = '';
   copertinaOptions: string[] = ['Copertina A', 'Copertina B'];
 
+  newNumero: GetNewNumeroBollettinoResponse | undefined;
+
+  tipologiaBollettino$: Observable<TipologiaBollettino[] | undefined>;
+  //sottoTipologiaBollettino$: Observable<SottoTipologiaBollettino[] | undefined>;
+  tipologieBollettino: TipologiaBollettino[] | undefined;
+  sottoTipologieBollettino: SottoTipologiaBollettino[] | undefined;
+  copertina: GetCopertinaResponse[] | undefined;
+  selectedTipologiaBollettino: TipologiaBollettino | undefined;
+  selectedSottoTipologiaBollettino: SottoTipologiaBollettino | undefined;
+  AttiAssociabili: GetBollettiniAssociabiliResponse[] | undefined;
+
+  constructor() {
+    this.tipologiaBollettino$ = this.#store.select(selectTipologiaBollettinoCreate);
+  }
+
+  ngOnInit(): void {
+    this.#store.dispatch(BollettinoActions.getTipologiaBollettinoCreate());
+    this.#store.select(selectTipologiaBollettinoCreate).subscribe((data) => {
+      this.tipologieBollettino = data;
+    });
+  }
+
   // --- Dropdown Tipologia Bollettino (PADRE) ---
-  selectedTipologiaBollettino = '';
-  tipologieBollettino: string[] = [
+  /*tipologieBollettino: string[] = [
     //'Bollettino del Personale',
     'Bollettino Ordinario',
     'Bollettino in Supplemento',
     'Bollettino in edizione Straordinaria',
     'Bollettino in edizione Speciale',
     //'Bollettino Solo Oggetto/Altro'
-  ];
+  ];*/
 
   selectedTipologiaSupplemento = '';
   tipologieSupplemento: string[] = [];
-
-  private datiTipologieSupplemento: Record<string, string[]> = {
-    'Bollettino del Personale': ['Bollettino del Personale'],
-    'Bollettino in Supplemento': ['Bollettino in solo oggetto', 'Bollettino del Personale', 'Altra tipologia'],
-  };
 
   isBollettinoMultiVolume = false;
   volumeBollettino = '';
@@ -49,25 +84,73 @@ export default class CreazioneBollettinoComponent {
     this.showRicercaAtti = false;
   }
 
-  //constructor() { }
-
   // Metodo chiamato quando cambia la selezione nella dropdown "Tipologia Bollettino"
   onTipologiaBollettinoChange(): void {
-    console.log('Tipologia Bollettino selezionata:', this.selectedTipologiaBollettino);
-
     // Reset delle dropdown dipendenti
     this.selectedTipologiaSupplemento = '';
     this.tipologieSupplemento = [];
     this.isBollettinoMultiVolume = false;
     this.volumeBollettino = '';
 
+    //Logica per contattare be per reperire sotto tipologia del bollettino
+    if (this.selectedTipologiaBollettino?.hasSottotipologia) {
+      this.#store.dispatch(BollettinoActions.getSottoTipoBollettino({ idTipoBollettino: this.selectedTipologiaBollettino.id }));
+      this.#store.select(selectsottoTipoBollettino).subscribe((data) => {
+        this.sottoTipologieBollettino = data;
+      });
+    }
+
+    this.getCopertinaOnChange();
+
     // Logica per popolare la dropdown "Tipologia Supplemento"
-    if (this.datiTipologieSupplemento[this.selectedTipologiaBollettino]) {
+    /* if (this.datiTipologieSupplemento[this.selectedTipologiaBollettino]) {
       this.tipologieSupplemento = this.datiTipologieSupplemento[this.selectedTipologiaBollettino];
       if (this.tipologieSupplemento.length === 1) {
         this.selectedTipologiaSupplemento = this.tipologieSupplemento[0];
       }
-    }
+    }*/
+    this.getNumeroBollettino();
+  }
+
+  onSottoTipologiaBollettinoChange(): void {
+    this.getCopertinaOnChange();
+    this.getNumeroBollettino();
+  }
+
+  getCopertinaOnChange(): void {
+    const getCopertinaReq: GetCopertinaRequest = {
+      idTipoBollettino: this.selectedTipologiaBollettino?.id ?? 0,
+      idSottoTipoBollettino: this.selectedSottoTipologiaBollettino?.id ?? 0,
+    };
+    this.#store.dispatch(BollettinoActions.getCopertinaBollettino({ getCopertinaRequest: getCopertinaReq }));
+    this.#store.select(selectCopertinaBollettino).subscribe((data) => {
+      this.copertina = data;
+    });
+  }
+
+  onDataPubblicazioneChange(): void {
+    //const a = this.dataPubblicazione;
+    const a: GetBollettiniAssociabiliRequest = {
+      date: new Date(this.dataPubblicazione).toISOString(),
+    };
+    this.#store.dispatch(BollettinoActions.getBollettiniAssociabili({ getBollettiniAssociabiliRequest: a }));
+    this.#store.select(selectBollettiniAssociabili).subscribe((data) => {
+      this.AttiAssociabili = data;
+    });
+
+    this.getNumeroBollettino();
+  }
+
+  getNumeroBollettino(): void {
+    const getNumeroBollettinoReq: GetNewNumeroBollettinoRequest = {
+      idTipoBollettino: this.selectedTipologiaBollettino?.id ?? 0,
+      publishDate: new Date(this.dataPubblicazione).toISOString(),
+      numberBollettinoParent: 0,
+    };
+    this.#store.dispatch(BollettinoActions.getBollettinoNewNumero({ getNewNumeroBollettinoRequest: getNumeroBollettinoReq }));
+    this.#store.select(selectBollettinoNewNumero).subscribe((data) => {
+      this.numeroBollettino = data ?? '';
+    });
   }
 
   // Metodo per mostrare/nascondere il campo Volume in base alla checkbox
@@ -78,16 +161,7 @@ export default class CreazioneBollettinoComponent {
   }
 
   // Metodo placeholder per invio del form o salvataggio dati
-  onSubmit(): void {
-    console.log('Dati del Bollettino:', {
-      dataPubblicazione: this.dataPubblicazione,
-      numeroBollettino: this.numeroBollettino,
-      descrizioneBollettino: this.descrizioneBollettino,
-      selectedCopertina: this.selectedCopertina,
-      selectedTipologiaBollettino: this.selectedTipologiaBollettino,
-      selectedTipologiaSupplemento: this.selectedTipologiaSupplemento,
-      isBollettinoMultiVolume: this.isBollettinoMultiVolume,
-      volumeBollettino: this.volumeBollettino,
-    });
-  }
+  /* onSubmit(): void {
+    
+  }*/
 }
