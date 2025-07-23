@@ -99,9 +99,11 @@
 
 <ng-template #actionsTemplate let-row>
   <ul class="list-unstyled d-flex justify-content-center align-items-center mb-0">
-    <li class="p-1" *appHasFunctionality="'Azione_Atto_Modifica'">
-      <i class="pi pi-pencil" title="Modifica" (click)="$event.stopPropagation(); edit(row)"></i>
-    </li>
+    @if (row.canModify) {
+      <li class="p-1" *appHasFunctionality="'Azione_Atto_Modifica'">
+        <i class="pi pi-pencil" title="Modifica" (click)="$event.stopPropagation(); edit(row)"></i>
+      </li>
+    }
     <li class="p-1" *appHasFunctionality="'Azione_Atto_Anteprima'">
       <i class="pi pi-file-pdf" title="Anteprima PDF" (click)="$event.stopPropagation(); pdfPreview(row)"></i>
     </li>
