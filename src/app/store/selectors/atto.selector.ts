@@ -7,7 +7,7 @@ import { AppState } from '@store/states/app.state';
 import { AttoState } from '@store/states/atto.state';
 
 const attoState = (state: AppState): AttoState => state.atto;
-export const selectActHistory = createSelector(attoState, (state: AttoState): GridData<StoricoAtto> | undefined => state.history);
+export const selectActHistory = createSelector(attoState, (state: AttoState): StoricoAtto[] | undefined => state.history);
 export const selectCercaAtto = createSelector(attoState, (state: AttoState): GridData<AttoResponse> | undefined => state.cercaAtto);
 export const selectTariffario = createSelector(attoState, (state: AttoState): TariffarioGenericoAtto | undefined => state.tariffario);
 export const selectActionExecuted = createSelector(attoState, (state: AttoState): boolean | undefined => state.actionExecuted);

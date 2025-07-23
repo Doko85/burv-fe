@@ -21,8 +21,8 @@ import { Observable } from 'rxjs';
 export class AttoHttpService {
   readonly #http: HttpClient = inject(HttpClient);
 
-  viewHistory(request: ActHistoryRequest): Observable<GridData<StoricoAtto>> {
-    return this.#http.post<GridData<StoricoAtto>>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/${request.idAtto}/history`, request);
+  viewHistory(request: ActHistoryRequest): Observable<StoricoAtto[]> {
+    return this.#http.post<StoricoAtto[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/${request.idAtto}/history`, request);
   }
 
   getTariffario(): Observable<TariffarioGenericoAtto> {

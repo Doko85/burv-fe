@@ -61,5 +61,7 @@ export const GestioneAttoActions = createActionGroup({
     GetRifiutaAttoSuccess: props<{ rifiuta_atto: RifiutaAtto | undefined }>(),
     SetRifiutaAtto: props<{ rifiuto_atto: RifiutaAtto }>(),
     SetRifiutaAttoSuccess: emptyProps(),
+    GetOperazioniAtto: emptyProps(),
+    GetOperazioniAttoSuccess: props<{ operazioni_atto: ListItem[] }>(),
   },
 });

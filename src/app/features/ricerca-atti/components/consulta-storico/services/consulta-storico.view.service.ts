@@ -8,11 +8,12 @@ export class ConsultaStoricoViewService {
   getColumns(dataAttoTpl: TemplateRef<unknown>): TableColumn[] {
     return [
       { propName: 'idAtto', label: 'codice interno', template: null },
-      { propName: 'dataOperazione', label: 'Data e Ora', template: dataAttoTpl },
+      { propName: 'dataInserimento', label: 'Data e Ora', template: dataAttoTpl },
       { propName: 'operazione', label: 'operazione', template: null },
-      { propName: 'statoPrecedende', label: 'stato precedente', template: null },
-      { propName: 'statoSuccessivo', label: 'stato successivo', template: null },
-      { propName: 'responsabile', label: 'responsabile', template: null },
+      { propName: 'statoDescr', label: 'stato attuale', template: null },
+      { propName: 'statoPrecDescr', label: 'stato precedente', template: null },
+      { propName: 'statoSuccessivoDescr', label: 'stato successivo', template: null },
+      { propName: 'utenteInsert', label: 'responsabile', template: null },
     ];
   }
 

@@ -291,4 +291,11 @@ export class GestioneAttoEffects {
       ),
     );
   });
+
+  getOperazioniAtto$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(GestioneAttoActions.getOperazioniAtto),
+      switchMap(() => this.#httpService.getActOperations().pipe(map((operazioni_atto) => GestioneAttoActions.getOperazioniAttoSuccess({ operazioni_atto })))),
+    );
+  });
 }
