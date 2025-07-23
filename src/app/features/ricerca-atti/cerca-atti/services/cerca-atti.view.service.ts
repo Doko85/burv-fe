@@ -13,10 +13,10 @@ export class CercaAttiViewService {
       { propName: 'strutturaName', label: 'struttura', template: null },
       { propName: 'enteInserzionistaName', label: 'ente inserzionista', template: null },
       { propName: 'dsTipoAtto', label: 'tipologia', template: null },
-      { propName: 'dsOggettoTxt', label: 'oggetto', template: null, isClampable: true, bodyClass: 'w-500px' },
       { propName: 'dtDataAtto', label: 'data atto', template: dataAttoTpl },
-      { propName: 'dataInvioAtto', label: 'data invio atto', template: dataInvioAttoTpl },
       { propName: 'numAtto', label: 'n. atto', template: null },
+      { propName: 'dsOggettoTxt', label: 'oggetto', template: null, isClampable: true, bodyClass: 'w-500px' },
+      { propName: 'dataInvioAtto', label: 'data invio atto', template: dataInvioAttoTpl },
       { propName: 'dsStato', label: 'stato', template: null },
     ];
   }

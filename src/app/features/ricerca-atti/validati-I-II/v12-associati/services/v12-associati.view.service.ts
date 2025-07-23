@@ -10,12 +10,13 @@ export class V12AssociatiViewService {
   getColumns(dataAttoTpl: TemplateRef<unknown>, dataInvioAttoTpl: TemplateRef<unknown>): TableColumn[] {
     return [
       { propName: 'numAtto', label: 'n. atto', template: null },
+      { propName: 'numBurv', label: 'n. BURV', template: null },
       { propName: 'dataAtto', label: 'data atto', template: dataAttoTpl },
       { propName: 'dataInvioAtto', label: 'data invio atto', template: dataInvioAttoTpl },
       { propName: 'dsTipoAtto', label: 'tipologia', template: null },
-      { propName: 'struttura', label: 'struttura', template: null },
-      { propName: 'idAtto', label: 'codice interno', template: null },
+      { propName: 'strutturaName', label: 'struttura', template: null },
       { propName: 'dsOggettoTxt', label: 'oggetto', template: null, isClampable: true, bodyClass: 'w-500px' },
+      { propName: 'idAtto', label: 'codice interno', template: null },
     ];
   }
 

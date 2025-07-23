@@ -80,8 +80,10 @@ export class AttoEffects {
   pdfPreview$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(AttoActions.pDFPreview),
-      switchMap(({ atto }) =>
-        this.#httpService.downloadPDFPreview(atto).pipe(map((response: HttpResponse<Blob>) => AttoActions.pDFPreviewSuccess({ response }))),
+      switchMap((request) =>
+        this.#httpService
+          .downloadPDFPreview(request.atto_request, request.attachments)
+          .pipe(map((response: HttpResponse<Blob>) => AttoActions.pDFPreviewSuccess({ response }))),
       ),
     );
   });
@@ -98,8 +100,10 @@ export class AttoEffects {
   hTMLPreview$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(AttoActions.hTMLPreview),
-      switchMap(({ atto }) =>
-        this.#httpService.downloadHTMLPreview(atto).pipe(map((response: HttpResponse<Blob>) => AttoActions.hTMLPreviewSuccess({ response }))),
+      switchMap((request) =>
+        this.#httpService
+          .downloadHTMLPreview(request.atto_request, request.attachments)
+          .pipe(map((response: HttpResponse<Blob>) => AttoActions.hTMLPreviewSuccess({ response }))),
       ),
     );
   });
@@ -124,6 +128,17 @@ export class AttoEffects {
     );
   });
 
+  downloadAnnesso$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(AttoActions.downloadAnnesso),
+      switchMap((request) =>
+        this.#httpService
+          .downloadAnnesso(request.id_act, request.id_attachment)
+          .pipe(map((response: HttpResponse<Blob>) => AttoActions.downloadAnnessoSuccess({ response }))),
+      ),
+    );
+  });
+
   exportActHistoryExcel$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(AttoActions.exportActHistoryExcel),
@@ -143,6 +158,7 @@ export class AttoEffects {
           AttoActions.pDFPreviewSuccess,
           AttoActions.pDFPreviewByIdSuccess,
           AttoActions.exportActHistoryExcelSuccess,
+          AttoActions.downloadAnnessoSuccess,
         ),
         tap(({ response }) => triggerDownload(response)),
       );

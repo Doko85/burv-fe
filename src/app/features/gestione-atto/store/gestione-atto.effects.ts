@@ -1,14 +1,16 @@
 import { ConfirmDialogComponent } from '@components/layout/confirm-dialog/confirm-dialog.component';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
+import { Store } from '@ngrx/store';
 import { GestioneAttoHttpService } from '@providers/services/http/gestione-atto-http.service';
 import { NotifService } from '@providers/services/notif.service';
 import { AttoActions } from '@store/actions/atto.actions';
 
 import { inject, Injectable } from '@angular/core';
 
-import { DialogService } from 'primeng/dynamicdialog';
-import { exhaustMap, filter, map, of, switchMap } from 'rxjs';
+import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
+import { catchError, exhaustMap, filter, map, of, switchMap, withLatestFrom } from 'rxjs';
 
+import { selectAtto_integrale, selectMateria, selectPrefisso_strutture, selectTipologie_enti, selectTypes } from '.';
 import { GestioneAttoActions } from './gestione-atto.actions';
 
 @Injectable()
@@ -17,25 +19,48 @@ export class GestioneAttoEffects {
   readonly #httpService = inject(GestioneAttoHttpService);
   readonly #notifService = inject(NotifService);
   readonly #dialogService = inject(DialogService);
+  readonly #store = inject(Store);
+  dialogRef?: DynamicDialogRef;
 
   types$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(GestioneAttoActions.getTypes),
-      switchMap(() => this.#httpService.getTypes().pipe(map((types) => GestioneAttoActions.getTypesSuccess({ types })))),
+      withLatestFrom(this.#store.select(selectTypes)),
+      switchMap(([, types]) => {
+        if (types?.length) {
+          return of(GestioneAttoActions.getTypesSuccess({ types }));
+        } else {
+          return this.#httpService.getTypes().pipe(map((types) => GestioneAttoActions.getTypesSuccess({ types })));
+        }
+      }),
     );
   });
 
   materia$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(GestioneAttoActions.getMateria),
-      switchMap(() => this.#httpService.getMateria().pipe(map((materia) => GestioneAttoActions.getMateriaSuccess({ materia })))),
+      withLatestFrom(this.#store.select(selectMateria)),
+      switchMap(([, materia]) => {
+        if (materia?.length) {
+          return of(GestioneAttoActions.getMateriaSuccess({ materia }));
+        } else {
+          return this.#httpService.getMateria().pipe(map((materia) => GestioneAttoActions.getMateriaSuccess({ materia })));
+        }
+      }),
     );
   });
 
   attoIntegrale$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(GestioneAttoActions.getAttoIntegrale),
-      switchMap(() => this.#httpService.getAttoIntegrale().pipe(map((atto_integrale) => GestioneAttoActions.getAttoIntegraleSuccess({ atto_integrale })))),
+      withLatestFrom(this.#store.select(selectAtto_integrale)),
+      switchMap(([, atto_integrale]) => {
+        if (atto_integrale?.length) {
+          return of(GestioneAttoActions.getAttoIntegraleSuccess({ atto_integrale }));
+        } else {
+          return this.#httpService.getAttoIntegrale().pipe(map((atto_integrale) => GestioneAttoActions.getAttoIntegraleSuccess({ atto_integrale })));
+        }
+      }),
     );
   });
 
@@ -82,6 +107,23 @@ export class GestioneAttoEffects {
     );
   });
 
+  chackNumAtto$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(GestioneAttoActions.checkActNumber),
+      switchMap((request) =>
+        this.#httpService.CheckActNumber(request.atto_request).pipe(
+          map((isValid) => {
+            return GestioneAttoActions.checkActNumberIsValid({ act_number_valid: isValid });
+          }),
+          catchError(() => {
+            return of(GestioneAttoActions.checkActNumberIsValid({ act_number_valid: false }));
+            // Oppure emetti una action dedicata tipo checkActNumberError
+          }),
+        ),
+      ),
+    );
+  });
+
   salvaAtto$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(GestioneAttoActions.saveAtto),
@@ -93,7 +135,7 @@ export class GestioneAttoEffects {
             if (!request.atto_request.idAtto && !!atto_id) {
               const dialogRef = this.#dialogService.open(ConfirmDialogComponent, {
                 data: {
-                  message: "L'atto è stato inserito ed ha codice interno <strong>" + atto_id + '</strong>',
+                  message: 'Atto inserito con successo <br> Codice interno: <strong>' + atto_id + '</strong>',
                   showReject: false,
                   confirmLabel: 'Ok',
                 },
@@ -104,19 +146,26 @@ export class GestioneAttoEffects {
                 filter((value) => !!value),
                 // map(() => GestioneAttoActions.saveAttoSuccess({ atto_id })),
                 map(() => {
-                  if (request.atto_request.fkStato > 1) {
-                    return AttoActions.setActionExecuted({ actionExecuted: true });
-                  } else {
-                    return GestioneAttoActions.saveAttoSuccess({ atto_id });
+                  switch (request.action) {
+                    case 'validate':
+                      return AttoActions.setActionExecuted({ actionExecuted: true });
+                    case 'save':
+                      return GestioneAttoActions.saveAttoSuccess({ atto_id });
+                    default:
+                      return GestioneAttoActions.saveAttoSuccess({ atto_id });
                   }
                 }),
               );
             } else {
               this.#notifService.addNotification('Atto salvato con successo e visibile all\'interno della sezione "Gestione Inserzioni"');
-              if (request.atto_request.fkStato > 1) {
-                return of(AttoActions.setActionExecuted({ actionExecuted: true }));
-              } else {
-                return of(GestioneAttoActions.saveAttoSuccess({ atto_id }));
+
+              switch (request.action) {
+                case 'validate':
+                  return of(AttoActions.setActionExecuted({ actionExecuted: true }));
+                case 'save':
+                  return of(GestioneAttoActions.saveAttoSuccess({ atto_id }));
+                default:
+                  return of(GestioneAttoActions.saveAttoSuccess({ atto_id }));
               }
             }
           }),
@@ -147,9 +196,16 @@ export class GestioneAttoEffects {
   prefissoStrutture$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(GestioneAttoActions.getPrefissoStrutture),
-      switchMap(() =>
-        this.#httpService.getPrefissoStrutture().pipe(map((prefisso_strutture) => GestioneAttoActions.getPrefissoStruttureSuccess({ prefisso_strutture }))),
-      ),
+      withLatestFrom(this.#store.select(selectPrefisso_strutture)),
+      switchMap(([, prefisso_strutture]) => {
+        if (prefisso_strutture?.length) {
+          return of(GestioneAttoActions.getPrefissoStruttureSuccess({ prefisso_strutture }));
+        } else {
+          return this.#httpService
+            .getPrefissoStrutture()
+            .pipe(map((prefisso_strutture) => GestioneAttoActions.getPrefissoStruttureSuccess({ prefisso_strutture })));
+        }
+      }),
     );
   });
 
@@ -170,7 +226,14 @@ export class GestioneAttoEffects {
   tipologie_enti$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(GestioneAttoActions.getTipologieEnti),
-      switchMap(() => this.#httpService.getTipologieEnti().pipe(map((tipologie_enti) => GestioneAttoActions.getTipologieEntiSuccess({ tipologie_enti })))),
+      withLatestFrom(this.#store.select(selectTipologie_enti)),
+      switchMap(([, tipologie_enti]) => {
+        if (tipologie_enti?.length) {
+          return of(GestioneAttoActions.getTipologieEntiSuccess({ tipologie_enti }));
+        } else {
+          return this.#httpService.getTipologieEnti().pipe(map((tipologie_enti) => GestioneAttoActions.getTipologieEntiSuccess({ tipologie_enti })));
+        }
+      }),
     );
   });
 

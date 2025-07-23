@@ -40,6 +40,7 @@ export class FormAppaltiComponent implements OnInit {
   resetField = output<ResetFieldEvent>();
   fileItems = input<FileItem[]>([]);
   filesChanged = output<FileItem[]>();
+  id_act = input<number>();
 
   tipo_atto = input.required<ListItem>();
   splitPaymentList: ListItem[] = SPLIT_PAYMENT;
@@ -109,5 +110,9 @@ export class FormAppaltiComponent implements OnInit {
           }
         },
       });
+  }
+
+  get tipo_pagamento() {
+    return this.form().get('tipo_pagamento');
   }
 }

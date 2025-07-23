@@ -23,7 +23,7 @@ import { RequiredAsteriskDirective } from '@providers/directives/required-asteri
 import { AsyncPipe } from '@angular/common';
 import { Component, DestroyRef, inject, input, OnInit, output } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
 import { distinctUntilChanged, Observable } from 'rxjs';
 
@@ -41,6 +41,7 @@ export class FormConcorsiComponent implements OnInit {
   filesChanged = output<FileItem[]>();
   tipo_atto = input.required<ListItem>();
   wordcountConfigOggetto = input.required<Partial<WordCountConfig> | undefined>();
+  id_act = input<number>();
 
   splitPaymentList: ListItem[] = SPLIT_PAYMENT;
 
@@ -57,6 +58,8 @@ export class FormConcorsiComponent implements OnInit {
 
   codice_fatturazione?: CodiceFatturazione[];
   selectedFatt?: CodiceFatturazione;
+
+  idEnte?: number;
 
   constructor() {
     this.sottotipo$ = this.#store.select(selectSottotipo);
@@ -79,6 +82,7 @@ export class FormConcorsiComponent implements OnInit {
         this.form().get('ente_inserzionista')!.setValue(ente_inserzionista.dsEnte);
         this.form().get('ente_inserzionista_code')!.setValue(ente_inserzionista.codeEnte);
         this.form().get('ente_inserzionista_type')!.setValue(ente_inserzionista.tipoEnteId);
+        this.idEnte = ente_inserzionista.idEnte;
       }
     });
 
@@ -91,8 +95,10 @@ export class FormConcorsiComponent implements OnInit {
             GestioneAttoActions.getCodiceFatturazione({
               idTipologiaAtto: this.tipo_atto().value as number,
               idSottoTipologiaAtto: tipo_concorso as number,
+              idEnte: this.idEnte,
             }),
           );
+          this.enabledCodiceFatturazione();
         },
       });
 
@@ -129,9 +135,28 @@ export class FormConcorsiComponent implements OnInit {
         next: (value: number) => {
           if (value != undefined) {
             this.selectedFatt = this.codice_fatturazione?.find((x) => x.id == value);
+            // const splipForm =  ;
+            // const payTypeForm = ;
+            this.form().get('split_payment')?.setValidators([]);
+            this.form().get('tipo_pagamento')?.setValidators([]);
+            if (value == -1) {
+              this.form().get('split_payment')?.setValidators([Validators.required]);
+              this.form().get('tipo_pagamento')?.setValidators([Validators.required]);
+            }
+            this.form().get('split_payment')?.updateValueAndValidity();
+            this.form().get('tipo_pagamento')?.updateValueAndValidity();
           }
         },
       });
+    this.enabledCodiceFatturazione();
+  }
+
+  enabledCodiceFatturazione() {
+    if (this.sottotipo) {
+      this.form().get('codice_fatturazione')?.enable();
+    } else {
+      this.form().get('codice_fatturazione')?.disable();
+    }
   }
 
   get showCodUfficio() {
@@ -140,5 +165,9 @@ export class FormConcorsiComponent implements OnInit {
 
   get sottotipo() {
     return this.form().get('tipo_Concorso')?.value;
+  }
+
+  get tipo_pagamento() {
+    return this.form().get('tipo_pagamento');
   }
 }

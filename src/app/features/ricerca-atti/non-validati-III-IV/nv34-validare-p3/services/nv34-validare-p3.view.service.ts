@@ -10,7 +10,7 @@ export class Nv34ValidareP3ViewService {
   getColumns(dataInvioAttoTpl: TemplateRef<unknown>): TableColumn[] {
     return [
       { propName: 'idAtto', label: 'codice interno', template: null },
-      { propName: 'enteInserzionista', label: 'ente inserzionista', template: null },
+      { propName: 'enteInserzionistaName', label: 'ente inserzionista', template: null },
       { propName: 'dsTipoAtto', label: 'tipologia', template: null },
       { propName: 'dsOggettoTxt', label: 'oggetto', template: null, isClampable: true, bodyClass: 'w-500px' },
       { propName: 'dataInvioAtto', label: 'data invio atto', template: dataInvioAttoTpl },

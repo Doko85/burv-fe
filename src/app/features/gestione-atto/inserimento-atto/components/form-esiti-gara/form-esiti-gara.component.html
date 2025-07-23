@@ -8,7 +8,7 @@
     </section>
     <section class="col-4">
       <article class="inserimento-atto-materia mb-3">
-        <h6>Tipo Ente Autore</h6>
+        <h6 appRequiredAsterisk="tipo_ente">Tipo Ente Autore</h6>
         <section class="select-wrapper w-100">
           <select formControlName="tipo_ente">
             @for (tipoEnte of tipologieEnti$ | async; track tipoEnte.value) {
@@ -31,42 +31,59 @@
       </article>
     </section>
 
-    <section class="row">
-      <section class="col-6">
-        <article class="inserimento-atto-materia mb-3">
-          <h6 appRequiredAsterisk="codice_fatturazione">Codice Fatturazione</h6>
-          <section class="select-wrapper w-100">
-            <select formControlName="codice_fatturazione">
-              @for (cod_fatt of codice_fatturazione$ | async; track cod_fatt.id) {
-                <option [value]="cod_fatt.id">{{ cod_fatt.descrizione }}</option>
-              }
-            </select>
-          </section>
-        </article>
-      </section>
+    <section class="col-6">
+      <article class="inserimento-atto-materia mb-3">
+        <h6 appRequiredAsterisk="codice_fatturazione">Codice Fatturazione</h6>
+        <section class="select-wrapper w-100">
+          <select formControlName="codice_fatturazione">
+            @for (cod_fatt of codice_fatturazione$ | async; track cod_fatt.id) {
+              <option [value]="cod_fatt.id">{{ cod_fatt.descrizione }}</option>
+            }
+          </select>
+        </section>
+      </article>
+    </section>
 
-      @if (selectedFatt) {
-        @if (selectedFatt.fG_FIELD_CODUFFICIO) {
-          <section class="col-6">
-            <article class="form-group">
-              <h6 appRequiredAsterisk="cod_uni">Codice Ufficio</h6>
-              <input type="text" class="form-control" formControlName="cod_uni" />
-            </article>
-          </section>
-        } @else if (selectedFatt.fG_FIELD_PEC) {
-          <section class="col-6">
-            <article class="form-group">
-              <h6 appRequiredAsterisk="cod_uni">Pec</h6>
-              <input type="text" class="form-control" formControlName="note_ou" />
-            </article>
-          </section>
-        } @else {
-          <section class="col-6"></section>
-        }
-      } @else {
+    @if (selectedFatt) {
+      @if (selectedFatt.fG_FIELD_CODDESTINATARIO) {
+        <section class="col-3">
+          <article class="form-group">
+            <h6 appRequiredAsterisk="cod_uni">Codice Destinatario</h6>
+            <input type="text" class="form-control" formControlName="cod_uni" />
+          </article>
+        </section>
+      }
+      @if (selectedFatt.fG_FIELD_PEC) {
+        <section class="col-3">
+          <article class="form-group">
+            <h6 appRequiredAsterisk="note_ou">PEC/Codice Univoco</h6>
+            <input type="text" class="form-control" formControlName="note_ou" />
+          </article>
+        </section>
+      }
+
+      @if (selectedFatt.fG_FIELD_CODUFFICIO) {
+        <section class="col-3">
+          <article class="form-group">
+            <h6 appRequiredAsterisk="cod_uni">Codice Ufficio</h6>
+            <input type="text" class="form-control" formControlName="cod_uni" />
+          </article>
+        </section>
+      }
+      @if (selectedFatt.fG_FIELD_NOTE) {
+        <section class="col-3">
+          <article class="form-group">
+            <h6 appRequiredAsterisk="note_ou">Note</h6>
+            <input type="text" class="form-control" formControlName="note_ou" />
+          </article>
+        </section>
+      }
+      @if (!selectedFatt.fG_FIELD_CODDESTINATARIO && !selectedFatt.fG_FIELD_PEC && !selectedFatt.fG_FIELD_CODUFFICIO && !selectedFatt.fG_FIELD_NOTE) {
         <section class="col-6"></section>
       }
-    </section>
+    } @else {
+      <section class="col-6"></section>
+    }
     <section class="col-2">
       <article class="form-group">
         <h6 appRequiredAsterisk="cig">Cig</h6>
@@ -106,10 +123,12 @@
     </section>
     <section class="col-2">
       <article class="inserimento-atto-materia mb-3">
-        <h6 appRequiredAsterisk="tipo_pagamento">Modalità di Pagamento</h6>
+        <h6 appRequiredAsterisk="tipo_pagamento">Modalità Pagamento</h6>
         <section class="select-wrapper w-100">
           <select formControlName="tipo_pagamento">
-            @for (item of tipo_pagamento$ | async; track item.value) {
+            @let tipo_pagamento_list = tipo_pagamento$ | async;
+            <option (select)="tipo_pagamento?.reset()"></option>
+            @for (item of tipo_pagamento_list; track item.value) {
               <option [value]="item.value">{{ item.text }}</option>
             }
           </select>
@@ -147,7 +166,12 @@
     <section class="col-12">
       <article class="inserimento-atto-attachments mb-3">
         <h6>Allegati</h6>
-        <app-attachments [fileItems]="fileItems()" [maxFileSize]="83886080.04" fieldName="allegati" (filesChanged)="filesChanged.emit($event)" />
+        <app-attachments
+          [fileItems]="fileItems()"
+          [id_act]="id_act()"
+          [maxFileSize]="83886080.04"
+          fieldName="allegati"
+          (filesChanged)="filesChanged.emit($event)" />
       </article>
     </section>
   </form>

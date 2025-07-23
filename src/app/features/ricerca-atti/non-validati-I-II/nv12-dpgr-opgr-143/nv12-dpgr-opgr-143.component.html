@@ -14,8 +14,13 @@
             <input type="date" class="form-control" formControlName="dataAtto" />
           </div>
           <div class="col-md-4">
-            <label class="input-title">Codice Interno</label>
-            <input type="text" class="form-control" formControlName="idAtto" />
+            <label class="input-title">Struttura</label>
+            <select formControlName="struttura" class="form-select burv-filter-select">
+              @let strutture = strutture$ | async;
+              @for (struttura of strutture; track struttura.code) {
+                <option [ngValue]="struttura.value">{{ struttura.text }}</option>
+              }
+            </select>
           </div>
         </div>
       </div>
@@ -50,10 +55,17 @@
       *appHasFunctionality="'Azione_Atto_Rifiuta_Massivo'"
       class="btn btn-custom btn-outline-secondary"
       (click)="rejectMany()"
+      [disabled]="!selectedItems.length"
       title="Rifiuta">
       Rifiuta
     </button>
-    <button type="button" *appHasFunctionality="'Azione_Atto_Valida_Massivo'" class="btn btn-custom btn-action" (click)="validateMany()" title="Valida">
+    <button
+      type="button"
+      *appHasFunctionality="'Azione_Atto_Valida_Massivo'"
+      class="btn btn-custom btn-action"
+      (click)="validateMany()"
+      [disabled]="!selectedItems.length"
+      title="Valida">
       Valida
     </button>
   </section>

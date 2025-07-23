@@ -32,7 +32,7 @@ import { TipoAtto } from '../models/tipo-atto';
 import { CKEditorUtilsService } from '../services/ckeditor-utils.service';
 import { GestioneAttoViewService } from '../services/gestione-atto-view.service';
 import { ResetFieldEvent } from '../shared/reset-field/reset-field-event.type';
-import { selectAtto_id, selectTariffario_atto } from '../store';
+import { selectAct_number_valid, selectAtto_id, selectTariffario_atto } from '../store';
 import { GestioneAttoActions } from '../store/gestione-atto.actions';
 import { CalcolaImportiComponent } from './components/calcola-importi/calcola-importi.component';
 import { FormAppaltiComponent } from './components/form-appalti/form-appalti.component';
@@ -185,6 +185,7 @@ export default class InserimentoAttoComponent implements OnInit {
   wordcountConfigOggetto: Partial<WordCountConfig> = this.#viewService.wordcountOggettoConfig();
 
   ngOnInit(): void {
+    console.log(this.types());
     this.act_id = this.attoDetail?.()?.iD_ATTO;
     this.form = this.#viewService.initForm(this.data());
     this.tariffario_atto$ = this.#store.select(selectTariffario_atto);
@@ -233,6 +234,38 @@ export default class InserimentoAttoComponent implements OnInit {
           if (!this.act_id && act_id) this.act_id = act_id;
         },
       });
+
+    this.#store
+      .select(selectAct_number_valid)
+      .pipe(
+        distinctUntilChanged(() => false),
+        takeUntilDestroyed(this.#destroyRef),
+      )
+      .subscribe({
+        next: (act_number_valid) => {
+          if (act_number_valid) {
+            const attoRequest = this.getAttoRequest(5) as AttoRequest;
+            const { numAtto, dtDataAtto } = attoRequest;
+            const atto = { numAtto, dtDataAtto, dsOggetto: attoRequest?.dsOggetto, dsTipoAtto: this.tipo_atto?.text } as AttoResponse;
+            this.dialogRef = this.#dialogService.open(ValidaAssociaComponent, {
+              data: {
+                atti: [atto],
+                onConfirm: (numBollettino: number) => {
+                  // TO DO => passare bollettino al servizio per la validazione
+                  // atto.fk = numBollettino;
+                  console.log('Valida e Associa atto al bollettino', numBollettino);
+                  this.#store.dispatch(GestioneAttoActions.saveAtto({ atto_request: attoRequest, attachments: this.fileItems, action: 'validate' }));
+                },
+                onClose: () => {
+                  this.dialogRef?.close();
+                },
+              },
+              header: 'Valida/Associa Atto',
+              width: '70%',
+            });
+          }
+        },
+      });
   }
 
   toggleFieldToReset({ event, fieldName }: ResetFieldEvent): void {
@@ -244,7 +277,7 @@ export default class InserimentoAttoComponent implements OnInit {
   }
 
   updateAttachments(attachments: FileItem[]) {
-    this.fileItems = attachments;
+    this.fileItems = structuredClone(attachments);
   }
 
   resetFields(): void {
@@ -304,14 +337,22 @@ export default class InserimentoAttoComponent implements OnInit {
       return;
     }
 
-    this.#store.dispatch(GestioneAttoActions.saveAtto({ atto_request: atto as AttoRequest, attachments: this.fileItems }));
+    this.#store.dispatch(GestioneAttoActions.saveAtto({ atto_request: atto as AttoRequest, attachments: this.fileItems, action: 'save' }));
   }
 
   async validate() {
+    this.#store.dispatch(GestioneAttoActions.checkActNumberIsValid({ act_number_valid: false }));
     if (!(await this.handlePartIII_IVDialogMessages())) {
       return;
     }
+    const attoRequest = this.getAttoRequest(5) as AttoRequest;
+    this.#store.dispatch(GestioneAttoActions.checkActNumber({ atto_request: attoRequest, attachments: this.fileItems }));
+  }
 
+  async validateBCK() {
+    if (!(await this.handlePartIII_IVDialogMessages())) {
+      return;
+    }
     const attoRequest = this.getAttoRequest(5) as AttoRequest;
     const { numAtto, dtDataAtto } = attoRequest;
     const atto = { numAtto, dtDataAtto, dsOggetto: attoRequest?.dsOggetto, dsTipoAtto: this.tipo_atto?.text } as AttoResponse;
@@ -344,7 +385,8 @@ export default class InserimentoAttoComponent implements OnInit {
       confirmLabel: 'Conferma',
       rejectLabel: 'Annulla',
       confirm: () => {
-        this.#store.dispatch(AttoActions.pDFPreview({ atto }));
+        const atto = this.getAttoRequest() as AttoRequest;
+        this.#store.dispatch(AttoActions.pDFPreview({ atto_request: atto as AttoRequest, attachments: this.fileItems }));
       },
     };
 
@@ -362,7 +404,7 @@ export default class InserimentoAttoComponent implements OnInit {
       confirmLabel: 'Conferma',
       rejectLabel: 'Annulla',
       confirm: () => {
-        this.#store.dispatch(AttoActions.hTMLPreview({ atto }));
+        this.#store.dispatch(AttoActions.hTMLPreview({ atto_request: atto as AttoRequest, attachments: this.fileItems }));
       },
     };
 

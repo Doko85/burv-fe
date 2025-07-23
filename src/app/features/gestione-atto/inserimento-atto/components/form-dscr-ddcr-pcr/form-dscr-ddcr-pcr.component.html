@@ -108,9 +108,7 @@
         <section class="col-4">
           <article class="inserimento-atto-premessa mb-3">
             <h6>Dicitura</h6>
-            @if (azione) {
-              <input type="text" disabled class="form-control" [value]="azione.defaultField" />
-            }
+            <input type="text" class="form-control" formControlName="azione" />
           </article>
         </section>
         <section class="col-12">
@@ -136,7 +134,12 @@
         <section class="col-12">
           <article class="inserimento-atto-attachments mb-3">
             <h6>Allegati</h6>
-            <app-attachments [fileItems]="fileItems()" [maxFileSize]="83886080.04" fieldName="allegati" (filesChanged)="filesChanged.emit($event)" />
+            <app-attachments
+              [fileItems]="fileItems()"
+              [id_act]="id_act()"
+              [maxFileSize]="83886080.04"
+              fieldName="allegati"
+              (filesChanged)="filesChanged.emit($event)" />
           </article>
         </section>
       }

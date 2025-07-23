@@ -107,10 +107,12 @@
 
     <section class="col-2">
       <article class="inserimento-atto-materia mb-3">
-        <h6 appRequiredAsterisk="tipo_pagamento">Modalità di Pagamento</h6>
+        <h6 appRequiredAsterisk="tipo_pagamento">Modalità Pagamento</h6>
         <section class="select-wrapper w-100">
           <select formControlName="tipo_pagamento">
-            @for (item of tipo_pagamento$ | async; track item.value) {
+            @let tipo_pagamento_list = tipo_pagamento$ | async;
+            <option (select)="tipo_pagamento?.reset()"></option>
+            @for (item of tipo_pagamento_list; track item.value) {
               <option [value]="item.value">{{ item.text }}</option>
             }
           </select>
@@ -148,7 +150,12 @@
     <section class="col-12">
       <article class="inserimento-atto-attachments mb-3">
         <h6>Allegati</h6>
-        <app-attachments [fileItems]="fileItems()" [maxFileSize]="83886080.04" fieldName="allegati" (filesChanged)="filesChanged.emit($event)" />
+        <app-attachments
+          [fileItems]="fileItems()"
+          [id_act]="id_act()"
+          [maxFileSize]="83886080.04"
+          fieldName="allegati"
+          (filesChanged)="filesChanged.emit($event)" />
       </article>
     </section>
   </form>

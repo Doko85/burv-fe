@@ -1,5 +1,5 @@
 # Stage 1: Build the app
-ARG NODE_VERSION=22.14.0
+ARG NODE_VERSION=22.17.1
 
 # Create image based off of the official Node 22 image
 FROM node:${NODE_VERSION}-alpine AS builder
