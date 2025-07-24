@@ -50,7 +50,7 @@ export const AttoActions = createActionGroup({
     DownloadAnnesso: props<{ id_act: number; id_attachment: number }>(),
     DownloadAnnessoSuccess: props<{ response: HttpResponse<Blob> }>(),
     ViewActHistory: props<{ request: ActHistoryRequest }>(),
-    ViewActHistorySuccess: props<{ history: GridData<StoricoAtto> }>(),
+    ViewActHistorySuccess: props<{ history: StoricoAtto[] }>(),
     ExportActHistoryExcel: props<{ request: ActHistoryRequest }>(),
     ExportActHistoryExcelSuccess: props<{ response: HttpResponse<Blob> }>(),
     SendAct: props<{ atto: AttoRequest; attachments: FileItem[] }>(),

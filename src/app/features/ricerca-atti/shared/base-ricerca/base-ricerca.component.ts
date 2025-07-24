@@ -115,13 +115,9 @@ export class BaseRicercaComponent {
 
   // #region Massive Actions
   validateMany(atto?: AttoResponse): void {
-    const atti: AttoResponse[] = structuredClone(this.tableRef()?.getSelectedItems()) || [];
+    const atti: AttoResponse[] = atto ? [atto] : structuredClone(this.tableRef()?.getSelectedItems()) || [];
     if (atti.length === 0) {
-      if (atto) {
-        atti.push(atto);
-      } else {
-        return;
-      }
+      return;
     }
 
     this.dialogRef = this.dialogService.open(ValidaAssociaComponent, {
@@ -149,14 +145,10 @@ export class BaseRicercaComponent {
     ) {
       return;
     }
-    const atti: AttoResponse[] = structuredClone(this.tableRef()?.getSelectedItems()) || [];
+    const atti: AttoResponse[] = atto ? [atto] : structuredClone(this.tableRef()?.getSelectedItems()) || [];
 
     if (atti.length === 0) {
-      if (atto) {
-        atti.push(atto);
-      } else {
-        return;
-      }
+      return;
     }
 
     const data: ConfirmDialogConfig = {

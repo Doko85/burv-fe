@@ -1,16 +1,16 @@
-import { Paginator } from '@components/layout/paginator/models/paginator.view';
 import { TableColumn } from '@components/layout/table/models/table-column.type';
 import { TableComponent } from '@components/layout/table/table.component';
+import { selectOperazioni_atto } from '@features/gestione-atto/store';
+import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
-import { GridData } from '@models/types/grid-data.type';
-import { PagingFilter } from '@models/types/pagin-filter.type';
+import { ListItem } from '@models/types/list-item.type';
 import { StoricoAtto } from '@models/types/storico-atto.type';
 import { Store } from '@ngrx/store';
 import { AttoActions } from '@store/actions/atto.actions';
 import { selectActHistory } from '@store/selectors/atto.selector';
 
 import { CommonModule, DatePipe } from '@angular/common';
-import { AfterViewInit, Component, inject, input, TemplateRef, viewChild } from '@angular/core';
+import { AfterViewInit, Component, inject, input, OnInit, TemplateRef, viewChild } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 import { DynamicDialogRef } from 'primeng/dynamicdialog';
@@ -26,55 +26,51 @@ import { ConsultaStoricoViewService } from './services/consulta-storico.view.ser
   styleUrl: './consulta-storico.component.scss',
   providers: [ConsultaStoricoViewService],
 })
-export class ConsultaStoricoComponent implements AfterViewInit {
+export class ConsultaStoricoComponent implements OnInit, AfterViewInit {
   atto = input.required<AttoResponse>();
 
   readonly #viewService = inject(ConsultaStoricoViewService);
-  readonly store = inject(Store);
+  readonly #store = inject(Store);
   readonly dialogRef = inject(DynamicDialogRef);
 
-  storicoAtto$!: Observable<GridData<StoricoAtto> | undefined>;
   form: FormGroup;
   columns?: TableColumn[];
 
   dataAttoTpl = viewChild('dataAttoTpl', { read: TemplateRef });
 
-  pagingFilter?: PagingFilter;
+  operations$: Observable<ListItem[]>;
+  storicoAtto$: Observable<StoricoAtto[] | undefined>;
 
   constructor() {
     this.form = this.#viewService.getEmptyForm();
-    this.columns = this.#viewService.getColumns(this.dataAttoTpl()!);
+    this.storicoAtto$ = this.#store.select(selectActHistory);
+    this.operations$ = this.#store.select(selectOperazioni_atto);
+  }
+
+  ngOnInit(): void {
+    this.#store.dispatch(AttoActions.viewActHistory({ request: this.getRequest() }));
+    this.#store.dispatch(GestioneAttoActions.getOperazioniAtto());
   }
 
   ngAfterViewInit(): void {
-    this.storicoAtto$ = this.store.select(selectActHistory);
-    this.store.dispatch(AttoActions.viewActHistory({ request: this.getRequest() }));
+    this.columns = this.#viewService.getColumns(this.dataAttoTpl()!);
   }
 
   exportExcel() {
-    this.store.dispatch(AttoActions.exportActHistoryExcel({ request: this.getRequest() }));
+    this.#store.dispatch(AttoActions.exportActHistoryExcel({ request: this.getRequest() }));
   }
 
   getRequest(): ActHistoryRequest {
     const { operation, operationDate } = this.form.getRawValue();
     return {
       idAtto: this.atto().idAtto,
-      operation,
+      operation: +operation,
       operationDate,
-      ...this.pagingFilter,
     };
   }
 
-  onPageChanged(paginator: Paginator) {
-    if (!this.pagingFilter) {
-      this.pagingFilter = {};
-    }
-    this.pagingFilter.pageIndex = paginator.currentPage;
-    this.pagingFilter.pageSize = paginator.pageSize;
-  }
-
   search() {
-    this.store.dispatch(AttoActions.viewActHistory({ request: this.getRequest() }));
+    this.#store.dispatch(AttoActions.viewActHistory({ request: this.getRequest() }));
   }
 
   reset() {

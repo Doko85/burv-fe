@@ -31,6 +31,7 @@ export const {
   selectTariffario_atto,
   selectRifiuta_atto,
   selectAct_number_valid,
+  selectOperazioni_atto,
 } = feature;
 
 export const effects = [GestioneAttoEffects];
