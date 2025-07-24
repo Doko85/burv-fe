@@ -7,7 +7,7 @@ import { Store } from '@ngrx/store';
 import { AttoActions } from '@store/actions/atto.actions';
 import { AppState } from '@store/states/app.state';
 
-import { CommonModule, DatePipe } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { Component, inject, Input, OnInit } from '@angular/core';
 import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FormBuilder } from '@angular/forms';
@@ -16,7 +16,7 @@ import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-ricerca-atti-bollettino',
-  imports: [DatePipe, ReactiveFormsModule, FormsModule, CommonModule],
+  imports: [ReactiveFormsModule, FormsModule, CommonModule],
   templateUrl: './ricerca-atti-bollettino.component.html',
   styleUrl: './ricerca-atti-bollettino.component.scss',
 })

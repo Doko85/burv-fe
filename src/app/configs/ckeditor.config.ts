@@ -25,4 +25,7 @@ export const CKEDITOR_CONFIG: CKEditor4.Config = {
   pasteFromWordRemoveStyles: true,
   contentsCss: [`${window.location.origin}/assets/ckeditor/css/overrides.css`],
   allowedContent: true,
+  autoParagraph: false,
+  enterMode: 2,
+  disallowedContent: 'a[name]',
 } as const;
