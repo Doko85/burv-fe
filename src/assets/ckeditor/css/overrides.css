@@ -1,4 +1,13 @@
 .cke_editable {
-  font-size: 10pt;
-  font-family: 'Times New Roman', Times, serif;
+  font-size: 10pt !important;
+  font-family: 'Times New Roman', Times, serif !important;;
+}
+p {
+  margin: 0;
+}
+h6 {
+  font-size: 12pt;
+  font-weight: bold;
+  text-align: justify;
+  margin: 0;
 }
