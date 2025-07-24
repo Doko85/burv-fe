@@ -42,7 +42,6 @@
           <label for="copertina" class="form-label">Tipologia di Copertina</label>
           <select class="form-select" id="copertina" [(ngModel)]="selectedCopertina" name="copertina">
             <option [ngValue]="''" disabled selected>Seleziona tipologia di copertina</option>
-            <!--<option *ngFor="let copertina of copertinaOptions" [ngValue]="copertina">{{ copertina }}</option>-->
             @for (copertina of copertina; track copertina.id) {
               <option [ngValue]="copertina">{{ copertina.nomeCopertina }}</option>
             }

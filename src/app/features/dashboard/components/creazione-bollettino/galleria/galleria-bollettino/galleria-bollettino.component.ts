@@ -6,4 +6,6 @@ import { Component } from '@angular/core';
   templateUrl: './galleria-bollettino.component.html',
   styleUrl: './galleria-bollettino.component.scss',
 })
-export class GalleriaBollettinoComponent {}
+export class GalleriaBollettinoComponent {
+  images = [];
+}
