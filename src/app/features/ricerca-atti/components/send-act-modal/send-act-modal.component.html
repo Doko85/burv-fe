@@ -1,7 +1,7 @@
 @if (data) {
   @let atto = data.atto;
   <div class="row g-3">
-    <div class="col-6"><label class="title-in-line">Tipologia Atto:</label> {{ atto.dsTipoAtto }}</div>
+    <div class="col-6"><label class="title-in-line">Tipologia:</label> {{ atto.dsTipoAtto }}</div>
     <div class="col-6"><label class="title-in-line">Data Atto:</label> {{ atto.dtDataAtto | customDate }}</div>
     <div class="col-6"><label class="title-in-line">Numero:</label> {{ atto.numAtto }}</div>
     <div class="col-6"><label class="title-in-line">Oggetto:</label> {{ atto.dsOggettoTxt }}</div>

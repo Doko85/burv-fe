@@ -12,7 +12,8 @@
           <div class="col-md-3">
             <label class="input-title">Tipologia</label>
             <select formControlName="tipologia" class="form-select burv-filter-select">
-              @for (tipologia of attoTypes$ | async; track tipologia.value) {
+              @let attoTypes = attoTypes$ | async;
+              @for (tipologia of attoTypes; track tipologia.value) {
                 <option [ngValue]="tipologia.value">{{ tipologia.text }}</option>
               }
             </select>
@@ -20,10 +21,11 @@
           <div class="col-md-3">
             <app-ente-inserzionista-autocomplete [suggestions]="entiInserzionista$ | async" formControlName="idEnteInserzionista" />
           </div>
-          <div class="col-md-4">
+          <div class="col-md-3">
             <label class="input-title">Stato Atto</label>
             <select formControlName="stato" class="form-select burv-filter-select">
-              @for (stato of attoStates$ | async; track stato.value) {
+              @let attoStates = attoStates$ | async;
+              @for (stato of attoStates; track stato.value) {
                 <option [ngValue]="stato.value">{{ stato.text }}</option>
               }
             </select>

@@ -10,7 +10,7 @@
             <input type="text" class="form-control" formControlName="idAtto" />
           </div>
           <div class="col-md-3">
-            <label class="input-title">Tipologia di Atto</label>
+            <label class="input-title">Tipologia</label>
             <select formControlName="tipologia" class="form-select burv-filter-select">
               @for (tipologia of attoTypes$ | async; track tipologia.value) {
                 <option [ngValue]="tipologia.value">{{ tipologia.text }}</option>
