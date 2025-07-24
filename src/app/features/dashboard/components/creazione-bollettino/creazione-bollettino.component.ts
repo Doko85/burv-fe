@@ -16,6 +16,7 @@ import { FormsModule } from '@angular/forms';
 
 import { Observable } from 'rxjs';
 
+import { GalleriaBollettinoComponent } from './galleria/galleria-bollettino/galleria-bollettino.component';
 import { GetBollettiniAssociabiliRequest, GetBollettiniAssociabiliResponse } from './Models/get-bollettini-associabili-models';
 import { GetNewNumeroBollettinoRequest, GetNewNumeroBollettinoResponse } from './Models/get-bollettino-new-numero-models';
 import { GetCopertinaRequest, GetCopertinaResponse } from './Models/get-copertina-models';
@@ -23,17 +24,18 @@ import { RicercaAttiBollettinoComponent } from './ricerca-atti-bollettino/ricerc
 
 @Component({
   selector: 'app-creazione-bollettino',
-  imports: [CommonModule, FormsModule, RicercaAttiBollettinoComponent],
+  imports: [CommonModule, FormsModule, RicercaAttiBollettinoComponent, GalleriaBollettinoComponent],
   templateUrl: './creazione-bollettino.component.html',
   styleUrl: './creazione-bollettino.component.scss',
 })
 export default class CreazioneBollettinoComponent implements OnInit {
   readonly #store = inject(Store);
+  parte = 1;
 
   dataPubblicazione = '';
   numeroBollettino = '';
   descrizioneBollettino = '';
-  selectedCopertina = '';
+  selectedCopertina: GetCopertinaResponse | undefined;
   copertinaOptions: string[] = ['Copertina A', 'Copertina B'];
 
   newNumero: GetNewNumeroBollettinoResponse | undefined;
@@ -49,6 +51,10 @@ export default class CreazioneBollettinoComponent implements OnInit {
 
   constructor() {
     this.tipologiaBollettino$ = this.#store.select(selectTipologiaBollettinoCreate);
+  }
+
+  check(): void {
+    console.log('parte = ' + this.parte);
   }
 
   ngOnInit(): void {
@@ -75,13 +81,22 @@ export default class CreazioneBollettinoComponent implements OnInit {
   volumeBollettino = '';
 
   showRicercaAtti = false;
+  showGalleria = false;
 
   openRicercaAtti() {
     this.showRicercaAtti = true;
   }
 
+  openGalleria() {
+    this.showGalleria = true;
+  }
+
   closeRicercaAtti() {
     this.showRicercaAtti = false;
+  }
+
+  closeGalleria() {
+    this.showGalleria = false;
   }
 
   // Metodo chiamato quando cambia la selezione nella dropdown "Tipologia Bollettino"
@@ -119,8 +134,8 @@ export default class CreazioneBollettinoComponent implements OnInit {
 
   getCopertinaOnChange(): void {
     const getCopertinaReq: GetCopertinaRequest = {
-      idTipoBollettino: this.selectedTipologiaBollettino?.id ?? 0,
-      idSottoTipoBollettino: this.selectedSottoTipologiaBollettino?.id ?? 0,
+      idTipoBollettino: this.selectedTipologiaBollettino?.id ?? undefined,
+      idSottoTipoBollettino: this.selectedSottoTipologiaBollettino?.id ?? undefined,
     };
     this.#store.dispatch(BollettinoActions.getCopertinaBollettino({ getCopertinaRequest: getCopertinaReq }));
     this.#store.select(selectCopertinaBollettino).subscribe((data) => {

@@ -1,0 +1,14 @@
+<div class="container">
+  <h2>Galleria</h2>
+
+  <div class="upload-section">
+    <label for="imageUpload" class="upload-label">Aggiungi immagine</label>
+    <input type="file" id="imageUpload" accept="image/*" hidden />
+  </div>
+
+  <div class="gallery-grid">
+    <div class="gallery-item" *ngFor="let image of images">
+      <img [src]="image" alt="Immagine caricata" />
+    </div>
+  </div>
+</div>

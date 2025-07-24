@@ -1,6 +1,6 @@
 export type GetCopertinaRequest = {
-  idTipoBollettino: number;
-  idSottoTipoBollettino: number;
+  idTipoBollettino?: number;
+  idSottoTipoBollettino?: number;
 };
 
 export type GetCopertinaResponse = {
