@@ -47,6 +47,9 @@
               <option [ngValue]="copertina">{{ copertina.nomeCopertina }}</option>
             }
           </select>
+          @if (selectedCopertina?.hasImage === true) {
+            <button class="btn btn-primary" (click)="openGalleria()">Apri galleria</button>
+          }
         </div>
       </div>
 
@@ -143,11 +146,13 @@
     <h5 class="fw-bold">Associazione Atti</h5>
 
     <div class="btn-group mb-3" role="group">
-      <input type="radio" class="btn-check" name="parte" id="parte1" autocomplete="off" checked />
-      <label class="btn btn-outline-primary" for="parte1">Parte I e II</label>
+      <input type="radio" class="btn-check" name="parte" id="parte1" [value]="1" [(ngModel)]="parte" />
 
-      <input type="radio" class="btn-check" name="parte" id="parte2" autocomplete="off" />
-      <label class="btn btn-outline-secondary" for="parte2">Parte III e IV</label>
+      <label [class.btn]="true" [class.btn-outline-primary]="parte === 1" [class.btn-outline-secondary]="parte !== 1" for="parte1"> Parte I e II </label>
+
+      <input type="radio" class="btn-check" name="parte" id="parte2" [value]="2" [(ngModel)]="parte" />
+
+      <label [class.btn]="true" [class.btn-outline-primary]="parte === 2" [class.btn-outline-secondary]="parte !== 2" for="parte2"> Parte III e IV </label>
     </div>
 
     <div class="row align-items-end">
@@ -160,25 +165,46 @@
     </div>
 
     <!-- MODALE PER RICERCA DI ATTO PER BOLLETTINO -->
-
     @if (showRicercaAtti) {
-      <!-- MODALE FULLSCREEN -->
-      <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0, 0, 0, 0.5); z-index: 1050">
-        <div class="modal-dialog modal-fullscreen m-0">
-          <div class="modal-content border-0 rounded-0">
+      <div
+        class="modal fade show d-block d-flex align-items-center justify-content-center"
+        tabindex="-1"
+        style="background-color: rgba(0, 0, 0, 0.5); z-index: 1050; height: 100vh">
+        <div class="modal-dialog" style="width: 90vw; height: 90vh; max-width: none">
+          <div class="modal-content border-0 rounded-3 shadow" style="height: 100%">
             <div class="modal-header">
-              <h5 class="modal-title">Ricerca Atti</h5>
               <button type="button" class="btn-close" (click)="closeRicercaAtti()" aria-label="Chiudi"></button>
             </div>
-            <div class="modal-body p-0">
-              <app-ricerca-atti-bollettino (chiudi)="closeRicercaAtti()" />
+
+            <div class="modal-body p-0" style="overflow-y: auto; height: calc(100% - 58px)">
+              <app-ricerca-atti-bollettino [parte]="parte" (chiudi)="closeRicercaAtti()" />
             </div>
           </div>
         </div>
       </div>
     }
+    <!-- Fine modale ricerca -->
 
-    <!-- Fine modale -->
+    <!-- MODALE Galleria ATTO PER BOLLETTINO -->
+    @if (showGalleria) {
+      <div
+        class="modal fade show d-block d-flex align-items-center justify-content-center"
+        tabindex="-1"
+        style="background-color: rgba(0, 0, 0, 0.5); z-index: 1050; height: 100vh">
+        <div class="modal-dialog" style="width: 90vw; height: 90vh; max-width: none">
+          <div class="modal-content border-0 rounded-3 shadow" style="height: 100%">
+            <div class="modal-header">
+              <button type="button" class="btn-close" (click)="closeGalleria()" aria-label="Chiudi"></button>
+            </div>
+
+            <div class="modal-body p-0" style="overflow-y: auto; height: calc(100% - 58px)">
+              <app-galleria-bollettino (chiudi)="closeGalleria()" />
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+    <!-- Fine modale galleria -->
 
     <div class="table-responsive mt-4">
       <table class="table table-bordered">
