@@ -63,5 +63,6 @@ export const GestioneAttoActions = createActionGroup({
     SetRifiutaAttoSuccess: emptyProps(),
     GetOperazioniAtto: emptyProps(),
     GetOperazioniAttoSuccess: props<{ operazioni_atto: ListItem[] }>(),
+    ResetCachedData: emptyProps(),
   },
 });
