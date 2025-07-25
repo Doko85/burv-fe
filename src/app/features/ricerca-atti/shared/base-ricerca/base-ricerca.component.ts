@@ -75,10 +75,14 @@ export class BaseRicercaComponent {
     }
     this.pagingFilter.pageIndex = paginator.currentPage;
     this.pagingFilter.pageSize = paginator.pageSize;
-    this.search();
+    this.search(false);
   }
 
-  search() {
+  // changing filters always resets paging, on page change it does not
+  search(resetPaging = true) {
+    if (resetPaging && this.pagingFilter) {
+      this.pagingFilter.pageIndex = 0;
+    }
     this.setRequest();
     this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
     this.tableRef()?.resetSelection();
