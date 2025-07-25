@@ -85,7 +85,13 @@ export class BaseRicercaComponent {
     }
     this.setRequest();
     this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
-    this.tableRef()?.resetSelection();
+
+    // Reset selection when searching, unless resetPaging is false
+    // This is to ensure that the table does not keep previous selections when filters change
+    // and the user is not changing the page.
+    if (resetPaging) {
+      this.tableRef()?.resetSelection();
+    }
   }
 
   setRequest(): CercaAttoRequest | undefined {
