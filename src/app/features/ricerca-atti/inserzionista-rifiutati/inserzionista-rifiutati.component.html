@@ -60,7 +60,7 @@
       <i class="pi pi-pencil" title="Modifica" (click)="$event.stopPropagation(); edit(row)"></i>
     </li>
     <li class="p-1" *appHasFunctionality="'Azione_Atto_Invia'">
-      <i class="pi pi-times" title="Invia" (click)="$event.stopPropagation(); send(row)"></i>
+      <i class="pi pi-send" title="Invia" (click)="$event.stopPropagation(); send(row)"></i>
     </li>
     <li class="p-1" *appHasFunctionality="'Azione_Atto_Anteprima'">
       <i class="pi pi-file-pdf" title="Anteprima PDF" (click)="$event.stopPropagation(); pdfPreview(row)"></i>
