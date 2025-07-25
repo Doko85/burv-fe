@@ -283,7 +283,7 @@ export class BaseRicercaComponent {
       };
       this.dialogRef = this.dialogService.open(ConfirmDialogComponent, {
         data,
-        header: `Conferma eliminazione atto ${atto.numAtto}`,
+        header: `Conferma eliminazione atto con Codice Interno ${atto.idAtto}`,
         width: '30%',
         modal: true,
       });
