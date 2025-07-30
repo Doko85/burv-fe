@@ -41,6 +41,10 @@ export class Ckeditor4WrapperComponent implements AfterViewInit {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const CKEDITOR = (window as any).CKEDITOR;
     CKEDITOR.plugins.addExternal('texttransform', `${window.location.origin}/assets/ckeditor/plugins/texttransform/plugin.js`);
+    CKEDITOR.plugins.addExternal('autocorrect', `${window.location.origin}/assets/ckeditor/plugins/autocorrect/plugin.js`);
+    CKEDITOR.plugins.addExternal('menubutton', `${window.location.origin}/assets/ckeditor/plugins/menubutton/plugin.js`);
+    CKEDITOR.plugins.addExternal('liststyle', `${window.location.origin}/assets/ckeditor/plugins/liststyle/plugin.js`);
+    CKEDITOR.plugins.addExternal('tableresize', `${window.location.origin}/assets/ckeditor/plugins/tableresize/plugin.js`);
     CKEDITOR.plugins.addExternal('wordcount', `${window.location.origin}/assets/ckeditor/plugins/wordcount/plugin.js`);
     CKEDITOR.plugins.addExternal('notification', `${window.location.origin}/assets/ckeditor/plugins/notification/plugin.js`);
   }
