@@ -111,12 +111,29 @@ export class GestioneAttoEffects {
     return this.#actions.pipe(
       ofType(GestioneAttoActions.checkActNumber),
       switchMap((request) =>
-        this.#httpService.CheckActNumber(request.atto_request).pipe(
+        this.#httpService.checkActNumber(request.atto_request).pipe(
           map((isValid) => {
             return GestioneAttoActions.checkActNumberIsValid({ act_number_valid: isValid });
           }),
           catchError(() => {
             return of(GestioneAttoActions.checkActNumberIsValid({ act_number_valid: false }));
+            // Oppure emetti una action dedicata tipo checkActNumberError
+          }),
+        ),
+      ),
+    );
+  });
+
+  chackDateAtto$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(GestioneAttoActions.checkActDate),
+      switchMap((request) =>
+        this.#httpService.checkActDate(request.atto_request).pipe(
+          map((isValid) => {
+            return GestioneAttoActions.checkActDateIsValid({ act_date_valid: isValid });
+          }),
+          catchError(() => {
+            return of(GestioneAttoActions.checkActDateIsValid({ act_date_valid: false }));
             // Oppure emetti una action dedicata tipo checkActNumberError
           }),
         ),

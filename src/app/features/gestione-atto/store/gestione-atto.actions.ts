@@ -6,6 +6,7 @@ import { RifiutaAtto } from '@models/types/rifiuta-atto-type';
 import { TariffarioAtto } from '@models/types/tariffario-atto.type';
 import { createActionGroup, emptyProps, props } from '@ngrx/store';
 
+import { ActCheckNumberDate } from '../models/act-check-num-date';
 import { AttoRequest } from '../models/atto-request.type';
 import { AzioneFormureRequest } from '../models/azione-formule-request-type';
 import { CodiceFatturazioneFilter } from '../models/codice-fatturazione-filter.type';
@@ -33,6 +34,8 @@ export const GestioneAttoActions = createActionGroup({
     GetEstrattoConcorsoSuccess: props<{ estratto_concorso: ListItem[] }>(),
     CheckActNumber: props<{ atto_request: AttoRequest; attachments: FileItem[] }>(),
     CheckActNumberIsValid: props<{ act_number_valid: boolean }>(),
+    CheckActDate: props<{ atto_request: ActCheckNumberDate }>(),
+    CheckActDateIsValid: props<{ act_date_valid: boolean }>(),
     SaveAtto: props<{ atto_request: AttoRequest; attachments: FileItem[]; action?: 'save' | 'validate' | null }>(),
     SaveAttoSuccess: props<{ atto_id: number }>(),
     GetFormule: props<{ filter: AzioneFormureRequest }>(),

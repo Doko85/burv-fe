@@ -2,6 +2,7 @@ import { AttachmentsComponent } from '@components/form/attachments/attachments.c
 import { FileItem } from '@components/form/attachments/models/file';
 import { Ckeditor4WrapperComponent } from '@components/form/ckeditor4-wrapper/ckeditor4-wrapper.component';
 import { WordCountConfig } from '@components/form/ckeditor4-wrapper/types/wordcount-config.type';
+import { ActCheckNumberDate } from '@features/gestione-atto/models/act-check-num-date';
 import { ResetFieldEvent } from '@features/gestione-atto/shared/reset-field/reset-field-event.type';
 import { ResetFieldComponent } from '@features/gestione-atto/shared/reset-field/reset-field.component';
 import { selectFormule, selectSottoscrivente, selectSottotipo } from '@features/gestione-atto/store';
@@ -12,7 +13,7 @@ import { Store } from '@ngrx/store';
 import { RequiredAsteriskDirective } from '@providers/directives/required-asterisk.directive';
 
 import { AsyncPipe } from '@angular/common';
-import { Component, DestroyRef, inject, input, OnInit, output } from '@angular/core';
+import { Component, computed, DestroyRef, inject, input, OnInit, output } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
@@ -64,6 +65,11 @@ export class FormRegolamentiComponent implements OnInit {
     return this.form().get('sottotipo')?.value;
   }
 
+  readonly isActDisabled = computed(() => {
+    console.log(this.id_act());
+    return this.id_act() != null;
+  });
+
   ngOnInit() {
     this.#store.dispatch(GestioneAttoActions.getSottotipo({ tipoAtto: this.tipo_atto().value as number }));
     this.#store.dispatch(GestioneAttoActions.getSottoscrivente());
@@ -86,6 +92,25 @@ export class FormRegolamentiComponent implements OnInit {
       .subscribe({
         next: (sottotipo: number): void => {
           this.initFormult(sottotipo);
+        },
+      });
+    this.form()
+      .get('data_atto')
+      ?.valueChanges.pipe(distinctUntilChanged(), takeUntilDestroyed(this.#destroyRef))
+      .subscribe({
+        next: (new_date: Date): void => {
+          if (this.id_act()) {
+            const request: ActCheckNumberDate = {
+              idAtto: this.id_act(),
+              numAtto: this.form().get('numero_atto')?.value as number,
+              dsOggetto: this.form().get('oggetto')?.value,
+              dtDataAtto: new_date,
+              fkTipoAtto: this.tipo_atto().value as number,
+            };
+
+            this.#store.dispatch(GestioneAttoActions.checkActDateIsValid({ act_date_valid: false }));
+            this.#store.dispatch(GestioneAttoActions.checkActDate({ atto_request: request }));
+          }
         },
       });
   }

@@ -2,6 +2,7 @@ import { AttachmentsComponent } from '@components/form/attachments/attachments.c
 import { FileItem } from '@components/form/attachments/models/file';
 import { Ckeditor4WrapperComponent } from '@components/form/ckeditor4-wrapper/ckeditor4-wrapper.component';
 import { WordCountConfig } from '@components/form/ckeditor4-wrapper/types/wordcount-config.type';
+import { ActCheckNumberDate } from '@features/gestione-atto/models/act-check-num-date';
 import { ResetFieldEvent } from '@features/gestione-atto/shared/reset-field/reset-field-event.type';
 import { ResetFieldComponent } from '@features/gestione-atto/shared/reset-field/reset-field.component';
 import { selectFormule, selectSottoscrivente } from '@features/gestione-atto/store';
@@ -12,11 +13,11 @@ import { Store } from '@ngrx/store';
 import { RequiredAsteriskDirective } from '@providers/directives/required-asterisk.directive';
 
 import { AsyncPipe } from '@angular/common';
-import { Component, DestroyRef, inject, input, OnInit, output } from '@angular/core';
+import { Component, computed, DestroyRef, effect, inject, input, OnInit, output } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
-import { Observable } from 'rxjs';
+import { distinctUntilChanged, Observable } from 'rxjs';
 
 /**
  * This component is for the unique form for the following types
@@ -56,7 +57,10 @@ export class FormLeggiComponent implements OnInit {
   constructor() {
     this.sottoscrivente$ = this.#store.select(selectSottoscrivente);
     this.formule$ = this.#store.select(selectFormule);
+    this.setupNumeroAttoState();
   }
+
+  readonly isActDisabled = computed(() => this.id_act() != null);
 
   ngOnInit() {
     this.#store.dispatch(GestioneAttoActions.getSottoscrivente());
@@ -73,6 +77,40 @@ export class FormLeggiComponent implements OnInit {
             .get('formula_finale')!
             .setValue(formule.find((x) => x.codeField == 'FORMULA_FINALE')?.defaultField);
         }
+      }
+    });
+
+    this.form()
+      .get('data_atto')
+      ?.valueChanges.pipe(distinctUntilChanged(), takeUntilDestroyed(this.#destroyRef))
+      .subscribe({
+        next: (new_date: Date): void => {
+          if (this.id_act()) {
+            const request: ActCheckNumberDate = {
+              idAtto: this.id_act(),
+              numAtto: this.form().get('numero_atto')?.value as number,
+              dsOggetto: this.form().get('oggetto')?.value,
+              dtDataAtto: new_date,
+              fkTipoAtto: this.tipo_atto().value as number,
+            };
+
+            this.#store.dispatch(GestioneAttoActions.checkActDateIsValid({ act_date_valid: false }));
+            this.#store.dispatch(GestioneAttoActions.checkActDate({ atto_request: request }));
+          }
+        },
+      });
+    // this.setupNumeroAttoState();
+  }
+
+  private setupNumeroAttoState() {
+    effect(() => {
+      const shouldDisable = this.id_act() != null && this.id_act() !== 0;
+      const control = this.form().get('numero_atto');
+
+      if (shouldDisable) {
+        control?.disable({ emitEvent: false });
+      } else {
+        control?.enable({ emitEvent: false });
       }
     });
   }
