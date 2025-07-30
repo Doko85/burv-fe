@@ -1,5 +1,6 @@
 import { FileItem } from '@components/form/attachments/models/file';
 import { ATTO_INTEGRALE } from '@data/atto-integrale';
+import { ActCheckNumberDate } from '@features/gestione-atto/models/act-check-num-date';
 import { AttoDetail } from '@features/gestione-atto/models/atto-detail.type';
 import { AttoRequest } from '@features/gestione-atto/models/atto-request.type';
 import { AzioneFormureRequest } from '@features/gestione-atto/models/azione-formule-request-type';
@@ -112,7 +113,7 @@ export class GestioneAttoHttpService {
     return this.#http.post<ActionResult>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/SaveActAsync`, form_data);
   }
 
-  CheckActNumber(atto_request: AttoRequest): Observable<boolean> {
+  checkActNumber(atto_request: AttoRequest): Observable<boolean> {
     const form_data = new FormData();
     for (const [key, value] of Object.entries(atto_request)) {
       if (Array.isArray(value)) {
@@ -126,6 +127,10 @@ export class GestioneAttoHttpService {
       }
     }
     return this.#http.post<boolean>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/CheckActNumber`, form_data);
+  }
+
+  checkActDate(atto_request: ActCheckNumberDate): Observable<boolean> {
+    return this.#http.post<boolean>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/CheckActValidityDate`, atto_request);
   }
 
   getAllEntiInserzionista(query = ''): Observable<Record<string, ListItem[]>> {

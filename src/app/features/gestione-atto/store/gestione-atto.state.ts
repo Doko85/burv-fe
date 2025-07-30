@@ -29,5 +29,6 @@ export type GestioneAttoState = {
   tariffario_atto: TariffarioAtto | undefined;
   rifiuta_atto: RifiutaAtto | undefined;
   act_number_valid: boolean;
+  act_date_valid: boolean;
   operazioni_atto: ListItem[];
 };
