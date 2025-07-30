@@ -9,6 +9,7 @@ const INIT_STATE: AttoState = {
 
 export const attoReducers = createReducer(
   INIT_STATE,
+  on(AttoActions.resetCercaAtto, (state) => ({ ...state, cercaAtto: { values: [], totalCount: 0 } })),
   on(AttoActions.getCercaAttoSuccess, (state, { cercaAtto }) => ({ ...state, cercaAtto })),
   on(AttoActions.getTariffarioSuccess, (state, { tariffario }) => ({ ...state, tariffario })),
   on(AttoActions.viewActHistorySuccess, (state, { history }) => ({ ...state, history })),

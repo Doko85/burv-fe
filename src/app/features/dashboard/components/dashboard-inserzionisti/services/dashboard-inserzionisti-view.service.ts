@@ -8,6 +8,7 @@ export class DashboardInserzionistiViewService {
   getCardsInserzioni(data: DashboardData, searchTpl: TemplateRef<unknown>, addTpl: TemplateRef<unknown>): ActionCardConfig[] {
     const cards: ActionCardConfig[] = [
       {
+        url: 'inserimento-atto',
         title: 'inserimento atto',
         classes: 'bg-light-green',
         content: addTpl,
@@ -19,16 +20,16 @@ export class DashboardInserzionistiViewService {
         classes: 'bg-blue',
       },
       {
-        key: 'INVIATI',
-        title: 'atti inviati',
-        count: data.inserzioni?.find((i) => i.key === 'INVIATI')?.count || 0,
-        classes: 'bg-orange',
-      },
-      {
         key: 'RIFIUTATI',
         title: 'atti rifiutati',
         count: data.inserzioni?.find((i) => i.key === 'RIFIUTATI')?.count || 0,
         classes: 'bg-dimgrey',
+      },
+      {
+        key: 'INVIATI',
+        title: 'atti inviati',
+        count: data.inserzioni?.find((i) => i.key === 'INVIATI')?.count || 0,
+        classes: 'bg-orange',
       },
       {
         title: 'cerca atto',

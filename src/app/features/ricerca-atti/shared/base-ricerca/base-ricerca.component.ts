@@ -75,13 +75,23 @@ export class BaseRicercaComponent {
     }
     this.pagingFilter.pageIndex = paginator.currentPage;
     this.pagingFilter.pageSize = paginator.pageSize;
-    this.search();
+    this.search(false);
   }
 
-  search() {
+  // changing filters always resets paging, on page change it does not
+  search(resetPaging = true) {
+    if (resetPaging && this.pagingFilter) {
+      this.pagingFilter.pageIndex = 0;
+    }
     this.setRequest();
     this.store.dispatch(AttoActions.getCercaAtto({ request: this.getRequest() }));
-    this.tableRef()?.resetSelection();
+
+    // Reset selection when searching, unless resetPaging is false
+    // This is to ensure that the table does not keep previous selections when filters change
+    // and the user is not changing the page.
+    if (resetPaging) {
+      this.tableRef()?.resetSelection();
+    }
   }
 
   setRequest(): CercaAttoRequest | undefined {
@@ -133,6 +143,7 @@ export class BaseRicercaComponent {
       },
       header: 'Valida/Associa Atto',
       width: '70%',
+      modal: true,
     });
   }
 
@@ -164,6 +175,7 @@ export class BaseRicercaComponent {
       data,
       header: 'Conferma rifiuto atti selezionati',
       width: '30%',
+      modal: true,
     });
   }
 
@@ -173,6 +185,7 @@ export class BaseRicercaComponent {
         inputValues: { id_atto: atto.idAtto },
         header: `Rifiuta Atto ${atto.numAtto}`,
         width: '80%',
+        modal: true,
       });
     }
   }
@@ -192,6 +205,7 @@ export class BaseRicercaComponent {
       data,
       header: 'Conferma eliminazione atti selezionati',
       width: '30%',
+      modal: true,
     });
   }
   // #endregion
@@ -210,6 +224,7 @@ export class BaseRicercaComponent {
         header: 'Consulta Storico Atto',
         width: '80%',
         height: '80%',
+        modal: true,
       });
     }
   }
@@ -226,7 +241,12 @@ export class BaseRicercaComponent {
           this.store.dispatch(AttoActions.pDFPreviewById({ id: atto.idAtto, attachments: selected ?? false }));
         },
       };
-      this.dialogRef = this.dialogService.open(ConfirmDialogComponent, { data, header: `Download anteprima PDF atto n°${atto.numAtto}`, width: '30%' });
+      this.dialogRef = this.dialogService.open(ConfirmDialogComponent, {
+        data,
+        header: `Download anteprima PDF atto n°${atto.numAtto}`,
+        width: '30%',
+        modal: true,
+      });
     }
   }
 
@@ -242,7 +262,12 @@ export class BaseRicercaComponent {
           this.store.dispatch(AttoActions.hTMLPreviewById({ id: atto.idAtto, attachments: selected ?? false }));
         },
       };
-      this.dialogRef = this.dialogService.open(ConfirmDialogComponent, { data, header: `Download anteprima HTML atto n°${atto.numAtto}`, width: '30%' });
+      this.dialogRef = this.dialogService.open(ConfirmDialogComponent, {
+        data,
+        header: `Download anteprima HTML atto n°${atto.numAtto}`,
+        width: '30%',
+        modal: true,
+      });
     }
   }
 
@@ -256,7 +281,12 @@ export class BaseRicercaComponent {
           this.store.dispatch(AttoActions.deleteAct({ id: atto.idAtto }));
         },
       };
-      this.dialogRef = this.dialogService.open(ConfirmDialogComponent, { data, header: `Conferma eliminazione atto ${atto.numAtto}`, width: '30%' });
+      this.dialogRef = this.dialogService.open(ConfirmDialogComponent, {
+        data,
+        header: `Conferma eliminazione atto con Codice Interno ${atto.idAtto}`,
+        width: '30%',
+        modal: true,
+      });
     }
   }
 
@@ -275,7 +305,7 @@ export class BaseRicercaComponent {
           this.store.dispatch(AttoActions.sendActById({ id: atto.idAtto }));
         },
       };
-      this.dialogRef = this.dialogService.open(SendActModalComponent, { data, header: `Invio Atto in Validazione`, width: '50%' });
+      this.dialogRef = this.dialogService.open(SendActModalComponent, { data, header: `Invio Atto in Validazione`, width: '50%', modal: true });
     }
   }
   // #endregion
