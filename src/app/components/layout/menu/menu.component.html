@@ -102,27 +102,4 @@
       </div>
     </div>
   </nav>
-  <!-- @if (breadcrumbMenu.length > 1) {
-  <nav class="breadcrumb-container" aria-label="Percorso di navigazione">
-    <ol class="breadcrumb">
-      @for (item of breadcrumbMenu; track item; let isLast = $last) {
-      <li class="breadcrumb-item">
-        @if (!isLast) {
-        @if (item.route) {
-        <a [href]="item.route">{{item.displayName}}</a>
-        <span class="separator">/</span>
-        }
-        @else {
-        <a class="breadcrumb-item disabled">{{item.displayName}}</a>
-        <span class="separator">/</span>
-        }
-        }
-        @else {
-      <li class="breadcrumb-item active" aria-current="page">{{item.displayName}}</li>
-      }
-      </li>
-      }
-    </ol>
-  </nav>
-  } -->
 </div>

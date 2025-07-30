@@ -64,7 +64,7 @@ export class ConsultaStoricoComponent implements OnInit, AfterViewInit {
     const { operation, operationDate } = this.form.getRawValue();
     return {
       idAtto: this.atto().idAtto,
-      operation: +operation,
+      operation: operation ? +operation : undefined,
       operationDate,
     };
   }

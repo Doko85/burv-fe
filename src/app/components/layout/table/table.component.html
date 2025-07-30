@@ -1,4 +1,4 @@
-@if (columns() && data()) {
+@if (columns() && data().length) {
   @if (selectable()) {
     <article class="d-flex justify-content-end align-items-center">elementi selezionati: {{ selectedItems.length }}</article>
   }

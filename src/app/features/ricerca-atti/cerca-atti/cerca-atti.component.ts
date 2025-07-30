@@ -6,6 +6,7 @@ import { CercaAttiViewService } from '@features/ricerca-atti/cerca-atti/services
 import { ListItem } from '@models/types/list-item.type';
 import { HasFunctionalityDirective } from '@providers/directives/has-functionality.directive';
 import { CustomDatePipe } from '@providers/pipes/custom-date.pipe';
+import { AttoActions } from '@store/actions/atto.actions';
 import { selectCercaAtto } from '@store/selectors/atto.selector';
 
 import { CommonModule } from '@angular/common';
@@ -87,5 +88,6 @@ export default class CercaAttiComponent extends BaseRicercaComponent implements 
 
   reset() {
     this.form = this.#viewService.getEmptyForm();
+    this.store.dispatch(AttoActions.resetCercaAtto());
   }
 }

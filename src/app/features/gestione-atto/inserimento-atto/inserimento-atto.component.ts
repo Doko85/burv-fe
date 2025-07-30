@@ -299,7 +299,12 @@ export default class InserimentoAttoComponent implements OnInit {
       },
     };
 
-    this.dialogRef = this.#dialogService.open(ConfirmDialogComponent, { data, header: `Download anteprima PDF atto n°${atto.numAtto}`, width: '30%' });
+    this.dialogRef = this.#dialogService.open(ConfirmDialogComponent, {
+      data,
+      header: `Download anteprima PDF atto n°${atto.numAtto}`,
+      width: '30%',
+      modal: true,
+    });
   }
 
   abort(): void {
@@ -312,7 +317,7 @@ export default class InserimentoAttoComponent implements OnInit {
       },
     };
 
-    this.#dialogService.open(ConfirmDialogComponent, { data });
+    this.#dialogService.open(ConfirmDialogComponent, { data, modal: true });
   }
 
   async save(): Promise<void> {
@@ -332,6 +337,7 @@ export default class InserimentoAttoComponent implements OnInit {
       this.#dialogService.open(MessageDialogComponent, {
         data: message,
         header: 'Errore salvataggio atto',
+        modal: true,
       });
 
       return;
@@ -394,6 +400,7 @@ export default class InserimentoAttoComponent implements OnInit {
       data,
       header: `Download anteprima PDF atto ${atto.numAtto ? 'n°' + atto.numAtto : ''}`,
       width: '30%',
+      modal: true,
     });
   }
 
@@ -412,6 +419,7 @@ export default class InserimentoAttoComponent implements OnInit {
       data,
       header: `Download anteprima WEB atto ${atto.numAtto ? 'n°' + atto.numAtto : ''}`,
       width: '30%',
+      modal: true,
     });
   }
 
@@ -455,6 +463,7 @@ export default class InserimentoAttoComponent implements OnInit {
             rejectLabel: 'Annulla',
           },
           header: `${field} non inserito`,
+          modal: true,
         });
         const confirmed = await firstValueFrom(this.dialogRef!.onClose.pipe());
 

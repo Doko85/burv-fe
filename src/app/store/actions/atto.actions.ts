@@ -16,6 +16,7 @@ export const AttoActions = createActionGroup({
   events: {
     GetCercaAtto: props<{ request: CercaAttoRequest }>(),
     GetCercaAttoSuccess: props<{ cercaAtto: GridData<AttoResponse> }>(),
+    ResetCercaAtto: emptyProps(),
     GetTariffario: emptyProps(),
     GetTariffarioSuccess: props<{ tariffario: TariffarioGenericoAtto }>(),
 

@@ -38,6 +38,9 @@ export default class DashboardInserzionistiComponent implements AfterViewInit {
       case 'RIFIUTATI':
         this.#router.navigateByUrl('/inserzionista-rifiutati');
         break;
+      case 'inserimento-atto':
+        this.#router.navigateByUrl(key);
+        break;
       default:
         this.#router.navigateByUrl('/inserzionista-cerca-atti');
         break;

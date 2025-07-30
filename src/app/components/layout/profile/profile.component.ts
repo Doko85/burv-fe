@@ -1,3 +1,4 @@
+import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { Role } from '@models/types/role.type';
 import { User } from '@models/types/user.type';
 import { Store } from '@ngrx/store';
@@ -27,6 +28,7 @@ export class ProfileComponent {
 
   selectRole(newRole: Role) {
     this.store.dispatch(AccountActions.setSelectedRole({ selectedRole: newRole }));
+    this.store.dispatch(GestioneAttoActions.resetCachedData());
     window.location.href = '/';
   }
 
