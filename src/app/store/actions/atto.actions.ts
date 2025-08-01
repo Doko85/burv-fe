@@ -46,7 +46,7 @@ export const AttoActions = createActionGroup({
     PDFPreviewSuccess: props<{ response: HttpResponse<Blob> }>(),
     PDFPreviewById: props<{ id: number; attachments: boolean }>(),
     PDFPreviewByIdSuccess: props<{ response: HttpResponse<Blob> }>(),
-    DownloadPromulga: props<{ atto: AttoRequest }>(),
+    DownloadPromulga: props<{ atto_request: AttoRequest; attachments: FileItem[] }>(),
     DownloadPromulgaSuccess: props<{ response: HttpResponse<Blob> }>(),
     DownloadAnnesso: props<{ id_act: number; id_attachment: number }>(),
     DownloadAnnessoSuccess: props<{ response: HttpResponse<Blob> }>(),

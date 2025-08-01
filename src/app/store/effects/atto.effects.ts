@@ -122,8 +122,10 @@ export class AttoEffects {
   downloadPromulga$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(AttoActions.downloadPromulga),
-      switchMap(({ atto }) =>
-        this.#httpService.downloadPromulga(atto).pipe(map((response: HttpResponse<Blob>) => AttoActions.downloadPromulgaSuccess({ response }))),
+      switchMap((request) =>
+        this.#httpService
+          .downloadPromulga(request.atto_request, request.attachments)
+          .pipe(map((response: HttpResponse<Blob>) => AttoActions.downloadPromulgaSuccess({ response }))),
       ),
     );
   });

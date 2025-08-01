@@ -292,16 +292,20 @@ export default class InserimentoAttoComponent implements OnInit {
     const atto = this.getAttoRequest() as AttoRequest;
     const data: ConfirmDialogConfig = {
       message: "Scaricare la promulga dell'atto selezionato?",
+      selectable: true,
+      selectionLabel: 'Scarica anche gli allegati',
       confirmLabel: 'Conferma',
       rejectLabel: 'Annulla',
-      confirm: () => {
-        this.#store.dispatch(AttoActions.downloadPromulga({ atto }));
+      confirm: (selected: boolean | undefined) => {
+        this.#store.dispatch(
+          AttoActions.downloadPromulga({ atto_request: { ...atto, includeAttachments: selected ?? false } as AttoRequest, attachments: this.fileItems }),
+        );
       },
     };
 
     this.dialogRef = this.#dialogService.open(ConfirmDialogComponent, {
       data,
-      header: `Download anteprima PDF atto n°${atto.numAtto}`,
+      header: `Download promulga atto ${atto.numAtto ? 'n°' + atto.numAtto : ''}`,
       width: '30%',
       modal: true,
     });

@@ -45,4 +45,5 @@ export type AttoRequest = {
   fgArt23?: boolean;
   fgArt26?: boolean;
   split_payment?: boolean;
+  includeAttachments?: boolean;
 } & AttoBase;
