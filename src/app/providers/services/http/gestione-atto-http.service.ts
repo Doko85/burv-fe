@@ -157,4 +157,8 @@ export class GestioneAttoHttpService {
   getRifiutaAtto(id_atto: number): Observable<RifiutaAtto> {
     return this.#http.get<RifiutaAtto>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/${id_atto}/RifiutaAttoTemplate`);
   }
+
+  getActOperations(): Observable<ListItem[]> {
+    return this.#http.get<ListItem[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/GetOperazioniStoricoDDL`);
+  }
 }

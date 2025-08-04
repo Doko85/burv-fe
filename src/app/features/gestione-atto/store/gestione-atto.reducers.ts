@@ -26,6 +26,7 @@ const INIT_STATE: GestioneAttoState = {
   tariffario_atto: undefined,
   rifiuta_atto: undefined,
   act_number_valid: false,
+  operazioni_atto: [],
 };
 
 export const reducer = createReducer(
@@ -55,4 +56,5 @@ export const reducer = createReducer(
   on(GestioneAttoActions.getTariffarioAttoSuccess, (state: GestioneAttoState, { tariffario_atto }) => ({ ...state, tariffario_atto })),
   on(GestioneAttoActions.getRifiutaAttoSuccess, (state: GestioneAttoState, { rifiuta_atto }) => ({ ...state, rifiuta_atto })),
   on(GestioneAttoActions.checkActNumberIsValid, (state: GestioneAttoState, { act_number_valid }) => ({ ...state, act_number_valid })),
+  on(GestioneAttoActions.getOperazioniAttoSuccess, (state: GestioneAttoState, { operazioni_atto }) => ({ ...state, operazioni_atto })),
 );
