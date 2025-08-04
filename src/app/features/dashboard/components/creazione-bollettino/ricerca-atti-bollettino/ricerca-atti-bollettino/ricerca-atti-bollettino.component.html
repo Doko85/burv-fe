@@ -10,31 +10,35 @@
           <label class="form-label fw-bold">Filtri Default</label>
 
           <!-- Parte 1 e 2 -->
-          <ng-container *ngIf="parte === 1">
-            <input type="text" class="form-control mb-2" placeholder="Codice Interno" formControlName="codiceInterno" />
-            <select class="form-select mb-2" formControlName="tipologiaAtto">
-              @for (tipologia of attoTypes$ | async; track tipologia.value) {
-                <option [ngValue]="tipologia.value">{{ tipologia.text }}</option>
-              }
-              <!-- opzioni tipologia -->
-            </select>
-            <!--<input type="text" class="form-control mb-2" placeholder="Struttura" formControlName="struttura" />-->
-            <select formControlName="struttura" class="form-select burv-filter-select">
-              @for (struttura of strutture$ | async; track struttura.code) {
-                <option [ngValue]="struttura.value">{{ struttura.text }}</option>
-              }
-            </select>
-          </ng-container>
+          @if (parte === 1) {
+            <ng-container>
+              <input type="text" class="form-control mb-2" placeholder="Codice Interno" formControlName="codiceInterno" />
+              <select class="form-select mb-2" formControlName="tipologiaAtto">
+                @for (tipologia of attoTypes$ | async; track tipologia.value) {
+                  <option [ngValue]="tipologia.value">{{ tipologia.text }}</option>
+                }
+                <!-- opzioni tipologia -->
+              </select>
+              <!--<input type="text" class="form-control mb-2" placeholder="Struttura" formControlName="struttura" />-->
+              <select formControlName="struttura" class="form-select burv-filter-select">
+                @for (struttura of strutture$ | async; track struttura.code) {
+                  <option [ngValue]="struttura.value">{{ struttura.text }}</option>
+                }
+              </select>
+            </ng-container>
+          }
 
-          <!-- Parte 3 e 4 -->
-          <ng-container *ngIf="parte === 2">
-            <input type="text" class="form-control mb-2" placeholder="Codice Interno" formControlName="codiceInterno" />
-            <select class="form-select mb-2" formControlName="tipologiaAtto">
-              <option value="">Tipologia Atto</option>
-              <!-- opzioni tipologia -->
-            </select>
-            <input type="text" class="form-control mb-2" placeholder="Ente Inserzionista" formControlName="enteInserzionista" />
-          </ng-container>
+          @if (parte === 2) {
+            <!-- Parte 3 e 4 -->
+            <ng-container>
+              <input type="text" class="form-control mb-2" placeholder="Codice Interno" formControlName="codiceInterno" />
+              <select class="form-select mb-2" formControlName="tipologiaAtto">
+                <option value="">Tipologia Atto</option>
+                <!-- opzioni tipologia -->
+              </select>
+              <input type="text" class="form-control mb-2" placeholder="Ente Inserzionista" formControlName="enteInserzionista" />
+            </ng-container>
+          }
         </div>
 
         <!-- FILTRI AVANZATI -->
@@ -43,32 +47,36 @@
             Filtri avanzati <i [class]="showAdvanced ? 'bi bi-caret-up-fill' : 'bi bi-caret-down-fill'"></i>
           </button>
 
-          <div *ngIf="showAdvanced" class="mt-2">
-            <!-- Parte 1 e 2 -->
-            <ng-container *ngIf="parte === 1">
-              <input type="text" class="form-control mb-2" placeholder="Oggetto" formControlName="oggetto" />
-              <input type="date" class="form-control mb-2" placeholder="Data Atto" formControlName="dataAtto" />
-              <input type="date" class="form-control mb-2" placeholder="Data Invio Atto" formControlName="dataInvioAtto" />
-              <input type="text" class="form-control mb-2" placeholder="Numero Atto" formControlName="numeroAtto" />
-              <input type="text" class="form-control mb-2" placeholder="Materia" formControlName="materia" />
-              <select class="form-select mb-2" formControlName="tipologiaPubblicazione">
-                <option value="">Tipologia di pubblicazione</option>
-                <option value="integrale">Integrale</option>
-                <option value="soloOggetto">Solo oggetto</option>
-              </select>
-            </ng-container>
-
-            <!-- Parte 3 e 4 -->
-            <ng-container *ngIf="parte === 2">
-              <input type="text" class="form-control mb-2" placeholder="Oggetto" formControlName="oggetto" />
-              <input type="date" class="form-control mb-2" placeholder="Data Inserimento Atto" formControlName="dataInserimentoAtto" />
-              <input type="text" class="form-control mb-2" placeholder="Numero Atto" formControlName="numeroAtto" />
-              <input type="date" class="form-control mb-2" placeholder="Data Invio Atto" formControlName="dataInvioAtto" />
-              <input type="text" class="form-control mb-2" placeholder="Materia" formControlName="materia" />
-            </ng-container>
-          </div>
+          @if (showAdvanced) {
+            <div class="mt-2">
+              <!-- Parte 1 e 2 -->
+              @if (parte === 1) {
+                <ng-container>
+                  <input type="text" class="form-control mb-2" placeholder="Oggetto" formControlName="oggetto" />
+                  <input type="date" class="form-control mb-2" placeholder="Data Atto" formControlName="dataAtto" />
+                  <input type="date" class="form-control mb-2" placeholder="Data Invio Atto" formControlName="dataInvioAtto" />
+                  <input type="text" class="form-control mb-2" placeholder="Numero Atto" formControlName="numeroAtto" />
+                  <input type="text" class="form-control mb-2" placeholder="Materia" formControlName="materia" />
+                  <select class="form-select mb-2" formControlName="tipologiaPubblicazione">
+                    <option value="">Tipologia di pubblicazione</option>
+                    <option value="integrale">Integrale</option>
+                    <option value="soloOggetto">Solo oggetto</option>
+                  </select>
+                </ng-container>
+              }
+              @if (parte === 2) {
+                <!-- Parte 3 e 4 -->
+                <ng-container>
+                  <input type="text" class="form-control mb-2" placeholder="Oggetto" formControlName="oggetto" />
+                  <input type="date" class="form-control mb-2" placeholder="Data Inserimento Atto" formControlName="dataInserimentoAtto" />
+                  <input type="text" class="form-control mb-2" placeholder="Numero Atto" formControlName="numeroAtto" />
+                  <input type="date" class="form-control mb-2" placeholder="Data Invio Atto" formControlName="dataInvioAtto" />
+                  <input type="text" class="form-control mb-2" placeholder="Materia" formControlName="materia" />
+                </ng-container>
+              }
+            </div>
+          }
         </div>
-
         <button type="button" class="btn btn-primary" (click)="onSearch()">Cerca</button>
       </form>
     </div>
@@ -87,7 +95,6 @@
             <th>Struttura</th>
             <th>Oggetto</th>
             <th>Codice Interno</th>
-            <th>Materia</th>
             <th>Seleziona</th>
           </tr>
 
@@ -100,12 +107,45 @@
             <th>Numero</th>
             <th>Data Inserimento</th>
             <th>Data Invio</th>
-            <th>Materia</th>
             <th>Seleziona</th>
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let item of risultati"></tr>
+          <!-- Parte 1 -->
+          @if (parte === 1) {
+            <ng-container>
+              @for (item of attiSearch?.values; track $index) {
+                <tr>
+                  <td>{{ item.numAtto }}</td>
+                  <td>{{ item.dtDataAtto | date: 'shortDate' }}</td>
+                  <td>{{ item.dtInvio | date: 'shortDate' }}</td>
+                  <td>{{ item.dsTipoAtto }}</td>
+                  <td>{{ item.strutturaName }}</td>
+                  <td>{{ item.dsOggettoTxt }}</td>
+                  <td>{{ item.idAtto }}</td>
+                  <td><input type="checkbox" /></td>
+                </tr>
+              }
+            </ng-container>
+          }
+
+          <!-- Parte 2 -->
+          @if (parte === 2) {
+            <ng-container>
+              @for (item of attiSearch?.values; track $index) {
+                <tr>
+                  <td>{{ item.idAtto }}</td>
+                  <td>{{ item.enteInserzionistaName }}</td>
+                  <td>{{ item.dsTipoAtto }}</td>
+                  <td>{{ item.dsOggettoTxt }}</td>
+                  <td>{{ item.numAtto }}</td>
+                  <td>{{ item.dtInserimento | date: 'shortDate' }}</td>
+                  <td>{{ item.dtInvio | date: 'shortDate' }}</td>
+                  <td><input type="checkbox" /></td>
+                </tr>
+              }
+            </ng-container>
+          }
         </tbody>
       </table>
     </div>

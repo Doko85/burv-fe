@@ -1,10 +1,13 @@
 import { selectStrutture, selectTypes } from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
+import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { AttoSearchType } from '@features/ricerca-atti/models/atto-search-type.enum';
 import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
+import { GridData } from '@models/types/grid-data.type';
 import { ListItem } from '@models/types/list-item.type';
 import { Store } from '@ngrx/store';
 import { AttoActions } from '@store/actions/atto.actions';
+import { selectCercaAtto } from '@store/selectors/atto.selector';
 import { AppState } from '@store/states/app.state';
 
 import { CommonModule, DatePipe } from '@angular/common';
@@ -26,10 +29,13 @@ export class RicercaAttiBollettinoComponent implements OnInit {
   readonly store: Store<AppState> = inject(Store);
   attoTypes$: Observable<ListItem[]>;
   strutture$: Observable<ListItem[]>;
+  cercaAtto$: Observable<GridData<AttoResponse> | undefined>;
+  attiSearch: GridData<AttoResponse> | undefined;
 
   constructor(private fb: FormBuilder) {
     this.attoTypes$ = this.store.select(selectTypes);
     this.strutture$ = this.store.select(selectStrutture);
+    this.cercaAtto$ = this.store.select(selectCercaAtto);
   }
 
   ngOnInit() {
@@ -113,6 +119,11 @@ export class RicercaAttiBollettinoComponent implements OnInit {
     if (filtroFinale.oggetto) cercaAttoRequest.oggetto = filtroFinale.oggetto;
 
     this.store.dispatch(AttoActions.getCercaAtto({ request: cercaAttoRequest }));
+    this.store.select(selectCercaAtto).subscribe((data) => {
+      console.log('Risultato ricevuto da cercaAtto:');
+      console.log(data);
+      this.attiSearch = data;
+    });
   }
 }
 
