@@ -1,9 +1,15 @@
 @if (form()) {
   <form class="row g-3" [formGroup]="form()">
     <section class="col-4">
-      <article class="form-group">
-        <h6 appRequiredAsterisk="sottoscrivente">Ente Inserzionista</h6>
-        <input type="text" class="form-control" formControlName="ente_inserzionista" />
+      <article class="inserimento-atto-materia mb-3">
+        <h6 appRequiredAsterisk="ente_inserzionista">Ente Inserzionista</h6>
+        <app-ente-inserzionista-autocomplete
+          [defaultValue]="getEnteListItem()"
+          [customHeader]="true"
+          [form]="form()"
+          [suggestions]="entiInserzionista$ | async"
+          (selectedItem)="enteSelected($event)"
+          formControlName="ente_inserzionista" />
       </article>
     </section>
     <section class="col-4">

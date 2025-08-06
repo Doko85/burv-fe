@@ -1,8 +1,10 @@
-<label class="input-title" for="entiInserzionista">Ente Inserzionista</label>
+@if (!customHeader()) {
+  <label class="input-title" for="entiInserzionista">Ente Inserzionista</label>
+}
 <p-autocomplete
   [ngModel]="displayValue"
-  (ngModelChange)="onValueChange($event)"
-  inputId="entiInserzionista"
+  (onSelect)="onValueSelected($event)"
+  inputId="ente_{{ formControlName() }}"
   styleClass="d-block"
   size="small"
   [group]="true"
