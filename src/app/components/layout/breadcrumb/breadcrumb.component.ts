@@ -32,11 +32,12 @@ export class BreadcrumbComponent implements OnInit {
     '/non-validati-I-II/ddr-odr-integrali-da-validare': '/atti-non-validati/atti-parte-I-II',
     '/non-validati-I-II/dpgr-opgr-143-solo-oggetto-da-validare': '/atti-non-validati/atti-parte-I-II',
     '/non-validati-I-II/ddr-odr-in-solo-oggetto-da-validare': '/atti-non-validati/atti-parte-I-II',
-    '/atti-non-validati/atti-parte-III-IV': '/dashboard-burv',
+    '/atti-non-validati/atti-parte-III-IV': '/atti-non-validati',
     '/non-validati-III-IV/atti-in-bozza': '/atti-non-validati/atti-parte-III-IV',
     '/non-validati-III-IV/atti-da-validare-parte-3': '/atti-non-validati/atti-parte-III-IV',
     '/non-validati-III-IV/atti-da-validare-parte-4': '/atti-non-validati/atti-parte-III-IV',
     '/non-validati-III-IV/avvisi-del-presidente-da-validare': '/atti-non-validati/atti-parte-III-IV',
+    '/inserimento-atto': '/dashboard-burv',
 
     // Breadcrumb dinamico: segnalato con "__dynamic__"
     '/cerca-atto': '__dynamic__',
@@ -46,7 +47,7 @@ export class BreadcrumbComponent implements OnInit {
   };
 
   breadcrumbLabels: Record<string, string> = {
-    '/dashboard-burv': 'Dashboard',
+    '/dashboard-burv': 'Home',
     '/atti-non-validati': 'Atti Non Validati',
     '/atti-validati': 'Atti Validati',
     '/validati-I-II/vedi-tutti': 'Validati I-II',
@@ -64,7 +65,8 @@ export class BreadcrumbComponent implements OnInit {
     '/non-validati-III-IV/atti-in-bozza': 'Atti in Bozza',
     '/non-validati-III-IV/atti-da-validare-parte-3': 'Atti da validare parte III',
     '/non-validati-III-IV/atti-da-validare-parte-4': 'Atti da validare parte IV',
-    '/non-validati-III-IV/avvisi-del-presidente-da-validare': 'avvisi del presidente',
+    '/non-validati-III-IV/avvisi-del-presidente-da-validare': 'Avvisi del presidente',
+    '/inserimento-atto': 'Inserimento atto',
   };
 
   constructor(
