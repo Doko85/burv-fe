@@ -51,5 +51,6 @@ export class Ckeditor4WrapperComponent implements AfterViewInit {
     CKEDITOR.plugins.addExternal('tabSpaces', `${window.location.origin}/assets/ckeditor/plugins/tabSpaces/plugin.js`);
     CKEDITOR.plugins.addExternal('pasteTabReplace', `${window.location.origin}/assets/ckeditor/plugins/pasteTabReplace/plugin.js`);
     CKEDITOR.plugins.addExternal('removeAnchors', `${window.location.origin}/assets/ckeditor/plugins/removeAnchors/plugin.js`);
+    CKEDITOR.plugins.addExternal('customCss', `${window.location.origin}/assets/ckeditor/plugins/customCss/plugin.js`);
   }
 }
