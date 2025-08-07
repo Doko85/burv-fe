@@ -1,14 +1,45 @@
-<div class="container">
+<div class="container mt-4">
   <h2>Galleria</h2>
 
-  <div class="upload-section">
-    <label for="imageUpload" class="upload-label">Aggiungi immagine</label>
-    <input type="file" id="imageUpload" accept="image/*" hidden />
+  <div class="row">
+    @for (item of gallery?.values; track $index) {
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+          <img [src]="getImageSrc()" class="card-img-top" [alt]="item.descrDidascalia || 'Immagine'" onerror="this.src='/assets/img-placeholder.jpg'" />
+          <div class="card-body">
+            <h5 class="card-title">{{ item.descrSoggetto }}</h5>
+            <p class="card-text">
+              <strong>Luogo:</strong> {{ item.descrLuogo }}<br />
+              <strong>Didascalia:</strong> {{ item.descrDidascalia }}<br />
+              <strong>Archivio:</strong> {{ item.descrArchivio }}
+            </p>
+          </div>
+          <div class="card-footer text-muted small">Modificato il {{ item.dataModifica | date: 'dd/MM/yyyy HH:mm' }}</div>
+        </div>
+      </div>
+    }
   </div>
 
-  <div class="gallery-grid">
-    <div class="gallery-item" *ngFor="let image of images">
-      <img [src]="image" alt="Immagine caricata" />
-    </div>
-  </div>
+  <!-- Paginatore -->
+  @if (totalPages > 1) {
+    <nav aria-label="Paginazione Galleria">
+      <ul class="pagination justify-content-center">
+        <li class="page-item" [class.disabled]="currentPage === 1">
+          <button class="page-link" (click)="prevPage()">«</button>
+        </li>
+
+        @for (page of pages; track $index) {
+          <li class="page-item" [class.active]="currentPage === page">
+            <button class="page-link" (click)="goToPage(page)">
+              {{ page }}
+            </button>
+          </li>
+        }
+
+        <li class="page-item" [class.disabled]="currentPage === totalPages">
+          <button class="page-link" (click)="nextPage()">»</button>
+        </li>
+      </ul>
+    </nav>
+  }
 </div>

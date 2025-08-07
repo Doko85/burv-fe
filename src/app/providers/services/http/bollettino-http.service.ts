@@ -5,7 +5,12 @@ import {
   GetBollettiniAssociabiliResponse,
 } from '@features/dashboard/components/creazione-bollettino/Models/get-bollettini-associabili-models';
 import { GetNewNumeroBollettinoRequest } from '@features/dashboard/components/creazione-bollettino/Models/get-bollettino-new-numero-models';
-import { GetCopertinaRequest, GetCopertinaResponse } from '@features/dashboard/components/creazione-bollettino/Models/get-copertina-models';
+import {
+  GetCopertinaRequest,
+  GetCopertinaResponse,
+  GetGalleryRequest,
+  GetGalleryResponse,
+} from '@features/dashboard/components/creazione-bollettino/Models/get-copertina-models';
 import { SaveBollettinoRequest, SaveBollettinoResponse } from '@features/dashboard/components/creazione-bollettino/Models/save-bollettino-models';
 import { BollettinoDaFirmareRequest } from '@features/firma/models/bollettino-da-firmare-request.type';
 import { BollettinoDaFirmare } from '@models/types/bollettino-da-firmare.type';
@@ -68,6 +73,11 @@ export class BollettinoHttpService {
 
   saveBollettino(req: SaveBollettinoRequest): Observable<SaveBollettinoResponse> {
     return this.#http.post<SaveBollettinoResponse>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/SaveBollettinoAsync`, req);
+    //return of(TIPOLOGIA_BOLLETTINO);
+  }
+
+  getGallery(req: GetGalleryRequest): Observable<GridData<GetGalleryResponse>> {
+    return this.#http.post<GridData<GetGalleryResponse>>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/GetCopertineGallery`, req);
     //return of(TIPOLOGIA_BOLLETTINO);
   }
 }

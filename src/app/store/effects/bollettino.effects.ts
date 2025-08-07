@@ -101,4 +101,13 @@ export class BollettinoEffects {
       ),
     );
   });
+
+  getGallery$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(BollettinoActions.getGallery),
+      switchMap((request) =>
+        this.#httpService.getGallery(request.getGalleryRequest).pipe(map((getGalleryResponse) => BollettinoActions.getGallerySuccess({ getGalleryResponse }))),
+      ),
+    );
+  });
 }
