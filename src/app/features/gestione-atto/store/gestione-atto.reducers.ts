@@ -21,6 +21,7 @@ const INIT_STATE: GestioneAttoState = {
   ente_utente: undefined,
   tipologie_enti: [],
   enti_autore: [],
+  enti: [],
   stati_atto: [],
   enti_inserzionista: {},
   tariffario_atto: undefined,
@@ -59,5 +60,6 @@ export const reducer = createReducer(
   on(GestioneAttoActions.checkActNumberIsValid, (state: GestioneAttoState, { act_number_valid }) => ({ ...state, act_number_valid })),
   on(GestioneAttoActions.checkActDateIsValid, (state: GestioneAttoState, { act_date_valid }) => ({ ...state, act_date_valid })),
   on(GestioneAttoActions.getOperazioniAttoSuccess, (state: GestioneAttoState, { operazioni_atto }) => ({ ...state, operazioni_atto })),
+  on(GestioneAttoActions.getEntiSuccess, (state: GestioneAttoState, { enti }) => ({ ...state, enti })),
   on(GestioneAttoActions.resetCachedData, () => INIT_STATE),
 );

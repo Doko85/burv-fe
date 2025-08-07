@@ -1,4 +1,6 @@
 /* Migliora un po' il layout, se serve */
+@use 'variables';
+
 h3 {
   margin-bottom: 20px;
 }
@@ -11,3 +13,57 @@ h3 {
   min-width: 150px;
 }
 
+
+.atti-table {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  margin-top: 10px;
+
+  table {
+    border-spacing: 0;
+    border-collapse: collapse;
+    border-style: hidden;
+    width: 100%;
+  }
+
+  th,
+  td {
+    padding: 0.5rem;
+    text-align: left;
+  }
+
+  th {
+    background-color: variables.$main-color;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+  }
+
+  td {
+    border-bottom: 1px solid #ddd;
+    padding: 1rem;
+  }
+
+  i.pi {
+    cursor: pointer;
+  }
+}
+
+/* Solo per il modale con classe 'modal-conferma-salvataggio' */
+body.modal-open.modal-open-conferma-salvataggio {
+  overflow: hidden !important;
+  padding-right: 0 !important;
+}
+
+.modal-conferma-salvataggio .modal-dialog {
+  max-width: 500px;
+  margin: auto;
+}
+
+.modal-conferma-salvataggio.show .modal-dialog {
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+}
+/*fine modale salvataggio*/

@@ -22,4 +22,5 @@ export const bollettinoReducers = createReducer(
   on(BollettinoActions.getBollettiniAssociabiliSuccess, (state, { bollettiniAssociabili }) => ({ ...state, bollettiniAssociabili })),
   on(BollettinoActions.getBollettinoNewNumeroSuccess, (state, { newNumeroBollettino }) => ({ ...state, newNumeroBollettino })),
   on(BollettinoActions.saveBollettinoSuccess, (state, { saveBollettinoResponse }) => ({ ...state, saveBollettinoResponse })),
+  on(BollettinoActions.getGallerySuccess, (state, { getGalleryResponse }) => ({ ...state, getGalleryResponse })),
 );

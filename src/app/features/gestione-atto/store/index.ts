@@ -32,6 +32,7 @@ export const {
   selectRifiuta_atto,
   selectAct_number_valid,
   selectOperazioni_atto,
+  selectEnti,
 } = feature;
 
 export const effects = [GestioneAttoEffects];
