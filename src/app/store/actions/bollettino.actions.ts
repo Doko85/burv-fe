@@ -3,7 +3,12 @@ import {
   GetBollettiniAssociabiliResponse,
 } from '@features/dashboard/components/creazione-bollettino/Models/get-bollettini-associabili-models';
 import { GetNewNumeroBollettinoRequest } from '@features/dashboard/components/creazione-bollettino/Models/get-bollettino-new-numero-models';
-import { GetCopertinaRequest, GetCopertinaResponse } from '@features/dashboard/components/creazione-bollettino/Models/get-copertina-models';
+import {
+  GetCopertinaRequest,
+  GetCopertinaResponse,
+  GetGalleryRequest,
+  GetGalleryResponse,
+} from '@features/dashboard/components/creazione-bollettino/Models/get-copertina-models';
 import { SaveBollettinoRequest, SaveBollettinoResponse } from '@features/dashboard/components/creazione-bollettino/Models/save-bollettino-models';
 import { BollettinoDaFirmareRequest } from '@features/firma/models/bollettino-da-firmare-request.type';
 import { BollettinoDaFirmare } from '@models/types/bollettino-da-firmare.type';
@@ -32,5 +37,7 @@ export const BollettinoActions = createActionGroup({
     GetBollettinoNewNumeroSuccess: props<{ newNumeroBollettino: string }>(),
     SaveBollettino: props<{ saveBollettinoRequest: SaveBollettinoRequest }>(),
     SaveBollettinoSuccess: props<{ saveBollettinoResponse: SaveBollettinoResponse }>(),
+    GetGallery: props<{ getGalleryRequest: GetGalleryRequest }>(),
+    GetGallerySuccess: props<{ getGalleryResponse: GridData<GetGalleryResponse> }>(),
   },
 });

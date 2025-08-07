@@ -1,11 +1,11 @@
 <div class="container mt-5">
-  <h3 class="fw-bold">Creazione e composizione Bollettino</h3>
+  <h2>Bollettino - Creazione e composizione</h2>
 
   <form class="mt-4">
     <div class="row">
       <div class="col-md-6">
         <div class="mb-3">
-          <label for="dataPubblicazione" class="form-label">Data di pubblicazione</label>
+          <label for="dataPubblicazione" class="input-title">Data di pubblicazione</label>
           <input
             type="date"
             class="form-control"
@@ -16,47 +16,42 @@
         </div>
 
         <div class="mb-3">
-          <label for="numeroBollettino" class="form-label">Numero del Bollettino</label>
-          <input
-            [disabled]="true"
-            type="text"
-            class="form-control"
-            id="numeroBollettino"
-            placeholder="Numero"
-            [(ngModel)]="numeroBollettino"
-            name="numeroBollettino" />
+          <label for="numeroBollettino" class="input-title">Numero del Bollettino</label>
+          <input [disabled]="true" type="text" class="form-control" id="numeroBollettino" [(ngModel)]="numeroBollettino" name="numeroBollettino" />
         </div>
 
         <div class="mb-3">
-          <label for="descrizione" class="form-label">Descrizione del Bollettino</label>
+          <label for="descrizione" class="input-title">Descrizione del Bollettino</label>
           <input
             type="text"
             class="form-control"
             id="descrizione"
-            placeholder="Inserisci Volume del Bollettino"
+            placeholder="Inserisci Descrizione"
             [(ngModel)]="descrizioneBollettino"
             name="descrizioneBollettino" />
         </div>
 
         <div class="mb-3">
-          <label for="copertina" class="form-label">Tipologia di Copertina</label>
-          <select class="form-select" id="copertina" [(ngModel)]="selectedCopertina" name="copertina">
+          <label for="copertina" class="input-title">Tipologia di Copertina</label>
+          <select class="form-select burv-filter-select" id="copertina" [(ngModel)]="selectedCopertina" name="copertina">
             <option [ngValue]="''" disabled selected>Seleziona tipologia di copertina</option>
             @for (copertina of copertina; track copertina.id) {
               <option [ngValue]="copertina">{{ copertina.nomeCopertina }}</option>
             }
           </select>
           @if (selectedCopertina?.hasImage === true) {
-            <button class="btn btn-primary" (click)="openGalleria()">Apri galleria</button>
+            <div style="margin: 5px">
+              <button class="btn btn-primary" (click)="openGalleria()">Apri galleria</button>
+            </div>
           }
         </div>
       </div>
 
       <div class="col-md-6">
         <div class="mb-3">
-          <label for="tipologia" class="form-label">Tipologia Bollettino</label>
+          <label for="tipologia" class="input-title">Tipologia Bollettino</label>
           <select
-            class="form-select"
+            class="form-select burv-filter-select"
             id="tipologia"
             [(ngModel)]="selectedTipologiaBollettino"
             name="tipologiaBollettino"
@@ -70,9 +65,9 @@
 
         @if (selectedTipologiaBollettino?.hasSottotipologia) {
           <div class="mb-3">
-            <label for="tipologiaSupplemento" class="form-label">Tipologia Supplemento</label>
+            <label for="tipologiaSupplemento" class="input-title">Tipologia Supplemento</label>
             <select
-              class="form-select"
+              class="form-select burv-filter-select"
               id="tipologiaSupplemento"
               [(ngModel)]="selectedSottoTipologiaBollettino"
               name="tipologiaSupplemento"
@@ -87,8 +82,8 @@
 
         @if (selectedTipologiaBollettino?.hasTipologiaAssociabile) {
           <div class="mb-3">
-            <label for="associaBollettinoOrdinario" class="form-label">Associa a Bollettino Ordinario</label>
-            <select class="form-select" id="associaBollettinoOrdinario">
+            <label for="associaBollettinoOrdinario" class="input-title">Associa a Bollettino Ordinario</label>
+            <select class="form-select burv-filter-select" id="associaBollettinoOrdinario">
               <option selected disabled>Seleziona Bollettino Ordinario</option>
               @for (atti of AttiAssociabili; track atti) {
                 <option [ngValue]="atti.value">{{ atti.text }}</option>
@@ -107,14 +102,14 @@
                 [(ngModel)]="isBollettinoMultiVolume"
                 name="isBollettinoMultiVolume"
                 (change)="onMultiVolumeChange()" />
-              <label class="form-check-label" for="bollettinoMultiVolume"> Bollettino Multi Volume </label>
+              <label class="input-title" for="bollettinoMultiVolume"> Bollettino Multi Volume </label>
             </div>
           </div>
         }
 
         @if (selectedTipologiaBollettino?.hasMultiVolume && isBollettinoMultiVolume) {
           <div class="mb-3">
-            <label for="volumeBollettino" class="form-label">Volume (da compilare nel caso di flag attivato)</label>
+            <label for="volumeBollettino" class="input-title">Volume (da compilare nel caso di flag attivato)</label>
             <input
               type="text"
               class="form-control"
@@ -127,8 +122,8 @@
 
         @if (selectedSottoTipologiaBollettino?.hasTrimestre) {
           <div class="mb-3">
-            <label for="trimestre" class="form-label">Trimestre</label>
-            <select class="form-select" id="trimestre">
+            <label for="trimestre" class="input-title">Trimestre</label>
+            <select class="form-select burv-filter-select" id="trimestre">
               <option selected disabled>Selezionare Trimestre di riferimento</option>
               <option>I Trimestre</option>
               <option>II Trimestre</option>
@@ -145,18 +140,46 @@
     <h5 class="fw-bold">Associazione Atti</h5>
 
     <div class="btn-group mb-3" role="group">
-      <input type="radio" class="btn-check" name="parte" id="parte1" [value]="1" [(ngModel)]="parte" />
+      <input
+        type="radio"
+        class="btn-check"
+        name="parte"
+        id="parte1"
+        [value]="1"
+        [(ngModel)]="parte"
+        (click)="getColumnsPt1(this.dataAttoTpl()!, this.dataInvioAttoTpl()!)" />
 
-      <label [class.btn]="true" [class.btn-outline-primary]="parte === 1" [class.btn-outline-secondary]="parte !== 1" for="parte1"> Parte I e II </label>
+      <label
+        [class.btn]="true"
+        [class.btn-outline-primary]="parte === 1"
+        [class.btn-outline-secondary]="parte !== 1"
+        for="parte1"
+        class="rounded-pill me-2 px-4 py-2">
+        Parte I e II
+      </label>
 
-      <input type="radio" class="btn-check" name="parte" id="parte2" [value]="2" [(ngModel)]="parte" />
+      <input
+        type="radio"
+        class="btn-check"
+        name="parte"
+        id="parte2"
+        [value]="2"
+        [(ngModel)]="parte"
+        (click)="getColumnsPt2(this.dataAttoTpl()!, this.dataInvioAttoTpl()!)" />
 
-      <label [class.btn]="true" [class.btn-outline-primary]="parte === 2" [class.btn-outline-secondary]="parte !== 2" for="parte2"> Parte III e IV </label>
+      <label
+        [class.btn]="true"
+        [class.btn-outline-primary]="parte === 2"
+        [class.btn-outline-secondary]="parte !== 2"
+        for="parte2"
+        class="rounded-pill px-4 py-2">
+        Parte III e IV
+      </label>
     </div>
 
     <div class="row align-items-end">
       <div class="col-md-6">
-        <input type="text" class="form-control mb-3" placeholder="Ricerca full text degli atti associati" />
+        <input type="text" class="form-control mb-3" placeholder="Ricerca full text degli atti associati" [(ngModel)]="searchTerm" />
       </div>
       <div class="col-md-4 text-end">
         <button class="btn btn-dark" (click)="openRicercaAtti()">Ricerca Atti Associabili</button>
@@ -169,14 +192,14 @@
         class="modal fade show d-block d-flex align-items-center justify-content-center"
         tabindex="-1"
         style="background-color: rgba(0, 0, 0, 0.5); z-index: 1050; height: 100vh">
-        <div class="modal-dialog" style="width: 90vw; height: 90vh; max-width: none">
+        <div class="modal-dialog" style="width: 90vw; height: 86vh; max-width: none">
           <div class="modal-content border-0 rounded-3 shadow" style="height: 100%">
             <div class="modal-header">
               <button type="button" class="btn-close" (click)="closeRicercaAtti()" aria-label="Chiudi"></button>
             </div>
 
             <div class="modal-body p-0" style="overflow-y: auto; height: calc(100% - 58px)">
-              <app-ricerca-atti-bollettino [parte]="parte" (chiudi)="closeRicercaAtti()" />
+              <app-ricerca-atti-bollettino (associaEvent)="riceviAssociazione($event)" [parte]="parte" (chiudi)="closeRicercaAtti()" />
             </div>
           </div>
         </div>
@@ -205,29 +228,154 @@
     }
     <!-- Fine modale galleria -->
 
+    @if (selectedItems.totalCount) {
+      <!-- <app-table
+      [columns]="columns"
+      [data]="selectedItems.values"
+      [totalCount]="selectedItems.totalCount"
+      [selectable]="false"
+      elementDiscriminator="idAtto"/> -->
+
+      <article class="atti-table">
+        <table>
+          <thead>
+            <tr>
+              <th *ngFor="let col of columns" [class.text-start]="col.propName !== ''">
+                {{ col.label }}
+              </th>
+            </tr>
+          </thead>
+          <tbody cdkDropList [cdkDropListData]="filteredItems" (cdkDropListDropped)="onDrop($event)">
+            @for (item of filteredItems; track item; let idx = $index) {
+              <tr cdkDrag>
+                <ng-container *ngFor="let col of columns">
+                  @if (col.propName === 'Sposta') {
+                    <td style="text-align: center">
+                      <i class="pi pi-caret-up" (click)="moveUp(idx)" title="Sposta in su"></i>
+                      <i class="pi pi-caret-down" (click)="moveDown(idx)" title="Sposta in giù"></i>
+                    </td>
+                  }
+
+                  @if (col.propName === 'Rimuovi') {
+                    <td *ngIf="col.propName === 'Rimuovi'" style="text-align: center">
+                      <i class="pi pi-trash" (click)="onRemoveFile(idx)" title="Elimina"></i>
+                    </td>
+                  }
+
+                  <!-- Gestione celle normali con eventuale template -->
+                  @if (col.propName !== '' && col.propName !== 'Sposta' && col.propName !== 'Rimuovi') {
+                    <td>
+                      <ng-container *ngIf="col.template; else noTpl">
+                        <ng-container *ngTemplateOutlet="col.template; context: { $implicit: item }"></ng-container>
+                      </ng-container>
+                      <ng-template #noTpl>
+                        {{ getValue(item, col.propName) }}
+                      </ng-template>
+                    </td>
+                  }
+                </ng-container>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </article>
+    }
+
+    <!-- #region templates -->
+    <ng-template #dataAttoTpl let-row>
+      {{ row.dtDataAtto | customDate }}
+    </ng-template>
+
+    <ng-template #dataInvioAttoTpl let-row>
+      {{ row.dtInvio | customDate }}
+    </ng-template>
+
+    <!--
     <div class="table-responsive mt-4">
       <table class="table table-bordered">
         <thead class="table-light">
-          <tr>
-            <th>ID</th>
-            <th>Titolo</th>
-            <th>Data</th>
+          
+           @if (parte === 1) 
+           {
+            <tr>
+            <th>Numero Atto</th>
+            <th>Data Atto</th>
+            <th>Data Invio</th>
+            <th>Tipologia Atto</th>
+            <th>Struttura</th>
+            <th>Oggetto</th>
+            <th>Codice Interno</th>
             <th>Azione</th>
           </tr>
+           }
+          
+        
+           @if (parte === 2) 
+           {
+            <tr>
+            <th>Codice Interno</th>
+            <th>Ente Inserzionista</th>
+            <th>Tipologia Atto</th>
+            <th>Oggetto</th>
+            <th>Numero</th>
+            <th>Data Inserimento</th>
+            <th>Data Invio</th>
+            <th>Azione</th>
+          </tr>
+           }
         </thead>
         <tbody>
-          <tr>
-            <td>123</td>
-            <td>Atto di esempio</td>
-            <td>10/07/2025</td>
-            <td><button class="btn btn-sm btn-danger">Rimuovi</button></td>
-          </tr>
-          <tr>
-            <td colspan="4" class="text-center text-muted">Nessun atto associato</td>
-          </tr>
+          
+           @if (parte === 1) 
+           {
+            <ng-container>
+            @for (item of selectedItems.values; track $index) {
+              <tr>
+              <td>{{ item.numAtto }}</td>
+              <td>{{ item.dtDataAtto | date: 'shortDate' }}</td>
+              <td>{{ item.dtInvio | date: 'shortDate' }}</td>
+              <td>{{ item.dsTipoAtto }}</td>
+              <td>{{ item.strutturaName }}</td>
+              <td>{{ item.dsOggettoTxt }}</td>
+              <td>{{ item.idAtto }}</td>
+              <td>
+                <button class="btn btn-sm btn-danger" (click)="onRemove(item.idAtto)">Rimuovi</button>
+              </td>
+            </tr>
+            }
+            <tr *ngIf="!selectedItems?.values?.length">
+              <td colspan="8" class="text-center text-muted">Nessun atto associato</td>
+            </tr>
+          </ng-container>
+          }
+          
+
+         
+           @if (parte === 2) 
+           {
+            <ng-container>
+            @for (item of selectedItems.values; track $index) {
+              <tr>
+              <td>{{ item.idAtto }}</td>
+              <td>{{ item.enteInserzionistaName }}</td>
+              <td>{{ item.dsTipoAtto }}</td>
+              <td>{{ item.dsOggettoTxt }}</td>
+              <td>{{ item.numAtto }}</td>
+              <td>{{ item.dtInserimento | date: 'shortDate' }}</td>
+              <td>{{ item.dtInvio | date: 'shortDate' }}</td>
+              <td>
+                <button class="btn btn-sm btn-danger" (click)="onRemove(item.idAtto)">Rimuovi</button>
+              </td>
+            </tr>
+            }
+            <tr *ngIf="!selectedItems?.values?.length">
+              <td colspan="8" class="text-center text-muted">Nessun atto associato</td>
+            </tr>
+          </ng-container>
+           }
         </tbody>
       </table>
-    </div>
+</div> -->
   </div>
 
   <div class="container mt-3">
@@ -238,10 +386,43 @@
       </div>
       <div class="d-flex gap-2">
         <button class="btn btn-secondary">Annulla</button>
-        <button class="btn btn-primary">Salva</button>
-        <button class="btn btn-success">Da confermare</button>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#confermaSalvataggioModal">Salva</button>
+        <!--<button class="btn btn-success">Da confermare</button>-->
+        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#confermaModal">Da confermare</button>
       </div>
     </div>
     <div style="height: 50px"></div>
+  </div>
+
+  <div class="modal fade modal-conferma-salvataggio" id="confermaSalvataggioModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-3">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalLabel">Salva</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
+        </div>
+        <div class="modal-body">Sei sicuro di voler salvare?</div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annulla</button>
+          <button type="button" class="btn btn-primary" (click)="salva()" data-bs-dismiss="modal">Salva</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade modal-conferma-salvataggio" id="confermaModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-3">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalLabel">Conferma</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
+        </div>
+        <div class="modal-body">Sei sicuro di voler confermare?</div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annulla</button>
+          <button type="button" class="btn btn-primary" (click)="salva()" data-bs-dismiss="modal">Conferma</button>
+        </div>
+      </div>
+    </div>
   </div>
 </div>

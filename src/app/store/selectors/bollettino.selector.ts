@@ -1,5 +1,5 @@
 import { GetBollettiniAssociabiliResponse } from '@features/dashboard/components/creazione-bollettino/Models/get-bollettini-associabili-models';
-import { GetCopertinaResponse } from '@features/dashboard/components/creazione-bollettino/Models/get-copertina-models';
+import { GetCopertinaResponse, GetGalleryResponse } from '@features/dashboard/components/creazione-bollettino/Models/get-copertina-models';
 import { SaveBollettinoResponse } from '@features/dashboard/components/creazione-bollettino/Models/save-bollettino-models';
 import { BollettinoDaFirmare } from '@models/types/bollettino-da-firmare.type';
 import { GridData } from '@models/types/grid-data.type';
@@ -34,3 +34,4 @@ export const selectBollettiniAssociabili = createSelector(
 );
 export const selectBollettinoNewNumero = createSelector(bollettinoState, (state: BollettinoState): string | undefined => state.newNumeroBollettino);
 export const SaveBollettino = createSelector(bollettinoState, (state: BollettinoState): SaveBollettinoResponse | undefined => state.saveBollettinoResponse);
+export const selectGetGallery = createSelector(bollettinoState, (state: BollettinoState): GridData<GetGalleryResponse> | undefined => state.getGalleryResponse);
