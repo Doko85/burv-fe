@@ -333,3 +333,12 @@ footer {
   
   // -moz-appearance: textfield;
 }
+
+input {
+  &.p-autocomplete-input {
+    height: 2.5rem !important;
+  }
+}
+svg.p-autocomplete-clear-icon{
+  top: 30% !important;
+}

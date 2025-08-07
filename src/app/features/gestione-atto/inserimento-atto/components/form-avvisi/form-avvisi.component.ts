@@ -11,25 +11,38 @@ import {
   selectCodice_fatturazione,
   selectEnte_utente,
   selectEnti_autore,
+  selectEnti_inserzionista,
   selectSottotipo,
   selectTipo_pagamento,
   selectTipologie_enti,
 } from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
+import { EnteInserzionistaAutocompleteComponent } from '@features/ricerca-atti/shared/ente-inserzionista-autocomplete/ente-inserzionista-autocomplete.component';
 import { ListItem } from '@models/types/list-item.type';
 import { Store } from '@ngrx/store';
 import { RequiredAsteriskDirective } from '@providers/directives/required-asterisk.directive';
+import { UserSessionService } from '@providers/services/user-session.service';
 
 import { AsyncPipe } from '@angular/common';
 import { Component, DestroyRef, inject, input, OnInit, output } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
+import { AutoCompleteCompleteEvent, AutoCompleteModule } from 'primeng/autocomplete';
 import { distinctUntilChanged, Observable } from 'rxjs';
 
 @Component({
   selector: 'app-form-avvisi',
-  imports: [ReactiveFormsModule, ResetFieldComponent, Ckeditor4WrapperComponent, AsyncPipe, AttachmentsComponent, RequiredAsteriskDirective],
+  imports: [
+    ReactiveFormsModule,
+    ResetFieldComponent,
+    Ckeditor4WrapperComponent,
+    AsyncPipe,
+    AttachmentsComponent,
+    RequiredAsteriskDirective,
+    AutoCompleteModule,
+    EnteInserzionistaAutocompleteComponent,
+  ],
   templateUrl: './form-avvisi.component.html',
   styleUrl: './form-avvisi.component.scss',
 })
@@ -43,12 +56,16 @@ export class FormAvvisiComponent implements OnInit {
 
   tipo_atto = input.required<ListItem>();
   id_act = input<number>();
+  entiInserzionista$: Observable<Record<string, ListItem[]>>;
+
+  defaultEnte?: ListItem;
 
   splitPaymentList: ListItem[] = SPLIT_PAYMENT;
 
   readonly #store = inject(Store);
 
   readonly #destroyRef = inject(DestroyRef);
+  readonly #userSessionService = inject(UserSessionService);
 
   sottotipo$: Observable<ListItem[]>;
   enteUtente$: Observable<Ente | undefined>;
@@ -66,6 +83,7 @@ export class FormAvvisiComponent implements OnInit {
     this.enti_autore$ = this.#store.select(selectEnti_autore);
     this.codice_fatturazione$ = this.#store.select(selectCodice_fatturazione);
     this.tipo_pagamento$ = this.#store.select(selectTipo_pagamento);
+    this.entiInserzionista$ = this.#store.select(selectEnti_inserzionista);
   }
 
   ngOnInit(): void {
@@ -74,27 +92,26 @@ export class FormAvvisiComponent implements OnInit {
     this.#store.dispatch(GestioneAttoActions.getTipologieEnti());
     this.#store.dispatch(GestioneAttoActions.getTipoPagamento());
     this.#store.dispatch(GestioneAttoActions.getEstrattoConcorso());
+    this.defaultEnte = this.getEnteListItem();
 
-    this.enteUtente$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((ente_inserzionista) => {
-      if (ente_inserzionista) {
-        this.form().get('ente_inserzionista')!.setValue(ente_inserzionista.dsEnte);
-        this.form().get('ente_inserzionista_code')!.setValue(ente_inserzionista.codeEnte);
-        this.form().get('ente_inserzionista_type')!.setValue(ente_inserzionista.tipoEnteId);
-      }
-    });
+    if (this.#userSessionService.userHasFunctionality('Func_Solo_Un_Ente')) {
+      this.enteUtente$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((ente_inserzionista) => {
+        if (ente_inserzionista) {
+          this.form().get('ente_inserzionista')!.setValue(ente_inserzionista.dsEnte);
+          this.form().get('ente_inserzionista_code')!.setValue(ente_inserzionista.codeEnte);
+          this.form().get('ente_inserzionista_type')!.setValue(ente_inserzionista.tipoEnteId);
+          this.defaultEnte = { value: ente_inserzionista.codeEnte, grouped: ente_inserzionista.tipoEnteId.toString() };
+          this.form().get('ente_inserzionista')?.disable();
+        }
+      });
+    }
 
     this.form()
       .get('tipo_Avviso')
       ?.valueChanges.pipe(distinctUntilChanged(), takeUntilDestroyed(this.#destroyRef))
       .subscribe({
-        next: (tipo_Avviso: number): void => {
-          this.#store.dispatch(
-            GestioneAttoActions.getCodiceFatturazione({
-              idTipologiaAtto: this.tipo_atto().value as number,
-              idEnte: tipo_Avviso as number,
-            }),
-          );
-          this.enabledCodiceFatturazione();
+        next: (): void => {
+          this.updateCodFatturazione();
         },
       });
     if (this.form().get('tipo_Avviso')?.value) {
@@ -102,8 +119,10 @@ export class FormAvvisiComponent implements OnInit {
         GestioneAttoActions.getCodiceFatturazione({
           idTipologiaAtto: this.tipo_atto().value as number,
           idSottoTipologiaAtto: this.form().get('tipo_Avviso')?.value as number,
+          codEnte: this.form().get('ente_inserzionista_code')?.value,
         }),
       );
+      this.updateCodFatturazione();
     }
 
     this.form()
@@ -133,11 +152,28 @@ export class FormAvvisiComponent implements OnInit {
           }
         },
       });
-    this.enabledCodiceFatturazione();
+    this.updateCodFatturazione();
   }
 
-  enabledCodiceFatturazione() {
-    if (this.sottotipo) {
+  getEnti(e: AutoCompleteCompleteEvent) {
+    this.#store.dispatch(GestioneAttoActions.getEnti({ query: e && e.query ? e.query.toString() : undefined }));
+  }
+
+  enteSelected(selected: ListItem) {
+    this.form().get('ente_inserzionista_code')?.setValue(selected.value);
+    this.form().get('ente_inserzionista_type')?.setValue(selected.grouped);
+    this.updateCodFatturazione();
+  }
+
+  updateCodFatturazione() {
+    if (this.sottotipo && this.ente) {
+      this.#store.dispatch(
+        GestioneAttoActions.getCodiceFatturazione({
+          idTipologiaAtto: this.tipo_atto().value as number,
+          idSottoTipologiaAtto: this.form().get('tipo_Concorso')?.value as number,
+          codEnte: this.form().get('ente_inserzionista_code')?.value,
+        }),
+      );
       this.form().get('codice_fatturazione')?.enable();
     } else {
       this.form().get('codice_fatturazione')?.disable();
@@ -154,5 +190,17 @@ export class FormAvvisiComponent implements OnInit {
 
   get tipo_pagamento() {
     return this.form().get('tipo_pagamento');
+  }
+
+  get ente() {
+    return this.form().get('ente_inserzionista_code')?.value;
+  }
+
+  get ente_type() {
+    return this.form().get('ente_inserzionista_type')?.value;
+  }
+
+  getEnteListItem() {
+    return { value: this.ente, grouped: this.ente_type } as ListItem;
   }
 }
