@@ -2,16 +2,16 @@ import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto
 import { ListItem } from '@models/types/list-item.type';
 import { Store } from '@ngrx/store';
 
-import { Component, forwardRef, inject, input, output } from '@angular/core';
-import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { Component, forwardRef, inject, input, OnChanges, OnInit, output, SimpleChanges } from '@angular/core';
+import { ControlValueAccessor, FormGroup, FormsModule, NG_VALUE_ACCESSOR, ReactiveFormsModule } from '@angular/forms';
 
 import { SelectItem, SelectItemGroup } from 'primeng/api';
-import { AutoCompleteCompleteEvent, AutoCompleteModule } from 'primeng/autocomplete';
+import { AutoCompleteCompleteEvent, AutoCompleteModule, AutoCompleteSelectEvent } from 'primeng/autocomplete';
 
 function transformDictionaryToSelectItemGroup(dictionary: Record<string, ListItem[]> | null): SelectItemGroup<ListItem>[] {
   return dictionary
     ? Object.entries(dictionary).reduce((acc, [key, value]) => {
-        let items = [...value].map((item) => ({ value: item.code, label: item.description }) as SelectItem<ListItem>);
+        let items = [...value].map((item) => ({ value: item.code, label: item.description, grouped: item.grouped }) as SelectItem<ListItem>);
 
         if (items.length > 200) {
           items = items.slice(0, 200);
@@ -28,7 +28,7 @@ function transformDictionaryToSelectItemGroup(dictionary: Record<string, ListIte
 
 @Component({
   selector: 'app-ente-inserzionista-autocomplete',
-  imports: [AutoCompleteModule, FormsModule],
+  imports: [AutoCompleteModule, FormsModule, ReactiveFormsModule],
   templateUrl: './ente-inserzionista-autocomplete.component.html',
   styleUrl: './ente-inserzionista-autocomplete.component.scss',
   providers: [
@@ -39,12 +39,31 @@ function transformDictionaryToSelectItemGroup(dictionary: Record<string, ListIte
     },
   ],
 })
-export class EnteInserzionistaAutocompleteComponent implements ControlValueAccessor {
+export class EnteInserzionistaAutocompleteComponent implements ControlValueAccessor, OnInit, OnChanges {
+  ngOnChanges(changes: SimpleChanges): void {
+    if (
+      changes['defaultValue'] &&
+      changes['defaultValue'].currentValue &&
+      changes['defaultValue'].currentValue.value != changes['defaultValue'].previousValue?.value
+    ) {
+      console.log(this.defaultValue, changes['defaultValue']);
+      this.setEnteDefault();
+    }
+  }
+  ngOnInit(): void {
+    this.setEnteDefault();
+  }
   suggestions = input.required<SelectItemGroup<ListItem>[], Record<string, ListItem[]> | null>({
     transform: transformDictionaryToSelectItemGroup,
   });
   formControlName = input.required<string>();
+  form = input<FormGroup>();
+  defaultValue = input<ListItem>();
+  customHeader = input<boolean>();
   selected = output<AutoCompleteCompleteEvent>();
+  selectedItem = output<ListItem>();
+
+  dafaultOneTime?: string = undefined;
 
   readonly store = inject(Store);
 
@@ -69,6 +88,33 @@ export class EnteInserzionistaAutocompleteComponent implements ControlValueAcces
       this.displayValue = this.findItemByValue(value);
     } else {
       this.displayValue = null;
+    }
+  }
+
+  setEnteDefault() {
+    const defaultEnte = this.defaultValue();
+    if (defaultEnte) {
+      // Lancia subito la ricerca per popolare suggestions
+      this.store.dispatch(
+        GestioneAttoActions.getAllEntiInserzionista({
+          query: defaultEnte.value as string,
+          filterOnlyCode: true,
+          type_ente: defaultEnte.grouped ? parseInt(defaultEnte.grouped) : undefined,
+        }),
+      );
+
+      // Aspetta che suggestions venga popolato e seleziona il valore
+      const interval = setInterval(() => {
+        const found = this.findItemByValue(defaultEnte.value as string);
+        if (found) {
+          this.displayValue = found;
+          this.value = defaultEnte.value as string;
+          clearInterval(interval);
+        }
+      }, 200);
+
+      // Dopo 5 secondi, smette di cercare (safety timeout)
+      setTimeout(() => clearInterval(interval), 5000);
     }
   }
 
@@ -97,6 +143,19 @@ export class EnteInserzionistaAutocompleteComponent implements ControlValueAcces
       this.onChange(null);
     }
     this.onTouched();
+  }
+
+  onValueSelected(selectedItem: AutoCompleteSelectEvent): void {
+    if (selectedItem && selectedItem.value) {
+      // Imposta il valore del form control con il codice dell'ente
+      this.value = selectedItem.value.value;
+      this.displayValue = this.findItemByValue(selectedItem.value.value);
+      this.selectedItem.emit(selectedItem.value ?? null);
+    } else {
+      this.value = null;
+      this.displayValue = null;
+      this.selectedItem.emit(selectedItem ?? null);
+    }
   }
 
   // Metodo per trovare l'item per valore

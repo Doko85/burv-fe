@@ -23,4 +23,5 @@ export type AttoResponse = {
   canDelete: boolean;
   canReject: boolean;
   isInserzionista: boolean;
+  selected?: boolean;
 };

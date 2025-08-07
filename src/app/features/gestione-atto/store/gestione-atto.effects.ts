@@ -275,11 +275,18 @@ export class GestioneAttoEffects {
   allEntiinserzionista$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(GestioneAttoActions.getAllEntiInserzionista),
-      switchMap(({ query }) =>
+      switchMap((request) =>
         this.#httpService
-          .getAllEntiInserzionista(query)
+          .getAllEntiInserzionista(request.query, request.filterOnlyCode, request.type_ente)
           .pipe(map((enti_inserzionista) => GestioneAttoActions.getAllEntiInserzionistaSuccess({ enti_inserzionista }))),
       ),
+    );
+  });
+
+  enti$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(GestioneAttoActions.getEnti),
+      switchMap(({ query }) => this.#httpService.getEnti(query).pipe(map((enti) => GestioneAttoActions.getEntiSuccess({ enti })))),
     );
   });
 

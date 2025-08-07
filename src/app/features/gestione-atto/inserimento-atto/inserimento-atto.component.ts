@@ -359,36 +359,16 @@ export default class InserimentoAttoComponent implements OnInit {
     this.#store.dispatch(GestioneAttoActions.checkActNumber({ atto_request: attoRequest, attachments: this.fileItems }));
   }
 
-  async validateBCK() {
-    if (!(await this.handlePartIII_IVDialogMessages())) {
-      return;
-    }
-    const attoRequest = this.getAttoRequest(5) as AttoRequest;
-    const { numAtto, dtDataAtto } = attoRequest;
-    const atto = { numAtto, dtDataAtto, dsOggetto: attoRequest?.dsOggetto, dsTipoAtto: this.tipo_atto?.text } as AttoResponse;
-    this.dialogRef = this.#dialogService.open(ValidaAssociaComponent, {
-      data: {
-        atti: [atto],
-        onConfirm: (numBollettino: number) => {
-          // TO DO => passare bollettino al servizio per la validazione
-          // atto.fk = numBollettino;
-          console.log('Valida e Associa atto al bollettino', numBollettino);
-          this.#store.dispatch(GestioneAttoActions.saveAtto({ atto_request: attoRequest, attachments: this.fileItems }));
-        },
-        onClose: () => {
-          this.dialogRef?.close();
-        },
-      },
-      header: 'Valida Atto',
-      width: '70%',
-    });
-  }
-
   send(): void {
     this.#store.dispatch(AttoActions.sendAct({ atto: this.getAttoRequest() as AttoRequest, attachments: this.fileItems }));
   }
 
-  pdfPreview(): void {
+  pdfPreview() {
+    const atto = this.getAttoRequest() as AttoRequest;
+    this.#store.dispatch(AttoActions.pDFPreview({ atto_request: atto as AttoRequest, attachments: this.fileItems }));
+  }
+
+  pdfPreviewBCK(): void {
     const atto = this.getAttoRequest() as AttoRequest;
     const data: ConfirmDialogConfig = {
       message: "Scaricare l'anteprima in PDF dell'atto selezionato?",

@@ -133,9 +133,17 @@ export class GestioneAttoHttpService {
     return this.#http.post<boolean>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/CheckActValidityDate`, atto_request);
   }
 
-  getAllEntiInserzionista(query = ''): Observable<Record<string, ListItem[]>> {
-    const params = new HttpParams().append('query', query);
+  getAllEntiInserzionista(query = '', filterOnlyCode?: boolean, type_ente?: number): Observable<Record<string, ListItem[]>> {
+    const params = new HttpParams()
+      .append('query', query)
+      .append('type_ente', type_ente ?? '')
+      .append('filterOnlyCode', filterOnlyCode ?? false);
     return this.#http.get<Record<string, ListItem[]>>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/GetAllEntiAsync`, { params });
+  }
+
+  getEnti(query = ''): Observable<ListItem[]> {
+    const params = new HttpParams().append('query', query);
+    return this.#http.get<ListItem[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Common/GetListEnti`, { params });
   }
 
   getTariffarioAtto(atto_request: AttoRequest, attachments: FileItem[]): Observable<TariffarioAtto> {

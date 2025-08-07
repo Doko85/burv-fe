@@ -51,7 +51,7 @@ export type AttoDetail = {
   dS_ACCOUNT: string;
   fK_STATO: number;
   cod_ente_inserzionista?: string;
-  fk_ENTE_INSERZIONISTA_TIPO?: number;
+  fK_ENTE_INSERZIONISTA_TIPO?: number;
   ds_ENTE_INSERZIONISTA?: string;
   dS_UFFICIO_RIFERIMENTO: string;
   nuM_TELEFONO: string;
