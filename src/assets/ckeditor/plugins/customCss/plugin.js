@@ -4,23 +4,25 @@ CKEDITOR.plugins.add('customCss', {
       if (evt.data && evt.data.dataValue) {
         let data = evt.data.dataValue;
 
-        // Cerca i tag <p> con attributo style
+        // Converti <h1>-<h6> in <p style="..."><strong>...</strong></p>
+        data = data.replace(/<h[1-6]([^>]*)style="([^"]*?)"([^>]*)>([\s\S]*?)<\/h[1-6]>/gi, function(match, before, styleContent, after, innerHtml) {
+          const hasTextAlignCenter = /text-align\s*:\s*center/i.test(styleContent);
+          const styleAttr = hasTextAlignCenter ? ' style="text-align: center"' : '';
+          return `<p${styleAttr}><strong>${innerHtml}</strong></p>`;
+        });
+
+        // Aggiungi !important a margin-bottom e margin-left nei <p>
         data = data.replace(/<p([^>]*?)style="([^"]*?)"([^>]*?)>/gi, function(match, before, styleContent, after) {
-          // Spezza gli stili per riga
           const updatedStyle = styleContent
             .split(';')
             .map(rule => {
               let [property, value] = rule.split(':');
-              if (!property || !value) return rule; // lascia stare se non valido
+              if (!property || !value) return rule;
 
               property = property.trim().toLowerCase();
               value = value.trim();
 
-              // Solo margin-bottom → aggiungi !important se non già presente
-              if (property === 'margin-bottom' && !/!important$/i.test(value)) {
-                value += ' !important';
-              }
-              if (property === 'margin-left' && !/!important$/i.test(value)) {
+              if ((property === 'margin-bottom' || property === 'margin-left') && !/!important$/i.test(value)) {
                 value += ' !important';
               }
 
