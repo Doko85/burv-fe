@@ -39,7 +39,8 @@ export default class Nv34BozzaComponent extends BaseRicercaComponent implements 
   entiInserzionista$: Observable<Record<string, ListItem[]>>;
 
   get isAdmin(): boolean {
-    return this.userSessionService.selectedRole()?.code.toLocaleLowerCase() === Roles.NEW_AMMINISTRATORE.toLocaleLowerCase();
+    const userRoleCode = this.userSessionService.selectedRole()?.code.toLocaleLowerCase();
+    return userRoleCode === Roles.NEW_AMMINISTRATORE.toLocaleLowerCase() || userRoleCode === Roles.NEW_AMM_FIRMA.toLocaleLowerCase();
   }
 
   get isInserzionista(): boolean {
@@ -48,7 +49,7 @@ export default class Nv34BozzaComponent extends BaseRicercaComponent implements 
 
   constructor(dialogService: DialogService) {
     super(dialogService);
-    this.form = this.#viewService.getEmptyForm();
+    this.form = this.#viewService.getEmptyForm(this.isAdmin);
     this.attoTypes$ = this.store.select(selectTypes);
     this.entiInserzionista$ = this.store.select(selectEnti_inserzionista);
     this.attoSearchType = this.isAdmin ? AttoSearchType.NONVALIDATI_III_IV_BOZZA : AttoSearchType.INSERZIONISTI_BOZZA;
@@ -89,7 +90,7 @@ export default class Nv34BozzaComponent extends BaseRicercaComponent implements 
   }
 
   reset() {
-    this.form = this.#viewService.getEmptyForm();
+    this.form = this.#viewService.getEmptyForm(this.isAdmin);
     this.search();
   }
 }
