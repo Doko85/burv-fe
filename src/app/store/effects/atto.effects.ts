@@ -86,7 +86,7 @@ export class AttoEffects {
             if (request.attachments.findIndex((file) => !file.idAllegato) > -1 && request.atto_request.idAtto) {
               return of(AttoActions.getActAttachemnts({ act_id: request.atto_request.idAtto }), AttoActions.pDFPreviewSuccess({ response }));
             } else {
-              return of(AttoActions.hTMLPreviewSuccess({ response }));
+              return of(AttoActions.pDFPreviewSuccess({ response }));
             }
           }),
         ),
@@ -135,12 +135,12 @@ export class AttoEffects {
     return this.#actions.pipe(
       ofType(AttoActions.downloadPromulga),
       switchMap((request) =>
-        this.#httpService.downloadHTMLPreview(request.atto_request, request.attachments).pipe(
+        this.#httpService.downloadPromulga(request.atto_request, request.attachments).pipe(
           switchMap((response: HttpResponse<Blob>) => {
             if (request.attachments.findIndex((file) => !file.idAllegato) > -1 && request.atto_request.idAtto) {
               return of(AttoActions.getActAttachemnts({ act_id: request.atto_request.idAtto }), AttoActions.downloadPromulgaSuccess({ response }));
             } else {
-              return of(AttoActions.hTMLPreviewSuccess({ response }));
+              return of(AttoActions.downloadPromulgaSuccess({ response }));
             }
           }),
         ),
