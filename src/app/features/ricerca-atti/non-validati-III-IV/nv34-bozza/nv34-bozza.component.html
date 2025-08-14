@@ -10,13 +10,15 @@
               <input type="text" class="form-control" formControlName="idAtto" />
             </div>
             <div class="col-md-4">
-              <app-ente-inserzionista-autocomplete [suggestions]="entiInserzionista$ | async" formControlName="idEnteInserzionista" />
+              @let entiInserzionista = entiInserzionista$ | async;
+              <app-ente-inserzionista-autocomplete [suggestions]="entiInserzionista" formControlName="idEnteInserzionista" />
             </div>
             <div class="col-md-4">
               <label class="input-title">Tipologia</label>
               <select formControlName="tipologia" class="form-select burv-filter-select">
-                @for (tipologia of attoTypes$ | async; track tipologia.value) {
-                  <option [ngValue]="tipologia.value">{{ tipologia.text }}</option>
+                @let attoTypes = attoTypes$ | async;
+                @for (tipologia of attoTypes; track tipologia.value) {
+                  <option [value]="tipologia.value">{{ tipologia.text }}</option>
                 }
               </select>
             </div>
