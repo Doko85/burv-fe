@@ -30,19 +30,15 @@ export class Nv34BozzaViewService {
     }
   }
 
-  getEmptyForm(): FormGroup<NV34BozzaForm> {
+  getEmptyForm(isAdmin: boolean): FormGroup<NV34BozzaForm> {
     const form = new FormGroup<NV34BozzaForm>({
       idAtto: new FormControl<number | null>(null),
       tipologia: new FormControl<number | null>(null),
     });
 
-    const role = this.userSessionService.selectedRole();
-
-    if (role?.code.toLocaleLowerCase() === Roles.NEW_AMMINISTRATORE.toLocaleLowerCase()) {
+    if (isAdmin) {
       form.addControl('idEnteInserzionista', new FormControl<number | null>(null));
-    }
-
-    if (role?.code.toLocaleLowerCase() === Roles.NEW_INSERZIONISTA.toLocaleLowerCase()) {
+    } else {
       form.addControl('numAtto', new FormControl<number | null>(null));
       form.addControl('dataAtto', new FormControl<Date | null>(null));
     }
