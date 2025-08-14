@@ -1,3 +1,4 @@
+import { AllegatiAtto } from '@features/gestione-atto/models/allegati-atto.type';
 import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { GridData } from '@models/types/grid-data.type';
 import { StoricoAtto } from '@models/types/storico-atto.type';
@@ -8,4 +9,5 @@ export type AttoState = {
   cercaAtto?: GridData<AttoResponse> | undefined;
   tariffario?: TariffarioGenericoAtto | undefined;
   actionExecuted?: boolean;
+  act_attachments?: AllegatiAtto[];
 };

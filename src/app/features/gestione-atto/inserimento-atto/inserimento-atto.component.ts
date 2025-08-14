@@ -13,7 +13,7 @@ import { Store } from '@ngrx/store';
 import { HasFunctionalityDirective } from '@providers/directives/has-functionality.directive';
 import { UserSessionService } from '@providers/services/user-session.service';
 import { AttoActions } from '@store/actions/atto.actions';
-import { selectActionExecuted } from '@store/selectors/atto.selector';
+import { selectActAttachments, selectActionExecuted } from '@store/selectors/atto.selector';
 
 import { CommonModule } from '@angular/common';
 import { Component, computed, DestroyRef, inject, input, OnInit, signal } from '@angular/core';
@@ -232,6 +232,15 @@ export default class InserimentoAttoComponent implements OnInit {
       .subscribe({
         next: (act_id) => {
           if (!this.act_id && act_id) this.act_id = act_id;
+        },
+      });
+
+    this.#store
+      .select(selectActAttachments)
+      .pipe(takeUntilDestroyed(this.#destroyRef))
+      .subscribe({
+        next: (act_attachments) => {
+          if (act_attachments && act_attachments.length > 0) this.fileItems = act_attachments;
         },
       });
 

@@ -1,4 +1,5 @@
 import { FileItem } from '@components/form/attachments/models/file';
+import { AllegatiAtto } from '@features/gestione-atto/models/allegati-atto.type';
 import { AttoRequest } from '@features/gestione-atto/models/atto-request.type';
 import { ActHistoryRequest } from '@features/ricerca-atti/components/consulta-storico/models/act-history-request.type';
 import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
@@ -191,5 +192,9 @@ export class AttoHttpService {
 
   sendActById(id: number): Observable<boolean> {
     return this.#http.put<boolean>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/${id}/send`, {});
+  }
+
+  getActAttachments(id: number): Observable<AllegatiAtto[]> {
+    return this.#http.get<AllegatiAtto[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/${id}/attachments`);
   }
 }

@@ -5,6 +5,7 @@ import { AttoState } from '@store/states/atto.state';
 const INIT_STATE: AttoState = {
   history: undefined,
   tariffario: undefined,
+  act_attachments: undefined,
 };
 
 export const attoReducers = createReducer(
@@ -14,4 +15,5 @@ export const attoReducers = createReducer(
   on(AttoActions.getTariffarioSuccess, (state, { tariffario }) => ({ ...state, tariffario })),
   on(AttoActions.viewActHistorySuccess, (state, { history }) => ({ ...state, history })),
   on(AttoActions.setActionExecuted, (state, { actionExecuted }) => ({ ...state, actionExecuted })),
+  on(AttoActions.getActAttachemntsSuccess, (state, { act_attachments }) => ({ ...state, act_attachments })),
 );

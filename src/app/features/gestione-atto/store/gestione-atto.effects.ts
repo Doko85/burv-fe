@@ -1,6 +1,6 @@
 import { ConfirmDialogComponent } from '@components/layout/confirm-dialog/confirm-dialog.component';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { Store } from '@ngrx/store';
+import { Action, Store } from '@ngrx/store';
 import { GestioneAttoHttpService } from '@providers/services/http/gestione-atto-http.service';
 import { NotifService } from '@providers/services/notif.service';
 import { AttoActions } from '@store/actions/atto.actions';
@@ -8,7 +8,7 @@ import { AttoActions } from '@store/actions/atto.actions';
 import { inject, Injectable } from '@angular/core';
 
 import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
-import { catchError, exhaustMap, filter, map, of, switchMap, withLatestFrom } from 'rxjs';
+import { catchError, exhaustMap, filter, iif, map, mergeMap, Observable, of, switchMap, withLatestFrom } from 'rxjs';
 
 import { selectAtto_integrale, selectMateria, selectPrefisso_strutture, selectTipologie_enti, selectTypes } from '.';
 import { GestioneAttoActions } from './gestione-atto.actions';
@@ -149,6 +149,12 @@ export class GestioneAttoEffects {
           map((atto_response) => atto_response.ret_value),
           filter((atto_id): atto_id is number => !!atto_id),
           switchMap((atto_id: number) => {
+            const success$: Observable<Action> = iif(
+              () => request.attachments.some((file) => !file.idAllegato),
+              of(GestioneAttoActions.saveAttoSuccess({ atto_id }), AttoActions.getActAttachemnts({ act_id: atto_id })),
+              of(GestioneAttoActions.saveAttoSuccess({ atto_id })),
+            );
+
             if (!request.atto_request.idAtto && !!atto_id) {
               const dialogRef = this.#dialogService.open(ConfirmDialogComponent, {
                 data: {
@@ -162,14 +168,14 @@ export class GestioneAttoEffects {
               return dialogRef.onClose.pipe(
                 filter((value) => !!value),
                 // map(() => GestioneAttoActions.saveAttoSuccess({ atto_id })),
-                map(() => {
+                mergeMap(() => {
                   switch (request.action) {
                     case 'validate':
-                      return AttoActions.setActionExecuted({ actionExecuted: true });
+                      return of(AttoActions.setActionExecuted({ actionExecuted: true }));
                     case 'save':
-                      return GestioneAttoActions.saveAttoSuccess({ atto_id });
+                      return success$;
                     default:
-                      return GestioneAttoActions.saveAttoSuccess({ atto_id });
+                      return success$;
                   }
                 }),
               );
@@ -180,9 +186,9 @@ export class GestioneAttoEffects {
                 case 'validate':
                   return of(AttoActions.setActionExecuted({ actionExecuted: true }));
                 case 'save':
-                  return of(GestioneAttoActions.saveAttoSuccess({ atto_id }));
+                  return success$;
                 default:
-                  return of(GestioneAttoActions.saveAttoSuccess({ atto_id }));
+                  return success$;
               }
             }
           }),
