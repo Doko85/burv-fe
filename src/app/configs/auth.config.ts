@@ -1,6 +1,7 @@
+import { OpenIdConfiguration } from 'angular-auth-oidc-client';
 import { environment } from 'environments/environment';
 
-export const authConfig = {
+export const authConfig: { config: OpenIdConfiguration } = {
   config: {
     authority: environment.auth.authority,
     redirectUrl: window.location.origin,
