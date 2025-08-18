@@ -5,7 +5,7 @@ import { AttoActions } from '@store/actions/atto.actions';
 import { HttpResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 
-import { exhaustMap, map, switchMap, tap } from 'rxjs';
+import { exhaustMap, map, of, switchMap, tap } from 'rxjs';
 
 @Injectable()
 export class AttoEffects {
@@ -81,9 +81,15 @@ export class AttoEffects {
     return this.#actions.pipe(
       ofType(AttoActions.pDFPreview),
       switchMap((request) =>
-        this.#httpService
-          .downloadPDFPreview(request.atto_request, request.attachments)
-          .pipe(map((response: HttpResponse<Blob>) => AttoActions.pDFPreviewSuccess({ response }))),
+        this.#httpService.downloadPDFPreview(request.atto_request, request.attachments).pipe(
+          switchMap((response: HttpResponse<Blob>) => {
+            if (request.attachments.findIndex((file) => !file.idAllegato) > -1 && request.atto_request.idAtto) {
+              return of(AttoActions.getActAttachemnts({ act_id: request.atto_request.idAtto }), AttoActions.pDFPreviewSuccess({ response }));
+            } else {
+              return of(AttoActions.pDFPreviewSuccess({ response }));
+            }
+          }),
+        ),
       ),
     );
   });
@@ -101,9 +107,15 @@ export class AttoEffects {
     return this.#actions.pipe(
       ofType(AttoActions.hTMLPreview),
       switchMap((request) =>
-        this.#httpService
-          .downloadHTMLPreview(request.atto_request, request.attachments)
-          .pipe(map((response: HttpResponse<Blob>) => AttoActions.hTMLPreviewSuccess({ response }))),
+        this.#httpService.downloadHTMLPreview(request.atto_request, request.attachments).pipe(
+          switchMap((response: HttpResponse<Blob>) => {
+            if (request.attachments.findIndex((file) => !file.idAllegato) > -1 && request.atto_request.idAtto) {
+              return of(AttoActions.getActAttachemnts({ act_id: request.atto_request.idAtto }), AttoActions.hTMLPreviewSuccess({ response }));
+            } else {
+              return of(AttoActions.hTMLPreviewSuccess({ response }));
+            }
+          }),
+        ),
       ),
     );
   });
@@ -123,9 +135,15 @@ export class AttoEffects {
     return this.#actions.pipe(
       ofType(AttoActions.downloadPromulga),
       switchMap((request) =>
-        this.#httpService
-          .downloadPromulga(request.atto_request, request.attachments)
-          .pipe(map((response: HttpResponse<Blob>) => AttoActions.downloadPromulgaSuccess({ response }))),
+        this.#httpService.downloadPromulga(request.atto_request, request.attachments).pipe(
+          switchMap((response: HttpResponse<Blob>) => {
+            if (request.attachments.findIndex((file) => !file.idAllegato) > -1 && request.atto_request.idAtto) {
+              return of(AttoActions.getActAttachemnts({ act_id: request.atto_request.idAtto }), AttoActions.downloadPromulgaSuccess({ response }));
+            } else {
+              return of(AttoActions.downloadPromulgaSuccess({ response }));
+            }
+          }),
+        ),
       ),
     );
   });
@@ -181,6 +199,15 @@ export class AttoEffects {
     return this.#actions.pipe(
       ofType(AttoActions.sendActById),
       exhaustMap(({ id }) => this.#httpService.sendActById(id).pipe(map(() => AttoActions.setActionExecuted({ actionExecuted: true })))),
+    );
+  });
+
+  act_attachments = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(AttoActions.getActAttachemnts),
+      switchMap((request) =>
+        this.#httpService.getActAttachments(request.act_id).pipe(map((act_attachments) => AttoActions.getActAttachemntsSuccess({ act_attachments }))),
+      ),
     );
   });
 }

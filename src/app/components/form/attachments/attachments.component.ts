@@ -3,7 +3,7 @@ import { AttoActions } from '@store/actions/atto.actions';
 
 import { CdkDragDrop, DragDropModule, moveItemInArray } from '@angular/cdk/drag-drop';
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, inject, input, OnInit, output, ViewEncapsulation } from '@angular/core';
+import { Component, inject, input, OnChanges, OnInit, output, SimpleChanges, ViewEncapsulation } from '@angular/core';
 
 import { AlertType } from './models/alert.type';
 import { FileItem } from './models/file';
@@ -16,7 +16,12 @@ import { FileSizePipe } from './pipes/file-size.pipe';
   styleUrl: './attachments.component.scss',
   encapsulation: ViewEncapsulation.None,
 })
-export class AttachmentsComponent implements OnInit {
+export class AttachmentsComponent implements OnInit, OnChanges {
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['fileItems']) {
+      this.fileItemsInternal = structuredClone(this.fileItems());
+    }
+  }
   ngOnInit(): void {
     if (this.fileItems()) {
       this.fileItemsInternal = structuredClone(this.fileItems());

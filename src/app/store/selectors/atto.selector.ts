@@ -1,3 +1,4 @@
+import { AllegatiAtto } from '@features/gestione-atto/models/allegati-atto.type';
 import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { GridData } from '@models/types/grid-data.type';
 import { StoricoAtto } from '@models/types/storico-atto.type';
@@ -11,3 +12,4 @@ export const selectActHistory = createSelector(attoState, (state: AttoState): St
 export const selectCercaAtto = createSelector(attoState, (state: AttoState): GridData<AttoResponse> | undefined => state.cercaAtto);
 export const selectTariffario = createSelector(attoState, (state: AttoState): TariffarioGenericoAtto | undefined => state.tariffario);
 export const selectActionExecuted = createSelector(attoState, (state: AttoState): boolean | undefined => state.actionExecuted);
+export const selectActAttachments = createSelector(attoState, (state: AttoState): AllegatiAtto[] | undefined => state.act_attachments);
