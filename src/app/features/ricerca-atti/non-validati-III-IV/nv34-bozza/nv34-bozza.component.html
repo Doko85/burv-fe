@@ -12,10 +12,7 @@
             </div>
             <div class="col-md-4">
               @let entiInserzionista = entiInserzionista$ | async;
-              <app-ente-inserzionista-autocomplete
-                [suggestions]="entiInserzionista"
-                formControlName="idEnteInserzionista"
-                (selectedItem)="onEnteSelected($event)" />
+              <app-ente-inserzionista-autocomplete [suggestions]="entiInserzionista" formControlName="idEnteInserzionista" />
             </div>
             <div class="col-md-4">
               <label class="input-title">Tipologia</label>
