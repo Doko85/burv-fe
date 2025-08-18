@@ -31,7 +31,7 @@
                     [href]="item.route"
                     aria-current="page"
                     data-bs-toggle="tooltip"
-                    [title]="item.tooltip">
+                    [title]="item.tooltip ?? ''">
                     <span>
                       {{ item.displayName }}
                     </span>
@@ -40,7 +40,7 @@
               }
               <!-- DROPDOWN MENU -->
               @case (MenuItemButtonType.DROPDOWN) {
-                <li class="nav-item dropdown" [ngClass]="{ active: item.isActive }" data-bs-toggle="tooltip" [title]="item.tooltip">
+                <li class="nav-item dropdown" [ngClass]="{ active: item.isActive }" data-bs-toggle="tooltip">
                   <a class="nav-link dropdown-toggle" [ngClass]="{ active: item.isActive }" data-bs-toggle="dropdown" aria-expanded="false" [id]="item.id">
                     <span>{{ item.displayName }}</span>
                     <i class="pi pi-chevron-down icon-xs" title="Espandi"></i>
@@ -55,7 +55,7 @@
                               [href]="child.route"
                               [ngClass]="{ active: child.isActive }"
                               data-bs-toggle="tooltip"
-                              [title]="child.tooltip"
+                              [title]="child.tooltip ?? ''"
                               ><span>{{ child.displayName }}</span></a
                             >
                           </li>
@@ -67,7 +67,7 @@
               }
               <!-- MEGAMENU -->
               @case (MenuItemButtonType.MEGAMENU) {
-                <li class="nav-item dropdown megamenu" [ngClass]="{ active: item.isActive }" data-bs-toggle="tooltip" [title]="item.tooltip">
+                <li class="nav-item dropdown megamenu" [ngClass]="{ active: item.isActive }" data-bs-toggle="tooltip">
                   <a class="nav-link dropdown-toggle" [ngClass]="{ active: item.isActive }" data-bs-toggle="dropdown" aria-expanded="false" [id]="item.id">
                     <span>{{ item.displayName }}</span>
                     <i class="pi pi-chevron-down icon-xs" title="Espandi"></i>
@@ -84,7 +84,7 @@
                                   [href]="child.route"
                                   [ngClass]="{ active: child.isActive }"
                                   data-bs-toggle="tooltip"
-                                  [title]="child.tooltip"
+                                  [title]="child.tooltip ?? ''"
                                   ><span>{{ child.displayName }}</span></a
                                 >
                               </li>
