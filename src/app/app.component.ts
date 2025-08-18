@@ -14,9 +14,9 @@ import { Component, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterOutlet } from '@angular/router';
 
-import { OidcSecurityService } from 'angular-auth-oidc-client';
+import { AuthStateResult, EventTypes, OidcSecurityService, PublicEventsService } from 'angular-auth-oidc-client';
 import { environment } from 'environments/environment';
-import { Observable } from 'rxjs';
+import { filter, Observable, switchMap } from 'rxjs';
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 type WindowEnv = Window & typeof globalThis & { env: unknown };
@@ -30,6 +30,7 @@ type WindowEnv = Window & typeof globalThis & { env: unknown };
 })
 export class AppComponent {
   readonly #oidcSecurityService = inject(OidcSecurityService);
+  readonly #eventsService = inject(PublicEventsService);
   readonly #store = inject(Store);
   menu$?: Observable<MenuItem[]>;
 
@@ -53,7 +54,20 @@ export class AppComponent {
           this.#oidcSecurityService.authorize();
         }
       });
-    // this.connection = this.#autoSaveService.startConnection();
+
+    this.#eventsService
+      .registerForEvents()
+      .pipe(
+        filter((notification) => notification.type === EventTypes.NewAuthenticationResult),
+        filter((notification) => (notification.value as AuthStateResult)?.isAuthenticated),
+        switchMap(() => this.#oidcSecurityService.getAccessToken()),
+        takeUntilDestroyed(),
+      )
+      .subscribe({
+        next: (accessToken: string) => {
+          sessionStorage.setItem('access_token', accessToken);
+        },
+      });
   }
 
   handleConnectionToHubs(): void {
