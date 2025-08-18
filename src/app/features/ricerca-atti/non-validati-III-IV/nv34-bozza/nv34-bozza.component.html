@@ -4,6 +4,7 @@
     <form [formGroup]="form">
       <div>
         <div class="row">
+          @let attoTypes = attoTypes$ | async;
           @if (isAdmin) {
             <div class="col-md-4">
               <label class="input-title">Codice Interno</label>
@@ -11,12 +12,14 @@
             </div>
             <div class="col-md-4">
               @let entiInserzionista = entiInserzionista$ | async;
-              <app-ente-inserzionista-autocomplete [suggestions]="entiInserzionista" formControlName="idEnteInserzionista" />
+              <app-ente-inserzionista-autocomplete
+                [suggestions]="entiInserzionista"
+                formControlName="idEnteInserzionista"
+                (selectedItem)="onEnteSelected($event)" />
             </div>
             <div class="col-md-4">
               <label class="input-title">Tipologia</label>
               <select formControlName="tipologia" class="form-select burv-filter-select">
-                @let attoTypes = attoTypes$ | async;
                 @for (tipologia of attoTypes; track tipologia.value) {
                   <option [value]="tipologia.value">{{ tipologia.text }}</option>
                 }
@@ -30,7 +33,7 @@
             <div class="col-md-3">
               <label class="input-title">Tipologia</label>
               <select formControlName="tipologia" class="form-select burv-filter-select">
-                @for (tipologia of attoTypes$ | async; track tipologia.value) {
+                @for (tipologia of attoTypes; track tipologia.value) {
                   <option [ngValue]="tipologia.value">{{ tipologia.text }}</option>
                 }
               </select>
