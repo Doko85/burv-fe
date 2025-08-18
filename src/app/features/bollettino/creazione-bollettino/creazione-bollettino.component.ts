@@ -20,12 +20,12 @@ import { FormsModule } from '@angular/forms';
 
 import { Observable } from 'rxjs';
 
-import { CustomDatePipe } from '../../../../providers/pipes/custom-date.pipe';
-import { GalleriaBollettinoComponent } from './galleria/galleria-bollettino/galleria-bollettino.component';
-import { GetBollettiniAssociabiliRequest, GetBollettiniAssociabiliResponse } from './Models/get-bollettini-associabili-models';
-import { GetNewNumeroBollettinoRequest, GetNewNumeroBollettinoResponse } from './Models/get-bollettino-new-numero-models';
-import { GetCopertinaRequest, GetCopertinaResponse } from './Models/get-copertina-models';
-import { RicercaAttiBollettinoComponent } from './ricerca-atti-bollettino/ricerca-atti-bollettino/ricerca-atti-bollettino.component';
+import { CustomDatePipe } from '../../../providers/pipes/custom-date.pipe';
+import { GalleriaBollettinoComponent } from './components/galleria-bollettino/galleria-bollettino.component';
+import { RicercaAttiBollettinoComponent } from './components/ricerca-atti-bollettino/ricerca-atti-bollettino/ricerca-atti-bollettino.component';
+import { GetBollettiniAssociabiliRequest, GetBollettiniAssociabiliResponse } from './models/get-bollettini-associabili-models';
+import { GetNewNumeroBollettinoRequest, GetNewNumeroBollettinoResponse } from './models/get-bollettino-new-numero-models';
+import { GetCopertinaRequest, GetCopertinaResponse } from './models/get-copertina-models';
 
 @Component({
   selector: 'app-creazione-bollettino',

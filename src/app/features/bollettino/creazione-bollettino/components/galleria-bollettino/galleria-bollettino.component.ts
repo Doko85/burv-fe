@@ -9,7 +9,7 @@ import { Component, inject, OnInit } from '@angular/core';
 
 import { Observable } from 'rxjs';
 
-import { GetGalleryRequest, GetGalleryResponse, IGalleryItem } from '../../Models/get-copertina-models';
+import { GetGalleryRequest, GetGalleryResponse, IGalleryItem } from '../../models/get-copertina-models';
 
 @Component({
   selector: 'app-galleria-bollettino',

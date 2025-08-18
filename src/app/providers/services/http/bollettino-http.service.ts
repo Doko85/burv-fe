@@ -3,15 +3,15 @@ import { TIPOLOGIA_BOLLETTINO } from '@data/tipologia-bollettino';
 import {
   GetBollettiniAssociabiliRequest,
   GetBollettiniAssociabiliResponse,
-} from '@features/dashboard/components/creazione-bollettino/Models/get-bollettini-associabili-models';
-import { GetNewNumeroBollettinoRequest } from '@features/dashboard/components/creazione-bollettino/Models/get-bollettino-new-numero-models';
+} from '@features/bollettino/creazione-bollettino/models/get-bollettini-associabili-models';
+import { GetNewNumeroBollettinoRequest } from '@features/bollettino/creazione-bollettino/models/get-bollettino-new-numero-models';
 import {
   GetCopertinaRequest,
   GetCopertinaResponse,
   GetGalleryRequest,
   GetGalleryResponse,
-} from '@features/dashboard/components/creazione-bollettino/Models/get-copertina-models';
-import { SaveBollettinoRequest, SaveBollettinoResponse } from '@features/dashboard/components/creazione-bollettino/Models/save-bollettino-models';
+} from '@features/bollettino/creazione-bollettino/models/get-copertina-models';
+import { SaveBollettinoRequest, SaveBollettinoResponse } from '@features/bollettino/creazione-bollettino/models/save-bollettino-models';
 import { BollettinoDaFirmareRequest } from '@features/firma/models/bollettino-da-firmare-request.type';
 import { BollettinoDaFirmare } from '@models/types/bollettino-da-firmare.type';
 import { GridData } from '@models/types/grid-data.type';
