@@ -1,3 +1,4 @@
+import { AttoAssociabile } from '@features/bollettino/creazione-bollettino/models/atto-associabile.type';
 import { GetBollettiniAssociabiliResponse } from '@features/bollettino/creazione-bollettino/models/get-bollettini-associabili-models';
 import { GetCopertinaResponse, GetGalleryResponse } from '@features/bollettino/creazione-bollettino/models/get-copertina-models';
 import { SaveBollettinoResponse } from '@features/bollettino/creazione-bollettino/models/save-bollettino-models';
@@ -15,10 +16,9 @@ export const selectBollettiniDaFirmare = createSelector(
   bollettinoState,
   (state: BollettinoState): GridData<BollettinoDaFirmare> | undefined => state.bollettiniDaFirmare,
 );
-export const selectTipologiaBollettino = createSelector(bollettinoState, (state: BollettinoState): ListItem[] | undefined => state.tipologiaBollettino);
-export const selectTipologiaBollettinoCreate = createSelector(
+export const selectTipologiaBollettino = createSelector(
   bollettinoState,
-  (state: BollettinoState): TipologiaBollettino[] | undefined => state.tipologiaBollettinoCreate,
+  (state: BollettinoState): TipologiaBollettino[] | undefined => state.tipologiaBollettino,
 );
 export const selectsottoTipoBollettino = createSelector(
   bollettinoState,
@@ -35,3 +35,5 @@ export const selectBollettiniAssociabili = createSelector(
 export const selectBollettinoNewNumero = createSelector(bollettinoState, (state: BollettinoState): string | undefined => state.newNumeroBollettino);
 export const SaveBollettino = createSelector(bollettinoState, (state: BollettinoState): SaveBollettinoResponse | undefined => state.saveBollettinoResponse);
 export const selectGetGallery = createSelector(bollettinoState, (state: BollettinoState): GridData<GetGalleryResponse> | undefined => state.getGalleryResponse);
+export const selectAttiAssociabili = createSelector(bollettinoState, (state: BollettinoState): GridData<AttoAssociabile> | undefined => state.attiAssociabili);
+export const selectTipologiaAtti = createSelector(bollettinoState, (state: BollettinoState): ListItem[] | undefined => state.tipologiaAtti);

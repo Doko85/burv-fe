@@ -16,8 +16,9 @@
             <label class="input-title">Tipologia</label>
             <section class="select-wrapper w-100">
               <select formControlName="tipologia">
-                @for (tipologiaBollettino of tipologiaBollettino$ | async; track tipologiaBollettino.value) {
-                  <option [value]="tipologiaBollettino.description">{{ tipologiaBollettino.description }}</option>
+                @let tipologiaBollettino = tipologiaBollettino$ | async;
+                @for (tipologia of tipologiaBollettino; track tipologia.id) {
+                  <option [value]="tipologia.id">{{ tipologia.nomeTipologia }}</option>
                 }
               </select>
             </section>

@@ -1,0 +1,133 @@
+<section class="d-flex flex-column g-3 p-3">
+  <h2>Associa Atti al Bollettino</h2>
+
+  <form [formGroup]="form">
+    <div class="row">
+      <div class="col-md-4">
+        <label class="input-title">Codice interno</label>
+        <input type="number" class="form-control hide-arrows" formControlName="idAtto" />
+      </div>
+      <div class="col-md-4">
+        <label class="input-title">Tipologia</label>
+        <select formControlName="attoType" class="form-select burv-filter-select">
+          @let attoTypes = attoTypes$ | async;
+          @for (tipologia of attoTypes; track tipologia.value) {
+            <option [ngValue]="tipologia.value">{{ tipologia.text }}</option>
+          }
+        </select>
+      </div>
+      <div class="col-md-4">
+        @if (type() === 1) {
+          <label class="input-title">Struttura</label>
+          <select formControlName="strutturaCode" class="form-select burv-filter-select">
+            @let strutture = strutture$ | async;
+            @for (struttura of strutture; track struttura.code) {
+              <option [ngValue]="struttura.value">{{ struttura.text }}</option>
+            }
+          </select>
+        } @else if (type() === 2) {
+          <app-ente-inserzionista-autocomplete [suggestions]="entiInserzionista$ | async" formControlName="enteInserzionistaCode" />
+        }
+      </div>
+    </div>
+    <div class="accordion burv-accordion" id="advancedSearchAccordion">
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="advancedSearchHeading">
+          <button
+            class="accordion-button"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#advancedSearchCollapse"
+            aria-expanded="false"
+            aria-controls="advancedSearchCollapse">
+            Ricerca Avanzata
+          </button>
+        </h2>
+        <div
+          id="advancedSearchCollapse"
+          class="accordion-collapse collapse"
+          data-bs-parent="#advancedSearchAccordion"
+          role="region"
+          aria-labelledby="advancedSearchHeading">
+          <div class="accordion-body">
+            <div class="row p-0-5">
+              <div class="col-md-4">
+                <label class="input-title">Oggetto</label>
+                <input type="text" class="form-control" formControlName="oggetto" />
+              </div>
+              <div class="col-md-4">
+                <label class="input-title">Numero Atto</label>
+                <input type="text" class="form-control" formControlName="numAtto" />
+              </div>
+              <div class="col-md-4">
+                <label class="input-title">Data invio Atto</label>
+                <input type="date" class="form-control" formControlName="dataInvioAtto" />
+              </div>
+              <div class="col-md-4">
+                @if (type() === 1) {
+                  <label class="input-title">Data Atto</label>
+                  <input type="date" class="form-control" formControlName="dataAtto" />
+                } @else if (type() === 2) {
+                  <label class="input-title">Data Inserimento Atto</label>
+                  <input type="date" class="form-control" formControlName="dataInserimentoAtto" />
+                }
+              </div>
+              <div class="col-md-4">
+                <label class="input-title">Materia</label>
+                <select formControlName="materiaId" class="form-select burv-filter-select">
+                  @let materia = materia$ | async;
+                  @for (element of materia; track element.value) {
+                    <option [ngValue]="element.value">{{ element.text }}</option>
+                  }
+                </select>
+              </div>
+              @if (type() === 1) {
+                <div class="col-md-4">
+                  <label class="input-title">Tipologia di pubblicazione</label>
+                  <select formControlName="isAttoIntegrale" class="form-select burv-filter-select">
+                    @let attoIntegrale = attoIntegrale$ | async;
+                    @for (element of attoIntegrale; track element.value) {
+                      <option [value]="element.value">{{ element.description }}</option>
+                    }
+                  </select>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <div class="filter-actions">
+    <button type="button" class="btn btn-custom btn-action" (click)="search()" title="Cerca">Filtra</button>
+    <button type="button" class="btn btn-custom btn-outline-secondary" (click)="reset()" title="Reset">Reset</button>
+    <button type="button" class="btn btn-custom btn-outline-secondary" (click)="associa()" title="Associa">Associa</button>
+  </div>
+</section>
+
+<section class="p-3">
+  @if (results$ | async; as results) {
+    <app-table
+      [columns]="columns"
+      [data]="results.values"
+      [totalCount]="results.totalCount"
+      [selectable]="true"
+      elementDiscriminator="idAtto"
+      (paginatorChange)="onPageChanged($event)" />
+  }
+</section>
+
+<!-- #region templates -->
+<ng-template #dataAttoTpl let-row>
+  {{ row.dataAtto | customDate }}
+</ng-template>
+
+<ng-template #dataInvioAttoTpl let-row>
+  {{ row.dataInvioAtto | customDate }}
+</ng-template>
+
+<ng-template #dataInsertAttoTpl let-row>
+  {{ row.dataInsertAttoTpl | customDate }}
+</ng-template>
+<!-- #endregion templates -->

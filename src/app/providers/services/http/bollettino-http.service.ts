@@ -1,5 +1,5 @@
 import { BOLLETTINI_DA_FIRMARE } from '@data/bollettini-da-firmare';
-import { TIPOLOGIA_BOLLETTINO } from '@data/tipologia-bollettino';
+import { AttoAssociabile } from '@features/bollettino/creazione-bollettino/models/atto-associabile.type';
 import {
   GetBollettiniAssociabiliRequest,
   GetBollettiniAssociabiliResponse,
@@ -12,6 +12,7 @@ import {
   GetGalleryResponse,
 } from '@features/bollettino/creazione-bollettino/models/get-copertina-models';
 import { SaveBollettinoRequest, SaveBollettinoResponse } from '@features/bollettino/creazione-bollettino/models/save-bollettino-models';
+import { AttiAssociabiliRequest, BaseAttiAssociabiliRequest } from '@features/bollettino/models/atti-associabili-request.type';
 import { BollettinoDaFirmareRequest } from '@features/firma/models/bollettino-da-firmare-request.type';
 import { BollettinoDaFirmare } from '@models/types/bollettino-da-firmare.type';
 import { GridData } from '@models/types/grid-data.type';
@@ -36,19 +37,20 @@ export class BollettinoHttpService {
     return of(BOLLETTINI_DA_FIRMARE);
   }
 
-  getTipologiaBollettino(): Observable<ListItem[]> {
-    return of(TIPOLOGIA_BOLLETTINO);
+  getTipologiaBollettino(): Observable<TipologiaBollettino[]> {
+    const formData = new FormData();
+    return this.#http.post<TipologiaBollettino[]>(
+      `${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/GetTipologiaBollettinoDDL`,
+      formData,
+    );
   }
 
-  getTipologiaBollettinoCreate(): Observable<TipologiaBollettino[]> {
-    //return of(TIPOLOGIA_BOLLETTINO);
-    return this.#http.get<TipologiaBollettino[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/GetTipologiaBollettinoDDL`);
-  }
-
-  getSottoTipoBollettino(idTipoBollettin: number): Observable<SottoTipologiaBollettino[]> {
+  getSottoTipoBollettino(idTypeBollettino: number): Observable<SottoTipologiaBollettino[]> {
+    const formData = new FormData();
+    formData.append('idTypeBollettino', idTypeBollettino.toString());
     return this.#http.post<SottoTipologiaBollettino[]>(
       `${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/GetSottoTipologiaBollettinoDDL`,
-      idTipoBollettin,
+      formData,
     );
     //return of(TIPOLOGIA_BOLLETTINO);
   }
@@ -79,5 +81,16 @@ export class BollettinoHttpService {
   getGallery(req: GetGalleryRequest): Observable<GridData<GetGalleryResponse>> {
     return this.#http.post<GridData<GetGalleryResponse>>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/GetCopertineGallery`, req);
     //return of(TIPOLOGIA_BOLLETTINO);
+  }
+
+  getAttiAssociabili(request: AttiAssociabiliRequest): Observable<GridData<AttoAssociabile>> {
+    return this.#http.post<GridData<AttoAssociabile>>(
+      `${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/GetAttiAssociablesAsync`,
+      request,
+    );
+  }
+
+  getTipoAttoAssociabili(request: BaseAttiAssociabiliRequest): Observable<ListItem[]> {
+    return this.#http.post<ListItem[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/GetTipologiaAttoInBurvDDL`, { request });
   }
 }

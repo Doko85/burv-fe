@@ -50,13 +50,13 @@
       <div class="col-md-6">
         <div class="mb-3">
           <label for="tipologia" class="input-title">Tipologia Bollettino</label>
+          @let tipologieBollettino = tipologieBollettino$ | async;
           <select
             class="form-select burv-filter-select"
             id="tipologia"
             [(ngModel)]="selectedTipologiaBollettino"
             name="tipologiaBollettino"
             (change)="onTipologiaBollettinoChange()">
-            <option [ngValue]="''" disabled selected>Inserisci tipologia</option>
             @for (tipologia of tipologieBollettino; track tipologia.id) {
               <option [ngValue]="tipologia">{{ tipologia.descrizioneTipologia }}</option>
             }
@@ -65,6 +65,7 @@
 
         @if (selectedTipologiaBollettino?.hasSottotipologia) {
           <div class="mb-3">
+            @let sottoTipologieBollettino = sottoTipologieBollettino$ | async;
             <label for="tipologiaSupplemento" class="input-title">Tipologia Supplemento</label>
             <select
               class="form-select burv-filter-select"
@@ -140,37 +141,23 @@
     <h5 class="fw-bold">Associazione Atti</h5>
 
     <div class="btn-group mb-3" role="group">
-      <input
-        type="radio"
-        class="btn-check"
-        name="parte"
-        id="parte1"
-        [value]="1"
-        [(ngModel)]="parte"
-        (click)="getColumnsPt1(this.dataAttoTpl()!, this.dataInvioAttoTpl()!)" />
+      <input type="radio" class="btn-check" name="parte" id="parte1" [value]="1" (click)="pt1Selected()" />
 
       <label
         [class.btn]="true"
-        [class.btn-outline-primary]="parte === 1"
-        [class.btn-outline-secondary]="parte !== 1"
+        [class.btn-outline-primary]="bollettinoRequest.attoAssociableSearchType === 1"
+        [class.btn-outline-secondary]="bollettinoRequest.attoAssociableSearchType !== 1"
         for="parte1"
         class="rounded-pill me-2 px-4 py-2">
         Parte I e II
       </label>
 
-      <input
-        type="radio"
-        class="btn-check"
-        name="parte"
-        id="parte2"
-        [value]="2"
-        [(ngModel)]="parte"
-        (click)="getColumnsPt2(this.dataAttoTpl()!, this.dataInvioAttoTpl()!)" />
+      <input type="radio" class="btn-check" name="parte" id="parte2" [value]="2" (click)="pt2Selected()" />
 
       <label
         [class.btn]="true"
-        [class.btn-outline-primary]="parte === 2"
-        [class.btn-outline-secondary]="parte !== 2"
+        [class.btn-outline-primary]="bollettinoRequest.attoAssociableSearchType === 2"
+        [class.btn-outline-secondary]="bollettinoRequest.attoAssociableSearchType !== 2"
         for="parte2"
         class="rounded-pill px-4 py-2">
         Parte III e IV
@@ -199,7 +186,7 @@
             </div>
 
             <div class="modal-body p-0" style="overflow-y: auto; height: calc(100% - 58px)">
-              <app-ricerca-atti-bollettino (associaEvent)="riceviAssociazione($event)" [parte]="parte" (chiudi)="closeRicercaAtti()" />
+              <app-ricerca-atti-bollettino (associaEvent)="riceviAssociazione($event)" [bollettinoRequest]="bollettinoRequest" (chiudi)="closeRicercaAtti()" />
             </div>
           </div>
         </div>
@@ -283,99 +270,17 @@
 
     <!-- #region templates -->
     <ng-template #dataAttoTpl let-row>
-      {{ row.dtDataAtto | customDate }}
+      {{ row.dataAtto | customDate }}
     </ng-template>
 
     <ng-template #dataInvioAttoTpl let-row>
-      {{ row.dtInvio | customDate }}
+      {{ row.dataInvioAtto | customDate }}
     </ng-template>
 
-    <!--
-    <div class="table-responsive mt-4">
-      <table class="table table-bordered">
-        <thead class="table-light">
-          
-           @if (parte === 1) 
-           {
-            <tr>
-            <th>Numero Atto</th>
-            <th>Data Atto</th>
-            <th>Data Invio</th>
-            <th>Tipologia Atto</th>
-            <th>Struttura</th>
-            <th>Oggetto</th>
-            <th>Codice Interno</th>
-            <th>Azione</th>
-          </tr>
-           }
-          
-        
-           @if (parte === 2) 
-           {
-            <tr>
-            <th>Codice Interno</th>
-            <th>Ente Inserzionista</th>
-            <th>Tipologia Atto</th>
-            <th>Oggetto</th>
-            <th>Numero</th>
-            <th>Data Inserimento</th>
-            <th>Data Invio</th>
-            <th>Azione</th>
-          </tr>
-           }
-        </thead>
-        <tbody>
-          
-           @if (parte === 1) 
-           {
-            <ng-container>
-            @for (item of selectedItems.values; track $index) {
-              <tr>
-              <td>{{ item.numAtto }}</td>
-              <td>{{ item.dtDataAtto | date: 'shortDate' }}</td>
-              <td>{{ item.dtInvio | date: 'shortDate' }}</td>
-              <td>{{ item.dsTipoAtto }}</td>
-              <td>{{ item.strutturaName }}</td>
-              <td>{{ item.dsOggettoTxt }}</td>
-              <td>{{ item.idAtto }}</td>
-              <td>
-                <button class="btn btn-sm btn-danger" (click)="onRemove(item.idAtto)">Rimuovi</button>
-              </td>
-            </tr>
-            }
-            <tr *ngIf="!selectedItems?.values?.length">
-              <td colspan="8" class="text-center text-muted">Nessun atto associato</td>
-            </tr>
-          </ng-container>
-          }
-          
-
-         
-           @if (parte === 2) 
-           {
-            <ng-container>
-            @for (item of selectedItems.values; track $index) {
-              <tr>
-              <td>{{ item.idAtto }}</td>
-              <td>{{ item.enteInserzionistaName }}</td>
-              <td>{{ item.dsTipoAtto }}</td>
-              <td>{{ item.dsOggettoTxt }}</td>
-              <td>{{ item.numAtto }}</td>
-              <td>{{ item.dtInserimento | date: 'shortDate' }}</td>
-              <td>{{ item.dtInvio | date: 'shortDate' }}</td>
-              <td>
-                <button class="btn btn-sm btn-danger" (click)="onRemove(item.idAtto)">Rimuovi</button>
-              </td>
-            </tr>
-            }
-            <tr *ngIf="!selectedItems?.values?.length">
-              <td colspan="8" class="text-center text-muted">Nessun atto associato</td>
-            </tr>
-          </ng-container>
-           }
-        </tbody>
-      </table>
-</div> -->
+    <ng-template #dataInsertAttoTpl let-row>
+      {{ row.dataInsertAttoTpl | customDate }}
+    </ng-template>
+    <!-- #endregion templates -->
   </div>
 
   <div class="container mt-3">

@@ -3,8 +3,8 @@ import { TableColumn } from '@components/layout/table/models/table-column.type';
 import { TableComponent } from '@components/layout/table/table.component';
 import { BollettinoDaFirmare } from '@models/types/bollettino-da-firmare.type';
 import { GridData } from '@models/types/grid-data.type';
-import { ListItem } from '@models/types/list-item.type';
 import { PagingFilter } from '@models/types/pagin-filter.type';
+import { TipologiaBollettino } from '@models/types/tipologia-bollettino';
 import { Store } from '@ngrx/store';
 import { CustomDatePipe } from '@providers/pipes/custom-date.pipe';
 import { BollettinoActions } from '@store/actions/bollettino.actions';
@@ -33,7 +33,7 @@ export default class BollettiniDaFirmareComponent implements OnInit, AfterViewIn
   dataPubblicazioneTpl = viewChild('dataPubblicazioneTpl', { read: TemplateRef });
 
   bollettiniDaFirmare$!: Observable<GridData<BollettinoDaFirmare> | undefined>;
-  tipologiaBollettino$: Observable<ListItem[] | undefined>;
+  tipologiaBollettino$: Observable<TipologiaBollettino[] | undefined>;
 
   form!: FormGroup;
 
@@ -46,13 +46,14 @@ export default class BollettiniDaFirmareComponent implements OnInit, AfterViewIn
     this.tipologiaBollettino$ = this.#store.select(selectTipologiaBollettino);
     this.bollettiniDaFirmare$ = this.#store.select(selectBollettiniDaFirmare);
   }
-  ngAfterViewInit(): void {
-    this.columns = this.#viewService.getColumns(this.dataPubblicazioneTpl()!);
-    this.#store.dispatch(BollettinoActions.getBollettiniDaFirmare(this.getRequest()));
-  }
 
   ngOnInit(): void {
     this.#store.dispatch(BollettinoActions.getTipologiaBollettino());
+  }
+
+  ngAfterViewInit(): void {
+    this.columns = this.#viewService.getColumns(this.dataPubblicazioneTpl()!);
+    this.#store.dispatch(BollettinoActions.getBollettiniDaFirmare(this.getRequest()));
   }
 
   reset() {

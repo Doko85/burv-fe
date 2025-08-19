@@ -1,3 +1,4 @@
+import { AttoAssociabile } from '@features/bollettino/creazione-bollettino/models/atto-associabile.type';
 import {
   GetBollettiniAssociabiliRequest,
   GetBollettiniAssociabiliResponse,
@@ -10,6 +11,7 @@ import {
   GetGalleryResponse,
 } from '@features/bollettino/creazione-bollettino/models/get-copertina-models';
 import { SaveBollettinoRequest, SaveBollettinoResponse } from '@features/bollettino/creazione-bollettino/models/save-bollettino-models';
+import { AttiAssociabiliRequest, BaseAttiAssociabiliRequest } from '@features/bollettino/models/atti-associabili-request.type';
 import { BollettinoDaFirmareRequest } from '@features/firma/models/bollettino-da-firmare-request.type';
 import { BollettinoDaFirmare } from '@models/types/bollettino-da-firmare.type';
 import { GridData } from '@models/types/grid-data.type';
@@ -24,9 +26,7 @@ export const BollettinoActions = createActionGroup({
     GetBollettiniDaFirmare: props<BollettinoDaFirmareRequest>(),
     GetBollettiniDaFirmareSuccess: props<{ bollettiniDaFirmare: GridData<BollettinoDaFirmare> }>(),
     GetTipologiaBollettino: emptyProps(),
-    GetTipologiaBollettinoSuccess: props<{ tipologiaBollettino: ListItem[] }>(),
-    GetTipologiaBollettinoCreate: emptyProps(),
-    GetTipologiaBollettinoCreateSuccess: props<{ tipologiaBollettinoCreate: TipologiaBollettino[] }>(),
+    GetTipologiaBollettinoSuccess: props<{ tipologiaBollettino: TipologiaBollettino[] }>(),
     GetSottoTipoBollettino: props<{ idTipoBollettino: number }>(),
     GetSottoTipoBollettinoSuccess: props<{ sottoTipoBollettino: SottoTipologiaBollettino[] }>(),
     GetCopertinaBollettino: props<{ getCopertinaRequest: GetCopertinaRequest }>(),
@@ -39,5 +39,9 @@ export const BollettinoActions = createActionGroup({
     SaveBollettinoSuccess: props<{ saveBollettinoResponse: SaveBollettinoResponse }>(),
     GetGallery: props<{ getGalleryRequest: GetGalleryRequest }>(),
     GetGallerySuccess: props<{ getGalleryResponse: GridData<GetGalleryResponse> }>(),
+    GetAttiAssociabili: props<{ request: AttiAssociabiliRequest }>(),
+    GetAttiAssociabiliSuccess: props<{ attiAssociabili: GridData<AttoAssociabile> }>(),
+    GetTipoAttoAssociabili: props<{ request: BaseAttiAssociabiliRequest }>(),
+    GetTipoAttoAssociabiliSuccess: props<{ tipologiaAtti: ListItem[] }>(),
   },
 });

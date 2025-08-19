@@ -10,32 +10,36 @@ import {
   selectBollettinoNewNumero,
   selectCopertinaBollettino,
   selectsottoTipoBollettino,
-  selectTipologiaBollettinoCreate,
+  selectTipologiaBollettino,
 } from '@store/selectors/bollettino.selector';
 
 import { CdkDragDrop, DragDropModule, moveItemInArray } from '@angular/cdk/drag-drop';
 import { CommonModule } from '@angular/common';
-import { Component, inject, OnInit, TemplateRef, viewChild } from '@angular/core';
+import { AfterViewInit, Component, inject, OnInit, TemplateRef, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 import { Observable } from 'rxjs';
 
 import { CustomDatePipe } from '../../../providers/pipes/custom-date.pipe';
+import { BaseAttiAssociabiliRequest } from '../models/atti-associabili-request.type';
+import { AttiAssociabiliSearch } from '../models/atti-associabili-search.enum';
 import { GalleriaBollettinoComponent } from './components/galleria-bollettino/galleria-bollettino.component';
-import { RicercaAttiBollettinoComponent } from './components/ricerca-atti-bollettino/ricerca-atti-bollettino/ricerca-atti-bollettino.component';
+import { RicercaAttiBollettinoComponent } from './components/ricerca-atti-bollettino/ricerca-atti-bollettino.component';
 import { GetBollettiniAssociabiliRequest, GetBollettiniAssociabiliResponse } from './models/get-bollettini-associabili-models';
 import { GetNewNumeroBollettinoRequest, GetNewNumeroBollettinoResponse } from './models/get-bollettino-new-numero-models';
 import { GetCopertinaRequest, GetCopertinaResponse } from './models/get-copertina-models';
+import { CreazioneBollettinoViewService } from './services/creazione-bolletino-view.service';
 
 @Component({
   selector: 'app-creazione-bollettino',
   imports: [CommonModule, FormsModule, RicercaAttiBollettinoComponent, GalleriaBollettinoComponent, CustomDatePipe, DragDropModule],
   templateUrl: './creazione-bollettino.component.html',
   styleUrl: './creazione-bollettino.component.scss',
+  providers: [CreazioneBollettinoViewService],
 })
-export default class CreazioneBollettinoComponent implements OnInit {
+export default class CreazioneBollettinoComponent implements OnInit, AfterViewInit {
   readonly #store = inject(Store);
-  parte = 1;
+  readonly #viewService = inject(CreazioneBollettinoViewService);
 
   searchTerm = '';
   dataPubblicazione = '';
@@ -46,13 +50,12 @@ export default class CreazioneBollettinoComponent implements OnInit {
 
   dataAttoTpl = viewChild('dataAttoTpl', { read: TemplateRef });
   dataInvioAttoTpl = viewChild('dataInvioAttoTpl', { read: TemplateRef });
+  dataInsertAttoTpl = viewChild('dataInsertAttoTpl', { read: TemplateRef });
 
   newNumero: GetNewNumeroBollettinoResponse | undefined;
 
-  tipologiaBollettino$: Observable<TipologiaBollettino[] | undefined>;
-  //sottoTipologiaBollettino$: Observable<SottoTipologiaBollettino[] | undefined>;
-  tipologieBollettino: TipologiaBollettino[] | undefined;
-  sottoTipologieBollettino: SottoTipologiaBollettino[] | undefined;
+  tipologieBollettino$: Observable<TipologiaBollettino[] | undefined>;
+  sottoTipologieBollettino$: Observable<SottoTipologiaBollettino[] | undefined>;
   copertina: GetCopertinaResponse[] | undefined;
   selectedTipologiaBollettino: TipologiaBollettino | undefined;
   selectedSottoTipologiaBollettino: SottoTipologiaBollettino | undefined;
@@ -64,31 +67,9 @@ export default class CreazioneBollettinoComponent implements OnInit {
     values: [],
   };
 
-  constructor() {
-    this.tipologiaBollettino$ = this.#store.select(selectTipologiaBollettinoCreate);
-  }
-
-  check(): void {
-    console.log('parte = ' + this.parte);
-  }
-
-  ngOnInit(): void {
-    this.getColumnsPt1(this.dataAttoTpl()!, this.dataInvioAttoTpl()!);
-    this.#store.dispatch(BollettinoActions.getTipologiaBollettinoCreate());
-    this.#store.select(selectTipologiaBollettinoCreate).subscribe((data) => {
-      this.tipologieBollettino = data;
-    });
-  }
-
-  // --- Dropdown Tipologia Bollettino (PADRE) ---
-  /*tipologieBollettino: string[] = [
-    //'Bollettino del Personale',
-    'Bollettino Ordinario',
-    'Bollettino in Supplemento',
-    'Bollettino in edizione Straordinaria',
-    'Bollettino in edizione Speciale',
-    //'Bollettino Solo Oggetto/Altro'
-  ];*/
+  bollettinoRequest: BaseAttiAssociabiliRequest = {
+    attoAssociableSearchType: AttiAssociabiliSearch.VALIDATI_PARTE_I_II_TUTTI,
+  };
 
   selectedTipologiaSupplemento = '';
   tipologieSupplemento: string[] = [];
@@ -98,6 +79,25 @@ export default class CreazioneBollettinoComponent implements OnInit {
 
   showRicercaAtti = false;
   showGalleria = false;
+
+  columns?: TableColumn[];
+
+  constructor() {
+    this.tipologieBollettino$ = this.#store.select(selectTipologiaBollettino);
+    this.sottoTipologieBollettino$ = this.#store.select(selectsottoTipoBollettino);
+  }
+
+  check(): void {
+    console.log('parte = ' + this.bollettinoRequest.attoAssociableSearchType);
+  }
+
+  ngOnInit(): void {
+    this.#store.dispatch(BollettinoActions.getTipologiaBollettino());
+  }
+
+  ngAfterViewInit(): void {
+    this.getColumnsPt1();
+  }
 
   openRicercaAtti() {
     this.showRicercaAtti = true;
@@ -127,12 +127,12 @@ export default class CreazioneBollettinoComponent implements OnInit {
     this.isBollettinoMultiVolume = false;
     this.volumeBollettino = '';
 
+    this.bollettinoRequest.tipoBollettinoid = this.selectedTipologiaBollettino?.id ?? undefined;
+    this.bollettinoRequest.sottoTipoBollettinoid = undefined;
+
     //Logica per contattare be per reperire sotto tipologia del bollettino
     if (this.selectedTipologiaBollettino?.hasSottotipologia) {
       this.#store.dispatch(BollettinoActions.getSottoTipoBollettino({ idTipoBollettino: this.selectedTipologiaBollettino.id }));
-      this.#store.select(selectsottoTipoBollettino).subscribe((data) => {
-        this.sottoTipologieBollettino = data;
-      });
     }
 
     this.getCopertinaOnChange();
@@ -150,6 +150,8 @@ export default class CreazioneBollettinoComponent implements OnInit {
   onSottoTipologiaBollettinoChange(): void {
     this.getCopertinaOnChange();
     this.getNumeroBollettino();
+
+    this.bollettinoRequest.sottoTipoBollettinoid = this.selectedSottoTipologiaBollettino?.id ?? undefined;
   }
 
   riceviAssociazione(itemsSelezionati: AttoResponse[]) {
@@ -160,38 +162,26 @@ export default class CreazioneBollettinoComponent implements OnInit {
     this.showRicercaAtti = false;
   }
 
-  columns?: TableColumn[];
+  pt1Selected(): void {
+    this.bollettinoRequest.attoAssociableSearchType = AttiAssociabiliSearch.VALIDATI_PARTE_I_II_TUTTI;
+    this.getColumnsPt1();
+  }
+
+  pt2Selected(): void {
+    this.bollettinoRequest.attoAssociableSearchType = AttiAssociabiliSearch.VALIDATI_PARTE_III_IV_TUTTI;
+    this.getColumnsPt2();
+  }
 
   getValue(item: AttoResponse, prop: string) {
     return item[prop as keyof AttoResponse];
   }
 
-  getColumnsPt1(dataAttoTpl: TemplateRef<unknown>, dataInvioAttoTpl: TemplateRef<unknown>): void {
-    this.columns = [
-      { propName: 'numAtto', label: 'Numero Atto', template: null },
-      { propName: 'dtDataAtto', label: 'Data Atto', template: dataAttoTpl },
-      { propName: 'dtInvio', label: 'Data Invio', template: dataInvioAttoTpl },
-      { propName: 'dsTipoAtto', label: 'Tipologia Atto', template: null },
-      { propName: 'strutturaName', label: 'Struttura', template: null },
-      { propName: 'dsOggettoTxt', label: 'Oggetto', template: null },
-      { propName: 'idAtto', label: 'Codice Interno', template: null },
-      { propName: 'Sposta', label: 'Sposta', template: null },
-      { propName: 'Rimuovi', label: 'Rimuovi', template: null },
-    ];
+  getColumnsPt1(): void {
+    this.columns = [...this.#viewService.getColumnsPt1(this.dataAttoTpl()!, this.dataInvioAttoTpl()!), ...this.#viewService.getActionColumns()];
   }
 
-  getColumnsPt2(dataAttoTpl: TemplateRef<unknown>, dataInvioAttoTpl: TemplateRef<unknown>): void {
-    this.columns = [
-      { propName: 'idAtto', label: 'Codice Interno', template: null },
-      { propName: 'enteInserzionistaName', label: 'Ente Inserzionista', template: null },
-      { propName: 'dsTipoAtto', label: 'Tipologia Atto', template: null },
-      { propName: 'dsOggettoTxt', label: 'Oggetto', template: null },
-      { propName: 'numAtto', label: 'Numero', template: null },
-      { propName: 'dtInserimento', label: 'Data Inserimento', template: dataInvioAttoTpl },
-      { propName: 'dtInvio', label: 'Data Invio', template: dataAttoTpl },
-      { propName: 'Sposta', label: 'Sposta', template: null },
-      { propName: 'Rimuovi', label: 'Rimuovi', template: null },
-    ];
+  getColumnsPt2(): void {
+    this.columns = [...this.#viewService.getColumnsPt2(this.dataInvioAttoTpl()!, this.dataInsertAttoTpl()!), ...this.#viewService.getActionColumns()];
   }
 
   getCopertinaOnChange(): void {
