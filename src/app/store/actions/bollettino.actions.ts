@@ -43,5 +43,7 @@ export const BollettinoActions = createActionGroup({
     GetAttiAssociabiliSuccess: props<{ attiAssociabili: GridData<AttoAssociabile> }>(),
     GetTipoAttoAssociabili: props<{ request: BaseAttiAssociabiliRequest }>(),
     GetTipoAttoAssociabiliSuccess: props<{ tipologiaAtti: ListItem[] }>(),
+    GetTrimestri: emptyProps(),
+    GetTrimestriSuccess: props<{ trimestri: ListItem[] }>(),
   },
 });

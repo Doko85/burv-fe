@@ -112,4 +112,11 @@ export class BollettinoEffects {
       ),
     );
   });
+
+  getTrimestri$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(BollettinoActions.getTrimestri),
+      switchMap(() => this.#httpService.getTrimestri().pipe(map((trimestri) => BollettinoActions.getTrimestriSuccess({ trimestri })))),
+    );
+  });
 }

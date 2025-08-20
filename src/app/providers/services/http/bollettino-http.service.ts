@@ -93,4 +93,8 @@ export class BollettinoHttpService {
   getTipoAttoAssociabili(request: BaseAttiAssociabiliRequest): Observable<ListItem[]> {
     return this.#http.post<ListItem[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/GetTipologiaAttoInBurvDDL`, { request });
   }
+
+  getTrimestri(): Observable<ListItem[]> {
+    return this.#http.get<ListItem[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/GetTrimestriDDL`);
+  }
 }

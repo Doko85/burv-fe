@@ -19,4 +19,5 @@ export type BollettinoState = {
   getGalleryResponse?: GridData<GetGalleryResponse> | undefined;
   attiAssociabili?: GridData<AttoAssociabile> | undefined;
   tipologiaAtti?: ListItem[] | undefined;
+  trimestri?: ListItem[] | undefined;
 };

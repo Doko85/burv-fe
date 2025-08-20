@@ -37,3 +37,4 @@ export const SaveBollettino = createSelector(bollettinoState, (state: Bollettino
 export const selectGetGallery = createSelector(bollettinoState, (state: BollettinoState): GridData<GetGalleryResponse> | undefined => state.getGalleryResponse);
 export const selectAttiAssociabili = createSelector(bollettinoState, (state: BollettinoState): GridData<AttoAssociabile> | undefined => state.attiAssociabili);
 export const selectTipologiaAtti = createSelector(bollettinoState, (state: BollettinoState): ListItem[] | undefined => state.tipologiaAtti);
+export const selectTrimestri = createSelector(bollettinoState, (state: BollettinoState): ListItem[] | undefined => state.trimestri);

@@ -12,6 +12,7 @@ const INIT_STATE: BollettinoState = {
   bollettiniAssociabili: undefined,
   attiAssociabili: undefined,
   tipologiaAtti: undefined,
+  trimestri: undefined,
 };
 
 export const bollettinoReducers = createReducer(
@@ -26,4 +27,5 @@ export const bollettinoReducers = createReducer(
   on(BollettinoActions.getGallerySuccess, (state, { getGalleryResponse }) => ({ ...state, getGalleryResponse })),
   on(BollettinoActions.getAttiAssociabiliSuccess, (state, { attiAssociabili }) => ({ ...state, attiAssociabili })),
   on(BollettinoActions.getTipoAttoAssociabiliSuccess, (state, { tipologiaAtti }) => ({ ...state, tipologiaAtti })),
+  on(BollettinoActions.getTrimestriSuccess, (state, { trimestri }) => ({ ...state, trimestri })),
 );
