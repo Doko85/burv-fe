@@ -1,5 +1,6 @@
+import { ConfirmDialogComponent } from '@components/layout/confirm-dialog/confirm-dialog.component';
+import { ConfirmDialogConfig } from '@components/layout/confirm-dialog/types/confirm-dialog-config.type';
 import { TableColumn } from '@components/layout/table/models/table-column.type';
-import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { GridData } from '@models/types/grid-data.type';
 import { ListItem } from '@models/types/list-item.type';
 import { SottoTipologiaBollettino } from '@models/types/sotto-tipologia-bollettino';
@@ -21,6 +22,7 @@ import { AfterViewInit, Component, inject, OnInit, TemplateRef, viewChild } from
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 
+import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { Observable } from 'rxjs';
 
 import { CustomDatePipe } from '../../../providers/pipes/custom-date.pipe';
@@ -28,6 +30,7 @@ import { BaseAttiAssociabiliRequest } from '../models/atti-associabili-request.t
 import { AttiAssociabiliSearch } from '../models/atti-associabili-search.enum';
 import { GalleriaBollettinoComponent } from './components/galleria-bollettino/galleria-bollettino.component';
 import { RicercaAttiBollettinoComponent } from './components/ricerca-atti-bollettino/ricerca-atti-bollettino.component';
+import { AttoAssociabile } from './models/atto-associabile.type';
 import { GetBollettiniAssociabiliRequest, GetBollettiniAssociabiliResponse } from './models/get-bollettini-associabili-models';
 import { GetNewNumeroBollettinoRequest, GetNewNumeroBollettinoResponse } from './models/get-bollettino-new-numero-models';
 import { GetCopertinaRequest, GetCopertinaResponse } from './models/get-copertina-models';
@@ -35,15 +38,17 @@ import { CreazioneBollettinoViewService } from './services/creazione-bolletino-v
 
 @Component({
   selector: 'app-creazione-bollettino',
-  imports: [CommonModule, FormsModule, RicercaAttiBollettinoComponent, GalleriaBollettinoComponent, CustomDatePipe, DragDropModule],
+  imports: [CommonModule, FormsModule, GalleriaBollettinoComponent, CustomDatePipe, DragDropModule],
   templateUrl: './creazione-bollettino.component.html',
   styleUrl: './creazione-bollettino.component.scss',
   providers: [CreazioneBollettinoViewService],
 })
 export default class CreazioneBollettinoComponent implements OnInit, AfterViewInit {
+  readonly #dialogService = inject(DialogService);
   readonly #store = inject(Store);
   readonly #viewService = inject(CreazioneBollettinoViewService);
 
+  dialogRef: DynamicDialogRef | undefined;
   searchTerm = '';
   dataPubblicazione = '';
   numeroBollettino = '';
@@ -67,7 +72,7 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
   AttiAssociabiliT: GetBollettiniAssociabiliResponse[] = [];
   trimestri$: Observable<ListItem[] | undefined>;
 
-  selectedItems: GridData<AttoResponse> = {
+  selectedItems: GridData<AttoAssociabile> = {
     totalCount: 0,
     values: [],
   };
@@ -99,6 +104,19 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
       .subscribe({
         next: (numeroBollettino) => (this.numeroBollettino = numeroBollettino || ''),
       });
+
+    // this.#store
+    //       .select(selectActionExecuted)
+    //       .pipe(filter((actionExecuted) => !!actionExecuted))
+    //       .subscribe({
+    //         next: () => {
+    //           this.dialogRef?.close();
+    //           this.dialogRef = undefined;
+    //           this.search();
+    //           this.store.dispatch(AttoActions.setActionExecuted({ actionExecuted: false }));
+    //         },
+    //         error: (error) => console.error('Error fetching action executed state:', error),
+    //       });
   }
 
   check(): void {
@@ -114,6 +132,7 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
   }
 
   openRicercaAtti() {
+    this.#dialogService.open(RicercaAttiBollettinoComponent, {});
     this.showRicercaAtti = true;
     document.body.style.overflow = 'hidden'; // blocca scroll
   }
@@ -150,17 +169,17 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
     }
 
     this.getCopertinaOnChange();
-    this.getNumeroBollettino();
+    // this.getNumeroBollettino();
   }
 
   onSottoTipologiaBollettinoChange(): void {
     this.getCopertinaOnChange();
-    this.getNumeroBollettino();
+    // this.getNumeroBollettino();
 
     this.bollettinoRequest.sottoTipoBollettinoid = this.selectedSottoTipologiaBollettino?.id ?? undefined;
   }
 
-  riceviAssociazione(itemsSelezionati: AttoResponse[]) {
+  riceviAssociazione(itemsSelezionati: AttoAssociabile[]) {
     document.body.style.overflow = ''; // sblocca scroll
 
     this.selectedItems.values = itemsSelezionati;
@@ -178,8 +197,8 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
     this.getColumnsPt2();
   }
 
-  getValue(item: AttoResponse, prop: string) {
-    return item[prop as keyof AttoResponse];
+  getValue(item: AttoAssociabile, prop: string) {
+    return item[prop as keyof AttoAssociabile];
   }
 
   getColumnsPt1(): void {
@@ -195,6 +214,7 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
       idTipoBollettino: this.selectedTipologiaBollettino?.id ?? undefined,
       idSottoTipoBollettino: this.selectedSottoTipologiaBollettino?.id ?? undefined,
     };
+
     this.#store.dispatch(BollettinoActions.getCopertinaBollettino({ getCopertinaRequest }));
   }
 
@@ -204,7 +224,7 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
     };
     this.#store.dispatch(BollettinoActions.getBollettiniAssociabili({ getBollettiniAssociabiliRequest }));
 
-    this.getNumeroBollettino();
+    // this.getNumeroBollettino();
   }
 
   getNumeroBollettino(): void {
@@ -262,7 +282,7 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
     this.updatePositions();
   }
 
-  onDrop(event: CdkDragDrop<AttoResponse[]>) {
+  onDrop(event: CdkDragDrop<AttoAssociabile[]>) {
     moveItemInArray(this.selectedItems.values, event.previousIndex, event.currentIndex);
     this.updatePositions();
   }
@@ -276,10 +296,18 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
 
     const lowerSearch = this.searchTerm.toLowerCase();
 
-    return this.selectedItems.values.filter(
+    const selectedItems = { values: [...this.selectedItems.values], totalCount: this.selectedItems.totalCount } as GridData<AttoAssociabile>;
+    if (this.bollettinoRequest.attoAssociableSearchType) {
+      selectedItems.values = [
+        ...selectedItems.values.filter((item) => item.bollettinoAttiAssociablesSearchType === this.bollettinoRequest.attoAssociableSearchType),
+      ];
+      selectedItems.totalCount = selectedItems.values.length;
+    }
+
+    return selectedItems.values.filter(
       (item) =>
-        item.dsOggettoTxt?.toLowerCase().includes(lowerSearch) ||
-        item.idAtto?.toString().toLowerCase().includes(lowerSearch) ||
+        item.oggetto?.toLowerCase().includes(lowerSearch) ||
+        item.codInternoAtto?.toString().toLowerCase().includes(lowerSearch) ||
         item.numAtto?.toString().toLowerCase().includes(lowerSearch),
     );
   }
@@ -288,4 +316,42 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
   /* onSubmit(): void {
     
   }*/
+
+  openRicercaAttiBollettino() {
+    this.dialogRef = this.#dialogService.open(RicercaAttiBollettinoComponent, {
+      data: {
+        request: this.bollettinoRequest,
+        columns: this.columns,
+        selectedItems: this.selectedItems.values,
+        onConfirm: (atti: AttoAssociabile[]) => {
+          this.selectedItems.values = atti;
+          this.selectedItems.totalCount = atti.length;
+          this.dialogRef?.close();
+        },
+      },
+      header: 'Ricerca Atti Associabili',
+      width: '80%',
+      height: '80%',
+      modal: true,
+      closable: true,
+    });
+  }
+
+  confirm() {
+    const data: ConfirmDialogConfig = {
+      message: `Sei sicuro di voler confermare?`,
+      confirmLabel: 'Conferma',
+      rejectLabel: 'Annulla',
+      confirm: () => {
+        // this.#store.dispatch(AttoActions.rejectActsAsync({ ids: atti.map((atto) => atto.idAtto) }));
+      },
+    };
+
+    this.dialogRef = this.#dialogService.open(ConfirmDialogComponent, {
+      data,
+      header: 'Conferma rifiuto atti selezionati',
+      width: '30%',
+      modal: true,
+    });
+  }
 }

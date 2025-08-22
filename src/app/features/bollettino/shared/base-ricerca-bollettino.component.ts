@@ -15,7 +15,7 @@ import { AppState } from '@store/states/app.state';
 import { Component, DestroyRef, inject, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
 
-import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
+import { DynamicDialogRef } from 'primeng/dynamicdialog';
 import { filter, Observable } from 'rxjs';
 
 import { AttiAssociabiliRequest } from '../models/atti-associabili-request.type';
@@ -46,7 +46,7 @@ export class BaseRicercaBollettinoComponent {
     return this.tableRef()?.selectedItems || [];
   }
 
-  constructor(protected dialogService: DialogService) {
+  constructor() {
     this.store
       .select(selectActionExecuted)
       .pipe(filter((actionExecuted) => !!actionExecuted))

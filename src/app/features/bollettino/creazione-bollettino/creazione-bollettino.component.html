@@ -64,8 +64,8 @@
         </div>
 
         @if (selectedTipologiaBollettino?.hasSottotipologia) {
+          @let sottoTipologieBollettino = sottoTipologieBollettino$ | async;
           <div class="mb-3">
-            @let sottoTipologieBollettino = sottoTipologieBollettino$ | async;
             <label for="tipologiaSupplemento" class="input-title">Tipologia Supplemento</label>
             <select
               class="form-select burv-filter-select"
@@ -87,6 +87,8 @@
               @let bollettiniOrdinariSupplemento = bollettiniOrdinariSupplemento$ | async;
               @for (bollettino of bollettiniOrdinariSupplemento; track bollettino) {
                 <option [ngValue]="bollettino.value">{{ bollettino.text }}</option>
+              } @empty {
+                <option value="" disabled>Nessuna bollettino ordinario disponibile</option>
               }
             </select>
           </div>
@@ -167,30 +169,9 @@
         <input type="text" class="form-control mb-3" placeholder="Ricerca full text degli atti associati" [(ngModel)]="searchTerm" />
       </div>
       <div class="col-md-4 text-end">
-        <button class="btn btn-dark" (click)="openRicercaAtti()">Ricerca Atti Associabili</button>
+        <button class="btn btn-dark" (click)="openRicercaAttiBollettino()">Ricerca Atti Associabili</button>
       </div>
     </div>
-
-    <!-- MODALE PER RICERCA DI ATTO PER BOLLETTINO -->
-    @if (showRicercaAtti) {
-      <div
-        class="modal fade show d-block d-flex align-items-center justify-content-center"
-        tabindex="-1"
-        style="background-color: rgba(0, 0, 0, 0.5); z-index: 1050; height: 100vh">
-        <div class="modal-dialog" style="width: 90vw; height: 86vh; max-width: none">
-          <div class="modal-content border-0 rounded-3 shadow" style="height: 100%">
-            <div class="modal-header">
-              <button type="button" class="btn-close" (click)="closeRicercaAtti()" aria-label="Chiudi"></button>
-            </div>
-
-            <div class="modal-body p-0" style="overflow-y: auto; height: calc(100% - 58px)">
-              <app-ricerca-atti-bollettino (associaEvent)="riceviAssociazione($event)" [bollettinoRequest]="bollettinoRequest" (chiudi)="closeRicercaAtti()" />
-            </div>
-          </div>
-        </div>
-      </div>
-    }
-    <!-- Fine modale ricerca -->
 
     <!-- MODALE Galleria ATTO PER BOLLETTINO -->
     @if (showGalleria) {
@@ -214,26 +195,21 @@
     <!-- Fine modale galleria -->
 
     @if (selectedItems.totalCount) {
-      <!-- <app-table
-      [columns]="columns"
-      [data]="selectedItems.values"
-      [totalCount]="selectedItems.totalCount"
-      [selectable]="false"
-      elementDiscriminator="idAtto"/> -->
-
       <article class="atti-table">
         <table>
           <thead>
             <tr>
-              <th *ngFor="let col of columns" [class.text-start]="col.propName !== ''">
-                {{ col.label }}
-              </th>
+              @for (col of columns; track col.propName) {
+                <th [class.text-start]="col.propName">
+                  {{ col.label }}
+                </th>
+              }
             </tr>
           </thead>
           <tbody cdkDropList [cdkDropListData]="filteredItems" (cdkDropListDropped)="onDrop($event)">
             @for (item of filteredItems; track item; let idx = $index) {
               <tr cdkDrag>
-                <ng-container *ngFor="let col of columns">
+                @for (col of columns; track col.propName) {
                   @if (col.propName === 'Sposta') {
                     <td style="text-align: center">
                       <i class="pi pi-caret-up" (click)="moveUp(idx)" title="Sposta in su"></i>
@@ -242,23 +218,22 @@
                   }
 
                   @if (col.propName === 'Rimuovi') {
-                    <td *ngIf="col.propName === 'Rimuovi'" style="text-align: center">
+                    <td style="text-align: center">
                       <i class="pi pi-trash" (click)="onRemoveFile(idx)" title="Elimina"></i>
                     </td>
                   }
 
                   <!-- Gestione celle normali con eventuale template -->
-                  @if (col.propName !== '' && col.propName !== 'Sposta' && col.propName !== 'Rimuovi') {
+                  @if (col.propName && col.propName !== 'Sposta' && col.propName !== 'Rimuovi') {
                     <td>
-                      <ng-container *ngIf="col.template; else noTpl">
+                      @if (col.template) {
                         <ng-container *ngTemplateOutlet="col.template; context: { $implicit: item }"></ng-container>
-                      </ng-container>
-                      <ng-template #noTpl>
+                      } @else {
                         {{ getValue(item, col.propName) }}
-                      </ng-template>
+                      }
                     </td>
                   }
-                </ng-container>
+                }
               </tr>
             }
           </tbody>
