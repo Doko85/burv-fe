@@ -16,7 +16,7 @@ import { Component, computed, inject, OnInit, TemplateRef, viewChild } from '@an
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 import { DynamicDialogConfig } from 'primeng/dynamicdialog';
-import { Observable, tap } from 'rxjs';
+import { Observable } from 'rxjs';
 
 import { CreazioneBollettinoViewService } from '../../services/creazione-bolletino-view.service';
 import { RicercaAttiBollettinoConfig } from './types/ricerca-atti-bollettino-config.type';
@@ -68,16 +68,17 @@ export class RicercaAttiBollettinoComponent extends BaseRicercaBollettinoCompone
     this.entiInserzionista$ = this.store.select(selectEnti_inserzionista);
     this.materia$ = this.store.select(selectMateria);
     this.attoIntegrale$ = this.store.select(selectAtto_integrale);
-    this.results$ = this.store.select(selectAttiAssociabili).pipe(
-      tap((data) => {
-        data?.values.forEach((item) => {
-          const existingItem = this.config.data?.selectedItems.find((selected) => selected.codInternoAtto === item.codInternoAtto);
-          if (existingItem) {
-            this.tableRef()?.selectedItems.push(existingItem);
-          }
-        });
-      }),
-    );
+    this.results$ = this.store.select(selectAttiAssociabili);
+    // .pipe(
+    //   tap((data) => {
+    //     data?.values.forEach((item) => {
+    //       const existingItem = this.config.data?.selectedItems.find((selected) => selected.codInternoAtto === item.codInternoAtto);
+    //       if (existingItem) {
+    //         this.tableRef()?.selectedItems.push(existingItem);
+    //       }
+    //     });
+    //   }),
+    // );
   }
 
   ngOnInit() {
