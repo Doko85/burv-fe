@@ -32,6 +32,7 @@ export class GalleriaBollettinoComponent implements OnInit {
   itemsPerPage = 9;
   totalPages = 0;
   pages: number[] = [];
+  visiblePages: number[] = []; // solo quelle da mostrare (max 5)
 
   ngOnInit(): void {
     //this.gallery = this.mockGallery(); // Dati fittizi
@@ -41,68 +42,63 @@ export class GalleriaBollettinoComponent implements OnInit {
 
   getGallery() {
     const req: GetGalleryRequest = {
-      pageSize: 9,
+      pageSize: this.itemsPerPage,
+      pageIndex: this.currentPage - 1, // backend vuole 0-based
       fgAssociatedBurv: false,
-      fgPubblicato: false,
+      fgPubblicato: true,
       numBurv: '',
       orderColumn: '',
-      pageIndex: 0,
       typeOrder: '',
     };
+
     this.store.dispatch(BollettinoActions.getGallery({ getGalleryRequest: req }));
     this.store.select(selectGetGallery).subscribe((data) => {
-      console.log('Risultato ricevuto da GetGallery');
-      console.log(data);
       this.gallery = data;
+
+      if (data?.totalCount) {
+        this.totalPages = Math.ceil(data.totalCount / this.itemsPerPage);
+        this.pages = Array.from({ length: this.totalPages }, (_, i) => i + 1);
+        this.updatePagesToShow();
+      }
     });
   }
 
-  mockGallery(): IGalleryItem[] {
-    const items = [];
-    for (let i = 1; i <= 1; i++) {
-      items.push({
-        idGallery: i,
-        descrLuogo: 'Luogo ' + i,
-        descrDidascalia: 'Didascalia ' + i,
-        descrArchivio: 'Archivio ' + i,
-        fileName: `foto${i}.jpg`,
-        imgByte: '',
-        pathFileRemoto: '',
-        dataModifica: new Date(),
-        email: 'esempio@example.com',
-        fgPubblicato: true,
-        descrSoggetto: `Soggetto ${i}`,
-        numBurv: '' + i,
-      });
+  updatePagesToShow(): void {
+    const maxVisible = 5;
+    let start = Math.max(1, this.currentPage - Math.floor(maxVisible / 2));
+    let end = start + maxVisible - 1;
+
+    if (end > this.totalPages) {
+      end = this.totalPages;
+      start = Math.max(1, end - maxVisible + 1);
     }
-    return items;
+
+    this.visiblePages = this.pages.slice(start - 1, end);
   }
 
   updatePagination(): void {
-    /*   this.totalPages = Math.ceil(this.gallery.length / this.itemsPerPage);
-    this.pages = Array.from({ length: this.totalPages }, (_, i) => i + 1);
-    const start = (this.currentPage - 1) * this.itemsPerPage;
-    const end = start + this.itemsPerPage;
-    this.pagedGallery = this.gallery.slice(start, end);
-    console.log(JSON.stringify(this.pagedGallery)) */
+    if (this.gallery) {
+      this.totalPages = Math.ceil(this.gallery?.totalCount / this.itemsPerPage);
+      this.pages = Array.from({ length: this.totalPages }, (_, i) => i + 1);
+    }
   }
 
   goToPage(page: number): void {
     this.currentPage = page;
-    this.updatePagination();
+    this.getGallery();
   }
 
   prevPage(): void {
     if (this.currentPage > 1) {
       this.currentPage--;
-      this.updatePagination();
+      this.getGallery();
     }
   }
 
   nextPage(): void {
     if (this.currentPage < this.totalPages) {
       this.currentPage++;
-      this.updatePagination();
+      this.getGallery();
     }
   }
 

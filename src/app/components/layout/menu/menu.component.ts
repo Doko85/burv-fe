@@ -13,4 +13,9 @@ import { MenuItem } from './models/menu-items.type';
 export class MenuComponent {
   menu = input<MenuItem[]>();
   MenuItemButtonType = MenuItemButtonTypes;
+
+  clearBreadcrumb(): void {
+    sessionStorage.removeItem('lastBreadcrumbTrail');
+    sessionStorage.removeItem('lastFullUrl');
+  }
 }
