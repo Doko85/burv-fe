@@ -56,7 +56,7 @@
             id="tipologia"
             [(ngModel)]="selectedTipologiaBollettino"
             name="tipologiaBollettino"
-            (change)="onTipologiaBollettinoChange()">
+            (ngModelChange)="onTipologiaBollettinoChange()">
             @for (tipologia of tipologieBollettino; track tipologia.id) {
               <option [ngValue]="tipologia">{{ tipologia.descrizioneTipologia }}</option>
             }
@@ -72,7 +72,7 @@
               id="tipologiaSupplemento"
               [(ngModel)]="selectedSottoTipologiaBollettino"
               name="tipologiaSupplemento"
-              (change)="onSottoTipologiaBollettinoChange()">
+              (ngModelChange)="onSottoTipologiaBollettinoChange($event)">
               @for (supplemento of sottoTipologieBollettino; track supplemento) {
                 <option [ngValue]="supplemento">{{ supplemento.nomeSottoTipologia }}</option>
               }
@@ -103,7 +103,7 @@
                 id="bollettinoMultiVolume"
                 [(ngModel)]="isBollettinoMultiVolume"
                 name="isBollettinoMultiVolume"
-                (change)="onMultiVolumeChange()" />
+                (ngModelChange)="onMultiVolumeChange()" />
               <label class="input-title" for="bollettinoMultiVolume"> Bollettino Multi Volume </label>
             </div>
           </div>

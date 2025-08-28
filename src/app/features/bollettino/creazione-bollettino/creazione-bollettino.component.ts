@@ -131,20 +131,9 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
     this.getColumnsPt1();
   }
 
-  openRicercaAtti() {
-    this.#dialogService.open(RicercaAttiBollettinoComponent, {});
-    this.showRicercaAtti = true;
-    document.body.style.overflow = 'hidden'; // blocca scroll
-  }
-
   openGalleria() {
     this.showGalleria = true;
     document.body.style.overflow = 'hidden'; // blocca scroll
-  }
-
-  closeRicercaAtti() {
-    this.showRicercaAtti = false;
-    document.body.style.overflow = ''; // sblocca scroll
   }
 
   closeGalleria() {
@@ -160,8 +149,11 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
     this.isBollettinoMultiVolume = false;
     this.volumeBollettino = '';
 
-    this.bollettinoRequest.tipoBollettinoid = this.selectedTipologiaBollettino?.id ?? undefined;
-    this.bollettinoRequest.sottoTipoBollettinoid = undefined;
+    this.bollettinoRequest = {
+      ...this.bollettinoRequest,
+      tipoBollettinoid: this.selectedTipologiaBollettino?.id ?? undefined,
+      sottoTipoBollettinoid: undefined,
+    };
 
     //Logica per contattare be per reperire sotto tipologia del bollettino
     if (this.selectedTipologiaBollettino?.hasSottotipologia) {
@@ -172,11 +164,14 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
     // this.getNumeroBollettino();
   }
 
-  onSottoTipologiaBollettinoChange(): void {
+  onSottoTipologiaBollettinoChange(selected: SottoTipologiaBollettino): void {
     this.getCopertinaOnChange();
     // this.getNumeroBollettino();
 
-    this.bollettinoRequest.sottoTipoBollettinoid = this.selectedSottoTipologiaBollettino?.id ?? undefined;
+    this.bollettinoRequest = {
+      ...this.bollettinoRequest,
+      sottoTipoBollettinoid: selected?.id ?? undefined,
+    };
   }
 
   riceviAssociazione(itemsSelezionati: AttoAssociabile[]) {
