@@ -25,7 +25,7 @@ export default class GestioneBollettiniComponent implements AfterViewInit {
     this.cards_bollettini = this.#viewService.getCardsBollettini(this.data, this.searchTpl, this.addTpl);
   }
 
-  handleClick(key: DashboardDataItemKey) {
+  handleClick(key: DashboardDataItemKey | string) {
     console.log(key);
   }
 }

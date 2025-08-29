@@ -1,4 +1,5 @@
 import { Actions, createEffect, ofType } from '@ngrx/effects';
+import { DownloadService } from '@providers/services/download.service';
 import { AttoHttpService } from '@providers/services/http/atto-http.service';
 import { AttoActions } from '@store/actions/atto.actions';
 
@@ -11,6 +12,7 @@ import { exhaustMap, map, of, switchMap, tap } from 'rxjs';
 export class AttoEffects {
   readonly #actions = inject(Actions);
   readonly #httpService = inject(AttoHttpService);
+  readonly #downloadService = inject(DownloadService);
 
   actHistory$ = createEffect(() => {
     return this.#actions.pipe(
@@ -180,7 +182,7 @@ export class AttoEffects {
           AttoActions.exportActHistoryExcelSuccess,
           AttoActions.downloadAnnessoSuccess,
         ),
-        tap(({ response }) => triggerDownload(response)),
+        tap(({ response }) => this.#downloadService.triggerDownload(response)),
       );
     },
     { dispatch: false },
@@ -210,13 +212,4 @@ export class AttoEffects {
       ),
     );
   });
-}
-
-function triggerDownload(response: HttpResponse<Blob>): void {
-  const a = document.createElement('a');
-  const objectUrl = URL.createObjectURL(response.body as Blob);
-  a.href = objectUrl;
-  a.download = response.headers.get('content-disposition')?.split(';')[1].split('=')[1] ?? `downloaded_file.${response.body?.type.split('/')[1]}`;
-  a.click();
-  URL.revokeObjectURL(objectUrl);
 }

@@ -1,0 +1,90 @@
+<section class="d-flex flex-column g-3 p-3">
+  <h2>Cerca Bollettino</h2>
+  @if (form) {
+    <form [formGroup]="form">
+      <div>
+        <div class="row">
+          <div class="col-md-4">
+            <label class="input-title">Numero</label>
+            <input type="number" class="form-control hide-arrows" formControlName="numBurv" />
+          </div>
+          <div class="col-md-4">
+            <label class="input-title">Descrizione</label>
+            <input type="text" class="form-control" formControlName="descrizione" />
+          </div>
+          <div class="col-md-4">
+            <label class="input-title">Tipologia</label>
+            <select formControlName="lst_idsTipology" class="form-select burv-filter-select">
+              @let types = types$ | async;
+              @for (tipologia of types; track tipologia.id) {
+                <option [value]="tipologia.id">{{ tipologia.descrizioneTipologia }}</option>
+              }
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="input-title">Data di Pubblicazione</label>
+            <input type="date" class="form-control" formControlName="datePublish" />
+          </div>
+          @if (!state()) {
+            <div class="col-md-4">
+              <label class="input-title">Stato</label>
+              <select formControlName="lst_idsState" class="form-select burv-filter-select">
+                @let states = states$ | async;
+                @for (stato of states; track stato.value) {
+                  <option [value]="stato.value">{{ stato.text }}</option>
+                } @empty {
+                  <option disabled>Nessuno stato disponibile</option>
+                }
+              </select>
+            </div>
+          }
+        </div>
+      </div>
+    </form>
+
+    <div class="filter-actions">
+      <button type="button" class="btn btn-custom btn-action" (click)="search()" title="Cerca" [disabled]="formIsEmpty">Filtra</button>
+      <button type="button" class="btn btn-custom btn-outline-secondary" (click)="reset()">Reset</button>
+    </div>
+  }
+</section>
+
+<section>
+  @if (bollettini$ | async; as bollettini) {
+    <app-table
+      [columns]="columns"
+      [data]="bollettini.values"
+      [totalCount]="bollettini.totalCount"
+      [actionsTemplate]="actionsTemplate"
+      [selectable]="false"
+      elementDiscriminator="idAtto"
+      (paginatorChange)="onPageChanged($event)" />
+  }
+</section>
+
+<!-- #region templates -->
+<ng-template #dataTpl let-row>
+  {{ row.dataPubblicazione | customDate }}
+</ng-template>
+
+<ng-template #actionsTemplate let-row>
+  <ul class="list-unstyled d-flex justify-content-center align-items-center mb-0">
+    @for (azione of row.azioniStatoIcon; track azione.ordine) {
+      <li class="p-1 me-3">
+        <i [class]="getActionClass(azione)" [title]="azione.helpLabelAzione" (click)="$event.stopPropagation(); handleClickAction(azione, row)"></i>
+      </li>
+    }
+    <li class="p-1 me-3">
+      <i class="pi pi-upload" title="Upload" (click)="$event.stopPropagation(); uploadFiles(row)"></i>
+    </li>
+    <select class="form-select burv-filter-select" (change)="$event.stopPropagation(); handleChangeAction($event, row)">
+      <option disabled selected>Altre azioni</option>
+      @for (azione of row.azioniStatoDdl; track azione.ordine) {
+        <option [value]="azione.azioneDescr" [title]="azione.helpLabelAzione">{{ azione.azioneDescr }}</option>
+      } @empty {
+        <option disabled>Nessuno stato disponibile</option>
+      }
+    </select>
+  </ul>
+</ng-template>
+<!-- #endregion templates -->

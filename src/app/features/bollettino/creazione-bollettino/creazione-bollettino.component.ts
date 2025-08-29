@@ -124,7 +124,7 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
   }
 
   ngOnInit(): void {
-    this.#store.dispatch(BollettinoActions.getTipologiaBollettino());
+    this.#store.dispatch(BollettinoActions.getTipologiaBollettino({ idtypebollettino: null }));
   }
 
   ngAfterViewInit(): void {

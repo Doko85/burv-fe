@@ -1,6 +1,6 @@
 import { Roles } from '@models/roles';
 import { authorizedRolesGuard } from '@providers/guards/authorized-roles.guard';
-import { dashboardDataResolver, dashboardMainDataResolver } from '@providers/resolvers/dashboard-data.resolver';
+import { dashboardBollettiniResolver, dashboardDataResolver, dashboardInserzioniResolver } from '@providers/resolvers/dashboard-data.resolver';
 
 import { Routes } from '@angular/router';
 
@@ -14,12 +14,13 @@ export const DASHBOARD_ROUTES: Routes = [
     title: `${environment.app.title} - Gestione Inserzioni Ufficio BURV`,
     data: {
       authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_AMM_FIRMA],
-      filter: { firstLevelKey: null, secondLevelKey: null },
+      filter: { inserzioni: { firstLevelKey: null, secondLevelKey: null }, bollettini: {} },
       breadcrumb: 'Dashboard',
     },
     canActivate: [authorizedRolesGuard],
     resolve: {
-      data: dashboardMainDataResolver,
+      inserzioni: dashboardInserzioniResolver,
+      bollettini: dashboardBollettiniResolver,
     },
   },
   {
@@ -29,7 +30,7 @@ export const DASHBOARD_ROUTES: Routes = [
     data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_INSERZIONISTA], filter: { firstLevelKey: null, secondLevelKey: null } },
     canActivate: [authorizedRolesGuard],
     resolve: {
-      data: dashboardMainDataResolver,
+      data: { inserzioni: dashboardInserzioniResolver },
     },
   },
   {
@@ -128,7 +129,7 @@ export const DASHBOARD_ROUTES: Routes = [
     },
     canActivate: [authorizedRolesGuard, AutoLoginPartialRoutesGuard],
     resolve: {
-      data: dashboardMainDataResolver,
+      data: { inserzioni: dashboardInserzioniResolver },
     },
   },
   {
@@ -138,7 +139,7 @@ export const DASHBOARD_ROUTES: Routes = [
     data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_AMM_FIRMA], filter: { firstLevelKey: null, secondLevelKey: null } },
     canActivate: [authorizedRolesGuard, AutoLoginPartialRoutesGuard],
     resolve: {
-      data: dashboardMainDataResolver,
+      data: { bollettini: dashboardBollettiniResolver },
     },
   },
   {
@@ -147,8 +148,12 @@ export const DASHBOARD_ROUTES: Routes = [
     title: `${environment.app.title} - Creazione Bollettino`,
     data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_AMM_FIRMA], filter: { firstLevelKey: null, secondLevelKey: null } },
     canActivate: [authorizedRolesGuard, AutoLoginPartialRoutesGuard],
-    resolve: {
-      data: dashboardMainDataResolver,
-    },
+  },
+  {
+    path: 'cerca-bollettino',
+    loadComponent: () => import('../ricerca-bollettini/ricerca-bollettini.component'),
+    title: `${environment.app.title} - Ricerca Bollettini`,
+    data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_AMM_FIRMA], filter: { firstLevelKey: null, secondLevelKey: null } },
+    canActivate: [authorizedRolesGuard, AutoLoginPartialRoutesGuard],
   },
 ];

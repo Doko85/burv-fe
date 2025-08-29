@@ -41,6 +41,7 @@ export class AttachmentsComponent implements OnInit, OnChanges {
   filesChanged = output<FileItem[]>();
   maxFiles = input<number | undefined>();
   accept = input<string>('application/pdf');
+  multiple = input<boolean>(true);
 
   fileRemoved = output<FileItem>();
 

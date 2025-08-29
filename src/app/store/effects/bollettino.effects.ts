@@ -25,8 +25,10 @@ export class BollettinoEffects {
   tipologiaBollettino$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(BollettinoActions.getTipologiaBollettino),
-      switchMap(() =>
-        this.#httpService.getTipologiaBollettino().pipe(map((tipologiaBollettino) => BollettinoActions.getTipologiaBollettinoSuccess({ tipologiaBollettino }))),
+      switchMap(({ idtypebollettino }) =>
+        this.#httpService
+          .getTipologiaBollettino(idtypebollettino)
+          .pipe(map((tipologiaBollettino) => BollettinoActions.getTipologiaBollettinoSuccess({ tipologiaBollettino }))),
       ),
     );
   });
@@ -117,6 +119,22 @@ export class BollettinoEffects {
     return this.#actions.pipe(
       ofType(BollettinoActions.getTrimestri),
       switchMap(() => this.#httpService.getTrimestri().pipe(map((trimestri) => BollettinoActions.getTrimestriSuccess({ trimestri })))),
+    );
+  });
+
+  states$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(BollettinoActions.getStatiBollettino),
+      switchMap(() => this.#httpService.getStatiBollettino().pipe(map((statiBollettino) => BollettinoActions.getStatiBollettinoSuccess({ statiBollettino })))),
+    );
+  });
+
+  bollettini$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(BollettinoActions.getRicercaBollettini),
+      switchMap(({ request }) =>
+        this.#httpService.getRicercaBollettini(request).pipe(map((ricercaBollettini) => BollettinoActions.getRicercaBollettiniSuccess({ ricercaBollettini }))),
+      ),
     );
   });
 }
