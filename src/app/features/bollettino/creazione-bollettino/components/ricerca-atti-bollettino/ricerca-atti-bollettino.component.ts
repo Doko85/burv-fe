@@ -104,16 +104,17 @@ export class RicercaAttiBollettinoComponent extends BaseRicercaBollettinoCompone
     const { idAtto, attoType, oggetto, numAtto, dataInvioAtto, materiaId, strutturaCode, dataAtto, isAttoIntegrale, enteInserzionistaCode, dataInsertAtto } =
       this.form.getRawValue();
 
-    this.request = {
-      attoAssociableSearchType: AttiAssociabiliSearch.VALIDATI_PARTE_I_II_TUTTI,
-      attoType: attoType ? Number(attoType) : undefined,
-      numAtto: numAtto ? Number(numAtto) : undefined,
-      dataInvioAtto: dataInvioAtto ? new Date(dataInvioAtto) : undefined,
-      idAtto: idAtto ? Number(idAtto) : undefined,
-      enteInserzionistaCode: enteInserzionistaCode ? Number(enteInserzionistaCode) : undefined,
-      oggetto: oggetto || undefined,
-      materiaId: materiaId ? Number(materiaId) : undefined,
-    };
+    if (this.config.data)
+      this.request = {
+        attoAssociableSearchType: this.config.data?.request.attoAssociableSearchType,
+        attoType: attoType ? Number(attoType) : undefined,
+        numAtto: numAtto ? Number(numAtto) : undefined,
+        dataInvioAtto: dataInvioAtto ? new Date(dataInvioAtto) : undefined,
+        idAtto: idAtto ? Number(idAtto) : undefined,
+        enteInserzionistaCode: enteInserzionistaCode ? Number(enteInserzionistaCode) : undefined,
+        oggetto: oggetto || undefined,
+        materiaId: materiaId ? Number(materiaId) : undefined,
+      };
 
     if (this.request) {
       if (this.type() === AttiAssociabiliSearch.VALIDATI_PARTE_I_II_TUTTI) {

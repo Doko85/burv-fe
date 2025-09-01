@@ -11,7 +11,12 @@ export type SaveBollettinoRequest = {
   fgMultivolume: boolean;
   numVolume: number;
   codEnte: string;
-  lst_AttiAssociati: number[];
+  lst_AttiAssociati: AttiAssociati[];
+};
+
+export type AttiAssociati = {
+  idAtto: number;
+  order: number;
 };
 
 export type SaveBollettinoResponse = {
