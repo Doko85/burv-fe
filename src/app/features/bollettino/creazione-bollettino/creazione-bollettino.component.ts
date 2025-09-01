@@ -34,6 +34,7 @@ import { AttoAssociabile } from './models/atto-associabile.type';
 import { GetBollettiniAssociabiliRequest, GetBollettiniAssociabiliResponse } from './models/get-bollettini-associabili-models';
 import { GetNewNumeroBollettinoRequest, GetNewNumeroBollettinoResponse } from './models/get-bollettino-new-numero-models';
 import { GetCopertinaRequest, GetCopertinaResponse } from './models/get-copertina-models';
+import { SaveBollettinoRequest } from './models/save-bollettino-models';
 import { CreazioneBollettinoViewService } from './services/creazione-bolletino-view.service';
 
 @Component({
@@ -55,6 +56,8 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
   descrizioneBollettino = '';
   selectedCopertina: GetCopertinaResponse | undefined;
   copertinaOptions: string[] = ['Copertina A', 'Copertina B'];
+
+  selectedPt = 1;
 
   dataAttoTpl = viewChild('dataAttoTpl', { read: TemplateRef });
   dataInvioAttoTpl = viewChild('dataInvioAttoTpl', { read: TemplateRef });
@@ -183,12 +186,30 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
   }
 
   pt1Selected(): void {
-    this.bollettinoRequest.attoAssociableSearchType = AttiAssociabiliSearch.VALIDATI_PARTE_I_II_TUTTI;
+    this.selectedPt = 1;
+    console.log('pt1 Sel');
+    console.log(this.selectedItems);
+
+    //this.bollettinoRequest.attoAssociableSearchType = AttiAssociabiliSearch.VALIDATI_PARTE_I_II_TUTTI;
+    //Cambiato perchè per qualche ragione l'oggetto è congelato
+    this.bollettinoRequest = {
+      ...this.bollettinoRequest,
+      attoAssociableSearchType: AttiAssociabiliSearch.VALIDATI_PARTE_I_II_TUTTI,
+    };
     this.getColumnsPt1();
   }
 
   pt2Selected(): void {
-    this.bollettinoRequest.attoAssociableSearchType = AttiAssociabiliSearch.VALIDATI_PARTE_III_IV_TUTTI;
+    this.selectedPt = 2;
+    console.log('pt2 Sel');
+    console.log(this.selectedItems);
+
+    //Cambiato perchè per qualche ragione l'oggetto è congelato
+    this.bollettinoRequest = {
+      ...this.bollettinoRequest,
+      attoAssociableSearchType: AttiAssociabiliSearch.VALIDATI_PARTE_III_IV_TUTTI,
+    };
+    //this.bollettinoRequest.attoAssociableSearchType = AttiAssociabiliSearch.VALIDATI_PARTE_III_IV_TUTTI;
     this.getColumnsPt2();
   }
 
@@ -284,10 +305,48 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
 
   salva() {
     console.log('SALVATO');
+
+    /*const a: AttiAssociati[]  = this.filteredItems.map((item, index) => ({
+      idAtto: item.numAtto,
+      order: index + 1
+    }));*/
+
+    const saveBollettinoRequest: SaveBollettinoRequest = {
+      /*
+      idBurv: number;
+      publishDate: Date;
+      numburv: string;
+      idStato: number;
+      fgstoricizzato: boolean;
+      descrbollettino: string;
+      idType: number;
+      idSubType: number;
+      idCopertina: number;
+      fgMultivolume: boolean;
+      numVolume: number;
+      codEnte: string;
+      lst_AttiAssociati: attiAssociati[];
+      */
+      idBurv: 0,
+      publishDate: new Date(this.dataPubblicazione),
+      numburv: this.numeroBollettino,
+      idStato: 0,
+      fgstoricizzato: false,
+      descrbollettino: this.descrizioneBollettino,
+      idType: 0,
+      idSubType: 0,
+      idCopertina: 0,
+      fgMultivolume: this.isBollettinoMultiVolume,
+      numVolume: parseInt(this.volumeBollettino),
+      codEnte: '0',
+      lst_AttiAssociati: [],
+    };
+
+    this.#store.dispatch(BollettinoActions.saveBollettino({ saveBollettinoRequest }));
   }
 
   get filteredItems() {
-    if (!this.searchTerm) return this.selectedItems.values;
+    //if (!this.searchTerm) return this.selectedItems.values;
 
     const lowerSearch = this.searchTerm.toLowerCase();
 

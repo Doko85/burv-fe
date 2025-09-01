@@ -31,7 +31,8 @@
                     [href]="item.route"
                     aria-current="page"
                     data-bs-toggle="tooltip"
-                    [title]="item.tooltip ?? ''">
+                    [title]="item.tooltip ?? ''"
+                    (click)="clearBreadcrumb()">
                     <span>
                       {{ item.displayName }}
                     </span>
@@ -56,6 +57,7 @@
                               [ngClass]="{ active: child.isActive }"
                               data-bs-toggle="tooltip"
                               [title]="child.tooltip ?? ''"
+                              (click)="clearBreadcrumb()"
                               ><span>{{ child.displayName }}</span></a
                             >
                           </li>
@@ -85,6 +87,7 @@
                                   [ngClass]="{ active: child.isActive }"
                                   data-bs-toggle="tooltip"
                                   [title]="child.tooltip ?? ''"
+                                  (click)="clearBreadcrumb()"
                                   ><span>{{ child.displayName }}</span></a
                                 >
                               </li>
