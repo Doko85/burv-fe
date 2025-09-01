@@ -15,6 +15,7 @@ export type BollettinoResponse = {
   numeroVolume: number;
   galleryImgId: number;
   origine: string;
+  // esitoInvioConservazione?: 'ok' | 'ko' | 'pending' | null | undefined;
   azioniStatoIcon: ActionByState[];
   azioniStatoDdl: ActionByState[];
 };

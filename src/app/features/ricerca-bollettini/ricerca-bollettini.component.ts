@@ -13,15 +13,18 @@ import { Store } from '@ngrx/store';
 import { CustomDatePipe } from '@providers/pipes/custom-date.pipe';
 import { UserSessionService } from '@providers/services/user-session.service';
 import { BollettinoActions } from '@store/actions/bollettino.actions';
-import { selectRicercaBollettini, selectTipologiaBollettino } from '@store/selectors/bollettino.selector';
+import { selectRicercaBollettini, selectStatiBollettino, selectTipologiaBollettino } from '@store/selectors/bollettino.selector';
 import { AppState } from '@store/states/app.state';
 
 import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component, inject, input, OnInit, TemplateRef, viewChild } from '@angular/core';
+import { AfterViewInit, Component, inject, input, OnInit, TemplateRef, viewChild, ViewEncapsulation } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
+import { MenuItem } from 'primeng/api';
+import { ButtonModule } from 'primeng/button';
 import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
-import { Observable, of } from 'rxjs';
+import { MenuModule } from 'primeng/menu';
+import { Observable } from 'rxjs';
 
 import { PreviewBollettinoModalComponent } from './components/preview-bollettino-modal/preview-bollettino-modal.component';
 import { PreviewBollettinoConfig } from './components/preview-bollettino-modal/types/preview-bollettino-config.type';
@@ -36,14 +39,16 @@ import { BollettinoSearchForm } from './types/bollettino-search-form.type';
 
 @Component({
   selector: 'app-ricerca-bollettini',
-  imports: [TableComponent, ReactiveFormsModule, CommonModule, CustomDatePipe],
+  imports: [TableComponent, ReactiveFormsModule, CommonModule, CustomDatePipe, MenuModule, ButtonModule],
   templateUrl: './ricerca-bollettini.component.html',
   styleUrl: './ricerca-bollettini.component.scss',
   providers: [RicercaBollettiniViewService, DialogService],
+  encapsulation: ViewEncapsulation.None,
 })
 export default class RicercaBollettiniComponent implements OnInit, AfterViewInit {
   state = input<number | null>(null);
   dataTpl = viewChild('dataTpl', { read: TemplateRef });
+  invioConservazioneTpl = viewChild('invioConservazioneTpl', { read: TemplateRef });
 
   readonly #dialogService = inject(DialogService);
   readonly #viewService = inject(RicercaBollettiniViewService);
@@ -54,7 +59,7 @@ export default class RicercaBollettiniComponent implements OnInit, AfterViewInit
 
   form!: FormGroup<BollettinoSearchForm>;
 
-  states$: Observable<ListItem[]>;
+  states$: Observable<ListItem[] | undefined>;
   types$: Observable<TipologiaBollettino[] | undefined>;
   bollettini$: Observable<GridData<BollettinoResponse> | undefined> | undefined;
 
@@ -76,7 +81,7 @@ export default class RicercaBollettiniComponent implements OnInit, AfterViewInit
 
   constructor() {
     // this.states$ = this.store.select(selectStatiBollettino);
-    this.states$ = of([]);
+    this.states$ = this.#store.select(selectStatiBollettino);
     this.types$ = this.#store.select(selectTipologiaBollettino);
   }
 
@@ -92,7 +97,7 @@ export default class RicercaBollettiniComponent implements OnInit, AfterViewInit
   }
 
   ngAfterViewInit(): void {
-    this.columns = this.#viewService.getColumns(this.dataTpl()!, this.state()!);
+    this.columns = this.#viewService.getColumns(this.dataTpl()!, this.invioConservazioneTpl()!, this.state()!);
     this.bollettini$ = this.#store.select(selectRicercaBollettini);
   }
 
@@ -157,64 +162,79 @@ export default class RicercaBollettiniComponent implements OnInit, AfterViewInit
     const actionDescr = azione.azioneDescr.toLocaleLowerCase();
 
     if (actionDescr === 'conferma') {
-      this.confirm(bollettino);
+      const data: ConfirmDialogConfig = {
+        message: 'Sei sicuro di confermare il bollettino? Dopo la conferma, il Boollettino non sarà più modificabile.',
+        confirmLabel: 'Conferma',
+        rejectLabel: 'Annulla',
+        confirm: () => {
+          console.log('Conferma bollettino', bollettino);
+          // this.#store.dispatch(AttoActions.rejectActsAsync({ ids: atti.map((atto) => atto.idAtto) }));
+        },
+      };
+
+      this.confirm(bollettino, data);
     }
 
     if (actionDescr === 'anteprima') {
       this.preview(bollettino);
     }
+
+    if (actionDescr === 'pubblica su internet') {
+      const data: ConfirmDialogConfig = {
+        message: 'Confermi di voler pubblicare il bollettino? Questa azione non è reversibile',
+        confirmLabel: 'Pubblica su Internet',
+        rejectLabel: 'Annulla',
+        selectable: true,
+        selectionLabel: 'Deselezionare nel caso in cui non vuole inviare la Newsletter',
+        selectionInitialValue: true,
+        confirm: (selected: boolean | undefined) => {
+          console.log('conferma azione Pubblica su Internet', bollettino);
+          console.log('pubblica su internet selection value', selected);
+          // this.#store.dispatch(AttoActions.rejectActsAsync({ ids: atti.map((atto) => atto.idAtto) }));
+        },
+      };
+
+      this.confirm(bollettino, data);
+    }
   }
 
-  handleChangeAction(event: Event, bollettino: BollettinoResponse): void {
-    const azione = (event.target as HTMLSelectElement).value;
+  handleChangeAction(azione: ActionByState, bollettino: BollettinoResponse): void {
+    switch (azione.azioneDescr) {
+      case 'Consulta Storico': {
+        break;
+      }
+
+      case 'Elimina': {
+        break;
+      }
+
+      case 'Rivedi': {
+        const data = {
+          // bind property previousState when available
+          message: `Sei sicuro di voler riportare il Bollettino allo stato precedente – ${'nome stato'} -? Questa azione annullerà eventuali progressi fatti."`,
+          confirmLabel: 'Riporta allo stato precedente',
+          rejectLabel: 'Annulla',
+          confirm: () => {
+            console.log('conferma azione Rivedi', bollettino);
+          },
+        };
+
+        this.confirm(bollettino, data);
+        break;
+      }
+      case 'Report': {
+        this.#store.dispatch(BollettinoActions.reportExcel({ bollettino }));
+        break;
+      }
+    }
     console.log('handleChangeAction', azione, bollettino);
   }
 
   getActionClass(azione: ActionByState): string {
-    let classList = 'cursor-pointer ';
-    switch (azione.azioneDescr.toLocaleLowerCase()) {
-      case 'dettaglio':
-        classList += 'pi pi-pen-to-square';
-        break;
-      case 'da confermare':
-        classList += 'pi pi-spinner';
-        break;
-      case 'anteprima':
-        classList += 'pi pi-file';
-        break;
-      case 'conferma':
-        classList += 'pi pi-check';
-        break;
-      case 'firma':
-        classList += 'pi pi-pencil';
-        break;
-      case 'pubblica su internet':
-        classList += 'pi pi-send';
-        break;
-      case 'conservazione':
-        /* ok => text-success pi pi-verified */
-        /* ko => text-danger pi pi-times-circle */
-        classList += 'pi pi-cloud-upload';
-        break;
-      default:
-        classList += '';
-        break;
-    }
-
-    return classList;
+    return this.#viewService.getActionClass(azione);
   }
 
-  confirm(bollettino: BollettinoResponse): void {
-    const data: ConfirmDialogConfig = {
-      message: 'Sei sicuro di confermare il bollettino? Dopo la conferma, il Boollettino non sarà più modificabile.',
-      confirmLabel: 'Conferma',
-      rejectLabel: 'Annulla',
-      confirm: () => {
-        console.log('Conferma bollettino', bollettino);
-        // this.#store.dispatch(AttoActions.rejectActsAsync({ ids: atti.map((atto) => atto.idAtto) }));
-      },
-    };
-
+  confirm(bollettino: BollettinoResponse, data: ConfirmDialogConfig): void {
     this.dialogRef = this.#dialogService.open(ConfirmDialogComponent, {
       data,
       width: '30%',
@@ -260,5 +280,25 @@ export default class RicercaBollettiniComponent implements OnInit, AfterViewInit
       modal: true,
       closable: true,
     });
+  }
+
+  getBollettinoMenuItems(bollettino: BollettinoResponse): MenuItem[] {
+    if (bollettino.azioniStatoDdl.length) {
+      return bollettino.azioniStatoDdl.reduce(
+        (acc: MenuItem[], azione: ActionByState) => {
+          acc[0].items?.push({
+            label: azione.azioneDescr,
+            command: () => {
+              this.handleChangeAction(azione, bollettino);
+            },
+            icon: this.getActionClass(azione),
+          });
+          return acc;
+        },
+        [{ label: 'Altre azioni', items: [] as MenuItem[] } as MenuItem],
+      );
+    } else {
+      return [];
+    }
   }
 }

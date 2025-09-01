@@ -27,10 +27,13 @@ export const DASHBOARD_ROUTES: Routes = [
     path: 'dashboard-inserzionisti',
     loadComponent: () => import('./components/dashboard-inserzionisti/dashboard-inserzionisti.component'),
     title: `${environment.app.title} - Gestione Inserzioni per Inserzionisti`,
-    data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_INSERZIONISTA], filter: { firstLevelKey: null, secondLevelKey: null } },
+    data: {
+      authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_INSERZIONISTA],
+      filter: { inserzioni: { firstLevelKey: null, secondLevelKey: null }, bollettini: {} },
+    },
     canActivate: [authorizedRolesGuard],
     resolve: {
-      data: { inserzioni: dashboardInserzioniResolver },
+      inserzioni: dashboardInserzioniResolver,
     },
   },
   {
@@ -125,21 +128,21 @@ export const DASHBOARD_ROUTES: Routes = [
     title: `${environment.app.title} - Gestione Inserzioni`,
     data: {
       authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_AMM_FIRMA, Roles.NEW_INSERZIONISTA],
-      filter: { firstLevelKey: null, secondLevelKey: null },
+      filter: { inserzioni: { firstLevelKey: null, secondLevelKey: null } },
     },
     canActivate: [authorizedRolesGuard, AutoLoginPartialRoutesGuard],
     resolve: {
-      data: { inserzioni: dashboardInserzioniResolver },
+      inserzioni: dashboardInserzioniResolver,
     },
   },
   {
     path: 'gestione-bollettini',
     loadComponent: () => import('./components/gestione-bollettini/gestione-bollettini.component'),
     title: `${environment.app.title} - Gestione Bollettini`,
-    data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_AMM_FIRMA], filter: { firstLevelKey: null, secondLevelKey: null } },
+    data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_AMM_FIRMA], filter: { bollettini: {} } },
     canActivate: [authorizedRolesGuard, AutoLoginPartialRoutesGuard],
     resolve: {
-      data: { bollettini: dashboardBollettiniResolver },
+      bollettini: dashboardBollettiniResolver,
     },
   },
   {

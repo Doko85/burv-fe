@@ -140,4 +140,15 @@ export class BollettinoHttpService {
       },
     );
   }
+
+  reportExcel(bollettino: BollettinoResponse): Observable<HttpResponse<Blob>> {
+    return this.#http.post(
+      `${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/ExcelById`,
+      { id: bollettino.id },
+      {
+        observe: 'response',
+        responseType: 'blob',
+      },
+    );
+  }
 }

@@ -41,6 +41,15 @@ export class BollettinoActionsEffects {
     );
   });
 
+  reportExcel$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(BollettinoActions.reportExcel),
+      switchMap(({ bollettino }) =>
+        this.#httpService.reportExcel(bollettino).pipe(map((response: HttpResponse<Blob>) => BollettinoActions.reportExcelSuccess({ response }))),
+      ),
+    );
+  });
+
   download$ = createEffect(
     () => {
       return this.#actions.pipe(

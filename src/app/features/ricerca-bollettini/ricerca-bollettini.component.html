@@ -67,24 +67,54 @@
   {{ row.dataPubblicazione | customDate }}
 </ng-template>
 
-<ng-template #actionsTemplate let-row>
-  <ul class="list-unstyled d-flex justify-content-center align-items-center mb-0">
-    @for (azione of row.azioniStatoIcon; track azione.ordine) {
-      <li class="p-1 me-3">
-        <i [class]="getActionClass(azione)" [title]="azione.helpLabelAzione" (click)="$event.stopPropagation(); handleClickAction(azione, row)"></i>
-      </li>
+<ng-template #invioConservazioneTpl let-row>
+  @if (row.statoId === 11 || row.statoId === 16) {
+    @if (row.esitoInvioConservazione === 'ok') {
+      <i class="text-success pi pi-verified" title="Inviato in conservazione"></i>
+    } @else if (row.esitoInvioConservazione === 'ko') {
+      <i class="text-danger pi pi-times" title="Errore invio"></i>
+    } @else {
+      <i class="text-secondary pi pi-pause" title="Non ancora inviato"></i>
     }
-    <li class="p-1 me-3">
-      <i class="pi pi-upload" title="Upload" (click)="$event.stopPropagation(); uploadFiles(row)"></i>
-    </li>
-    <select class="form-select burv-filter-select" (change)="$event.stopPropagation(); handleChangeAction($event, row)">
+  }
+</ng-template>
+
+<ng-template #actionsTemplate let-row>
+  <ul class="list-unstyled d-flex justify-content-end align-items-center mb-0">
+    @for (azione of row.azioniStatoIcon; track azione.ordine) {
+      <!-- Invio in conservazione verrà gestito tramite apposita colonna con l'esito -->
+      @if (azione.azioneDescr !== 'Conservazione') {
+        <li class="p-1 me-3">
+          <p-button
+            (click)="$event.stopPropagation(); handleClickAction(azione, row)"
+            [icon]="getActionClass(azione)"
+            [title]="azione.helpLabelAzione"
+            severity="secondary"
+            class="bollettino-actions-button"
+            [rounded]="true"
+            [outlined]="true" />
+        </li>
+      }
+    }
+
+    @if (row.azioniStatoDdl.length) {
+      <p-menu #menu [model]="getBollettinoMenuItems(row)" [popup]="true" appendTo="body" title="Altre azioni" />
+      <p-button
+        (click)="$event.stopPropagation(); menu.toggle($event)"
+        icon="pi pi-ellipsis-v"
+        class="bollettino-actions-button"
+        severity="secondary"
+        [rounded]="true"
+        [outlined]="true" />
+    }
+    <!-- <select class="form-select burv-filter-select" (change)="$event.stopPropagation(); handleChangeAction($event, row)">
       <option disabled selected>Altre azioni</option>
       @for (azione of row.azioniStatoDdl; track azione.ordine) {
         <option [value]="azione.azioneDescr" [title]="azione.helpLabelAzione">{{ azione.azioneDescr }}</option>
       } @empty {
         <option disabled>Nessuno stato disponibile</option>
       }
-    </select>
+    </select> -->
   </ul>
 </ng-template>
 <!-- #endregion templates -->

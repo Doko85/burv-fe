@@ -1,6 +1,6 @@
 import { ActionCardConfig } from '@features/dashboard/shared/action-card/models/action-card-config.type';
 import { DashboardInserzioniComponent } from '@features/dashboard/shared/dashboard-inserzioni/dashboard-inserzioni.component';
-import { DashboardData, DashboardDataItemKey } from '@models/types/dashboard-data.type';
+import { DashboardDataItem, DashboardDataItemKey } from '@models/types/dashboard-data.type';
 
 import { AfterViewInit, Component, inject, Input, TemplateRef, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
@@ -15,7 +15,7 @@ import { DashboardInserzionistiViewService } from './services/dashboard-inserzio
   providers: [DashboardInserzionistiViewService],
 })
 export default class DashboardInserzionistiComponent implements AfterViewInit {
-  @Input() data!: DashboardData;
+  @Input() inserzioni!: DashboardDataItem[];
   @ViewChild('searchTpl', { read: TemplateRef }) searchTpl!: TemplateRef<unknown>;
   @ViewChild('addTpl', { read: TemplateRef }) addTpl!: TemplateRef<unknown>;
 
@@ -24,7 +24,7 @@ export default class DashboardInserzionistiComponent implements AfterViewInit {
   cards_inserzioni: ActionCardConfig[] | undefined;
 
   ngAfterViewInit(): void {
-    this.cards_inserzioni = this.#viewService.getCardsInserzioni(this.data, this.searchTpl, this.addTpl);
+    this.cards_inserzioni = this.#viewService.getCardsInserzioni(this.inserzioni, this.searchTpl, this.addTpl);
   }
 
   handleClick(key: DashboardDataItemKey | string) {

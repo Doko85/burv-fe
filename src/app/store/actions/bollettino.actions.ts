@@ -59,5 +59,7 @@ export const BollettinoActions = createActionGroup({
     PreviewHtmlSuccess: props<{ response: HttpResponse<Blob> }>(),
     PreviewDocx: props<{ bollettino: BollettinoResponse }>(),
     PreviewDocxSuccess: props<{ response: HttpResponse<Blob> }>(),
+    ReportExcel: props<{ bollettino: BollettinoResponse }>(),
+    ReportExcelSuccess: props<{ response: HttpResponse<Blob> }>(),
   },
 });

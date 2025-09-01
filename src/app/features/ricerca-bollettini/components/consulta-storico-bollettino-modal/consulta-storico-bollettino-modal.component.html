@@ -1,1 +1,47 @@
-<p>consulta-storico-bollettino-modal works!</p>
+<section class="form-section">
+  <form [formGroup]="form">
+    <div>
+      <section class="row">
+        <div class="col-3">
+          <label class="input-title">Responsabile</label>
+          <input type="text" class="form-control" formControlName="owner" />
+        </div>
+        <div class="col-3">
+          <label class="input-title">Operazione</label>
+          <select formControlName="operationId" class="form-select burv-filter-select">
+            @let operations = operations$ | async;
+            @for (operation of operations; track operation.value) {
+              <option [value]="operation.value">{{ operation.text }}</option>
+            }
+          </select>
+        </div>
+        <div class="col-3">
+          <label class="input-title">Data Operazione</label>
+          <input type="date" class="form-control" formControlName="operationDate" />
+        </div>
+        <div class="col-3 d-flex align-items-center g-3">
+          <button type="button" class="btn btn-custom btn-action" (click)="search()" title="Cerca">Filtra</button>
+          <button type="button" class="btn btn-custom btn-outline-secondary" (click)="reset()">Reset</button>
+        </div>
+      </section>
+    </div>
+  </form>
+</section>
+
+<section>
+  @let storico = storico$ | async;
+  @if (storico) {
+    <app-table [columns]="columns" [data]="storico" [totalCount]="storico.length" elementDiscriminator="id" [pagination]="false" />
+  }
+</section>
+
+<footer>
+  <section class="action-groups">
+    <button type="button" class="btn btn-custom btn-outline-secondary" (click)="dialogRef.close()">Chiudi</button>
+    <button type="button" [disabled]="!form.valid" class="btn btn-custom btn-danger" (click)="exportExcel()" title="Cerca">Export Excel</button>
+  </section>
+</footer>
+
+<ng-template #dataTpl let-row>
+  {{ row.date | date: 'dd/MM/yyyy HH:mm' }}
+</ng-template>
