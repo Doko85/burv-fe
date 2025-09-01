@@ -46,8 +46,9 @@ export class ConsultaStoricoBollettinoModalComponent implements OnInit, AfterVie
   }
 
   ngOnInit(): void {
-    this.#store.dispatch(AttoActions.viewActHistory({ request: this.getRequest() }));
-    this.#store.dispatch(GestioneAttoActions.getOperazioniAtto());
+    console.log('storico bollettino');
+    // this.#store.dispatch(AttoActions.viewActHistory({ request: this.getRequest() }));
+    // this.#store.dispatch(GestioneAttoActions.getOperazioniAtto());
   }
 
   ngAfterViewInit(): void {
@@ -55,7 +56,8 @@ export class ConsultaStoricoBollettinoModalComponent implements OnInit, AfterVie
   }
 
   exportExcel() {
-    this.#store.dispatch(AttoActions.exportActHistoryExcel({ request: this.getRequest() }));
+    console.log('export excel storico bollettino');
+    // this.#store.dispatch(BollettinoActions.exportActHistoryExcel({ request: this.getRequest() }));
   }
 
   getRequest(): BollettinoHistoryRequest {
@@ -69,7 +71,8 @@ export class ConsultaStoricoBollettinoModalComponent implements OnInit, AfterVie
   }
 
   search() {
-    this.#store.dispatch(AttoActions.viewActHistory({ request: this.getRequest() }));
+    console.log('ricerca storico bollettino');
+    // this.#store.dispatch(AttoActions.viewActHistory({ request: this.getRequest() }));
   }
 
   reset() {

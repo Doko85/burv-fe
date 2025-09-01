@@ -80,7 +80,6 @@ export default class RicercaBollettiniComponent implements OnInit, AfterViewInit
   }
 
   constructor() {
-    // this.states$ = this.store.select(selectStatiBollettino);
     this.states$ = this.#store.select(selectStatiBollettino);
     this.types$ = this.#store.select(selectTipologiaBollettino);
   }
