@@ -23,7 +23,7 @@ import { Store } from '@ngrx/store';
 import { RequiredAsteriskDirective } from '@providers/directives/required-asterisk.directive';
 import { UserSessionService } from '@providers/services/user-session.service';
 
-import { AsyncPipe } from '@angular/common';
+import { AsyncPipe, CommonModule } from '@angular/common';
 import { Component, DestroyRef, inject, input, OnInit, output } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -42,6 +42,7 @@ import { distinctUntilChanged, Observable } from 'rxjs';
     RequiredAsteriskDirective,
     AutoCompleteModule,
     EnteInserzionistaAutocompleteComponent,
+    CommonModule,
   ],
   templateUrl: './form-concorsi.component.html',
   styleUrl: './form-concorsi.component.scss',
@@ -162,10 +163,62 @@ export class FormConcorsiComponent implements OnInit {
             }
             this.form().get('split_payment')?.updateValueAndValidity();
             this.form().get('tipo_pagamento')?.updateValueAndValidity();
+            this.setCodUniRequired();
           }
         },
       });
     this.updateCodFatturazione();
+
+    this.form()
+      .get('oggetto')
+      ?.valueChanges.pipe(distinctUntilChanged(), takeUntilDestroyed(this.#destroyRef))
+      .subscribe({
+        next: (): void => {
+          this.setCodUniRequired();
+        },
+      });
+    this.form()
+      .get('testo')
+      ?.valueChanges.pipe(distinctUntilChanged(), takeUntilDestroyed(this.#destroyRef))
+      .subscribe({
+        next: (): void => {
+          this.setCodUniRequired();
+        },
+      });
+    this.form()
+      .get('dsSottoscrivente')
+      ?.valueChanges.pipe(distinctUntilChanged(), takeUntilDestroyed(this.#destroyRef))
+      .subscribe({
+        next: (): void => {
+          this.setCodUniRequired();
+        },
+      });
+  }
+
+  setCodUniRequired() {
+    const codFatt = this.form().get('codice_fatturazione')?.value;
+    if (codFatt == '-1') {
+      if (this.isCodUniRequired) {
+        this.form().get('cod_uni')?.setValidators([Validators.required]);
+      } else {
+        this.form().get('cod_uni')?.setValidators([]);
+      }
+      this.form().get('cod_uni')?.updateValueAndValidity();
+    }
+  }
+
+  get isCodUniRequired(): boolean {
+    const codiceFatt = this.form().get('codice_fatturazione')?.value;
+
+    return codiceFatt === '-1' && this.isTextGreaterThan;
+  }
+
+  get isTextGreaterThan() {
+    const oggetto = this.form().get('oggetto')?.value || '';
+    const testo = this.form().get('testo')?.value || '';
+    const dsSottoscrivente = this.form().get('dsSottoscrivente')?.value || '';
+
+    return oggetto.length + testo.length + dsSottoscrivente.length > 1500;
   }
 
   getEnti(e: AutoCompleteCompleteEvent) {
@@ -211,6 +264,10 @@ export class FormConcorsiComponent implements OnInit {
 
   get ente_type() {
     return this.form().get('ente_inserzionista_type')?.value;
+  }
+
+  get cod_uni() {
+    return this.form().get('cod_uni');
   }
 
   getEnteListItem() {

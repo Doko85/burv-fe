@@ -82,6 +82,19 @@
             <input type="text" class="form-control" formControlName="note_ou" />
           </article>
         </section>
+      } @else if (isCodUniRequired) {
+        <section class="col-6">
+          <article class="form-group">
+            <h6 [ngClass]="{ 'title-desc-alert': cod_uni?.invalid }">
+              Codice
+              <span class="title-desc"
+                >(Il testo supera i 1500 caratteri, limite previsto per le inserzioni gratuite. Per continuare, inserisci un codice di fatturazione o riduci il
+                testo.)*</span
+              >
+            </h6>
+            <input type="text" class="form-control" formControlName="cod_uni" />
+          </article>
+        </section>
       } @else {
         <section class="col-6"></section>
       }
