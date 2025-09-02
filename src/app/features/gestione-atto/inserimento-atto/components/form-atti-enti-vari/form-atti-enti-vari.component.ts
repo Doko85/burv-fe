@@ -18,6 +18,7 @@ import {
 } from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { EnteInserzionistaAutocompleteComponent } from '@features/ricerca-atti/shared/ente-inserzionista-autocomplete/ente-inserzionista-autocomplete.component';
+import { Roles } from '@models/roles';
 import { ListItem } from '@models/types/list-item.type';
 import { Store } from '@ngrx/store';
 import { RequiredAsteriskDirective } from '@providers/directives/required-asterisk.directive';
@@ -26,7 +27,7 @@ import { UserSessionService } from '@providers/services/user-session.service';
 import { AsyncPipe } from '@angular/common';
 import { Component, DestroyRef, inject, input, OnInit, output } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
 import { AutoCompleteCompleteEvent, AutoCompleteModule } from 'primeng/autocomplete';
 import { distinctUntilChanged, Observable } from 'rxjs';
@@ -108,6 +109,14 @@ export class FormAttiEntiVariComponent implements OnInit {
       });
     }
 
+    if (this.isInserzionista) {
+      this.form().get('numero_atto')?.setValidators([Validators.required]);
+      this.form().get('data_atto')?.setValidators([Validators.required]);
+    } else {
+      this.form().get('numero_atto')?.setValidators([]);
+      this.form().get('data_atto')?.setValidators([]);
+    }
+
     this.form()
       .get('tipo_ente')
       ?.valueChanges.pipe(distinctUntilChanged(), takeUntilDestroyed(this.#destroyRef))
@@ -173,6 +182,10 @@ export class FormAttiEntiVariComponent implements OnInit {
 
   get ente_type() {
     return this.form().get('ente_inserzionista_type')?.value;
+  }
+
+  get isInserzionista(): boolean {
+    return this.#userSessionService.selectedRole()?.code.toLocaleLowerCase() === Roles.NEW_INSERZIONISTA.toLocaleLowerCase();
   }
 
   getEnteListItem() {
