@@ -98,7 +98,7 @@
     }
 
     @if (row.azioniStatoDdl.length) {
-      <p-menu #menu [model]="getBollettinoMenuItems(row)" [popup]="true" appendTo="body" title="Altre azioni" />
+      <p-menu #menu [model]="getBollettinoMenuItems(row)" [popup]="true" appendTo="body" title="Altre azioni" (onShow)="onMenuShow(menu)" />
       <p-button
         (click)="$event.stopPropagation(); menu.toggle($event)"
         icon="pi pi-ellipsis-v"
