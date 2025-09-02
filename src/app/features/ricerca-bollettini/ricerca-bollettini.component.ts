@@ -17,13 +17,13 @@ import { selectRicercaBollettini, selectStatiBollettino, selectTipologiaBolletti
 import { AppState } from '@store/states/app.state';
 
 import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component, inject, input, OnInit, TemplateRef, viewChild, ViewEncapsulation } from '@angular/core';
+import { AfterViewInit, Component, inject, input, OnInit, TemplateRef, viewChild, viewChildren, ViewEncapsulation } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 import { MenuItem } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
-import { MenuModule } from 'primeng/menu';
+import { Menu, MenuModule } from 'primeng/menu';
 import { Observable } from 'rxjs';
 
 import { PreviewBollettinoModalComponent } from './components/preview-bollettino-modal/preview-bollettino-modal.component';
@@ -74,6 +74,7 @@ export default class RicercaBollettiniComponent implements OnInit, AfterViewInit
   actions: AttoUserActionsType[] = [];
 
   tableRef = viewChild(TableComponent, { read: TableComponent });
+  menuList = viewChildren(Menu);
 
   get selectedItems(): AttoResponse[] {
     return this.tableRef()?.selectedItems || [];
@@ -299,5 +300,13 @@ export default class RicercaBollettiniComponent implements OnInit, AfterViewInit
     } else {
       return [];
     }
+  }
+
+  onMenuShow(menu: Menu): void {
+    this.menuList().forEach((m: Menu) => {
+      if (m.id !== menu.id && m.overlayVisible) {
+        m.hide();
+      }
+    });
   }
 }
