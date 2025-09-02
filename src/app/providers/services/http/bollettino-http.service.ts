@@ -11,6 +11,7 @@ import {
   GetGalleryRequest,
   GetGalleryResponse,
 } from '@features/bollettino/creazione-bollettino/models/get-copertina-models';
+import { getPreviewRequest } from '@features/bollettino/creazione-bollettino/models/get-preview-request';
 import { SaveBollettinoRequest, SaveBollettinoResponse } from '@features/bollettino/creazione-bollettino/models/save-bollettino-models';
 import { AttiAssociabiliRequest, BaseAttiAssociabiliRequest } from '@features/bollettino/models/atti-associabili-request.type';
 import { BollettinoDaFirmareRequest } from '@features/firma/models/bollettino-da-firmare-request.type';
@@ -120,6 +121,28 @@ export class BollettinoHttpService {
   }
 
   previewHtml(bollettino: BollettinoResponse): Observable<HttpResponse<Blob>> {
+    return this.#http.post(
+      `${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/htmlPreviewbyId`,
+      { id: bollettino.id },
+      {
+        observe: 'response',
+        responseType: 'blob',
+      },
+    );
+  }
+
+  previewPdfById(bollettino: getPreviewRequest): Observable<HttpResponse<Blob>> {
+    return this.#http.post(
+      `${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/PdfPreviewbyId`,
+      { id: bollettino.id },
+      {
+        observe: 'response',
+        responseType: 'blob',
+      },
+    );
+  }
+
+  previewHtmlById(bollettino: getPreviewRequest): Observable<HttpResponse<Blob>> {
     return this.#http.post(
       `${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/htmlPreviewbyId`,
       { id: bollettino.id },

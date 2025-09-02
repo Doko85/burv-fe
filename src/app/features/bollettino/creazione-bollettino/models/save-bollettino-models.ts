@@ -1,17 +1,21 @@
 export type SaveBollettinoRequest = {
-  idBurv: number;
+  idBurv?: number;
   publishDate: Date;
   numburv: string;
   idStato: number;
   fgstoricizzato: boolean;
   descrbollettino: string;
   idType: number;
-  idSubType: number;
+  idSubType?: number;
   idCopertina: number;
   fgMultivolume: boolean;
-  numVolume: number;
+  numVolume?: number;
   codEnte: string;
   lst_AttiAssociati: AttiAssociati[];
+  idTypeCopertina: number;
+  numberBurvParent?: string;
+  idImgCopertinaGallery?: number;
+  trimestre?: string;
 };
 
 export type AttiAssociati = {

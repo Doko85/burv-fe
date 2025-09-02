@@ -2,6 +2,7 @@ import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { BollettinoHttpService } from '@providers/services/http/bollettino-http.service';
 import { BollettinoActions } from '@store/actions/bollettino.actions';
 
+import { HttpResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 
 import { map, switchMap } from 'rxjs';
@@ -134,6 +135,24 @@ export class BollettinoEffects {
       ofType(BollettinoActions.getRicercaBollettini),
       switchMap(({ request }) =>
         this.#httpService.getRicercaBollettini(request).pipe(map((ricercaBollettini) => BollettinoActions.getRicercaBollettiniSuccess({ ricercaBollettini }))),
+      ),
+    );
+  });
+
+  previewPdfById$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(BollettinoActions.previewPdfById),
+      switchMap(({ bollettino }) =>
+        this.#httpService.previewPdfById(bollettino).pipe(map((response: HttpResponse<Blob>) => BollettinoActions.previewPdfSuccess({ response }))),
+      ),
+    );
+  });
+
+  previewHtmlById$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(BollettinoActions.previewHtmlById),
+      switchMap(({ bollettino }) =>
+        this.#httpService.previewHtmlById(bollettino).pipe(map((response: HttpResponse<Blob>) => BollettinoActions.previewHtmlSuccess({ response }))),
       ),
     );
   });

@@ -125,7 +125,7 @@
         @if (selectedSottoTipologiaBollettino?.hasTrimestre) {
           <div class="mb-3">
             <label for="trimestre" class="input-title">Trimestre</label>
-            <select class="form-select burv-filter-select" id="trimestre">
+            <select class="form-select burv-filter-select" id="trimestre" [(ngModel)]="selectedTrimestre">
               @let trimestri = trimestri$ | async;
               @for (trimestre of trimestri; track trimestre.value) {
                 <option [ngValue]="trimestre.value">{{ trimestre.text }}</option>
@@ -259,8 +259,10 @@
   <div class="container mt-3">
     <div class="d-flex justify-content-between">
       <div class="d-flex gap-2">
-        <button class="btn btn-warning">Anteprima pdf</button>
-        <button class="btn btn-warning">Anteprima html</button>
+        @if (bollettinoId) {
+          <button class="btn btn-warning" (click)="openAnteprimaPdf()">Anteprima pdf</button>
+          <button class="btn btn-warning" (click)="openAnteprimaHtml()">Anteprima html</button>
+        }
       </div>
       <div class="d-flex gap-2">
         <button class="btn btn-secondary">Annulla</button>

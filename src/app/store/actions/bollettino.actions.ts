@@ -10,6 +10,7 @@ import {
   GetGalleryRequest,
   GetGalleryResponse,
 } from '@features/bollettino/creazione-bollettino/models/get-copertina-models';
+import { getPreviewRequest } from '@features/bollettino/creazione-bollettino/models/get-preview-request';
 import { SaveBollettinoRequest, SaveBollettinoResponse } from '@features/bollettino/creazione-bollettino/models/save-bollettino-models';
 import { AttiAssociabiliRequest, BaseAttiAssociabiliRequest } from '@features/bollettino/models/atti-associabili-request.type';
 import { BollettinoDaFirmareRequest } from '@features/firma/models/bollettino-da-firmare-request.type';
@@ -61,5 +62,9 @@ export const BollettinoActions = createActionGroup({
     PreviewDocxSuccess: props<{ response: HttpResponse<Blob> }>(),
     ReportExcel: props<{ bollettino: BollettinoResponse }>(),
     ReportExcelSuccess: props<{ response: HttpResponse<Blob> }>(),
+    PreviewPdfById: props<{ bollettino: getPreviewRequest }>(),
+    PreviewPdfByIdSuccess: props<{ response: HttpResponse<Blob> }>(),
+    PreviewHtmlById: props<{ bollettino: getPreviewRequest }>(),
+    PreviewHtmlByIdSuccess: props<{ response: HttpResponse<Blob> }>(),
   },
 });
