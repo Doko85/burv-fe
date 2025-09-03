@@ -35,7 +35,7 @@ export const metaReducers = [
         account: ['user', 'selectedRole', 'menu'],
       },
       {
-        bollettino: ['tipologiaBollettino'],
+        bollettino: ['tipologiaBollettino', 'statiBollettino'],
       },
       {
         'gestione-atto': ['materia', 'atto_integrale', 'prefisso_strutture', 'types', 'tipologie_enti'],

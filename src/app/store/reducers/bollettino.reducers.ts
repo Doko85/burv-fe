@@ -31,5 +31,6 @@ export const bollettinoReducers = createReducer(
   on(BollettinoActions.getTipoAttoAssociabiliSuccess, (state, { tipologiaAtti }) => ({ ...state, tipologiaAtti })),
   on(BollettinoActions.getTrimestriSuccess, (state, { trimestri }) => ({ ...state, trimestri })),
   on(BollettinoActions.getRicercaBollettiniSuccess, (state, { ricercaBollettini }) => ({ ...state, ricercaBollettini })),
+  on(BollettinoActions.resetRicercaBollettini, (state) => ({ ...state, ricercaBollettini: undefined })),
   on(BollettinoActions.getStatiBollettinoSuccess, (state, { statiBollettino }) => ({ ...state, statiBollettino })),
 );

@@ -51,6 +51,7 @@ export const BollettinoActions = createActionGroup({
     GetTrimestriSuccess: props<{ trimestri: ListItem[] }>(),
     GetRicercaBollettini: props<{ request: BollettinoRequest }>(),
     GetRicercaBollettiniSuccess: props<{ ricercaBollettini: GridData<BollettinoResponse> }>(),
+    ResetRicercaBollettini: emptyProps(),
     GetStatiBollettino: emptyProps(),
     GetStatiBollettinoSuccess: props<{ statiBollettino: ListItem[] }>(),
     PreviewPdf: props<{ bollettino: BollettinoResponse }>(),

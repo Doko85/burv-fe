@@ -1,15 +1,18 @@
 import { Actions, createEffect, ofType } from '@ngrx/effects';
+import { Store } from '@ngrx/store';
 import { BollettinoHttpService } from '@providers/services/http/bollettino-http.service';
 import { BollettinoActions } from '@store/actions/bollettino.actions';
+import { selectStatiBollettino } from '@store/selectors/bollettino.selector';
 
 import { inject, Injectable } from '@angular/core';
 
-import { map, switchMap } from 'rxjs';
+import { map, of, switchMap, withLatestFrom } from 'rxjs';
 
 @Injectable()
 export class BollettinoEffects {
   readonly #actions = inject(Actions);
   readonly #httpService = inject(BollettinoHttpService);
+  readonly #store = inject(Store);
 
   bollettiniDaFirmare$ = createEffect(() => {
     return this.#actions.pipe(
@@ -125,7 +128,14 @@ export class BollettinoEffects {
   states$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(BollettinoActions.getStatiBollettino),
-      switchMap(() => this.#httpService.getStatiBollettino().pipe(map((statiBollettino) => BollettinoActions.getStatiBollettinoSuccess({ statiBollettino })))),
+      withLatestFrom(this.#store.select(selectStatiBollettino)),
+      switchMap(([, statiBollettino]) => {
+        if (statiBollettino?.length) {
+          return of(BollettinoActions.getStatiBollettinoSuccess({ statiBollettino }));
+        } else {
+          return this.#httpService.getStatiBollettino().pipe(map((statiBollettino) => BollettinoActions.getStatiBollettinoSuccess({ statiBollettino })));
+        }
+      }),
     );
   });
 

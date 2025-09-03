@@ -1,30 +1,32 @@
 import { ActionCardConfig } from '@features/dashboard/shared/action-card/models/action-card-config.type';
 import { DashboardBollettiniComponent } from '@features/dashboard/shared/dashboard-bollettini/dashboard-bollettini.component';
-import { DashboardDataItem, DashboardDataItemKey } from '@models/types/dashboard-data.type';
+import { DashboardBollettiniType, DashboardDataItemKey } from '@models/types/dashboard-data.type';
 
-import { AfterViewInit, Component, inject, Input, TemplateRef, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, inject, input, signal, TemplateRef, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 
-import { GestioneBollettiniViewService } from './services/gestione-bollettini-view.service';
+import { DashboardBurvViewService } from '../dashboard-burv/services/dashboard-burv-view.service';
 
 @Component({
   selector: 'app-gestione-bollettini',
   imports: [DashboardBollettiniComponent],
   templateUrl: './gestione-bollettini.component.html',
   styleUrl: './gestione-bollettini.component.scss',
-  providers: [GestioneBollettiniViewService],
+  providers: [DashboardBurvViewService],
 })
 export default class GestioneBollettiniComponent implements AfterViewInit {
-  @Input() bollettini!: DashboardDataItem[];
+  bollettini = input<DashboardBollettiniType[]>([]);
   @ViewChild('searchTpl', { read: TemplateRef }) searchTpl!: TemplateRef<unknown>;
   @ViewChild('addTpl', { read: TemplateRef }) addTpl!: TemplateRef<unknown>;
 
-  readonly #viewService = inject(GestioneBollettiniViewService);
+  readonly #viewService = inject(DashboardBurvViewService);
   readonly #router = inject(Router);
-  cards_bollettini: ActionCardConfig[] | undefined;
+  cards_bollettini = signal<ActionCardConfig[] | undefined>(undefined);
 
   ngAfterViewInit(): void {
-    this.cards_bollettini = this.#viewService.getCardsBollettini(this.bollettini, this.searchTpl, this.addTpl);
+    if (this.bollettini()) {
+      this.cards_bollettini.set(this.#viewService.getCardsBollettini(this.bollettini(), this.searchTpl, this.addTpl));
+    }
   }
 
   handleClick(key: DashboardDataItemKey | string) {
