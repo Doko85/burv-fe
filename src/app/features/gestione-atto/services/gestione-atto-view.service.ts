@@ -529,6 +529,7 @@ export class GestioneAttoViewService {
     request.fkIpaOu = atto.codice_fatturazione;
     request.codUniOu = atto.cod_uni;
     request.noteOu = atto.note_ou;
+    request.codStruttura = atto.struttura_code;
     request.cig = atto.cig;
     request.cup = atto.cup;
     request.numDetermina = atto.numero_determina;
@@ -758,6 +759,7 @@ export class GestioneAttoViewService {
       ente_inserzionista: new FormControl<string>(data?.ds_ENTE_INSERZIONISTA ?? ''),
       ente_inserzionista_type: new FormControl<number | null>(data?.fK_ENTE_INSERZIONISTA_TIPO ?? null),
       ente_inserzionista_code: new FormControl<string>(data?.cod_ente_inserzionista ?? ''),
+      struttura_code: new FormControl<string>(data?.coD_STRUTTURA ?? ''),
       ente_autore: new FormControl<string | null>(data?.cod_ente ?? null),
       cod_uni: new FormControl<string | null>(data?.coD_UNI_OU ?? null),
       note_ou: new FormControl<string | null>(data?.notE_OU ?? null),

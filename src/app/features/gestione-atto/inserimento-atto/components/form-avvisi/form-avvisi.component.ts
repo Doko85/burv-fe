@@ -13,11 +13,13 @@ import {
   selectEnti_autore,
   selectEnti_inserzionista,
   selectSottotipo,
+  selectStrutture,
   selectTipo_pagamento,
   selectTipologie_enti,
 } from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { EnteInserzionistaAutocompleteComponent } from '@features/ricerca-atti/shared/ente-inserzionista-autocomplete/ente-inserzionista-autocomplete.component';
+import { StrutturaAutocompleteComponent } from '@features/ricerca-atti/shared/struttura-autocomplete/struttura-autocomplete.component';
 import { ListItem } from '@models/types/list-item.type';
 import { Store } from '@ngrx/store';
 import { RequiredAsteriskDirective } from '@providers/directives/required-asterisk.directive';
@@ -42,6 +44,7 @@ import { distinctUntilChanged, Observable } from 'rxjs';
     RequiredAsteriskDirective,
     AutoCompleteModule,
     EnteInserzionistaAutocompleteComponent,
+    StrutturaAutocompleteComponent,
   ],
   templateUrl: './form-avvisi.component.html',
   styleUrl: './form-avvisi.component.scss',
@@ -57,6 +60,7 @@ export class FormAvvisiComponent implements OnInit {
   tipo_atto = input.required<ListItem>();
   id_act = input<number>();
   entiInserzionista$: Observable<Record<string, ListItem[]>>;
+  strutture$: Observable<ListItem[]>;
 
   defaultEnte?: ListItem;
 
@@ -84,6 +88,7 @@ export class FormAvvisiComponent implements OnInit {
     this.codice_fatturazione$ = this.#store.select(selectCodice_fatturazione);
     this.tipo_pagamento$ = this.#store.select(selectTipo_pagamento);
     this.entiInserzionista$ = this.#store.select(selectEnti_inserzionista);
+    this.strutture$ = this.#store.select(selectStrutture);
   }
 
   ngOnInit(): void {
@@ -172,6 +177,31 @@ export class FormAvvisiComponent implements OnInit {
     this.updateCodFatturazione();
   }
 
+  structSelected(selected: ListItem) {
+    this.form().get('struttura_code')?.setValue(selected.value);
+    this.form()
+      .get('oggetto')
+      ?.setValue(this.upsertStructFragment(this.oggetto ?? '', selected.description as string));
+  }
+
+  private PLACEHOLDER_SEL = '[data-slot="struct"], [name="tagToReplace"]';
+  private upsertStructFragment(fragment: string, value: string): string {
+    const container = document.createElement('div');
+    container.innerHTML = fragment || '';
+
+    let node = container.querySelector(this.PLACEHOLDER_SEL) as HTMLElement | null;
+
+    if (!node) {
+      // Se non esiste, lo aggiungo in coda (o dove preferisci).
+      node = document.createElement('span');
+      node.setAttribute('data-slot', 'struct');
+      container.appendChild(node);
+    }
+
+    node.textContent = value ?? '';
+    return container.innerHTML; // restituisce di nuovo il FRAMMENTO
+  }
+
   updateCodFatturazione() {
     if (this.sottotipo && this.ente) {
       this.#store.dispatch(
@@ -199,6 +229,10 @@ export class FormAvvisiComponent implements OnInit {
     return this.form().get('tipo_pagamento');
   }
 
+  get oggetto(): string {
+    return this.form().get('oggetto')?.value;
+  }
+
   get ente() {
     return this.form().get('ente_inserzionista_code')?.value;
   }
@@ -209,5 +243,13 @@ export class FormAvvisiComponent implements OnInit {
 
   getEnteListItem() {
     return { value: this.ente, grouped: this.ente_type } as ListItem;
+  }
+
+  get struttura_code() {
+    return this.form().get('struttura_code')?.value;
+  }
+
+  getStrutturaListItem() {
+    return { value: this.struttura_code } as ListItem;
   }
 }
