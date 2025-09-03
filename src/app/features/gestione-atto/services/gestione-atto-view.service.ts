@@ -582,27 +582,10 @@ export class GestioneAttoViewService {
   buildEcarFormRequest(request: AttoRequest, form: FormGroup<AttoForm>, fileItems: FileItem[]) {
     const atto = (form?.get('extra_fields') as FormGroup).getRawValue();
 
-    request.codEnteInserzionista = atto.ente_inserzionista_code;
-    request.fK_ENTE_INSERZIONISTA_TIPO = atto.ente_inserzionista_type;
-    request.fkEnte = atto.ente_autore;
-    request.fkIpaOu = atto.codice_fatturazione;
-    request.codUniOu = atto.cod_uni;
-    request.noteOu = atto.note_ou;
-    request.cig = atto.cig;
-    request.cup = atto.cup;
-    request.numDetermina = atto.numero_determina;
-    request.dtDataDetermina = atto.data_determina;
-    request.fkModalitaPagamento = atto.tipo_pagamento;
+    request.deFormulazione = atto.formula_iniziale;
+    request.fkSottotipologiaAtto = atto.sottotipo;
     request.deTesto = atto.testo;
-    request.numAtto = atto.numero_atto;
-    request.dtDataAtto = atto.data_atto;
     request.dsOggetto = atto.oggetto;
-    request.fkSottoscrivente = atto.sottoscrivente;
-    request.deNdr = atto.ndr;
-    request.dsUfficioRiferimento = atto.ufficio_referente;
-    request.numTelefono = atto.numero_telefono;
-    request.dsEmail = atto.indirizzo_email;
-    request.fkMateria = atto.materia;
     request.lst_elencoAllegati = fileItems;
     return request;
   }
