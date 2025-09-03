@@ -1,12 +1,12 @@
 <section class="d-flex flex-column g-3 p-3">
-  <h2>Cerca Bollettino</h2>
+  <h2>Cerca Bollettino {{ state() && selectedState().text ? '- ' + selectedState().text : '' }}</h2>
   @if (form) {
     <form [formGroup]="form">
       <div>
         <div class="row">
           <div class="col-md-4">
             <label class="input-title">Numero</label>
-            <input type="number" class="form-control hide-arrows" formControlName="numBurv" />
+            <input type="text" class="form-control hide-arrows" formControlName="numBurv" />
           </div>
           <div class="col-md-4">
             <label class="input-title">Descrizione</label>
@@ -29,8 +29,7 @@
             <div class="col-md-4">
               <label class="input-title">Stato</label>
               <select formControlName="lst_idsState" class="form-select burv-filter-select">
-                @let states = states$ | async;
-                @for (stato of states; track stato.value) {
+                @for (stato of states(); track stato.value) {
                   <option [value]="stato.value">{{ stato.text }}</option>
                 } @empty {
                   <option disabled>Nessuno stato disponibile</option>

@@ -3,7 +3,7 @@ import { DashboardBollettiniComponent } from '@features/dashboard/shared/dashboa
 import { DashboardInserzioniComponent } from '@features/dashboard/shared/dashboard-inserzioni/dashboard-inserzioni.component';
 import { DashboardBollettiniType, DashboardDataItem, DashboardDataItemKey } from '@models/types/dashboard-data.type';
 
-import { AfterViewInit, Component, inject, Input, TemplateRef, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, inject, input, signal, TemplateRef, ViewChild } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 
 import { DashboardBurvViewService } from './services/dashboard-burv-view.service';
@@ -16,22 +16,22 @@ import { DashboardBurvViewService } from './services/dashboard-burv-view.service
   providers: [DashboardBurvViewService],
 })
 export default class DashboardBurvComponent implements AfterViewInit {
-  @Input() inserzioni!: DashboardDataItem[];
-  @Input() bollettini!: DashboardBollettiniType[];
+  inserzioni = input<DashboardDataItem[]>([]);
+  bollettini = input<DashboardBollettiniType[]>([]);
   @ViewChild('searchTpl', { read: TemplateRef }) searchTpl!: TemplateRef<unknown>;
   @ViewChild('addTpl', { read: TemplateRef }) addTpl!: TemplateRef<unknown>;
 
   readonly #router = inject(Router);
   readonly #viewService = inject(DashboardBurvViewService);
-  cards_inserzioni: ActionCardConfig[] | undefined;
-  cards_bollettini: ActionCardConfig[] | undefined;
+  cards_inserzioni = signal<ActionCardConfig[] | undefined>(undefined);
+  cards_bollettini = signal<ActionCardConfig[] | undefined>(undefined);
 
   ngAfterViewInit(): void {
     if (this.inserzioni) {
-      this.cards_inserzioni = this.#viewService.getCardsInserzioni(this.inserzioni, this.searchTpl, this.addTpl);
+      this.cards_inserzioni.set(this.#viewService.getCardsInserzioni(this.inserzioni(), this.searchTpl, this.addTpl));
     }
     if (this.bollettini) {
-      this.cards_bollettini = this.#viewService.getCardsBollettini(this.bollettini, this.searchTpl, this.addTpl);
+      this.cards_bollettini.set(this.#viewService.getCardsBollettini(this.bollettini(), this.searchTpl, this.addTpl));
     }
   }
 

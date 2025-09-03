@@ -17,7 +17,8 @@ import { selectRicercaBollettini, selectStatiBollettino, selectTipologiaBolletti
 import { AppState } from '@store/states/app.state';
 
 import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component, inject, input, OnInit, TemplateRef, viewChild, viewChildren, ViewEncapsulation } from '@angular/core';
+import { AfterViewInit, Component, computed, inject, input, OnInit, Signal, TemplateRef, viewChild, viewChildren, ViewEncapsulation } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 import { MenuItem } from 'primeng/api';
@@ -49,6 +50,8 @@ export default class RicercaBollettiniComponent implements OnInit, AfterViewInit
   state = input<number | null>(null);
   dataTpl = viewChild('dataTpl', { read: TemplateRef });
   invioConservazioneTpl = viewChild('invioConservazioneTpl', { read: TemplateRef });
+  tableRef = viewChild(TableComponent, { read: TableComponent });
+  menuList = viewChildren(Menu);
 
   readonly #dialogService = inject(DialogService);
   readonly #viewService = inject(RicercaBollettiniViewService);
@@ -59,7 +62,8 @@ export default class RicercaBollettiniComponent implements OnInit, AfterViewInit
 
   form!: FormGroup<BollettinoSearchForm>;
 
-  states$: Observable<ListItem[] | undefined>;
+  states: Signal<ListItem[] | undefined> = toSignal(this.#store.select(selectStatiBollettino), { initialValue: [] });
+
   types$: Observable<TipologiaBollettino[] | undefined>;
   bollettini$: Observable<GridData<BollettinoResponse> | undefined> | undefined;
 
@@ -73,27 +77,23 @@ export default class RicercaBollettiniComponent implements OnInit, AfterViewInit
   pagingFilter?: PagingFilter;
   actions: AttoUserActionsType[] = [];
 
-  tableRef = viewChild(TableComponent, { read: TableComponent });
-  menuList = viewChildren(Menu);
-
   get selectedItems(): AttoResponse[] {
     return this.tableRef()?.selectedItems || [];
   }
 
+  selectedState = computed(() => {
+    const state = this.states()?.find((state) => state.value?.toString() === this.state()?.toString());
+    return state ?? { text: '' };
+  });
+
   constructor() {
-    this.states$ = this.#store.select(selectStatiBollettino);
     this.types$ = this.#store.select(selectTipologiaBollettino);
   }
 
   ngOnInit(): void {
-    this.#store.dispatch(BollettinoActions.getTipologiaBollettino({ idtypebollettino: this.state() }));
+    this.#store.dispatch(BollettinoActions.getTipologiaBollettino({ idtypebollettino: null }));
     this.form = this.#viewService.getForm(this.state());
-
-    console.log('ricerca atti state', this.state());
-    /** il filtro di ricerca con gli stati del bollettino dev'essere presente solo per la ricerca generica */
-    if (!this.state()) {
-      this.#store.dispatch(BollettinoActions.getStatiBollettino());
-    }
+    this.#store.dispatch(BollettinoActions.getStatiBollettino());
   }
 
   ngAfterViewInit(): void {
@@ -103,7 +103,7 @@ export default class RicercaBollettiniComponent implements OnInit, AfterViewInit
 
   reset(): void {
     this.form = this.#viewService.getForm(this.state());
-    this.search();
+    this.#store.dispatch(BollettinoActions.resetRicercaBollettini());
   }
 
   onPageChanged(paginator: Paginator) {
