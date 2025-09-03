@@ -318,7 +318,7 @@ export type AttiEntiVariForm = {
   ente_autore: FormControl<string | undefined>;
   codice_fatturazione: FormControl<number | undefined>;
   // Codice ufficio
-  cod_uni: FormControl<string | null>;
+  cod_uni_ou: FormControl<string | null>;
   // Pec
   note_ou: FormControl<string | null>;
   cig: FormControl<string | null>;

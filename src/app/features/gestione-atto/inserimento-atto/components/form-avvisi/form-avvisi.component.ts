@@ -181,7 +181,11 @@ export class FormAvvisiComponent implements OnInit {
     this.form().get('struttura_code')?.setValue(selected.value);
     this.form()
       .get('oggetto')
-      ?.setValue(this.upsertStructFragment(this.oggetto ?? '', selected.description as string));
+      ?.setValue(
+        this.upsertStructFragment(this.oggetto ?? '', selected.description as string)
+          .toLowerCase()
+          .replace(/\b(\w)/g, (s) => s.toUpperCase()),
+      );
   }
 
   private PLACEHOLDER_SEL = '[data-slot="struct"], [name="tagToReplace"]';

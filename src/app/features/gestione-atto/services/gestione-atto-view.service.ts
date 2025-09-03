@@ -556,7 +556,8 @@ export class GestioneAttoViewService {
     request.codEnte = atto.ente_autore;
     request.fk_ENTE_TIPO = atto.tipo_ente;
     request.fkIpaOu = atto.codice_fatturazione;
-    request.codUniOu = atto.cod_uni;
+    request.codUniOu = atto.cod_uni_ou;
+    request.noteOu = atto.note_ou;
     request.cig = atto.cig;
     request.cup = atto.cup;
     request.numDetermina = atto.numero_determina;
@@ -790,7 +791,7 @@ export class GestioneAttoViewService {
       }),
       ente_autore: new FormControl<string | undefined>(data?.cod_ente, { nonNullable: true, validators: [Validators.required] }),
       codice_fatturazione: new FormControl<number | undefined>(data?.fK_IPA_OU, { nonNullable: true, validators: [Validators.required] }),
-      cod_uni: new FormControl<string | null>(data?.coD_UNI_OU ?? null),
+      cod_uni_ou: new FormControl<string | null>(data?.coD_UNI_OU ?? null),
       note_ou: new FormControl<string | null>(data?.notE_OU ?? null),
       cig: new FormControl<string | null>(data?.cig ?? null),
       cup: new FormControl<string | null>(data?.cup ?? null),

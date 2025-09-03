@@ -112,9 +112,15 @@ export class FormAttiEntiVariComponent implements OnInit {
     if (this.isInserzionista) {
       this.form().get('numero_atto')?.setValidators([Validators.required]);
       this.form().get('data_atto')?.setValidators([Validators.required]);
+      this.form().get('ufficio_referente')?.setValidators([Validators.required]);
+      this.form().get('numero_telefono')?.setValidators([Validators.required]);
+      this.form().get('indirizzo_email')?.setValidators([Validators.required]);
     } else {
       this.form().get('numero_atto')?.setValidators([]);
       this.form().get('data_atto')?.setValidators([]);
+      this.form().get('ufficio_referente')?.setValidators([]);
+      this.form().get('numero_telefono')?.setValidators([]);
+      this.form().get('indirizzo_email')?.setValidators([]);
     }
 
     this.form()
@@ -130,8 +136,12 @@ export class FormAttiEntiVariComponent implements OnInit {
       this.#store.dispatch(GestioneAttoActions.getEnteAutore({ id_tipo_ente: this.form().get('tipo_ente')?.value as number }));
     }
 
-    this.codice_fatturazione$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((prefisso_strutture) => {
-      this.codice_fatturazione = prefisso_strutture;
+    this.codice_fatturazione$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((codici_fatturazione) => {
+      this.codice_fatturazione = codici_fatturazione;
+      if (this.form().get('codice_fatturazione') && !this.selectedFatt) {
+        this.selectedFatt = this.codice_fatturazione?.find((x) => x.id == this.form().get('codice_fatturazione')?.value);
+        this.setExtraInfoFattLenght();
+      }
     });
 
     this.form()
@@ -139,13 +149,26 @@ export class FormAttiEntiVariComponent implements OnInit {
       ?.valueChanges.pipe(takeUntilDestroyed(this.#destroyRef))
       .subscribe({
         next: (value: number) => {
-          if (value != undefined) {
+          if (value) {
             this.selectedFatt = this.codice_fatturazione?.find((x) => x.id == value);
+            this.setExtraInfoFattLenght();
           }
         },
       });
+
     this.updateCodFatturazione();
   }
+
+  setExtraInfoFattLenght() {
+    let total = 0;
+    if (this.selectedFatt?.fG_FIELD_CODDESTINATARIO) total++;
+    if (this.selectedFatt?.fG_FIELD_CODUFFICIO) total++;
+    if (this.selectedFatt?.fG_FIELD_NOTE) total++;
+    if (this.selectedFatt?.fG_FIELD_PEC) total++;
+    this.extraInfoFattLenght = total > 0 ? 6 / total : total;
+  }
+
+  extraInfoFattLenght = 0;
 
   getEnti(e: AutoCompleteCompleteEvent) {
     this.#store.dispatch(GestioneAttoActions.getEnti({ query: e && e.query ? e.query.toString() : undefined }));
@@ -169,6 +192,9 @@ export class FormAttiEntiVariComponent implements OnInit {
       this.form().get('codice_fatturazione')?.enable();
     } else {
       this.form().get('codice_fatturazione')?.disable();
+    }
+    if (this.form().get('codice_fatturazione')) {
+      this.setExtraInfoFattLenght();
     }
   }
 
