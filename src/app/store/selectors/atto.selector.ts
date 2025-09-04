@@ -14,3 +14,4 @@ export const selectTariffario = createSelector(attoState, (state: AttoState): Ta
 export const selectActionExecuted = createSelector(attoState, (state: AttoState): boolean | undefined => state.actionExecuted);
 export const selectActAttachments = createSelector(attoState, (state: AttoState): AllegatiAtto[] | undefined => state.act_attachments);
 export const selectEntiAutocomplete = (context: string) => createSelector(attoState, (state) => state.enti_autocomplete[context] ?? {});
+export const selectStrutture = (context: string) => createSelector(attoState, (state) => state.strutture_autocomplete[context] ?? {});
