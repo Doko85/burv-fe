@@ -10,6 +10,7 @@ import { NotifService } from '@providers/services/notif.service';
 import { BollettinoActions } from '@store/actions/bollettino.actions';
 import {
   SaveBollettino,
+  selectAttiAssociabili,
   selectBollettiniAssociabili,
   selectBollettinoNewNumero,
   selectCopertinaBollettino,
@@ -20,15 +21,15 @@ import {
 
 import { CdkDragDrop, DragDropModule, moveItemInArray } from '@angular/cdk/drag-drop';
 import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component, inject, OnInit, TemplateRef, viewChild } from '@angular/core';
+import { AfterViewInit, Component, DestroyRef, inject, OnInit, TemplateRef, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 
 import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
-import { Observable } from 'rxjs';
+import { filter, Observable } from 'rxjs';
 
 import { CustomDatePipe } from '../../../providers/pipes/custom-date.pipe';
-import { BaseAttiAssociabiliRequest } from '../models/atti-associabili-request.type';
+import { AttiAssociabiliRequest } from '../models/atti-associabili-request.type';
 import { AttiAssociabiliSearch } from '../models/atti-associabili-search.enum';
 import { GalleriaBollettinoComponent } from './components/galleria-bollettino/galleria-bollettino.component';
 import { RicercaAttiBollettinoComponent } from './components/ricerca-atti-bollettino/ricerca-atti-bollettino.component';
@@ -51,7 +52,8 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
   readonly #dialogService = inject(DialogService);
   readonly #store = inject(Store);
   readonly #viewService = inject(CreazioneBollettinoViewService);
-  private notifService = inject(NotifService);
+  readonly #destroyRef = inject(DestroyRef);
+  readonly #notifService = inject(NotifService);
 
   dialogRef: DynamicDialogRef | undefined;
   searchTerm = '';
@@ -79,7 +81,7 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
   AttiAssociabili: GetBollettiniAssociabiliResponse[] | undefined;
   AttiAssociabiliT: GetBollettiniAssociabiliResponse[] = [];
   trimestri$: Observable<ListItem[] | undefined>;
-  SalvaResult$: Observable<SaveBollettinoResponse | undefined>;
+  salvaResult$: Observable<SaveBollettinoResponse | undefined>;
   selectedTrimestre?: string;
 
   selectedItems: GridData<AttoAssociabile> = {
@@ -87,7 +89,7 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
     values: [],
   };
 
-  bollettinoRequest: BaseAttiAssociabiliRequest = {
+  bollettinoRequest: AttiAssociabiliRequest = {
     attoAssociableSearchType: AttiAssociabiliSearch.VALIDATI_PARTE_I_II_TUTTI,
   };
 
@@ -108,7 +110,7 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
     this.copertine$ = this.#store.select(selectCopertinaBollettino);
     this.trimestri$ = this.#store.select(selectTrimestri);
     this.bollettiniOrdinariSupplemento$ = this.#store.select(selectBollettiniAssociabili);
-    this.SalvaResult$ = this.#store.select(SaveBollettino);
+    this.salvaResult$ = this.#store.select(SaveBollettino);
     this.#store
       .select(selectBollettinoNewNumero)
       .pipe(takeUntilDestroyed())
@@ -116,6 +118,25 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
         next: (numeroBollettino) => (this.numeroBollettino = numeroBollettino || ''),
       });
 
+    this.#store
+      .select(selectAttiAssociabili)
+      .pipe(
+        filter(() => this.selectedSottoTipologiaBollettino?.id === 2),
+        takeUntilDestroyed(),
+      )
+      .subscribe({
+        next: (attiAssociabili: GridData<AttoAssociabile> | undefined) => {
+          this.selectedItems.values.push(...(attiAssociabili?.values ?? []));
+          this.selectedItems.totalCount += attiAssociabili?.totalCount ?? 0;
+        },
+      });
+
+    this.salvaResult$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((result) => {
+      if (result) {
+        this.bollettinoId = result.ret_value;
+        this.#notifService.addNotification('Salvataggio avvenuto correttamente', 'success');
+      }
+    });
     // this.#store
     //       .select(selectActionExecuted)
     //       .pipe(filter((actionExecuted) => !!actionExecuted))
@@ -135,6 +156,7 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
   }
 
   ngOnInit(): void {
+    this.#store.dispatch(BollettinoActions.getTrimestri());
     this.#store.dispatch(BollettinoActions.getTipologiaBollettino({ idtypebollettino: null }));
   }
 
@@ -176,13 +198,25 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
   }
 
   onSottoTipologiaBollettinoChange(selected: SottoTipologiaBollettino): void {
-    this.getCopertinaOnChange();
-    this.getNumeroBollettino();
+    // this.getCopertinaOnChange();
+    // this.getNumeroBollettino();
 
     this.bollettinoRequest = {
       ...this.bollettinoRequest,
       sottoTipoBollettinoid: selected?.id ?? undefined,
     };
+
+    /* bollettino del personale */
+    if (selected.id === 2 && this.selectedTrimestre) {
+      this.#store.dispatch(BollettinoActions.getAttiAssociabili({ request: { ...this.bollettinoRequest, trimestre: this.selectedTrimestre } }));
+    }
+  }
+
+  onTrimestreChange(): void {
+    /* bollettino del personale */
+    if (this.selectedSottoTipologiaBollettino?.id === 2 && this.selectedTrimestre) {
+      this.#store.dispatch(BollettinoActions.getAttiAssociabili({ request: { ...this.bollettinoRequest, trimestre: this.selectedTrimestre } }));
+    }
   }
 
   riceviAssociazione(itemsSelezionati: AttoAssociabile[]) {
@@ -389,12 +423,6 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
     console.log(JSON.stringify(saveBollettinoRequest));
 
     this.#store.dispatch(BollettinoActions.saveBollettino({ saveBollettinoRequest }));
-    this.SalvaResult$.subscribe((result) => {
-      if (result) {
-        this.bollettinoId = result.ret_value;
-        this.notifService.addNotification('Salvataggio avvenuto correttamente', 'success');
-      }
-    });
   }
 
   conferma() {
@@ -463,12 +491,6 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
     console.log(JSON.stringify(saveBollettinoRequest));
 
     this.#store.dispatch(BollettinoActions.saveBollettino({ saveBollettinoRequest }));
-    this.SalvaResult$.subscribe((result) => {
-      if (result) {
-        this.bollettinoId = result.ret_value;
-        this.notifService.addNotification('Salvataggio avvenuto correttamente', 'success');
-      }
-    });
   }
 
   get filteredItems() {
