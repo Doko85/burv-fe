@@ -1,10 +1,10 @@
 <section class="d-flex flex-column g-3 p-3">
   <h4>Home page - BURV</h4>
   <article class="dashboard">
-    <app-dashboard-inserzioni [cards]="cards_inserzioni" title="gestione inserzioni" (clicked)="handleClick($event)" />
+    <app-dashboard-inserzioni [cards]="cards_inserzioni()" title="gestione inserzioni" (clicked)="handleClick($event)" />
   </article>
   <article class="dashboard">
-    <app-dashboard-bollettini [cards]="cards_bollettini" title="gestione bollettini" (clicked)="handleClick($event)" />
+    <app-dashboard-bollettini [cards]="cards_bollettini()" title="gestione bollettini" (clicked)="handleClick($event)" />
   </article>
 </section>
 

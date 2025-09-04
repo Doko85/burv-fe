@@ -1,0 +1,308 @@
+<div class="container mt-5">
+  <h2>Bollettino - Creazione e composizione</h2>
+
+  <form class="mt-4">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="mb-3">
+          <label for="dataPubblicazione" class="input-title">Data di pubblicazione</label>
+          <input
+            type="date"
+            class="form-control"
+            id="dataPubblicazione"
+            [(ngModel)]="dataPubblicazione"
+            name="dataPubblicazione"
+            (change)="onDataPubblicazioneChange()" />
+        </div>
+
+        <div class="mb-3">
+          <label for="numeroBollettino" class="input-title">Numero del Bollettino</label>
+          <input disabled type="text" class="form-control" id="numeroBollettino" [(ngModel)]="numeroBollettino" name="numeroBollettino" />
+        </div>
+
+        <div class="mb-3">
+          <label for="descrizione" class="input-title">Descrizione del Bollettino</label>
+          <input
+            type="text"
+            class="form-control"
+            id="descrizione"
+            placeholder="Inserisci Descrizione"
+            [(ngModel)]="descrizioneBollettino"
+            name="descrizioneBollettino" />
+        </div>
+
+        <div class="mb-3">
+          <label for="copertina" class="input-title">Tipologia di Copertina</label>
+          <select class="form-select burv-filter-select" id="copertina" [(ngModel)]="selectedCopertina" name="copertina">
+            @let copertine = copertine$ | async;
+            @for (copertina of copertine; track copertina.id) {
+              <option [ngValue]="copertina">{{ copertina.nomeCopertina }}</option>
+            }
+          </select>
+          @if (selectedCopertina?.hasImage === true) {
+            <div style="margin: 5px">
+              <button class="btn btn-primary" (click)="openGalleria()">Apri galleria</button>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="mb-3">
+          <label for="tipologia" class="input-title">Tipologia Bollettino</label>
+          @let tipologieBollettino = tipologieBollettino$ | async;
+          <select
+            class="form-select burv-filter-select"
+            id="tipologia"
+            [(ngModel)]="selectedTipologiaBollettino"
+            name="tipologiaBollettino"
+            (ngModelChange)="onTipologiaBollettinoChange()">
+            @for (tipologia of tipologieBollettino; track tipologia.id) {
+              <option [ngValue]="tipologia">{{ tipologia.descrizioneTipologia }}</option>
+            }
+          </select>
+        </div>
+
+        @if (selectedTipologiaBollettino?.hasSottotipologia) {
+          @let sottoTipologieBollettino = sottoTipologieBollettino$ | async;
+          <div class="mb-3">
+            <label for="tipologiaSupplemento" class="input-title">Tipologia Supplemento</label>
+            <select
+              class="form-select burv-filter-select"
+              id="tipologiaSupplemento"
+              [(ngModel)]="selectedSottoTipologiaBollettino"
+              name="tipologiaSupplemento"
+              (ngModelChange)="onSottoTipologiaBollettinoChange($event)">
+              @for (supplemento of sottoTipologieBollettino; track supplemento) {
+                <option [ngValue]="supplemento">{{ supplemento.nomeSottoTipologia }}</option>
+              }
+            </select>
+          </div>
+        }
+
+        @if (selectedTipologiaBollettino?.hasTipologiaAssociabile) {
+          <div class="mb-3">
+            <label for="associaBollettinoOrdinario" class="input-title">Associa a Bollettino Ordinario</label>
+            <select class="form-select burv-filter-select" id="associaBollettinoOrdinario">
+              @let bollettiniOrdinariSupplemento = bollettiniOrdinariSupplemento$ | async;
+              @for (bollettino of bollettiniOrdinariSupplemento; track bollettino) {
+                <option [ngValue]="bollettino.value">{{ bollettino.text }}</option>
+              } @empty {
+                <option value="" disabled>Nessuna bollettino ordinario disponibile</option>
+              }
+            </select>
+          </div>
+        }
+
+        @if (selectedTipologiaBollettino?.hasMultiVolume) {
+          <div class="mb-3">
+            <div class="form-check">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="bollettinoMultiVolume"
+                [(ngModel)]="isBollettinoMultiVolume"
+                name="isBollettinoMultiVolume"
+                (ngModelChange)="onMultiVolumeChange()" />
+              <label class="input-title" for="bollettinoMultiVolume"> Bollettino Multi Volume </label>
+            </div>
+          </div>
+        }
+
+        @if (selectedTipologiaBollettino?.hasMultiVolume && isBollettinoMultiVolume) {
+          <div class="mb-3">
+            <label for="volumeBollettino" class="input-title">Volume (da compilare nel caso di flag attivato)</label>
+            <input
+              type="text"
+              class="form-control"
+              id="volumeBollettino"
+              placeholder="Indicare il Volume"
+              [(ngModel)]="volumeBollettino"
+              name="volumeBollettino" />
+          </div>
+        }
+
+        @if (selectedSottoTipologiaBollettino?.hasTrimestre) {
+          <div class="mb-3">
+            <label for="trimestre" class="input-title">Trimestre</label>
+            <select class="form-select burv-filter-select" id="trimestre" [(ngModel)]="selectedTrimestre">
+              @let trimestri = trimestri$ | async;
+              @for (trimestre of trimestri; track trimestre.value) {
+                <option [ngValue]="trimestre.value">{{ trimestre.text }}</option>
+              }
+            </select>
+          </div>
+        }
+      </div>
+    </div>
+  </form>
+
+  <div class="mt-5 border rounded p-4">
+    <h5 class="fw-bold">Associazione Atti</h5>
+
+    <div class="btn-group mb-3" role="group">
+      <input type="radio" class="btn-check" name="parte" id="parte1" [value]="1" (click)="pt1Selected()" />
+
+      <label
+        [class.btn]="true"
+        [class.btn-outline-primary]="bollettinoRequest.attoAssociableSearchType === 1"
+        [class.btn-outline-secondary]="bollettinoRequest.attoAssociableSearchType !== 1"
+        for="parte1"
+        class="rounded-pill me-2 px-4 py-2">
+        Parte I e II
+      </label>
+
+      <input type="radio" class="btn-check" name="parte" id="parte2" [value]="2" (click)="pt2Selected()" />
+
+      <label
+        [class.btn]="true"
+        [class.btn-outline-primary]="bollettinoRequest.attoAssociableSearchType === 2"
+        [class.btn-outline-secondary]="bollettinoRequest.attoAssociableSearchType !== 2"
+        for="parte2"
+        class="rounded-pill px-4 py-2">
+        Parte III e IV
+      </label>
+    </div>
+
+    <div class="row align-items-end">
+      <div class="col-md-6">
+        <input type="text" class="form-control mb-3" placeholder="Ricerca full text degli atti associati" [(ngModel)]="searchTerm" />
+      </div>
+      <div class="col-md-4 text-end">
+        <button class="btn btn-dark" (click)="openRicercaAttiBollettino()">Ricerca Atti Associabili</button>
+      </div>
+    </div>
+
+    <!-- MODALE Galleria ATTO PER BOLLETTINO -->
+    @if (showGalleria) {
+      <div
+        class="modal fade show d-block d-flex align-items-center justify-content-center"
+        tabindex="-1"
+        style="background-color: rgba(0, 0, 0, 0.5); z-index: 1050; height: 100vh">
+        <div class="modal-dialog" style="width: 90vw; height: 90vh; max-width: none">
+          <div class="modal-content border-0 rounded-3 shadow" style="height: 100%">
+            <div class="modal-header">
+              <button type="button" class="btn-close" (click)="closeGalleria()" aria-label="Chiudi"></button>
+            </div>
+
+            <div class="modal-body p-0" style="overflow-y: auto; height: calc(100% - 58px)">
+              <app-galleria-bollettino (chiudi)="closeGalleria()" />
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+    <!-- Fine modale galleria -->
+
+    @if (selectedItems.totalCount) {
+      <article class="atti-table">
+        <table>
+          <thead>
+            <tr>
+              @for (col of columns; track col.propName) {
+                <th [class.text-start]="col.propName">
+                  {{ col.label }}
+                </th>
+              }
+            </tr>
+          </thead>
+          <tbody cdkDropList [cdkDropListData]="filteredItems" (cdkDropListDropped)="onDrop($event)">
+            @for (item of filteredItems; track item; let idx = $index) {
+              <tr cdkDrag>
+                @for (col of columns; track col.propName) {
+                  @if (col.propName === 'Sposta') {
+                    <td style="text-align: center">
+                      <i class="pi pi-caret-up" (click)="moveUp(idx)" title="Sposta in su"></i>
+                      <i class="pi pi-caret-down" (click)="moveDown(idx)" title="Sposta in giù"></i>
+                    </td>
+                  }
+
+                  @if (col.propName === 'Rimuovi') {
+                    <td style="text-align: center">
+                      <i class="pi pi-trash" (click)="onRemoveFile(idx)" title="Elimina"></i>
+                    </td>
+                  }
+
+                  <!-- Gestione celle normali con eventuale template -->
+                  @if (col.propName && col.propName !== 'Sposta' && col.propName !== 'Rimuovi') {
+                    <td>
+                      @if (col.template) {
+                        <ng-container *ngTemplateOutlet="col.template; context: { $implicit: item }"></ng-container>
+                      } @else {
+                        {{ getValue(item, col.propName) }}
+                      }
+                    </td>
+                  }
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </article>
+    }
+
+    <!-- #region templates -->
+    <ng-template #dataAttoTpl let-row>
+      {{ row.dataAtto | customDate }}
+    </ng-template>
+
+    <ng-template #dataInvioAttoTpl let-row>
+      {{ row.dataInvioAtto | customDate }}
+    </ng-template>
+
+    <ng-template #dataInsertAttoTpl let-row>
+      {{ row.dataInsertAttoTpl | customDate }}
+    </ng-template>
+    <!-- #endregion templates -->
+  </div>
+
+  <div class="container mt-3">
+    <div class="d-flex justify-content-between">
+      <div class="d-flex gap-2">
+        @if (bollettinoId) {
+          <button class="btn btn-warning" (click)="openAnteprimaPdf()">Anteprima pdf</button>
+          <button class="btn btn-warning" (click)="openAnteprimaHtml()">Anteprima html</button>
+        }
+      </div>
+      <div class="d-flex gap-2">
+        <button class="btn btn-secondary">Annulla</button>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#confermaSalvataggioModal">Salva</button>
+        <!--<button class="btn btn-success">Da confermare</button>-->
+        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#confermaModal">Da confermare</button>
+      </div>
+    </div>
+    <div style="height: 50px"></div>
+  </div>
+
+  <div class="modal fade modal-conferma-salvataggio" id="confermaSalvataggioModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-3">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalLabel">Salva</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
+        </div>
+        <div class="modal-body">Sei sicuro di voler salvare?</div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annulla</button>
+          <button type="button" class="btn btn-primary" (click)="salva()" data-bs-dismiss="modal">Salva</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade modal-conferma-salvataggio" id="confermaModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-3">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalLabel">Conferma</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
+        </div>
+        <div class="modal-body">Sei sicuro di voler confermare?</div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annulla</button>
+          <button type="button" class="btn btn-primary" (click)="salva()" data-bs-dismiss="modal">Conferma</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,6 +1,6 @@
 import { Roles } from '@models/roles';
 import { authorizedRolesGuard } from '@providers/guards/authorized-roles.guard';
-import { dashboardDataResolver, dashboardMainDataResolver } from '@providers/resolvers/dashboard-data.resolver';
+import { dashboardBollettiniResolver, dashboardDataResolver, dashboardInserzioniResolver } from '@providers/resolvers/dashboard-data.resolver';
 
 import { Routes } from '@angular/router';
 
@@ -14,22 +14,26 @@ export const DASHBOARD_ROUTES: Routes = [
     title: `${environment.app.title} - Gestione Inserzioni Ufficio BURV`,
     data: {
       authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_AMM_FIRMA],
-      filter: { firstLevelKey: null, secondLevelKey: null },
+      filter: { inserzioni: { firstLevelKey: null, secondLevelKey: null }, bollettini: {} },
       breadcrumb: 'Dashboard',
     },
     canActivate: [authorizedRolesGuard],
     resolve: {
-      data: dashboardMainDataResolver,
+      inserzioni: dashboardInserzioniResolver,
+      bollettini: dashboardBollettiniResolver,
     },
   },
   {
     path: 'dashboard-inserzionisti',
     loadComponent: () => import('./components/dashboard-inserzionisti/dashboard-inserzionisti.component'),
     title: `${environment.app.title} - Gestione Inserzioni per Inserzionisti`,
-    data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_INSERZIONISTA], filter: { firstLevelKey: null, secondLevelKey: null } },
+    data: {
+      authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_INSERZIONISTA],
+      filter: { inserzioni: { firstLevelKey: null, secondLevelKey: null }, bollettini: {} },
+    },
     canActivate: [authorizedRolesGuard],
     resolve: {
-      data: dashboardMainDataResolver,
+      inserzioni: dashboardInserzioniResolver,
     },
   },
   {
@@ -124,31 +128,35 @@ export const DASHBOARD_ROUTES: Routes = [
     title: `${environment.app.title} - Gestione Inserzioni`,
     data: {
       authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_AMM_FIRMA, Roles.NEW_INSERZIONISTA],
-      filter: { firstLevelKey: null, secondLevelKey: null },
+      filter: { inserzioni: { firstLevelKey: null, secondLevelKey: null } },
     },
     canActivate: [authorizedRolesGuard, AutoLoginPartialRoutesGuard],
     resolve: {
-      data: dashboardMainDataResolver,
+      inserzioni: dashboardInserzioniResolver,
     },
   },
   {
     path: 'gestione-bollettini',
     loadComponent: () => import('./components/gestione-bollettini/gestione-bollettini.component'),
     title: `${environment.app.title} - Gestione Bollettini`,
-    data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_AMM_FIRMA], filter: { firstLevelKey: null, secondLevelKey: null } },
+    data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_AMM_FIRMA], filter: { bollettini: {} } },
     canActivate: [authorizedRolesGuard, AutoLoginPartialRoutesGuard],
     resolve: {
-      data: dashboardMainDataResolver,
+      bollettini: dashboardBollettiniResolver,
     },
   },
   {
     path: 'Bollettino/Composizione',
-    loadComponent: () => import('./components/creazione-bollettino/creazione-bollettino.component'),
+    loadComponent: () => import('../bollettino/creazione-bollettino/creazione-bollettino.component'),
     title: `${environment.app.title} - Creazione Bollettino`,
     data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_AMM_FIRMA], filter: { firstLevelKey: null, secondLevelKey: null } },
     canActivate: [authorizedRolesGuard, AutoLoginPartialRoutesGuard],
-    resolve: {
-      data: dashboardMainDataResolver,
-    },
+  },
+  {
+    path: 'cerca-bollettino',
+    loadComponent: () => import('../ricerca-bollettini/ricerca-bollettini.component'),
+    title: `${environment.app.title} - Ricerca Bollettini`,
+    data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_AMM_FIRMA], filter: { firstLevelKey: null, secondLevelKey: null } },
+    canActivate: [authorizedRolesGuard, AutoLoginPartialRoutesGuard],
   },
 ];

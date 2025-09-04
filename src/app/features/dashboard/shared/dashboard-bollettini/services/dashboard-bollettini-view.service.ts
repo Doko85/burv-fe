@@ -37,14 +37,16 @@ export class DashboardBollettiniViewService {
         classes: 'bg-grey',
       },
       {
-        title: 'cerca bollettini',
+        title: 'cerca bollettino',
         classes: 'bg-red',
         content: searchTpl,
+        url: 'cerca-bollettino',
       },
       {
         title: 'creazione e composizione',
         classes: 'bg-light-green',
         content: addTpl,
+        url: 'inserimento-bollettino',
       },
     ];
     return cards;

@@ -10,17 +10,27 @@ const INIT_STATE: BollettinoState = {
   saveBollettinoResponse: undefined,
   newNumeroBollettino: undefined,
   bollettiniAssociabili: undefined,
+  attiAssociabili: undefined,
+  tipologiaAtti: undefined,
+  trimestri: undefined,
+  ricercaBollettini: undefined,
+  statiBollettino: undefined,
 };
 
 export const bollettinoReducers = createReducer(
   INIT_STATE,
   on(BollettinoActions.getBollettiniDaFirmareSuccess, (state, { bollettiniDaFirmare }) => ({ ...state, bollettiniDaFirmare })),
   on(BollettinoActions.getTipologiaBollettinoSuccess, (state, { tipologiaBollettino }) => ({ ...state, tipologiaBollettino })),
-  on(BollettinoActions.getTipologiaBollettinoCreateSuccess, (state, { tipologiaBollettinoCreate }) => ({ ...state, tipologiaBollettinoCreate })),
   on(BollettinoActions.getSottoTipoBollettinoSuccess, (state, { sottoTipoBollettino }) => ({ ...state, sottoTipoBollettino })),
   on(BollettinoActions.getCopertinaBollettinoSuccess, (state, { copertinaBollettino }) => ({ ...state, copertinaBollettino })),
   on(BollettinoActions.getBollettiniAssociabiliSuccess, (state, { bollettiniAssociabili }) => ({ ...state, bollettiniAssociabili })),
   on(BollettinoActions.getBollettinoNewNumeroSuccess, (state, { newNumeroBollettino }) => ({ ...state, newNumeroBollettino })),
   on(BollettinoActions.saveBollettinoSuccess, (state, { saveBollettinoResponse }) => ({ ...state, saveBollettinoResponse })),
   on(BollettinoActions.getGallerySuccess, (state, { getGalleryResponse }) => ({ ...state, getGalleryResponse })),
+  on(BollettinoActions.getAttiAssociabiliSuccess, (state, { attiAssociabili }) => ({ ...state, attiAssociabili })),
+  on(BollettinoActions.getTipoAttoAssociabiliSuccess, (state, { tipologiaAtti }) => ({ ...state, tipologiaAtti })),
+  on(BollettinoActions.getTrimestriSuccess, (state, { trimestri }) => ({ ...state, trimestri })),
+  on(BollettinoActions.getRicercaBollettiniSuccess, (state, { ricercaBollettini }) => ({ ...state, ricercaBollettini })),
+  on(BollettinoActions.resetRicercaBollettini, (state) => ({ ...state, ricercaBollettini: undefined })),
+  on(BollettinoActions.getStatiBollettinoSuccess, (state, { statiBollettino }) => ({ ...state, statiBollettino })),
 );

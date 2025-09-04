@@ -28,8 +28,7 @@ import { filter, Observable } from 'rxjs';
 
 @Component({
   selector: 'app-base-ricerca',
-  templateUrl: './base-ricerca.component.html',
-  styleUrl: './base-ricerca.component.scss',
+  template: '',
 })
 export class BaseRicercaComponent {
   protected dialogRef?: DynamicDialogRef;

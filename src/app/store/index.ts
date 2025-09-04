@@ -8,6 +8,7 @@ import { localStorageSync } from 'ngrx-store-localstorage';
 
 import { AccountEffects } from './effects/account.effects';
 import { AttoEffects } from './effects/atto.effects';
+import { BollettinoActionsEffects } from './effects/bollettino-actions.effects';
 import { BollettinoEffects } from './effects/bollettino.effects';
 import { accountReducers } from './reducers/account.reducers';
 import { attoReducers } from './reducers/atto.reducers';
@@ -21,7 +22,7 @@ export const reducers: ActionReducerMap<AppState> = {
   system: systemReducers,
 };
 
-export const effects: Type<unknown>[] = [AccountEffects, AttoEffects, BollettinoEffects];
+export const effects: Type<unknown>[] = [AccountEffects, AttoEffects, BollettinoEffects, BollettinoActionsEffects];
 
 export const devtoolsConfig: StoreDevtoolsConfig = {
   maxAge: 25,
@@ -34,7 +35,7 @@ export const metaReducers = [
         account: ['user', 'selectedRole', 'menu'],
       },
       {
-        bollettino: ['tipologiaBollettino'],
+        bollettino: ['tipologiaBollettino', 'statiBollettino'],
       },
       {
         'gestione-atto': ['materia', 'atto_integrale', 'prefisso_strutture', 'types', 'tipologie_enti'],
