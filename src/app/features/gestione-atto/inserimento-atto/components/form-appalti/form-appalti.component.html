@@ -1,39 +1,15 @@
 @if (form()) {
   <form class="row g-3" [formGroup]="form()">
-    <section class="col-4">
+    <section class="col-6">
       <article class="inserimento-atto-materia mb-3">
-        <h6 appRequiredAsterisk="ente_inserzionista">Ente Inserzionista</h6>
-        <app-ente-inserzionista-autocomplete
-          [defaultValue]="getEnteListItem()"
-          [customHeader]="true"
-          [form]="form()"
-          [suggestions]="entiInserzionista$ | async"
-          (selectedItem)="enteSelected($event)"
-          formControlName="ente_inserzionista" />
+        <h6 appRequiredAsterisk="ente_inserzionista_code">Ente Inserzionista</h6>
+        <app-ente-autocomplete context="ente_inserzionista_code" formControlName="ente_inserzionista_code" (selectedItem)="inserzionistaSelected($event)" />
       </article>
     </section>
-    <section class="col-4">
+    <section class="col-6">
       <article class="inserimento-atto-materia mb-3">
-        <h6 appRequiredAsterisk="tipo_ente">Tipo Ente Autore</h6>
-        <section class="select-wrapper w-100">
-          <select formControlName="tipo_ente">
-            @for (tipoEnte of tipologieEnti$ | async; track tipoEnte.value) {
-              <option [value]="tipoEnte.value">{{ tipoEnte.text }}</option>
-            }
-          </select>
-        </section>
-      </article>
-    </section>
-    <section class="col-4">
-      <article class="inserimento-atto-materia mb-3">
-        <h6 appRequiredAsterisk="ente_autore">Ente Autore</h6>
-        <section class="select-wrapper w-100">
-          <select formControlName="ente_autore">
-            @for (ente_autore of enti_autore$ | async; track ente_autore.text) {
-              <option [value]="ente_autore.value">{{ ente_autore.text }}</option>
-            }
-          </select>
-        </section>
+        <h6 appRequiredAsterisk="ente_autore_code">Ente Autore</h6>
+        <app-ente-autocomplete context="ente_autore_code" formControlName="ente_autore_code" (selectedItem)="autoreSelected($event)" />
       </article>
     </section>
 

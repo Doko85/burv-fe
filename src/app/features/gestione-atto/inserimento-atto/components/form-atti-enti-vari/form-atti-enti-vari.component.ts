@@ -7,17 +7,9 @@ import { CodiceFatturazione } from '@features/gestione-atto/models/codice-fattur
 import { Ente } from '@features/gestione-atto/models/ente.type';
 import { ResetFieldEvent } from '@features/gestione-atto/shared/reset-field/reset-field-event.type';
 import { ResetFieldComponent } from '@features/gestione-atto/shared/reset-field/reset-field.component';
-import {
-  selectCodice_fatturazione,
-  selectEnte_utente,
-  selectEnti_autore,
-  selectEnti_inserzionista,
-  selectMateria,
-  selectTipo_pagamento,
-  selectTipologie_enti,
-} from '@features/gestione-atto/store';
+import { selectCodice_fatturazione, selectEnte_utente, selectMateria, selectTipo_pagamento } from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
-import { EnteInserzionistaAutocompleteComponent } from '@features/ricerca-atti/shared/ente-inserzionista-autocomplete/ente-inserzionista-autocomplete.component';
+import { EnteAutocompleteComponent } from '@features/ricerca-atti/shared/ente-autocomplete/ente-autocomplete.component';
 import { Roles } from '@models/roles';
 import { ListItem } from '@models/types/list-item.type';
 import { Store } from '@ngrx/store';
@@ -42,7 +34,7 @@ import { distinctUntilChanged, Observable } from 'rxjs';
     AttachmentsComponent,
     RequiredAsteriskDirective,
     AutoCompleteModule,
-    EnteInserzionistaAutocompleteComponent,
+    EnteAutocompleteComponent,
   ],
   templateUrl: './form-atti-enti-vari.component.html',
   styleUrl: './form-atti-enti-vari.component.scss',
@@ -56,9 +48,6 @@ export class FormAttiEntiVariComponent implements OnInit {
   tipo_atto = input.required<ListItem>();
   wordcountConfigOggetto = input.required<Partial<WordCountConfig> | undefined>();
   id_act = input<number>();
-  entiInserzionista$: Observable<Record<string, ListItem[]>>;
-
-  defaultEnte?: ListItem;
 
   splitPaymentList: ListItem[] = SPLIT_PAYMENT;
 
@@ -68,8 +57,6 @@ export class FormAttiEntiVariComponent implements OnInit {
   readonly #userSessionService = inject(UserSessionService);
 
   enteUtente$: Observable<Ente | undefined>;
-  tipologieEnti$: Observable<ListItem[]>;
-  enti_autore$: Observable<ListItem[]>;
   codice_fatturazione$: Observable<CodiceFatturazione[]>;
   codice_fatturazione?: CodiceFatturazione[];
   selectedFatt?: CodiceFatturazione;
@@ -79,31 +66,25 @@ export class FormAttiEntiVariComponent implements OnInit {
   constructor() {
     this.materia$ = this.#store.select(selectMateria);
     this.enteUtente$ = this.#store.select(selectEnte_utente);
-    this.tipologieEnti$ = this.#store.select(selectTipologie_enti);
-    this.enti_autore$ = this.#store.select(selectEnti_autore);
     this.codice_fatturazione$ = this.#store.select(selectCodice_fatturazione);
     this.tipo_pagamento$ = this.#store.select(selectTipo_pagamento);
-    this.entiInserzionista$ = this.#store.select(selectEnti_inserzionista);
   }
 
   ngOnInit(): void {
     this.#store.dispatch(GestioneAttoActions.getMateria());
     this.#store.dispatch(GestioneAttoActions.getSottotipo({ tipoAtto: this.tipo_atto().value as number }));
     this.#store.dispatch(GestioneAttoActions.getEnteUtente());
-    this.#store.dispatch(GestioneAttoActions.getTipologieEnti());
     this.#store.dispatch(GestioneAttoActions.getTipoPagamento());
     this.#store.dispatch(GestioneAttoActions.getEstrattoConcorso());
-    this.defaultEnte = this.getEnteListItem();
-    // this.#store.dispatch(GestioneAttoActions.getCodiceFatturazione({ idTipologiaAtto: this.tipo_atto().value as number }));
 
     if (this.#userSessionService.userHasFunctionality('Func_Solo_Un_Ente')) {
       this.enteUtente$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((ente_inserzionista) => {
         if (ente_inserzionista) {
-          this.form().get('ente_inserzionista')!.setValue(ente_inserzionista.dsEnte);
           this.form().get('ente_inserzionista_code')!.setValue(ente_inserzionista.codeEnte);
           this.form().get('ente_inserzionista_type')!.setValue(ente_inserzionista.tipoEnteId);
-          this.defaultEnte = { value: ente_inserzionista.codeEnte, grouped: ente_inserzionista.tipoEnteId.toString() };
-          this.form().get('ente_inserzionista')?.disable();
+          this.form().get('ente_autore_code')!.setValue(ente_inserzionista.codeEnte);
+          this.form().get('ente_autore_type')!.setValue(ente_inserzionista.tipoEnteId);
+          this.form().get('ente_inserzionista_code')?.disable();
           this.updateCodFatturazione();
         }
       });
@@ -184,20 +165,22 @@ export class FormAttiEntiVariComponent implements OnInit {
     this.#store.dispatch(GestioneAttoActions.getEnti({ query: e && e.query ? e.query.toString() : undefined }));
   }
 
-  enteSelected(selected: ListItem) {
-    this.form().get('ente_inserzionista')?.setValue(selected.value);
-    this.form().get('ente_inserzionista_code')?.setValue(selected.value);
-    this.form().get('ente_inserzionista_type')?.setValue(selected.grouped);
+  inserzionistaSelected(selected: ListItem | null) {
+    this.form().get('ente_inserzionista_type')?.setValue(selected?.grouped);
     this.updateCodFatturazione();
   }
 
+  autoreSelected(selected: ListItem | null) {
+    this.form().get('ente_autore_type')?.setValue(selected?.grouped);
+  }
+
   updateCodFatturazione() {
-    if (this.ente_code) {
+    if (this.ente_inserzionista_code) {
       this.#store.dispatch(
         GestioneAttoActions.getCodiceFatturazione({
           idTipologiaAtto: this.tipo_atto().value as number,
           idSottoTipologiaAtto: this.form().get('tipo_Concorso')?.value as number,
-          codEnte: this.form().get('ente_inserzionista_code')?.value,
+          codEnte: this.ente_inserzionista_code,
         }),
       );
       this.form().get('codice_fatturazione')?.enable();
@@ -213,19 +196,31 @@ export class FormAttiEntiVariComponent implements OnInit {
     return this.form().get('codice_fatturazione')?.value == -1;
   }
 
-  get ente_code() {
+  get ente_inserzionista_code() {
     return this.form().get('ente_inserzionista_code')?.value;
   }
 
-  get ente_type() {
+  get ente_inserzionista_type() {
     return this.form().get('ente_inserzionista_type')?.value;
+  }
+
+  get ente_autore_code() {
+    return this.form().get('ente_autore_code')?.value;
+  }
+
+  get ente_autore_type() {
+    return this.form().get('ente_autore_type')?.value;
   }
 
   get isInserzionista(): boolean {
     return this.#userSessionService.selectedRole()?.code.toLocaleLowerCase() === Roles.NEW_INSERZIONISTA.toLocaleLowerCase();
   }
 
-  getEnteListItem() {
-    return { value: this.ente_code, grouped: this.ente_type } as ListItem;
+  getInserzionistaListItem() {
+    return { value: this.ente_inserzionista_code, grouped: this.ente_inserzionista_type } as ListItem;
+  }
+
+  getAutoreListItem() {
+    return { value: this.ente_autore_code, grouped: this.ente_autore_type } as ListItem;
   }
 }
