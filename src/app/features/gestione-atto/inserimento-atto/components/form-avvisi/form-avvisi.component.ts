@@ -170,12 +170,12 @@ export class FormAvvisiComponent implements OnInit {
     this.form().get('ente_autore_type')?.setValue(selected?.grouped);
   }
 
-  structSelected(selected: ListItem) {
-    this.form().get('struttura_code')?.setValue(selected.value);
+  structSelected(selected: ListItem | null) {
+    // this.form().get('struttura_code')?.setValue(selected?.value);
     this.form()
       .get('oggetto')
       ?.setValue(
-        this.upsertStructFragment(this.oggetto ?? '', selected.description as string)
+        this.upsertStructFragment(this.oggetto ?? '', selected?.description as string)
           .toLowerCase()
           .replace(/\b(\w)/g, (s) => s.toUpperCase()),
       );

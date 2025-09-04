@@ -1,13 +1,10 @@
-@if (!customHeader()) {
-  <label class="input-title" for="entiInserzionista">Struttura</label>
-}
 <p-autocomplete
   [ngModel]="displayValue"
+  (ngModelChange)="onValueChange($event)"
   (onSelect)="onValueSelected($event)"
-  inputId="ente_{{ formControlName() }}"
   styleClass="d-block"
   size="small"
-  [suggestions]="suggestions()"
+  [suggestions]="suggestions"
   optionLabel="text"
   (completeMethod)="searchStrutture($event)"
   [minLength]="3"
@@ -19,7 +16,7 @@
   [virtualScroll]="true"
   virtualScrollItemSize="34"
   inputStyleClass="form-control">
-  <ng-template let-item #item>
+  <ng-template let-item pTemplate="item">
     <div class="flex items-center ms-2 gap-2">
       <p class="mb-0" style="font-size: 1rem !important">{{ item.text }}</p>
     </div>
