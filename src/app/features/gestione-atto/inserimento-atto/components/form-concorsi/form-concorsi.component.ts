@@ -151,13 +151,12 @@ export class FormConcorsiComponent implements OnInit {
       ?.valueChanges.pipe(takeUntilDestroyed(this.#destroyRef))
       .subscribe({
         next: (value: number) => {
-          if (value != undefined) {
+          if (value) {
             this.selectedFatt = this.codice_fatturazione?.find((x) => x.id == value);
-            // const splipForm =  ;
-            // const payTypeForm = ;
+
             this.form().get('split_payment')?.setValidators([]);
             this.form().get('tipo_pagamento')?.setValidators([]);
-            if (value == -1) {
+            if (value != -1) {
               this.form().get('split_payment')?.setValidators([Validators.required]);
               this.form().get('tipo_pagamento')?.setValidators([Validators.required]);
             }

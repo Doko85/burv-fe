@@ -14,7 +14,7 @@ import { RequiredAsteriskDirective } from '@providers/directives/required-asteri
 import { AsyncPipe } from '@angular/common';
 import { Component, DestroyRef, inject, input, OnInit, output } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
 import { Observable, withLatestFrom } from 'rxjs';
 
@@ -54,8 +54,17 @@ export class FormPasPviaComponent implements OnInit {
       ?.valueChanges.pipe(withLatestFrom(this.codice_fatturazione$), takeUntilDestroyed(this.#destroyRef))
       .subscribe({
         next: ([value, codice_fatturazione]) => {
-          if (value != undefined) {
+          if (value) {
             this.selectedFatt = codice_fatturazione?.find((x) => x.id == value);
+
+            this.form().get('split_payment')?.setValidators([]);
+            this.form().get('tipo_pagamento')?.setValidators([]);
+            if (value != -1) {
+              this.form().get('split_payment')?.setValidators([Validators.required]);
+              this.form().get('tipo_pagamento')?.setValidators([Validators.required]);
+            }
+            this.form().get('split_payment')?.updateValueAndValidity();
+            this.form().get('tipo_pagamento')?.updateValueAndValidity();
           }
         },
       });

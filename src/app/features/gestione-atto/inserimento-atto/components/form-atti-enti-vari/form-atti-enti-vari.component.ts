@@ -151,6 +151,16 @@ export class FormAttiEntiVariComponent implements OnInit {
         next: (value: number) => {
           if (value) {
             this.selectedFatt = this.codice_fatturazione?.find((x) => x.id == value);
+
+            this.form().get('split_payment')?.setValidators([]);
+            this.form().get('tipo_pagamento')?.setValidators([]);
+            if (value != -1) {
+              this.form().get('split_payment')?.setValidators([Validators.required]);
+              this.form().get('tipo_pagamento')?.setValidators([Validators.required]);
+            }
+            this.form().get('split_payment')?.updateValueAndValidity();
+            this.form().get('tipo_pagamento')?.updateValueAndValidity();
+
             this.setExtraInfoFattLenght();
           }
         },
@@ -175,6 +185,7 @@ export class FormAttiEntiVariComponent implements OnInit {
   }
 
   enteSelected(selected: ListItem) {
+    this.form().get('ente_inserzionista')?.setValue(selected.value);
     this.form().get('ente_inserzionista_code')?.setValue(selected.value);
     this.form().get('ente_inserzionista_type')?.setValue(selected.grouped);
     this.updateCodFatturazione();

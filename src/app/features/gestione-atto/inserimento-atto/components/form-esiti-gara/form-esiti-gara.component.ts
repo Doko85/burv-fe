@@ -26,7 +26,7 @@ import { UserSessionService } from '@providers/services/user-session.service';
 import { AsyncPipe } from '@angular/common';
 import { Component, DestroyRef, inject, input, OnInit, output } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
 import { AutoCompleteCompleteEvent, AutoCompleteModule } from 'primeng/autocomplete';
 import { distinctUntilChanged, Observable } from 'rxjs';
@@ -136,10 +136,19 @@ export class FormEsitiGaraComponent implements OnInit {
       ?.valueChanges.pipe(takeUntilDestroyed(this.#destroyRef))
       .subscribe({
         next: (value: number) => {
-          if (value != undefined) {
+          if (value) {
             this.selectedFatt = this.codice_fatturazione?.find((x) => x.id == value);
             this.form().get('cod_uni')?.reset();
             this.form().get('note_ou')?.reset();
+
+            this.form().get('split_payment')?.setValidators([]);
+            this.form().get('tipo_pagamento')?.setValidators([]);
+            if (value != -1) {
+              this.form().get('split_payment')?.setValidators([Validators.required]);
+              this.form().get('tipo_pagamento')?.setValidators([Validators.required]);
+            }
+            this.form().get('split_payment')?.updateValueAndValidity();
+            this.form().get('tipo_pagamento')?.updateValueAndValidity();
           }
         },
       });
