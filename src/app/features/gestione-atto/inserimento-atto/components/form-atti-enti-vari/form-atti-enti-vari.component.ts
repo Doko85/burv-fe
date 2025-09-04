@@ -200,27 +200,7 @@ export class FormAttiEntiVariComponent implements OnInit {
     return this.form().get('ente_inserzionista_code')?.value;
   }
 
-  get ente_inserzionista_type() {
-    return this.form().get('ente_inserzionista_type')?.value;
-  }
-
-  get ente_autore_code() {
-    return this.form().get('ente_autore_code')?.value;
-  }
-
-  get ente_autore_type() {
-    return this.form().get('ente_autore_type')?.value;
-  }
-
   get isInserzionista(): boolean {
     return this.#userSessionService.selectedRole()?.code.toLocaleLowerCase() === Roles.NEW_INSERZIONISTA.toLocaleLowerCase();
-  }
-
-  getInserzionistaListItem() {
-    return { value: this.ente_inserzionista_code, grouped: this.ente_inserzionista_type } as ListItem;
-  }
-
-  getAutoreListItem() {
-    return { value: this.ente_autore_code, grouped: this.ente_autore_type } as ListItem;
   }
 }

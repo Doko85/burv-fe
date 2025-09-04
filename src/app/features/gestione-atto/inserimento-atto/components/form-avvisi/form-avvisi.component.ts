@@ -7,7 +7,7 @@ import { CodiceFatturazione } from '@features/gestione-atto/models/codice-fattur
 import { Ente } from '@features/gestione-atto/models/ente.type';
 import { ResetFieldEvent } from '@features/gestione-atto/shared/reset-field/reset-field-event.type';
 import { ResetFieldComponent } from '@features/gestione-atto/shared/reset-field/reset-field.component';
-import { selectCodice_fatturazione, selectEnte_utente, selectSottotipo, selectStrutture, selectTipo_pagamento } from '@features/gestione-atto/store';
+import { selectCodice_fatturazione, selectEnte_utente, selectSottotipo, selectTipo_pagamento } from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { EnteAutocompleteComponent } from '@features/ricerca-atti/shared/ente-autocomplete/ente-autocomplete.component';
 import { StrutturaAutocompleteComponent } from '@features/ricerca-atti/shared/struttura-autocomplete/struttura-autocomplete.component';
@@ -50,7 +50,6 @@ export class FormAvvisiComponent implements OnInit {
 
   tipo_atto = input.required<ListItem>();
   id_act = input<number>();
-  strutture$: Observable<ListItem[]>;
 
   splitPaymentList: ListItem[] = SPLIT_PAYMENT;
 
@@ -71,7 +70,6 @@ export class FormAvvisiComponent implements OnInit {
     this.enteUtente$ = this.#store.select(selectEnte_utente);
     this.codice_fatturazione$ = this.#store.select(selectCodice_fatturazione);
     this.tipo_pagamento$ = this.#store.select(selectTipo_pagamento);
-    this.strutture$ = this.#store.select(selectStrutture);
   }
 
   ngOnInit(): void {
@@ -171,7 +169,6 @@ export class FormAvvisiComponent implements OnInit {
   }
 
   structSelected(selected: ListItem | null) {
-    // this.form().get('struttura_code')?.setValue(selected?.value);
     this.form()
       .get('oggetto')
       ?.setValue(
@@ -232,33 +229,5 @@ export class FormAvvisiComponent implements OnInit {
 
   get ente_inserzionista_code() {
     return this.form().get('ente_inserzionista_code')?.value;
-  }
-
-  get ente_inserzionista_type() {
-    return this.form().get('ente_inserzionista_type')?.value;
-  }
-
-  get ente_autore_code() {
-    return this.form().get('ente_autore_code')?.value;
-  }
-
-  get ente_autore_type() {
-    return this.form().get('ente_autore_type')?.value;
-  }
-
-  getInserzionistaListItem() {
-    return { value: this.ente_inserzionista_code, grouped: this.ente_inserzionista_type } as ListItem;
-  }
-
-  getAutoreListItem() {
-    return { value: this.ente_autore_code, grouped: this.ente_autore_type } as ListItem;
-  }
-
-  get struttura_code() {
-    return this.form().get('struttura_code')?.value;
-  }
-
-  getStrutturaListItem() {
-    return { value: this.struttura_code } as ListItem;
   }
 }

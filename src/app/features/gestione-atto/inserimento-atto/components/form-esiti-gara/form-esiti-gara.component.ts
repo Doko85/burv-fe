@@ -175,24 +175,4 @@ export class FormEsitiGaraComponent implements OnInit {
   get ente_inserzionista_code() {
     return this.form().get('ente_inserzionista_code')?.value;
   }
-
-  get ente_inserzionista_type() {
-    return this.form().get('ente_inserzionista_type')?.value;
-  }
-
-  get ente_autore_code() {
-    return this.form().get('ente_autore_code')?.value;
-  }
-
-  get ente_autore_type() {
-    return this.form().get('ente_autore_type')?.value;
-  }
-
-  getInserzionistaListItem() {
-    return { value: this.ente_inserzionista_code, grouped: this.ente_inserzionista_type } as ListItem;
-  }
-
-  getAutoreListItem() {
-    return { value: this.ente_autore_code, grouped: this.ente_autore_type } as ListItem;
-  }
 }
