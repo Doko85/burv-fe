@@ -1,6 +1,7 @@
 import { AllegatiAtto } from '@features/gestione-atto/models/allegati-atto.type';
 import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { GridData } from '@models/types/grid-data.type';
+import { ListItem } from '@models/types/list-item.type';
 import { StoricoAtto } from '@models/types/storico-atto.type';
 import { TariffarioGenericoAtto } from '@models/types/tariffario-generico-atto.type';
 
@@ -10,4 +11,5 @@ export type AttoState = {
   tariffario?: TariffarioGenericoAtto | undefined;
   actionExecuted?: boolean;
   act_attachments?: AllegatiAtto[];
+  enti_autocomplete: Record<string, Record<string, ListItem[]>>;
 };

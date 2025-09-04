@@ -14,42 +14,16 @@
       </article>
     </section>
     <section class="col-6"></section>
-    <section class="col-4">
+    <section class="col-6">
       <article class="inserimento-atto-materia mb-3">
-        <h6 appRequiredAsterisk="ente_inserzionista">Ente Inserzionista</h6>
-        <app-ente-inserzionista-autocomplete
-          [defaultValue]="getEnteListItem()"
-          [customHeader]="true"
-          [form]="form()"
-          [suggestions]="entiInserzionista$ | async"
-          (selectedItem)="enteSelected($event)"
-          formControlName="ente_inserzionista" />
+        <h6 appRequiredAsterisk="ente_inserzionista_code">Ente Inserzionista</h6>
+        <app-ente-autocomplete context="ente_inserzionista_code" formControlName="ente_inserzionista_code" (selectedItem)="inserzionistaSelected($event)" />
       </article>
     </section>
-    <section class="col-4">
+    <section class="col-6">
       <article class="inserimento-atto-materia mb-3">
-        <h6>Tipo Ente Autore</h6>
-        <section class="select-wrapper w-100">
-          <select formControlName="tipo_ente">
-            @let tipologieEnti = tipologieEnti$ | async;
-            @for (tipoEnte of tipologieEnti; track tipoEnte.value) {
-              <option [value]="tipoEnte.value">{{ tipoEnte.text }}</option>
-            }
-          </select>
-        </section>
-      </article>
-    </section>
-    <section class="col-4">
-      <article class="inserimento-atto-materia mb-3">
-        <h6 appRequiredAsterisk="ente_autore">Ente Autore</h6>
-        <section class="select-wrapper w-100">
-          <select formControlName="ente_autore">
-            @let enti_autore = enti_autore$ | async;
-            @for (ente_autore of enti_autore; track ente_autore.value) {
-              <option [value]="ente_autore.value">{{ ente_autore.text }}</option>
-            }
-          </select>
-        </section>
+        <h6 appRequiredAsterisk="ente_autore_code">Ente Autore</h6>
+        <app-ente-autocomplete context="ente_autore_code" formControlName="ente_autore_code" (selectedItem)="autoreSelected($event)" />
       </article>
     </section>
 
@@ -80,6 +54,19 @@
           <article class="form-group">
             <h6 appRequiredAsterisk="cod_uni">Pec</h6>
             <input type="text" class="form-control" formControlName="note_ou" />
+          </article>
+        </section>
+      } @else if (isCodUniRequired) {
+        <section class="col-6">
+          <article class="form-group">
+            <h6 [ngClass]="{ 'title-desc-alert': cod_uni?.invalid }">
+              Codice
+              <span class="title-desc"
+                >(Il testo supera i 1500 caratteri, limite previsto per le inserzioni gratuite. Per continuare, inserisci un codice di fatturazione o riduci il
+                testo.)*</span
+              >
+            </h6>
+            <input type="text" class="form-control" formControlName="cod_uni" />
           </article>
         </section>
       } @else {

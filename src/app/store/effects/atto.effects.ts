@@ -6,7 +6,7 @@ import { AttoActions } from '@store/actions/atto.actions';
 import { HttpResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 
-import { exhaustMap, map, of, switchMap, tap } from 'rxjs';
+import { exhaustMap, groupBy, map, mergeMap, of, switchMap, tap } from 'rxjs';
 
 @Injectable()
 export class AttoEffects {
@@ -209,6 +209,26 @@ export class AttoEffects {
       ofType(AttoActions.getActAttachemnts),
       switchMap((request) =>
         this.#httpService.getActAttachments(request.act_id).pipe(map((act_attachments) => AttoActions.getActAttachemntsSuccess({ act_attachments }))),
+      ),
+    );
+  });
+
+  entiAutocomplete$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(AttoActions.getEntiAutocomplete),
+      groupBy((a) => a.context),
+      mergeMap((group$) =>
+        group$.pipe(
+          switchMap(({ context, query, filterOnlyCode, type_ente }) =>
+            this.#httpService.getEntiAutocomplete(query, filterOnlyCode, type_ente).pipe(
+              map((enti_autocomplete) =>
+                AttoActions.getEntiAutocompleteSuccess({
+                  enti_autocomplete: { [context]: enti_autocomplete },
+                }),
+              ),
+            ),
+          ),
+        ),
       ),
     );
   });
