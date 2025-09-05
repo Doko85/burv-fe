@@ -159,6 +159,7 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
     this.tipologieSupplemento = [];
     this.isBollettinoMultiVolume = false;
     this.volumeBollettino = '';
+    this.selectedSottoTipologiaBollettino = undefined;
 
     this.bollettinoRequest = {
       ...this.bollettinoRequest,
@@ -251,13 +252,15 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
   }
 
   getNumeroBollettino(): void {
-    const getNewNumeroBollettinoRequest: GetNewNumeroBollettinoRequest = {
-      idTipoBollettino: this.selectedTipologiaBollettino?.id ?? 0,
-      publishDate: new Date(this.dataPubblicazione).toISOString(),
-      numberBollettinoParent: 0,
-    };
+    if (this.selectedTipologiaBollettino?.id && this.dataPubblicazione) {
+      const getNewNumeroBollettinoRequest: GetNewNumeroBollettinoRequest = {
+        idTipoBollettino: this.selectedTipologiaBollettino?.id ?? 0,
+        publishDate: new Date(this.dataPubblicazione).toISOString(),
+        numberBollettinoParent: 0,
+      };
 
-    this.#store.dispatch(BollettinoActions.getBollettinoNewNumero({ getNewNumeroBollettinoRequest }));
+      this.#store.dispatch(BollettinoActions.getBollettinoNewNumero({ getNewNumeroBollettinoRequest }));
+    }
   }
 
   // Metodo per mostrare/nascondere il campo Volume in base alla checkbox

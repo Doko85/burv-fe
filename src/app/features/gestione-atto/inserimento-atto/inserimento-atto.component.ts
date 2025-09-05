@@ -192,6 +192,9 @@ export default class InserimentoAttoComponent implements OnInit {
 
     const atto = this.attoDetail?.() ?? null;
 
+    console.log('ATTO');
+    console.log(JSON.stringify(atto));
+
     this.form
       .get('tipo_atto')
       ?.valueChanges.pipe(distinctUntilChanged(), takeUntilDestroyed(this.#destroyRef))
