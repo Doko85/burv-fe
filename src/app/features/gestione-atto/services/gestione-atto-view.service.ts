@@ -853,7 +853,8 @@ export class GestioneAttoViewService {
       oggetto: new FormControl<string>(data?.dS_OGGETTO ?? '', { nonNullable: true, validators: [Validators.required, Validators.maxLength(2000)] }),
       soggetto_adottante: new FormControl<string | null>(data?.dS_PREFISSO_STRUTTURA ?? null, { nonNullable: true, validators: [Validators.required] }),
       struttura_ente_autore_code: new FormControl<string | null>(data?.coD_STRUTTURA ?? null, { nonNullable: true, validators: [Validators.required] }),
-      bollettino_personale: new FormControl<boolean | null>(data?.fG_BOLLETTINO_PERSONALE ?? null, { nonNullable: true, validators: [Validators.required] }),
+      //bollettino_personale: new FormControl<boolean | null>(data?.fG_BOLLETTINO_PERSONALE ?? null, { nonNullable: true, validators: [Validators.required] }),
+      bollettino_personale: new FormControl<boolean | null>(data?.fG_BOLLETTINO_PERSONALE ?? null),
     });
   }
   inittDdrOdrIntegraleForm(data: AttoDetail | null = null) {
@@ -863,7 +864,8 @@ export class GestioneAttoViewService {
       art_23: new FormControl<boolean>(data?.fG_ART23 ?? false, { nonNullable: true }),
       art_26: new FormControl<boolean>(data?.fG_ART23 ?? false, { nonNullable: true }),
       dirigente: new FormControl<string>(data?.dS_DIRIGENTE ?? '', { nonNullable: true, validators: [Validators.required] }),
-      premessa: new FormControl<string | null>(data?.dE_PREMESSA ?? null, { nonNullable: true, validators: [Validators.required] }),
+      //premessa: new FormControl<string | null>(data?.dE_PREMESSA ?? null, { nonNullable: true , validators: [Validators.required] }),
+      premessa: new FormControl<string | null>(data?.dE_PREMESSA ?? null),
       azione: new FormControl<string | null>(data?.dS_AZIONE ?? null, { nonNullable: true, validators: [Validators.required] }),
       dispositivo: new FormControl<string | null>(data?.dE_DISPOSITIVO ?? null),
       dsSottoscrivente: new FormControl<string | null>(data?.dS_SOTTOSCRIVENTE ?? null),
