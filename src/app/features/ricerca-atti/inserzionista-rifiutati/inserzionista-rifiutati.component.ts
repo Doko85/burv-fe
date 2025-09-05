@@ -34,8 +34,8 @@ export default class InserzionistaInviatiComponent extends BaseRicercaComponent 
   form!: FormGroup<InserzionistaRifiutatiForm>;
   attoTypes$: Observable<ListItem[]>;
 
-  constructor(dialogService: DialogService) {
-    super(dialogService);
+  constructor() {
+    super(inject(DialogService));
     this.attoSearchType = AttoSearchType.INSERZIONISTI_RIFIUTATI;
     this.form = this.#viewService.getEmptyForm();
     this.attoTypes$ = this.store.select(selectTypes);

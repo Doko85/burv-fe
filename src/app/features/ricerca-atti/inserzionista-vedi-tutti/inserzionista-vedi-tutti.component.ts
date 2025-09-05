@@ -36,8 +36,8 @@ export default class InserzionistaVediTuttiComponent extends BaseRicercaComponen
   attoTypes$: Observable<ListItem[]>;
   strutture$: Observable<ListItem[]>;
 
-  constructor(dialogService: DialogService) {
-    super(dialogService);
+  constructor() {
+    super(inject(DialogService));
     this.attoSearchType = AttoSearchType.INSERZIONISTI_TUTTI;
     this.form = this.#viewService.getEmptyForm();
     this.attoStates$ = this.store.select(selectStati_atto);

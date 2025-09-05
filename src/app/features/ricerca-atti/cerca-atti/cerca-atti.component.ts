@@ -1,6 +1,6 @@
 // import { createPaginator } from '@components/layout/paginator/models/paginator.view';
 import { TableComponent } from '@components/layout/table/table.component';
-import { selectEnti_inserzionista, selectStati_atto, selectStrutture, selectTypes } from '@features/gestione-atto/store';
+import { selectStati_atto, selectTypes } from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { CercaAttiViewService } from '@features/ricerca-atti/cerca-atti/services/cerca-atti.view.service';
 import { ListItem } from '@models/types/list-item.type';
@@ -19,12 +19,21 @@ import { Observable } from 'rxjs';
 import { AttoSearchType } from '../models/atto-search-type.enum';
 import { CercaAttoRequest } from '../models/cerca-atto-request.type';
 import { BaseRicercaComponent } from '../shared/base-ricerca/base-ricerca.component';
-import { EnteInserzionistaAutocompleteComponent } from '../shared/ente-inserzionista-autocomplete/ente-inserzionista-autocomplete.component';
+import { EnteAutocompleteComponent } from '../shared/ente-autocomplete/ente-autocomplete.component';
+import { StrutturaAutocompleteComponent } from '../shared/struttura-autocomplete/struttura-autocomplete.component';
 import { CercaAttiForm } from './types/cerca-atti-form.type';
 
 @Component({
   selector: 'app-cerca-atti',
-  imports: [TableComponent, ReactiveFormsModule, CustomDatePipe, CommonModule, EnteInserzionistaAutocompleteComponent, HasFunctionalityDirective],
+  imports: [
+    TableComponent,
+    ReactiveFormsModule,
+    CustomDatePipe,
+    CommonModule,
+    EnteAutocompleteComponent,
+    HasFunctionalityDirective,
+    StrutturaAutocompleteComponent,
+  ],
   templateUrl: './cerca-atti.component.html',
   styleUrl: './cerca-atti.component.scss',
   providers: [CercaAttiViewService, DialogService],
@@ -38,28 +47,22 @@ export default class CercaAttiComponent extends BaseRicercaComponent implements 
   form!: FormGroup<CercaAttiForm>;
   attoStates$: Observable<ListItem[]>;
   attoTypes$: Observable<ListItem[]>;
-  strutture$: Observable<ListItem[]>;
-  entiInserzionista$: Observable<Record<string, ListItem[]>>;
 
   get formIsEmpty(): boolean {
     return Object.entries(this.form.value).every(([, value]) => !value);
   }
 
-  constructor(dialogService: DialogService) {
-    super(dialogService);
+  constructor() {
+    super(inject(DialogService));
     this.attoSearchType = AttoSearchType.CERCA_ATTO;
     this.form = this.#viewService.getEmptyForm();
     this.attoStates$ = this.store.select(selectStati_atto);
     this.attoTypes$ = this.store.select(selectTypes);
-    this.strutture$ = this.store.select(selectStrutture);
-    this.entiInserzionista$ = this.store.select(selectEnti_inserzionista);
   }
 
   ngOnInit(): void {
-    this.store.dispatch(GestioneAttoActions.getStrutture({}));
     this.store.dispatch(GestioneAttoActions.getTypes());
     this.store.dispatch(GestioneAttoActions.getStatiAtto({ attoSearchType: this.attoSearchType }));
-    this.store.dispatch(GestioneAttoActions.getAllEntiInserzionista({ query: '' }));
   }
 
   ngAfterViewInit(): void {

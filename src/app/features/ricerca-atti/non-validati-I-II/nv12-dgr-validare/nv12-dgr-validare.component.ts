@@ -27,8 +27,8 @@ export default class Nv12DgrValidareComponent extends BaseRicercaComponent imple
 
   form!: FormGroup;
 
-  constructor(dialogService: DialogService) {
-    super(dialogService);
+  constructor() {
+    super(inject(DialogService));
     this.form = this.#viewService.getEmptyForm();
     this.attoSearchType = AttoSearchType.NONVALIDATI_I_II_DGR_DA_VALIDARE;
   }

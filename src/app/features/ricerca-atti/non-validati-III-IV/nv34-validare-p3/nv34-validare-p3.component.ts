@@ -1,11 +1,11 @@
 import { createPaginator } from '@components/layout/paginator/models/paginator.view';
 import { TableComponent } from '@components/layout/table/table.component';
-import { selectEnti_inserzionista, selectTypes } from '@features/gestione-atto/store';
+import { selectTypes } from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { AttoSearchType } from '@features/ricerca-atti/models/atto-search-type.enum';
 import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
 import { BaseRicercaComponent } from '@features/ricerca-atti/shared/base-ricerca/base-ricerca.component';
-import { EnteInserzionistaAutocompleteComponent } from '@features/ricerca-atti/shared/ente-inserzionista-autocomplete/ente-inserzionista-autocomplete.component';
+import { EnteAutocompleteComponent } from '@features/ricerca-atti/shared/ente-autocomplete/ente-autocomplete.component';
 import { ListItem } from '@models/types/list-item.type';
 import { HasFunctionalityDirective } from '@providers/directives/has-functionality.directive';
 import { selectCercaAtto } from '@store/selectors/atto.selector';
@@ -22,7 +22,7 @@ import { NV34ValidareP3Form } from './types/nv34-validare-p3-form.type';
 
 @Component({
   selector: 'app-nv34-validare-p3',
-  imports: [TableComponent, ReactiveFormsModule, CommonModule, HasFunctionalityDirective, EnteInserzionistaAutocompleteComponent],
+  imports: [TableComponent, ReactiveFormsModule, CommonModule, HasFunctionalityDirective, EnteAutocompleteComponent],
   templateUrl: './nv34-validare-p3.component.html',
   styleUrl: './nv34-validare-p3.component.scss',
   providers: [Nv34ValidareP3ViewService, DialogService],
@@ -35,20 +35,17 @@ export default class Nv34ValidareP3Component extends BaseRicercaComponent implem
   form!: FormGroup<NV34ValidareP3Form>;
 
   attoTypes$: Observable<ListItem[]>;
-  entiInserzionista$: Observable<Record<string, ListItem[]>>;
 
-  constructor(dialogService: DialogService) {
-    super(dialogService);
+  constructor() {
+    super(inject(DialogService));
     this.attoSearchType = AttoSearchType.NONVALIDATI_III_IV_ATTI_PARTE_III_DA_VALIDARE;
     this.form = this.#viewService.getEmptyForm();
     this.attoTypes$ = this.store.select(selectTypes);
-    this.entiInserzionista$ = this.store.select(selectEnti_inserzionista);
   }
 
   ngOnInit(): void {
     this.store.dispatch(GestioneAttoActions.getTipologieEnti());
     this.store.dispatch(GestioneAttoActions.getTypes());
-    this.store.dispatch(GestioneAttoActions.getAllEntiInserzionista({ query: '' }));
   }
 
   ngAfterViewInit(): void {
