@@ -109,17 +109,16 @@ export class EnteAutocompleteComponent implements ControlValueAccessor {
   }
 
   // ===== UI handlers =====
-  onValueChange(item: SelectItem<ListItem> | null): void {
-    if (item?.value) {
-      const code = item.value.code ?? null; // safety
+  onValueChange(code: string | null): void {
+    if (code) {
       this.value = code;
-      this.displayValue = item;
+      this.displayValue = this.findItemByValue(code);
 
       // Notifica al FormControl
       this.onChange(code);
 
       // Output opzionali
-      this.selectedItem.emit(item.value);
+      this.selectedItem.emit(this.displayValue);
     } else {
       this.value = null;
       this.displayValue = null;

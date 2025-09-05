@@ -68,5 +68,7 @@ export const AttoActions = createActionGroup({
 
     GetEntiAutocomplete: props<{ context: string; query?: string; filterOnlyCode?: boolean; type_ente?: number }>(),
     GetEntiAutocompleteSuccess: props<{ enti_autocomplete: Record<string, Record<string, ListItem[]>> }>(),
+    GetStruttureAutocomplete: props<{ context: string; tipoAtto?: number; filter?: string }>(),
+    GetStruttureAutocompleteSuccess: props<{ strutture_autocomplete: Record<string, ListItem[]> }>(),
   },
 });

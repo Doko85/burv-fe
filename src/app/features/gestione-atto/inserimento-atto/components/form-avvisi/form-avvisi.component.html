@@ -129,13 +129,7 @@
     <section class="col-4">
       <article class="mb-3">
         <h6 appRequiredAsterisk="struttura_code">Struttura</h6>
-        <app-struttura-autocomplete
-          [defaultValue]="getStrutturaListItem()"
-          [customHeader]="true"
-          [form]="form()"
-          [suggestions]="strutture$ | async"
-          (selectedItem)="structSelected($event)"
-          formControlName="ente_inserzionista" />
+        <app-struttura-autocomplete context="struttura_code" formControlName="struttura_code" (selectedItem)="structSelected($event)" />
       </article>
     </section>
     <section class="col-12">

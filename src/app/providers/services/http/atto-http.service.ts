@@ -206,4 +206,11 @@ export class AttoHttpService {
       .append('filterOnlyCode', filterOnlyCode ?? false);
     return this.#http.get<Record<string, ListItem[]>>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/GetAllEntiAsync`, { params });
   }
+
+  getStrutture(idTipoAtto_DefaultStructure?: number, filter?: string): Observable<ListItem[]> {
+    return this.#http.post<ListItem[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/GetStruttureDDLAsync`, {
+      idTipoAtto_DefaultStructure,
+      filter,
+    });
+  }
 }

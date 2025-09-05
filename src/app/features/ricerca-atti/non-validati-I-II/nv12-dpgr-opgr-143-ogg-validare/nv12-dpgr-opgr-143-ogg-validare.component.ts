@@ -26,8 +26,8 @@ export default class Nv12DpgrOpgr143OggValidareComponent extends BaseRicercaComp
   dataAttoTpl = viewChild('dataAttoTpl', { read: TemplateRef });
   form!: FormGroup;
 
-  constructor(dialogService: DialogService) {
-    super(dialogService);
+  constructor() {
+    super(inject(DialogService));
     this.form = this.#viewService.getEmptyForm();
     this.attoSearchType = AttoSearchType.NONVALIDATI_I_II_DPGR_OPGR_143_OGGETTO_DA_VALIDARE;
   }
