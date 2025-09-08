@@ -21,9 +21,9 @@ export const operationResultInterceptor: HttpInterceptorFn = (req, next) => {
       if (event instanceof HttpResponse) {
         const body: IOperationResult<any> = event.body as IOperationResult<any>;
 
-        if (body.value && req.method !== 'GET') {
-          notifService.addNotification(body.value, 'success');
-        }
+        // if (body.value && req.method !== 'GET') {
+        //   notifService.addNotification(body.value, 'success');
+        // }
 
         return event.clone({ body: body.data });
       }
