@@ -232,4 +232,24 @@ export class AttoEffects {
       ),
     );
   });
+
+  struttureAutocomplete$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(AttoActions.getStruttureAutocomplete),
+      groupBy((a) => a.context),
+      mergeMap((group$) =>
+        group$.pipe(
+          switchMap(({ context, tipoAtto, filter }) =>
+            this.#httpService.getStrutture(tipoAtto, filter).pipe(
+              map((strutture_autocomplete) =>
+                AttoActions.getStruttureAutocompleteSuccess({
+                  strutture_autocomplete: { [context]: strutture_autocomplete },
+                }),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  });
 }

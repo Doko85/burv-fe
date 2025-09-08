@@ -192,12 +192,16 @@ export default class InserimentoAttoComponent implements OnInit {
 
     const atto = this.attoDetail?.() ?? null;
 
+    console.log('ATTO');
+    console.log(JSON.stringify(atto));
+
     this.form
       .get('tipo_atto')
       ?.valueChanges.pipe(distinctUntilChanged(), takeUntilDestroyed(this.#destroyRef))
       .subscribe({
         next: (tipo_atto: ListItem): void => {
           if (tipo_atto) {
+            console.log('TIPO ATTO = ' + JSON.stringify(tipo_atto));
             const form = this.#viewService.getForm(tipo_atto, atto) as FormGroup<AttoFormExtraFieldType>;
             this.form?.setControl('extra_fields', form);
             this.form?.get('tipo_atto')?.disable();
@@ -275,6 +279,26 @@ export default class InserimentoAttoComponent implements OnInit {
           }
         },
       });
+
+    this.logFormErrors(this.form);
+  }
+
+  logFormErrors(form: FormGroup, parentKey = ''): void {
+    Object.keys(form.controls).forEach((key) => {
+      const control = form.get(key);
+      console.log('ENTRATO IN LOGFORMERROR');
+      if (control instanceof FormGroup) {
+        // ricorsione per i sotto-gruppi
+        console.log('ricorsione');
+
+        this.logFormErrors(control, parentKey ? `${parentKey}.${key}` : key);
+      } else {
+        if (control && control.invalid) {
+          console.log(`Invalid control: ${parentKey ? parentKey + '.' : ''}${key}`, control.errors);
+          console.warn(`Invalid control: ${parentKey ? parentKey + '.' : ''}${key}`, control.errors);
+        }
+      }
+    });
   }
 
   toggleFieldToReset({ event, fieldName }: ResetFieldEvent): void {

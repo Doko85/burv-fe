@@ -1,9 +1,10 @@
 import { TableComponent } from '@components/layout/table/table.component';
-import { selectStati_atto, selectStrutture, selectTypes } from '@features/gestione-atto/store';
+import { selectStati_atto, selectTypes } from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { AttoSearchType } from '@features/ricerca-atti/models/atto-search-type.enum';
 import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
 import { BaseRicercaComponent } from '@features/ricerca-atti/shared/base-ricerca/base-ricerca.component';
+import { StrutturaAutocompleteComponent } from '@features/ricerca-atti/shared/struttura-autocomplete/struttura-autocomplete.component';
 import { ListItem } from '@models/types/list-item.type';
 import { HasFunctionalityDirective } from '@providers/directives/has-functionality.directive';
 import { selectCercaAtto } from '@store/selectors/atto.selector';
@@ -19,7 +20,7 @@ import { Nv12VediTuttiViewService } from './services/nv12-vedi-tutti.view.servic
 
 @Component({
   selector: 'app-nv12-vedi-tutti',
-  imports: [TableComponent, ReactiveFormsModule, CommonModule, HasFunctionalityDirective],
+  imports: [TableComponent, ReactiveFormsModule, CommonModule, HasFunctionalityDirective, StrutturaAutocompleteComponent],
   templateUrl: './nv12-vedi-tutti.component.html',
   styleUrl: './nv12-vedi-tutti.component.scss',
   providers: [Nv12VediTuttiViewService],
@@ -34,19 +35,16 @@ export default class Nv12VediTuttiComponent extends BaseRicercaComponent impleme
 
   attoStates$: Observable<ListItem[]>;
   attoTypes$: Observable<ListItem[]>;
-  strutture$: Observable<ListItem[]>;
 
-  constructor(dialogService: DialogService) {
-    super(dialogService);
+  constructor() {
+    super(inject(DialogService));
     this.attoSearchType = AttoSearchType.NONVALIDATI_I_II_TUTTI;
     this.form = this.#viewService.getEmptyForm();
     this.attoStates$ = this.store.select(selectStati_atto);
     this.attoTypes$ = this.store.select(selectTypes);
-    this.strutture$ = this.store.select(selectStrutture);
   }
 
   ngOnInit(): void {
-    this.store.dispatch(GestioneAttoActions.getStrutture({}));
     this.store.dispatch(GestioneAttoActions.getTypes());
     this.store.dispatch(GestioneAttoActions.getStatiAtto({ attoSearchType: this.attoSearchType }));
   }

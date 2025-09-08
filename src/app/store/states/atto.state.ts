@@ -12,4 +12,5 @@ export type AttoState = {
   actionExecuted?: boolean;
   act_attachments?: AllegatiAtto[];
   enti_autocomplete: Record<string, Record<string, ListItem[]>>;
+  strutture_autocomplete: Record<string, ListItem[]>;
 };

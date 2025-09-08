@@ -22,8 +22,9 @@ export class BreadcrumbComponent implements OnInit {
     '/validati-I-II/vedi-tutti': '/atti-validati',
     '/validati-I-II/validati': '/atti-validati/atti-parte-I-II',
     '/validati-I-II/associati': '/atti-validati/atti-parte-I-II',
+    '/validati-III-IV/associati': '/atti-validati/atti-parte-III-IV',
     '/validati-III-IV/vedi-tutti': '/atti-validati',
-    '/validati-III-IV/validati': '/atti-validati',
+    '/validati-III-IV/validati': '/atti-validati/atti-parte-III-IV',
     '/atti-validati/atti-parte-I-II': '/atti-validati',
     '/atti-validati/atti-parte-III-IV': '/atti-validati',
     '/atti-non-validati': '/dashboard-burv',
@@ -58,6 +59,8 @@ export class BreadcrumbComponent implements OnInit {
     '/validati-I-II/vedi-tutti': 'Validati I-II',
     '/validati-I-II/validati': 'Validati',
     '/validati-I-II/associati': 'Associati',
+    '/validati-III-IV/validati': 'Validati',
+    '/validati-III-IV/associati': 'Associati',
     '/validati-III-IV/vedi-tutti': 'Validati III-IV',
     '/atti-non-validati/atti-parte-I-II': 'Parte I-II',
     '/atti-non-validati/atti-parte-III-IV': 'Parte III-IV',
@@ -197,19 +200,27 @@ export class BreadcrumbComponent implements OnInit {
         try {
           const previousTrail = JSON.parse(previous);
 
-          // Evito doppioni se l'ultimo è già lo stesso
+          // Etichetta dell'ultimo e del penultimo
           const lastLabel = previousTrail[previousTrail.length - 1]?.label;
+          const beforeLastLabel = previousTrail[previousTrail.length - 2]?.label;
+
+          if (beforeLastLabel === dynamicLabel) {
+            // rimuovo l'ultimo
+            previousTrail.pop();
+            return previousTrail;
+          }
+
           if (lastLabel === dynamicLabel) {
             return previousTrail;
           }
 
+          // Caso normale: aggiungo in fondo
           return [...previousTrail, { label: dynamicLabel, url: fullUrl }];
         } catch (e) {
           console.error('Errore nel parsing della breadcrumb precedente:', e);
         }
       }
 
-      // 👉 Caso senza history: forzo almeno Home + pagina attuale
       return [
         { label: this.breadcrumbLabels['/dashboard-burv'], url: '/dashboard-burv' },
         { label: dynamicLabel, url: fullUrl },
