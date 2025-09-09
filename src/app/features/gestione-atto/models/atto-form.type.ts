@@ -174,7 +174,7 @@ export type SorForm = {
 
 export type PasPviaForm = {
   codice_fatturazione: FormControl<number | undefined>;
-  cod_uni: FormControl<string>;
+  cod_uni_ou: FormControl<string>;
   note_ou: FormControl<string>;
   cig: FormControl<string | null>;
   cup: FormControl<string | null>;
@@ -198,7 +198,7 @@ export type ConcorsoForm = {
   ente_autore_type: FormControl<number | null>;
   codice_fatturazione: FormControl<number | undefined>;
   // Codice ufficio
-  cod_uni: FormControl<string | null>;
+  cod_uni_ou: FormControl<string | null>;
   // Pec
   note_ou: FormControl<string | null>;
   cig: FormControl<string | null>;
@@ -227,7 +227,7 @@ export type AppaltiForm = {
   ente_autore_type: FormControl<number | null>;
   codice_fatturazione: FormControl<number | undefined>;
   // Codice ufficio
-  cod_uni: FormControl<string | null>;
+  cod_uni_ou: FormControl<string | null>;
   // Pec
   note_ou: FormControl<string | null>;
   cig: FormControl<string | null>;
@@ -254,7 +254,7 @@ export type EsitiGaraForm = {
   ente_autore_type: FormControl<number | null>;
   codice_fatturazione: FormControl<number | undefined>;
   // Codice ufficio
-  cod_uni: FormControl<string | null>;
+  cod_uni_ou: FormControl<string | null>;
   // Pec
   note_ou: FormControl<string | null>;
   cig: FormControl<string | null>;
@@ -284,7 +284,7 @@ export type AvvisiForm = {
   struttura_code: FormControl<string | null>;
   codice_fatturazione: FormControl<number | undefined>;
   // Codice ufficio
-  cod_uni: FormControl<string | null>;
+  cod_uni_ou: FormControl<string | null>;
   // Pec
   note_ou: FormControl<string | null>;
   cig: FormControl<string | null>;

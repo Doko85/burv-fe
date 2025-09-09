@@ -36,7 +36,7 @@ export const GestioneAttoActions = createActionGroup({
     CheckActNumberIsValid: props<{ act_number_valid: boolean }>(),
     CheckActDate: props<{ atto_request: ActCheckNumberDate }>(),
     CheckActDateIsValid: props<{ act_date_valid: boolean }>(),
-    SaveAtto: props<{ atto_request: AttoRequest; attachments: FileItem[]; action?: 'save' | 'validate' | null }>(),
+    SaveAtto: props<{ atto_request: AttoRequest; attachments: FileItem[]; action?: 'save' | 'validate' | 'send' | null }>(),
     SaveAttoSuccess: props<{ atto_id: number }>(),
     GetFormule: props<{ filter: AzioneFormureRequest }>(),
     GetFormuleSuccess: props<{ formule: DefaultField[] }>(),
