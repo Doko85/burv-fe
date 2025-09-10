@@ -60,11 +60,7 @@
                   </div>
                   <div class="col-md-4">
                     <label class="input-title">Struttura</label>
-                    <select formControlName="idStruttura" class="form-select burv-filter-select">
-                      @for (struttura of strutture$ | async; track struttura.code) {
-                        <option [ngValue]="struttura.value">{{ struttura.text }}</option>
-                      }
-                    </select>
+                    <app-struttura-autocomplete context="idStruttura" formControlName="idStruttura" />
                   </div>
                   <div class="col-md-4">
                     <label class="input-title">Numero Atto</label>

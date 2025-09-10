@@ -13,3 +13,7 @@ export enum SecondLevelKey {
   ATTI_PARTE_I_E_II = 1,
   ATTI_PARTE_III_E_IV,
 }
+
+export type DashboardBollettiniFilter = {
+  lst_idsState?: number[];
+};

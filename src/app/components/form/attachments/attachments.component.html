@@ -1,6 +1,6 @@
 <section class="attachments">
   <article class="file-upload-header py-3 w-100">
-    <input type="file" hidden #fileInput (change)="onSelectedFiles($event)" [accept]="accept()" [multiple]="true" />
+    <input type="file" hidden #fileInput (change)="onSelectedFiles($event)" [accept]="accept()" [multiple]="multiple()" />
     <button type="button" tabindex="-1" class="btn btn-outline-secondary w-25 d-flex justify-content-between align-items-center" (click)="fileInput.click()">
       Scegli files <i class="pi pi-upload ms-3"></i>
     </button>

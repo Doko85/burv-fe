@@ -1,10 +1,10 @@
 import { TableComponent } from '@components/layout/table/table.component';
-import { selectEnti_inserzionista, selectStati_atto, selectTypes } from '@features/gestione-atto/store';
+import { selectStati_atto, selectTypes } from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { AttoSearchType } from '@features/ricerca-atti/models/atto-search-type.enum';
 import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
 import { BaseRicercaComponent } from '@features/ricerca-atti/shared/base-ricerca/base-ricerca.component';
-import { EnteInserzionistaAutocompleteComponent } from '@features/ricerca-atti/shared/ente-inserzionista-autocomplete/ente-inserzionista-autocomplete.component';
+import { EnteAutocompleteComponent } from '@features/ricerca-atti/shared/ente-autocomplete/ente-autocomplete.component';
 import { ListItem } from '@models/types/list-item.type';
 import { HasFunctionalityDirective } from '@providers/directives/has-functionality.directive';
 import { selectCercaAtto } from '@store/selectors/atto.selector';
@@ -21,7 +21,7 @@ import { NV34VediTuttiForm } from './types/nv34-vedi-tutti-form.type';
 
 @Component({
   selector: 'app-nv34-vedi-tutti',
-  imports: [TableComponent, ReactiveFormsModule, CommonModule, EnteInserzionistaAutocompleteComponent, HasFunctionalityDirective],
+  imports: [TableComponent, ReactiveFormsModule, CommonModule, EnteAutocompleteComponent, HasFunctionalityDirective],
   templateUrl: './nv34-vedi-tutti.component.html',
   styleUrl: './nv34-vedi-tutti.component.scss',
   providers: [NV34VediTuttiViewService, DialogService],
@@ -36,21 +36,18 @@ export default class Nv34VediTuttiComponent extends BaseRicercaComponent impleme
 
   attoTypes$: Observable<ListItem[]>;
   attoStates$: Observable<ListItem[]>;
-  entiInserzionista$: Observable<Record<string, ListItem[]>>;
 
-  constructor(dialogService: DialogService) {
-    super(dialogService);
+  constructor() {
+    super(inject(DialogService));
     this.attoSearchType = AttoSearchType.NONVALIDATI_III_IV_TUTTI;
     this.form = this.#viewService.getEmptyForm();
     this.attoTypes$ = this.store.select(selectTypes);
     this.attoStates$ = this.store.select(selectStati_atto);
-    this.entiInserzionista$ = this.store.select(selectEnti_inserzionista);
   }
 
   ngOnInit(): void {
     this.store.dispatch(GestioneAttoActions.getTypes());
     this.store.dispatch(GestioneAttoActions.getStatiAtto({ attoSearchType: this.attoSearchType }));
-    this.store.dispatch(GestioneAttoActions.getAllEntiInserzionista({ query: '' }));
   }
 
   ngAfterViewInit(): void {

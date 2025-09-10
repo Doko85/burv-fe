@@ -1,11 +1,11 @@
 import { createPaginator } from '@components/layout/paginator/models/paginator.view';
 import { TableComponent } from '@components/layout/table/table.component';
-import { selectEnti_inserzionista, selectTypes } from '@features/gestione-atto/store';
+import { selectTypes } from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { AttoSearchType } from '@features/ricerca-atti/models/atto-search-type.enum';
 import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
 import { BaseRicercaComponent } from '@features/ricerca-atti/shared/base-ricerca/base-ricerca.component';
-import { EnteInserzionistaAutocompleteComponent } from '@features/ricerca-atti/shared/ente-inserzionista-autocomplete/ente-inserzionista-autocomplete.component';
+import { EnteAutocompleteComponent } from '@features/ricerca-atti/shared/ente-autocomplete/ente-autocomplete.component';
 import { Roles } from '@models/roles';
 import { ListItem } from '@models/types/list-item.type';
 import { HasFunctionalityDirective } from '@providers/directives/has-functionality.directive';
@@ -23,7 +23,7 @@ import { NV34BozzaForm } from './types/nv34-bozza-form.type';
 
 @Component({
   selector: 'app-nv34-bozza',
-  imports: [TableComponent, ReactiveFormsModule, CommonModule, HasFunctionalityDirective, EnteInserzionistaAutocompleteComponent],
+  imports: [TableComponent, ReactiveFormsModule, CommonModule, HasFunctionalityDirective, EnteAutocompleteComponent],
   templateUrl: './nv34-bozza.component.html',
   styleUrl: './nv34-bozza.component.scss',
   providers: [Nv34BozzaViewService, DialogService],
@@ -36,7 +36,6 @@ export default class Nv34BozzaComponent extends BaseRicercaComponent implements 
   form!: FormGroup<NV34BozzaForm>;
 
   attoTypes$: Observable<ListItem[]>;
-  entiInserzionista$: Observable<Record<string, ListItem[]>>;
 
   get isAdmin(): boolean {
     const userRoleCode = this.userSessionService.selectedRole()?.code.toLocaleLowerCase();
@@ -47,19 +46,15 @@ export default class Nv34BozzaComponent extends BaseRicercaComponent implements 
     return this.userSessionService.selectedRole()?.code.toLocaleLowerCase() === Roles.NEW_INSERZIONISTA.toLocaleLowerCase();
   }
 
-  constructor(dialogService: DialogService) {
-    super(dialogService);
+  constructor() {
+    super(inject(DialogService));
     this.form = this.#viewService.getEmptyForm(this.isAdmin);
     this.attoTypes$ = this.store.select(selectTypes);
-    this.entiInserzionista$ = this.store.select(selectEnti_inserzionista);
     this.attoSearchType = this.isAdmin ? AttoSearchType.NONVALIDATI_III_IV_BOZZA : AttoSearchType.INSERZIONISTI_BOZZA;
   }
 
   ngOnInit(): void {
     this.store.dispatch(GestioneAttoActions.getTypes());
-    if (this.isAdmin) {
-      this.store.dispatch(GestioneAttoActions.getAllEntiInserzionista({ query: '' }));
-    }
   }
 
   ngAfterViewInit(): void {

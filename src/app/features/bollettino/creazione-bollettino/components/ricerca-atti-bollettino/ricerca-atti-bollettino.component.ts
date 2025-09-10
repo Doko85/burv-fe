@@ -16,7 +16,7 @@ import { Component, computed, inject, OnInit, TemplateRef, viewChild } from '@an
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 import { DynamicDialogConfig } from 'primeng/dynamicdialog';
-import { Observable, tap } from 'rxjs';
+import { Observable } from 'rxjs';
 
 import { CreazioneBollettinoViewService } from '../../services/creazione-bolletino-view.service';
 import { RicercaAttiBollettinoConfig } from './types/ricerca-atti-bollettino-config.type';
@@ -68,16 +68,17 @@ export class RicercaAttiBollettinoComponent extends BaseRicercaBollettinoCompone
     this.entiInserzionista$ = this.store.select(selectEnti_inserzionista);
     this.materia$ = this.store.select(selectMateria);
     this.attoIntegrale$ = this.store.select(selectAtto_integrale);
-    this.results$ = this.store.select(selectAttiAssociabili).pipe(
-      tap((data) => {
-        data?.values.forEach((item) => {
-          const existingItem = this.config.data?.selectedItems.find((selected) => selected.codInternoAtto === item.codInternoAtto);
-          if (existingItem) {
-            this.tableRef()?.selectedItems.push(existingItem);
-          }
-        });
-      }),
-    );
+    this.results$ = this.store.select(selectAttiAssociabili);
+    // .pipe(
+    //   tap((data) => {
+    //     data?.values.forEach((item) => {
+    //       const existingItem = this.config.data?.selectedItems.find((selected) => selected.codInternoAtto === item.codInternoAtto);
+    //       if (existingItem) {
+    //         this.tableRef()?.selectedItems.push(existingItem);
+    //       }
+    //     });
+    //   }),
+    // );
   }
 
   ngOnInit() {
@@ -103,16 +104,17 @@ export class RicercaAttiBollettinoComponent extends BaseRicercaBollettinoCompone
     const { idAtto, attoType, oggetto, numAtto, dataInvioAtto, materiaId, strutturaCode, dataAtto, isAttoIntegrale, enteInserzionistaCode, dataInsertAtto } =
       this.form.getRawValue();
 
-    this.request = {
-      attoAssociableSearchType: AttiAssociabiliSearch.VALIDATI_PARTE_I_II_TUTTI,
-      attoType: attoType ? Number(attoType) : undefined,
-      numAtto: numAtto ? Number(numAtto) : undefined,
-      dataInvioAtto: dataInvioAtto ? new Date(dataInvioAtto) : undefined,
-      idAtto: idAtto ? Number(idAtto) : undefined,
-      enteInserzionistaCode: enteInserzionistaCode ? Number(enteInserzionistaCode) : undefined,
-      oggetto: oggetto || undefined,
-      materiaId: materiaId ? Number(materiaId) : undefined,
-    };
+    if (this.config.data)
+      this.request = {
+        attoAssociableSearchType: this.config.data?.request.attoAssociableSearchType,
+        attoType: attoType ? Number(attoType) : undefined,
+        numAtto: numAtto ? Number(numAtto) : undefined,
+        dataInvioAtto: dataInvioAtto ? new Date(dataInvioAtto) : undefined,
+        idAtto: idAtto ? Number(idAtto) : undefined,
+        enteInserzionistaCode: enteInserzionistaCode ? Number(enteInserzionistaCode) : undefined,
+        oggetto: oggetto || undefined,
+        materiaId: materiaId ? Number(materiaId) : undefined,
+      };
 
     if (this.request) {
       if (this.type() === AttiAssociabiliSearch.VALIDATI_PARTE_I_II_TUTTI) {

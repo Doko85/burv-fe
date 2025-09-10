@@ -6,6 +6,8 @@ const INIT_STATE: AttoState = {
   history: undefined,
   tariffario: undefined,
   act_attachments: undefined,
+  enti_autocomplete: {},
+  strutture_autocomplete: {},
 };
 
 export const attoReducers = createReducer(
@@ -16,4 +18,18 @@ export const attoReducers = createReducer(
   on(AttoActions.viewActHistorySuccess, (state, { history }) => ({ ...state, history })),
   on(AttoActions.setActionExecuted, (state, { actionExecuted }) => ({ ...state, actionExecuted })),
   on(AttoActions.getActAttachemntsSuccess, (state, { act_attachments }) => ({ ...state, act_attachments })),
+  on(AttoActions.getEntiAutocompleteSuccess, (state, { enti_autocomplete }) => ({
+    ...state,
+    enti_autocomplete: {
+      ...state.enti_autocomplete,
+      ...enti_autocomplete,
+    },
+  })),
+  on(AttoActions.getStruttureAutocompleteSuccess, (state, { strutture_autocomplete }) => ({
+    ...state,
+    strutture_autocomplete: {
+      ...state.strutture_autocomplete,
+      ...strutture_autocomplete,
+    },
+  })),
 );

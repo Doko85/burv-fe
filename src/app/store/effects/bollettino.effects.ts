@@ -1,15 +1,19 @@
 import { Actions, createEffect, ofType } from '@ngrx/effects';
+import { Store } from '@ngrx/store';
 import { BollettinoHttpService } from '@providers/services/http/bollettino-http.service';
 import { BollettinoActions } from '@store/actions/bollettino.actions';
+import { selectStatiBollettino } from '@store/selectors/bollettino.selector';
 
+import { HttpResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 
-import { map, switchMap } from 'rxjs';
+import { map, of, switchMap, withLatestFrom } from 'rxjs';
 
 @Injectable()
 export class BollettinoEffects {
   readonly #actions = inject(Actions);
   readonly #httpService = inject(BollettinoHttpService);
+  readonly #store = inject(Store);
 
   bollettiniDaFirmare$ = createEffect(() => {
     return this.#actions.pipe(
@@ -25,8 +29,10 @@ export class BollettinoEffects {
   tipologiaBollettino$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(BollettinoActions.getTipologiaBollettino),
-      switchMap(() =>
-        this.#httpService.getTipologiaBollettino().pipe(map((tipologiaBollettino) => BollettinoActions.getTipologiaBollettinoSuccess({ tipologiaBollettino }))),
+      switchMap(({ idtypebollettino }) =>
+        this.#httpService
+          .getTipologiaBollettino(idtypebollettino)
+          .pipe(map((tipologiaBollettino) => BollettinoActions.getTipologiaBollettinoSuccess({ tipologiaBollettino }))),
       ),
     );
   });
@@ -117,6 +123,47 @@ export class BollettinoEffects {
     return this.#actions.pipe(
       ofType(BollettinoActions.getTrimestri),
       switchMap(() => this.#httpService.getTrimestri().pipe(map((trimestri) => BollettinoActions.getTrimestriSuccess({ trimestri })))),
+    );
+  });
+
+  states$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(BollettinoActions.getStatiBollettino),
+      withLatestFrom(this.#store.select(selectStatiBollettino)),
+      switchMap(([, statiBollettino]) => {
+        if (statiBollettino?.length) {
+          return of(BollettinoActions.getStatiBollettinoSuccess({ statiBollettino }));
+        } else {
+          return this.#httpService.getStatiBollettino().pipe(map((statiBollettino) => BollettinoActions.getStatiBollettinoSuccess({ statiBollettino })));
+        }
+      }),
+    );
+  });
+
+  bollettini$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(BollettinoActions.getRicercaBollettini),
+      switchMap(({ request }) =>
+        this.#httpService.getRicercaBollettini(request).pipe(map((ricercaBollettini) => BollettinoActions.getRicercaBollettiniSuccess({ ricercaBollettini }))),
+      ),
+    );
+  });
+
+  previewPdfById$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(BollettinoActions.previewPdfById),
+      switchMap(({ bollettino }) =>
+        this.#httpService.previewPdfById(bollettino).pipe(map((response: HttpResponse<Blob>) => BollettinoActions.previewPdfSuccess({ response }))),
+      ),
+    );
+  });
+
+  previewHtmlById$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(BollettinoActions.previewHtmlById),
+      switchMap(({ bollettino }) =>
+        this.#httpService.previewHtmlById(bollettino).pipe(map((response: HttpResponse<Blob>) => BollettinoActions.previewHtmlSuccess({ response }))),
+      ),
     );
   });
 }

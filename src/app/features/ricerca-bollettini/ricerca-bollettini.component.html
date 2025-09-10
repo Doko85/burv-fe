@@ -1,0 +1,119 @@
+<section class="d-flex flex-column g-3 p-3">
+  <h2>Cerca Bollettino {{ state() && selectedState().text ? '- ' + selectedState().text : '' }}</h2>
+  @if (form) {
+    <form [formGroup]="form">
+      <div>
+        <div class="row">
+          <div class="col-md-4">
+            <label class="input-title">Numero</label>
+            <input type="text" class="form-control hide-arrows" formControlName="numBurv" />
+          </div>
+          <div class="col-md-4">
+            <label class="input-title">Descrizione</label>
+            <input type="text" class="form-control" formControlName="descrizione" />
+          </div>
+          <div class="col-md-4">
+            <label class="input-title">Tipologia</label>
+            <select formControlName="lst_idsTipology" class="form-select burv-filter-select">
+              @let types = types$ | async;
+              @for (tipologia of types; track tipologia.id) {
+                <option [value]="tipologia.id">{{ tipologia.descrizioneTipologia }}</option>
+              }
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="input-title">Data di Pubblicazione</label>
+            <input type="date" class="form-control" formControlName="datePublish" />
+          </div>
+          @if (!state()) {
+            <div class="col-md-4">
+              <label class="input-title">Stato</label>
+              <select formControlName="lst_idsState" class="form-select burv-filter-select">
+                @for (stato of states(); track stato.value) {
+                  <option [value]="stato.value">{{ stato.text }}</option>
+                } @empty {
+                  <option disabled>Nessuno stato disponibile</option>
+                }
+              </select>
+            </div>
+          }
+        </div>
+      </div>
+    </form>
+
+    <div class="filter-actions">
+      <button type="button" class="btn btn-custom btn-action" (click)="search()" title="Cerca" [disabled]="formIsEmpty">Filtra</button>
+      <button type="button" class="btn btn-custom btn-outline-secondary" (click)="reset()">Reset</button>
+    </div>
+  }
+</section>
+
+<section>
+  @if (bollettini$ | async; as bollettini) {
+    <app-table
+      [columns]="columns"
+      [data]="bollettini.values"
+      [totalCount]="bollettini.totalCount"
+      [actionsTemplate]="actionsTemplate"
+      [selectable]="false"
+      elementDiscriminator="idAtto"
+      (paginatorChange)="onPageChanged($event)" />
+  }
+</section>
+
+<!-- #region templates -->
+<ng-template #dataTpl let-row>
+  {{ row.dataPubblicazione | customDate }}
+</ng-template>
+
+<ng-template #invioConservazioneTpl let-row>
+  @if (row.statoId === 11 || row.statoId === 16) {
+    @if (row.esitoInvioConservazione === 'ok') {
+      <i class="text-success pi pi-verified" title="Inviato in conservazione"></i>
+    } @else if (row.esitoInvioConservazione === 'ko') {
+      <i class="text-danger pi pi-times" title="Errore invio"></i>
+    } @else {
+      <i class="text-secondary pi pi-pause" title="Non ancora inviato"></i>
+    }
+  }
+</ng-template>
+
+<ng-template #actionsTemplate let-row>
+  <ul class="list-unstyled d-flex justify-content-end align-items-center mb-0">
+    @for (azione of row.azioniStatoIcon; track azione.ordine) {
+      <!-- Invio in conservazione verrà gestito tramite apposita colonna con l'esito -->
+      @if (azione.azioneDescr !== 'Conservazione') {
+        <li class="p-1 me-3">
+          <p-button
+            (click)="$event.stopPropagation(); handleClickAction(azione, row)"
+            [icon]="getActionClass(azione)"
+            [title]="azione.helpLabelAzione"
+            severity="secondary"
+            class="bollettino-actions-button"
+            [rounded]="true"
+            [outlined]="true" />
+        </li>
+      }
+    }
+
+    @if (row.azioniStatoDdl.length) {
+      <p-menu #menu [model]="getBollettinoMenuItems(row)" [popup]="true" appendTo="body" title="Altre azioni" (onShow)="onMenuShow(menu)" />
+      <p-button
+        (click)="$event.stopPropagation(); menu.toggle($event)"
+        icon="pi pi-ellipsis-v"
+        class="bollettino-actions-button"
+        severity="secondary"
+        [rounded]="true"
+        [outlined]="true" />
+    }
+    <!-- <select class="form-select burv-filter-select" (change)="$event.stopPropagation(); handleChangeAction($event, row)">
+      <option disabled selected>Altre azioni</option>
+      @for (azione of row.azioniStatoDdl; track azione.ordine) {
+        <option [value]="azione.azioneDescr" [title]="azione.helpLabelAzione">{{ azione.azioneDescr }}</option>
+      } @empty {
+        <option disabled>Nessuno stato disponibile</option>
+      }
+    </select> -->
+  </ul>
+</ng-template>
+<!-- #endregion templates -->

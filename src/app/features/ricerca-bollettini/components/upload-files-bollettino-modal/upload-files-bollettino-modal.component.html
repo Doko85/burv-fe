@@ -1,0 +1,97 @@
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <section class="row g-3">
+    <article class="col-12">
+      <h6>Motivazione opzionale delle modifiche</h6>
+      <app-ckeditor4-wrapper [form]="form" fieldName="notes" />
+    </article>
+    <article class="col-12">
+      <section class="attachments">
+        <article class="file-upload-header py-3 w-100">
+          <h6>Caricamento documento</h6>
+          <input type="file" hidden #fileInput (change)="onFileChange($event)" [accept]="accept()" />
+          <button
+            type="button"
+            tabindex="-1"
+            class="btn btn-outline-secondary w-25 d-flex justify-content-between align-items-center"
+            (click)="fileInput.click()">
+            Scegli file <i class="pi pi-upload ms-3"></i>
+          </button>
+          <!-- <small class="fst-italic text-secondary pt-2"
+            >Seleziona uno o più files da caricare, la dimensione massima consentita per ogni file è di {{ maxFileSize() | filesize }}</small
+          > -->
+        </article>
+        <!-- @if (errors.size?.length) {
+          <ng-container *ngTemplateOutlet="fileUploadError; context: { $implicit: errors.size, type: 'size' }"></ng-container>
+        }
+        @if (errors.extension?.length) {
+          <ng-container *ngTemplateOutlet="fileUploadError; context: { $implicit: errors.extension, type: 'extension' }"></ng-container>
+        }
+        @if (errors.maxFiles?.length) {
+          <ng-container *ngTemplateOutlet="fileUploadError; context: { $implicit: errors.maxFiles, type: 'maxFiles' }"></ng-container>
+        }
+
+        <ng-template #fileUploadError let-errors let-type="type">
+          @for (error of errors; track error.name) {
+            <article
+              class="alert alert-danger alert-dismissible fade show my-1"
+              role="alert"
+              style="background-size: 1.75rem; padding: 0.5rem 1rem; padding-left: 4rem">
+              <p class="mb-0">
+                @if (type === 'size') {
+                  <strong>Attenzione</strong> Dimensione del file non corretta.
+                } @else if (type === 'extension') {
+                  <strong>Attenzione</strong> Estensione del file non consentita.
+                } @else if (type === 'maxFiles') {
+                  <strong>Attenzione</strong> Limite raggiunto dei files da poter caricare.
+                }
+              </p>
+              <span style="font-size: 1rem">
+                @if (type === 'size') {
+                  Il file <strong>{{ error.name }}</strong> supera le dimensioni consentite di {{ maxFileSize() | filesize }}
+                } @else if (type === 'extension') {
+                  Non è possibile caricare il file <strong>{{ error.name }}</strong> perché ha un'estensione diversa da quelle consentite.
+                } @else if (type === 'maxFiles') {
+                  Elimina il file <strong>{{ error.name }}</strong> e salva il tuo lavoro.
+                }
+              </span>
+              <button type="button" class="btn-close" aria-label="Chiudi avviso" (click)="$event.preventDefault(); onRemoveError($index, type)"></button>
+            </article>
+          }
+        </ng-template> -->
+        @if (fileInput.files?.length) {
+          <article class="file-upload-table">
+            <table>
+              <thead>
+                <tr>
+                  <th class="text-start">File</th>
+                  <th>Dimensione</th>
+                  <th>Azioni</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (item of fileInput.files; track item) {
+                  <tr>
+                    <td>{{ item.name }}</td>
+                    <td style="text-align: center">{{ item.size | filesize }}</td>
+                    <td style="text-align: center">
+                      <i class="pi pi-trash" (click)="fileInput.value = ''" title="Elimina"></i>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </article>
+        }
+      </section>
+
+      <!-- <app-attachments
+        fieldName="attachments"
+        [maxFileSize]="83886080.04"
+        accept="application/pdf;application/vnd.openxmlformats-officedocument.wordprocessingml.document" /> -->
+    </article>
+    <article class="col-12">
+      <button class="btn btn-success me-3" [disabled]="!form.value">Upload</button>
+      <button type="button" class="btn btn-secondary" (click)="dialogRef.close()">Annulla</button>
+    </article>
+  </section>
+</form>

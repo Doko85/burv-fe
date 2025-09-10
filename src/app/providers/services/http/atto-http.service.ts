@@ -6,6 +6,7 @@ import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
 import { ActionResult } from '@models/types/action-result.type';
 import { GridData } from '@models/types/grid-data.type';
+import { ListItem } from '@models/types/list-item.type';
 import { RifiutaAtto } from '@models/types/rifiuta-atto-type';
 import { StoricoAtto } from '@models/types/storico-atto.type';
 import { TariffarioGenericoAtto } from '@models/types/tariffario-generico-atto.type';
@@ -196,5 +197,20 @@ export class AttoHttpService {
 
   getActAttachments(id: number): Observable<AllegatiAtto[]> {
     return this.#http.get<AllegatiAtto[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/${id}/attachments`);
+  }
+
+  getEntiAutocomplete(query = '', filterOnlyCode?: boolean, type_ente?: number): Observable<Record<string, ListItem[]>> {
+    const params = new HttpParams()
+      .append('query', query)
+      .append('type_ente', type_ente ?? '')
+      .append('filterOnlyCode', filterOnlyCode ?? false);
+    return this.#http.get<Record<string, ListItem[]>>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/GetAllEntiAsync`, { params });
+  }
+
+  getStrutture(idTipoAtto_DefaultStructure?: number, filter?: string): Observable<ListItem[]> {
+    return this.#http.post<ListItem[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/GetStruttureDDLAsync`, {
+      idTipoAtto_DefaultStructure,
+      filter,
+    });
   }
 }

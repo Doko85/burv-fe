@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 import { ButtonModule } from 'primeng/button';
@@ -13,7 +13,7 @@ import { ConfirmDialogConfig } from './types/confirm-dialog-config.type';
   templateUrl: './confirm-dialog.component.html',
   styleUrl: './confirm-dialog.component.scss',
 })
-export class ConfirmDialogComponent {
+export class ConfirmDialogComponent implements OnInit {
   readonly config: DynamicDialogConfig<ConfirmDialogConfig> = inject(DynamicDialogConfig);
   readonly ref: DynamicDialogRef = inject(DynamicDialogRef);
 
@@ -23,6 +23,11 @@ export class ConfirmDialogComponent {
 
   selected = false;
 
+  ngOnInit(): void {
+    if (this.data?.selectable) {
+      this.selected = this.data.selectionInitialValue ?? false;
+    }
+  }
   accept() {
     if (this.data?.confirm) {
       this.data.confirm(this.data?.selectable ? this.selected : undefined);

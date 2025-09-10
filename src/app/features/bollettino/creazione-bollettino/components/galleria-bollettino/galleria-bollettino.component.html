@@ -24,11 +24,25 @@
   @if (totalPages > 1) {
     <nav aria-label="Paginazione Galleria">
       <ul class="pagination justify-content-center">
+        <!-- Precedente -->
         <li class="page-item" [class.disabled]="currentPage === 1">
           <button class="page-link" (click)="prevPage()">«</button>
         </li>
 
-        @for (page of pages; track $index) {
+        <!-- Primo + "..." -->
+        @if (visiblePages[0] > 1) {
+          <li class="page-item">
+            <button class="page-link" (click)="goToPage(1)">1</button>
+          </li>
+        }
+        @if (visiblePages[0] > 2) {
+          <li class="page-item disabled">
+            <span class="page-link">…</span>
+          </li>
+        }
+
+        <!-- Pagine visibili -->
+        @for (page of visiblePages; track $index) {
           <li class="page-item" [class.active]="currentPage === page">
             <button class="page-link" (click)="goToPage(page)">
               {{ page }}
@@ -36,6 +50,19 @@
           </li>
         }
 
+        <!-- Ultimo + "..." -->
+        @if (visiblePages[visiblePages.length - 1] < totalPages - 1) {
+          <li class="page-item disabled">
+            <span class="page-link">…</span>
+          </li>
+        }
+        @if (visiblePages[visiblePages.length - 1] < totalPages) {
+          <li class="page-item">
+            <button class="page-link" (click)="goToPage(totalPages)">{{ totalPages }}</button>
+          </li>
+        }
+
+        <!-- Successivo -->
         <li class="page-item" [class.disabled]="currentPage === totalPages">
           <button class="page-link" (click)="nextPage()">»</button>
         </li>
