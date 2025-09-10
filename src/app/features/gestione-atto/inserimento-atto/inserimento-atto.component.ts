@@ -19,6 +19,7 @@ import { CommonModule } from '@angular/common';
 import { Component, computed, DestroyRef, inject, input, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
 import { CKEditorModule } from 'ckeditor4-angular';
 import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
@@ -89,6 +90,8 @@ export default class InserimentoAttoComponent implements OnInit {
   types = input.required<ListItem[]>();
   attoDetail? = input<AttoDetail>();
   data = input<{ tipo_atto: ListItem } | undefined>();
+
+  private router = inject(Router);
 
   readonly #viewService = inject(GestioneAttoViewService);
   readonly #destroyRef = inject(DestroyRef);
@@ -350,7 +353,8 @@ export default class InserimentoAttoComponent implements OnInit {
       confirmLabel: 'Conferma',
       rejectLabel: 'Annulla',
       confirm: () => {
-        window.history.back();
+        //window.history.back();
+        this.router.navigate(['/inserimento-atto']);
       },
     };
 
