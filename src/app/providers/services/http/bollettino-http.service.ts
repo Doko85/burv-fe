@@ -174,4 +174,9 @@ export class BollettinoHttpService {
       },
     );
   }
+
+  firmaBollettino(id: number, alias: string, pin: string): Observable<boolean> {
+    console.log(alias, pin);
+    return this.#http.post<boolean>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/${id}/FirmaBollettino`, { alias, pin });
+  }
 }

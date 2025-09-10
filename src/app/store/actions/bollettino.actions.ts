@@ -67,5 +67,7 @@ export const BollettinoActions = createActionGroup({
     PreviewPdfByIdSuccess: props<{ response: HttpResponse<Blob> }>(),
     PreviewHtmlById: props<{ bollettino: getPreviewRequest }>(),
     PreviewHtmlByIdSuccess: props<{ response: HttpResponse<Blob> }>(),
+    FirmaBollettino: props<{ id: number; alias: string; pin: string }>(),
+    FirmaBollettinoSuccess: emptyProps(),
   },
 });
