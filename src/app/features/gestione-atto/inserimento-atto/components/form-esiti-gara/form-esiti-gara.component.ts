@@ -58,7 +58,7 @@ export class FormEsitiGaraComponent implements OnInit {
   sottotipo$: Observable<ListItem[]>;
   enteUtente$: Observable<Ente | undefined>;
   codice_fatturazione$: Observable<CodiceFatturazione[]>;
-  codice_fatturazione?: CodiceFatturazione[];
+  codici_fatturazione?: CodiceFatturazione[];
   selectedFatt?: CodiceFatturazione;
   tipo_pagamento$?: Observable<ListItem[]>;
   constructor() {
@@ -102,10 +102,10 @@ export class FormEsitiGaraComponent implements OnInit {
     }
 
     this.codice_fatturazione$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((prefisso_strutture) => {
-      this.codice_fatturazione = prefisso_strutture;
-      this.selectedFatt = this.codice_fatturazione?.find((x) => x.id == this.form().get('codice_fatturazione')!.value);
+      this.codici_fatturazione = prefisso_strutture;
+      this.selectedFatt = this.codici_fatturazione?.find((x) => x.id == this.codice_fatturazione);
       if (this.ente_inserzionista_code === '227') {
-        const new_cod_fatt = this.codice_fatturazione?.find((x) => x.id == -1);
+        const new_cod_fatt = this.codici_fatturazione?.find((x) => x.id == -1);
         if (new_cod_fatt) {
           this.form().get('codice_fatturazione')?.setValue(new_cod_fatt.id);
           this.selectedFatt = new_cod_fatt;
@@ -119,8 +119,8 @@ export class FormEsitiGaraComponent implements OnInit {
       .subscribe({
         next: (value: number) => {
           if (value) {
-            this.selectedFatt = this.codice_fatturazione?.find((x) => x.id == value);
-            this.form().get('cod_uni')?.reset();
+            this.selectedFatt = this.codici_fatturazione?.find((x) => x.id == value);
+            this.form().get('cod_uni_ou')?.reset();
             this.form().get('note_ou')?.reset();
 
             this.form().get('split_payment')?.setValidators([]);
@@ -131,14 +131,35 @@ export class FormEsitiGaraComponent implements OnInit {
             }
             this.form().get('split_payment')?.updateValueAndValidity();
             this.form().get('tipo_pagamento')?.updateValueAndValidity();
+            this.setExtraInfoFattLenght();
           }
         },
       });
 
-    if (this.form().get('codice_fatturazione') && this.codice_fatturazione) {
-      this.selectedFatt = this.codice_fatturazione?.find((x) => x.id == this.form().get('codice_fatturazione')!.value);
+    if (this.codice_fatturazione && this.codici_fatturazione) {
+      this.selectedFatt = this.codici_fatturazione?.find((x) => x.id == this.form().get('codice_fatturazione')!.value);
     }
     this.updateCodFatturazione();
+  }
+
+  extraInfoFattLenght = 0;
+  setExtraInfoFattLenght() {
+    let total = 0;
+    if (this.selectedFatt?.fG_FIELD_CODDESTINATARIO) total++;
+    if (this.selectedFatt?.fG_FIELD_CODUFFICIO) total++;
+    if (this.selectedFatt?.fG_FIELD_NOTE) total++;
+    if (this.selectedFatt?.fG_FIELD_PEC) total++;
+    this.extraInfoFattLenght = total > 0 ? 6 / total : total;
+    this.form().get('cod_uni_ou')?.setValidators([]);
+    switch (this.codice_fatturazione) {
+      case '0':
+      case '-99': {
+        if (this.selectedFatt?.fG_FIELD_CODDESTINATARIO || this.selectedFatt?.fG_FIELD_CODUFFICIO)
+          this.form().get('cod_uni_ou')?.setValidators([Validators.required]);
+        break;
+      }
+    }
+    this.form().get('cod_uni_ou')?.updateValueAndValidity();
   }
 
   getEnti(e: AutoCompleteCompleteEvent) {
@@ -174,5 +195,8 @@ export class FormEsitiGaraComponent implements OnInit {
 
   get ente_inserzionista_code() {
     return this.form().get('ente_inserzionista_code')?.value;
+  }
+  get codice_fatturazione() {
+    return this.form().get('codice_fatturazione')?.value;
   }
 }
