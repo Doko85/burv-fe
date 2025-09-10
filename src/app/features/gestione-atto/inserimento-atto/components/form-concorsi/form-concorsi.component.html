@@ -32,8 +32,8 @@
         <h6 appRequiredAsterisk="codice_fatturazione">Codice Fatturazione</h6>
         <section class="select-wrapper w-100">
           <select formControlName="codice_fatturazione">
-            @let codice_fatturazione = codice_fatturazione$ | async;
-            @for (cod_fatt of codice_fatturazione; track cod_fatt.id) {
+            @let codici_fatturazione = codice_fatturazione$ | async;
+            @for (cod_fatt of codici_fatturazione; track cod_fatt.id) {
               <option [value]="cod_fatt.id">{{ cod_fatt.descrizione }}</option>
             }
           </select>
@@ -41,37 +41,51 @@
       </article>
     </section>
 
-    @if (selectedFatt) {
-      @if (selectedFatt.fG_FIELD_CODUFFICIO) {
-        <section class="col-6">
+    @if (selectedFatt && extraInfoFattLenght) {
+      @if (selectedFatt.fG_FIELD_CODDESTINATARIO) {
+        <section [class]="'col-' + extraInfoFattLenght">
           <article class="form-group">
-            <h6 appRequiredAsterisk="cod_uni">Codice Ufficio</h6>
-            <input type="text" class="form-control" formControlName="cod_uni" />
+            <h6 appRequiredAsterisk="cod_uni_ou">Codice Destinatario</h6>
+            <input type="text" class="form-control" formControlName="cod_uni_ou" />
           </article>
         </section>
-      } @else if (selectedFatt.fG_FIELD_PEC) {
-        <section class="col-6">
+      }
+      @if (selectedFatt.fG_FIELD_CODUFFICIO) {
+        <section [class]="'col-' + extraInfoFattLenght">
           <article class="form-group">
-            <h6 appRequiredAsterisk="cod_uni">Pec</h6>
+            <h6 appRequiredAsterisk="cod_uni_ou">Codice Ufficio</h6>
+            <input type="text" class="form-control" formControlName="cod_uni_ou" />
+          </article>
+        </section>
+      }
+      @if (selectedFatt.fG_FIELD_NOTE) {
+        <section [class]="'col-' + extraInfoFattLenght">
+          <article class="form-group">
+            <h6 appRequiredAsterisk="note_ou">Note</h6>
             <input type="text" class="form-control" formControlName="note_ou" />
           </article>
         </section>
-      } @else if (isCodUniRequired) {
-        <section class="col-6">
+      }
+      @if (selectedFatt.fG_FIELD_PEC) {
+        <section [class]="'col-' + extraInfoFattLenght">
           <article class="form-group">
-            <h6 [ngClass]="{ 'title-desc-alert': cod_uni?.invalid }">
-              Codice
-              <span class="title-desc"
-                >(Il testo supera i 1500 caratteri, limite previsto per le inserzioni gratuite. Per continuare, inserisci un codice di fatturazione o riduci il
-                testo.)*</span
-              >
-            </h6>
-            <input type="text" class="form-control" formControlName="cod_uni" />
+            <h6 appRequiredAsterisk="note_ou">Pec</h6>
+            <input type="text" class="form-control" formControlName="note_ou" />
           </article>
         </section>
-      } @else {
-        <section class="col-6"></section>
       }
+    } @else if (isCodUniRequired) {
+      <section class="col-6">
+        <article class="form-group">
+          <h6 [ngClass]="{ 'title-desc-alert': cod_uni?.invalid }">
+            Codice
+            <span class="title-desc"
+              >(Testo oltre 1500 caratteri, limite per le inserzioni gratuite. Inserisci codice di fatturazione o riduci il testo.)*</span
+            >
+          </h6>
+          <input type="text" class="form-control" formControlName="cod_uni_ou" />
+        </article>
+      </section>
     } @else {
       <section class="col-6"></section>
     }

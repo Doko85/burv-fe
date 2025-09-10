@@ -61,7 +61,7 @@ export class FormAvvisiComponent implements OnInit {
   sottotipo$: Observable<ListItem[]>;
   enteUtente$: Observable<Ente | undefined>;
   codice_fatturazione$: Observable<CodiceFatturazione[]>;
-  codice_fatturazione?: CodiceFatturazione[];
+  codici_fatturazione?: CodiceFatturazione[];
   selectedFatt?: CodiceFatturazione;
   tipo_pagamento$?: Observable<ListItem[]>;
 
@@ -123,9 +123,9 @@ export class FormAvvisiComponent implements OnInit {
     }
 
     this.codice_fatturazione$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((prefisso_strutture) => {
-      this.codice_fatturazione = prefisso_strutture;
+      this.codici_fatturazione = prefisso_strutture;
       if (this.ente_inserzionista_code === '227') {
-        const new_cod_fatt = this.codice_fatturazione?.find((x) => x.id == -1);
+        const new_cod_fatt = this.codici_fatturazione?.find((x) => x.id == -1);
         if (new_cod_fatt) {
           this.form().get('codice_fatturazione')?.setValue(new_cod_fatt.id);
           this.selectedFatt = new_cod_fatt;
@@ -139,7 +139,7 @@ export class FormAvvisiComponent implements OnInit {
       .subscribe({
         next: (value: number) => {
           if (value) {
-            this.selectedFatt = this.codice_fatturazione?.find((x) => x.id == value);
+            this.selectedFatt = this.codici_fatturazione?.find((x) => x.id == value);
 
             this.form().get('split_payment')?.setValidators([]);
             this.form().get('tipo_pagamento')?.setValidators([]);
@@ -149,10 +149,31 @@ export class FormAvvisiComponent implements OnInit {
             }
             this.form().get('split_payment')?.updateValueAndValidity();
             this.form().get('tipo_pagamento')?.updateValueAndValidity();
+            this.setExtraInfoFattLenght();
           }
         },
       });
     this.updateCodFatturazione();
+  }
+
+  extraInfoFattLenght = 0;
+  setExtraInfoFattLenght() {
+    let total = 0;
+    if (this.selectedFatt?.fG_FIELD_CODDESTINATARIO) total++;
+    if (this.selectedFatt?.fG_FIELD_CODUFFICIO) total++;
+    if (this.selectedFatt?.fG_FIELD_NOTE) total++;
+    if (this.selectedFatt?.fG_FIELD_PEC) total++;
+    this.extraInfoFattLenght = total > 0 ? 6 / total : total;
+    this.form().get('cod_uni_ou')?.setValidators([]);
+    switch (this.codice_fatturazione) {
+      case '0':
+      case '-99': {
+        if (this.selectedFatt?.fG_FIELD_CODDESTINATARIO || this.selectedFatt?.fG_FIELD_CODUFFICIO)
+          this.form().get('cod_uni_ou')?.setValidators([Validators.required]);
+        break;
+      }
+    }
+    this.form().get('cod_uni_ou')?.updateValueAndValidity();
   }
 
   getEnti(e: AutoCompleteCompleteEvent) {
@@ -211,10 +232,6 @@ export class FormAvvisiComponent implements OnInit {
     }
   }
 
-  get showCodUfficio() {
-    return this.form().get('codice_fatturazione')?.value == -1;
-  }
-
   get sottotipo() {
     return this.form().get('tipo_Avviso')?.value;
   }
@@ -229,5 +246,9 @@ export class FormAvvisiComponent implements OnInit {
 
   get ente_inserzionista_code() {
     return this.form().get('ente_inserzionista_code')?.value;
+  }
+
+  get codice_fatturazione() {
+    return this.form().get('codice_fatturazione')?.value;
   }
 }

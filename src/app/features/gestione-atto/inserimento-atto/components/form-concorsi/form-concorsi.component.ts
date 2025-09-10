@@ -61,7 +61,7 @@ export class FormConcorsiComponent implements OnInit {
   codice_fatturazione$: Observable<CodiceFatturazione[]>;
   tipo_pagamento$?: Observable<ListItem[]>;
 
-  codice_fatturazione?: CodiceFatturazione[];
+  codici_fatturazione?: CodiceFatturazione[];
   selectedFatt?: CodiceFatturazione;
 
   idEnte?: number;
@@ -128,7 +128,7 @@ export class FormConcorsiComponent implements OnInit {
     }
 
     this.codice_fatturazione$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((prefisso_strutture) => {
-      this.codice_fatturazione = prefisso_strutture;
+      this.codici_fatturazione = prefisso_strutture;
     });
 
     this.form()
@@ -137,7 +137,7 @@ export class FormConcorsiComponent implements OnInit {
       .subscribe({
         next: (value: number) => {
           if (value) {
-            this.selectedFatt = this.codice_fatturazione?.find((x) => x.id == value);
+            this.selectedFatt = this.codici_fatturazione?.find((x) => x.id == value);
 
             this.form().get('split_payment')?.setValidators([]);
             this.form().get('tipo_pagamento')?.setValidators([]);
@@ -147,7 +147,7 @@ export class FormConcorsiComponent implements OnInit {
             }
             this.form().get('split_payment')?.updateValueAndValidity();
             this.form().get('tipo_pagamento')?.updateValueAndValidity();
-            this.setCodUniRequired();
+            this.setExtraInfoFattLenght();
           }
         },
       });
@@ -179,15 +179,39 @@ export class FormConcorsiComponent implements OnInit {
       });
   }
 
+  extraInfoFattLenght = 0;
+  setExtraInfoFattLenght() {
+    let total = 0;
+    if (this.selectedFatt?.fG_FIELD_CODDESTINATARIO) total++;
+    if (this.selectedFatt?.fG_FIELD_CODUFFICIO) total++;
+    if (this.selectedFatt?.fG_FIELD_NOTE) total++;
+    if (this.selectedFatt?.fG_FIELD_PEC) total++;
+    this.extraInfoFattLenght = total > 0 ? 6 / total : total;
+    this.form().get('cod_uni_ou')?.setValidators([]);
+    switch (this.codice_fatturazione) {
+      case '-1': {
+        this.setCodUniRequired();
+        break;
+      }
+      case '0':
+      case '-99': {
+        if (this.selectedFatt?.fG_FIELD_CODDESTINATARIO || this.selectedFatt?.fG_FIELD_CODUFFICIO)
+          this.form().get('cod_uni_ou')?.setValidators([Validators.required]);
+        break;
+      }
+    }
+    this.form().get('cod_uni_ou')?.updateValueAndValidity();
+  }
+
   setCodUniRequired() {
     const codFatt = this.form().get('codice_fatturazione')?.value;
     if (codFatt == '-1') {
       if (this.isCodUniRequired) {
-        this.form().get('cod_uni')?.setValidators([Validators.required]);
+        this.form().get('cod_uni_ou')?.setValidators([Validators.required]);
       } else {
-        this.form().get('cod_uni')?.setValidators([]);
+        this.form().get('cod_uni_ou')?.setValidators([]);
       }
-      this.form().get('cod_uni')?.updateValueAndValidity();
+      this.form().get('cod_uni_ou')?.updateValueAndValidity();
     }
   }
 
@@ -251,5 +275,8 @@ export class FormConcorsiComponent implements OnInit {
 
   get cod_uni() {
     return this.form().get('cod_uni');
+  }
+  get codice_fatturazione() {
+    return this.form().get('codice_fatturazione')?.value;
   }
 }

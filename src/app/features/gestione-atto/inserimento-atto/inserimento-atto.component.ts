@@ -4,6 +4,7 @@ import { ConfirmDialogComponent } from '@components/layout/confirm-dialog/confir
 import { ConfirmDialogConfig } from '@components/layout/confirm-dialog/types/confirm-dialog-config.type';
 import { MessageDialogComponent } from '@components/layout/message-dialog/message-dialog.component';
 import { AttoDetail } from '@features/gestione-atto/models/atto-detail.type';
+import { SendActModalComponent } from '@features/ricerca-atti/components/send-act-modal/send-act-modal.component';
 import { ValidaAssociaComponent } from '@features/ricerca-atti/components/valida-associa/valida-associa.component';
 import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { Roles } from '@models/roles';
@@ -260,30 +261,50 @@ export default class InserimentoAttoComponent implements OnInit {
       .subscribe({
         next: (act_number_valid) => {
           if (act_number_valid) {
-            const attoRequest = this.getAttoRequest(5) as AttoRequest;
+            const attoRequest = this.getAttoRequest(this.isInserzionista ? 4 : 5) as AttoRequest;
             const { numAtto, dtDataAtto } = attoRequest;
             const atto = { numAtto, dtDataAtto, dsOggetto: attoRequest?.dsOggetto, dsTipoAtto: this.tipo_atto?.text } as AttoResponse;
-            this.dialogRef = this.#dialogService.open(ValidaAssociaComponent, {
-              data: {
-                atti: [atto],
-                onConfirm: (numBollettino: number) => {
-                  // TO DO => passare bollettino al servizio per la validazione
-                  // atto.fk = numBollettino;
-                  console.log('Valida e Associa atto al bollettino', numBollettino);
-                  this.#store.dispatch(GestioneAttoActions.saveAtto({ atto_request: attoRequest, attachments: this.fileItems, action: 'validate' }));
-                },
-                onClose: () => {
-                  this.dialogRef?.close();
-                },
-              },
-              header: 'Valida/Associa Atto',
-              width: '70%',
-            });
+            this.dialogRef = this.isInserzionista ? this.getPopupInvia(atto, attoRequest) : this.getPopupValida(atto, attoRequest);
           }
         },
       });
 
     this.logFormErrors(this.form);
+  }
+
+  getPopupValida(atto: AttoResponse, attoRequest: AttoRequest) {
+    return this.#dialogService.open(ValidaAssociaComponent, {
+      data: {
+        atti: [atto],
+        onConfirm: (numBollettino: number) => {
+          // TO DO => passare bollettino al servizio per la validazione
+          // atto.fk = numBollettino;
+          console.log('Valida e Associa atto al bollettino', numBollettino);
+          this.#store.dispatch(GestioneAttoActions.saveAtto({ atto_request: attoRequest, attachments: this.fileItems, action: 'validate' }));
+        },
+        onClose: () => {
+          this.dialogRef?.close();
+        },
+      },
+      header: 'Valida/Associa Atto',
+      width: '70%',
+    });
+  }
+
+  getPopupInvia(atto: AttoResponse, attoRequest: AttoRequest) {
+    return this.#dialogService.open(SendActModalComponent, {
+      data: {
+        atto,
+        confirm: () => {
+          this.#store.dispatch(GestioneAttoActions.saveAtto({ atto_request: { ...attoRequest, sendAct: true }, attachments: this.fileItems, action: 'send' }));
+        },
+        onClose: () => {
+          this.dialogRef?.close();
+        },
+      },
+      header: 'Invia Atto',
+      width: '70%',
+    });
   }
 
   logFormErrors(form: FormGroup, parentKey = ''): void {
@@ -385,6 +406,15 @@ export default class InserimentoAttoComponent implements OnInit {
     }
 
     this.#store.dispatch(GestioneAttoActions.saveAtto({ atto_request: atto as AttoRequest, attachments: this.fileItems, action: 'save' }));
+  }
+
+  async openSendValidate(nextStatus: number) {
+    this.#store.dispatch(GestioneAttoActions.checkActNumberIsValid({ act_number_valid: false }));
+    if (!(await this.handlePartIII_IVDialogMessages())) {
+      return;
+    }
+    const attoRequest = this.getAttoRequest(nextStatus) as AttoRequest;
+    this.#store.dispatch(GestioneAttoActions.checkActNumber({ atto_request: attoRequest, attachments: this.fileItems }));
   }
 
   async validate() {

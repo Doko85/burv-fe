@@ -59,4 +59,11 @@ export class BollettinoActionsEffects {
     },
     { dispatch: false },
   );
+
+  firmaBollettino$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(BollettinoActions.firmaBollettino),
+      switchMap(({ id, alias, pin }) => this.#httpService.firmaBollettino(id, alias, pin).pipe(map(() => BollettinoActions.firmaBollettinoSuccess()))),
+    );
+  });
 }

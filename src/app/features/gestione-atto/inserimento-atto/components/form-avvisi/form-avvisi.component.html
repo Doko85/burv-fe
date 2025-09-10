@@ -41,23 +41,38 @@
       </article>
     </section>
 
-    @if (selectedFatt && (selectedFatt.fG_FIELD_CODUFFICIO || selectedFatt.fG_FIELD_PEC)) {
-      @if (selectedFatt.fG_FIELD_CODUFFICIO) {
-        <section class="col-6">
+    @if (selectedFatt && extraInfoFattLenght) {
+      @if (selectedFatt.fG_FIELD_CODDESTINATARIO) {
+        <section [class]="'col-' + extraInfoFattLenght">
           <article class="form-group">
-            <h6 appRequiredAsterisk="cod_uni">Codice Ufficio</h6>
-            <input type="text" class="form-control" formControlName="cod_uni" />
+            <h6 appRequiredAsterisk="cod_uni_ou">Codice Destinatario</h6>
+            <input type="text" class="form-control" formControlName="cod_uni_ou" />
           </article>
         </section>
-      } @else if (selectedFatt.fG_FIELD_PEC) {
-        <section class="col-6">
+      }
+      @if (selectedFatt.fG_FIELD_CODUFFICIO) {
+        <section [class]="'col-' + extraInfoFattLenght">
           <article class="form-group">
-            <h6 appRequiredAsterisk="cod_uni">Pec</h6>
+            <h6 appRequiredAsterisk="cod_uni_ou">Codice Ufficio</h6>
+            <input type="text" class="form-control" formControlName="cod_uni_ou" />
+          </article>
+        </section>
+      }
+      @if (selectedFatt.fG_FIELD_NOTE) {
+        <section [class]="'col-' + extraInfoFattLenght">
+          <article class="form-group">
+            <h6 appRequiredAsterisk="note_ou">Note</h6>
             <input type="text" class="form-control" formControlName="note_ou" />
           </article>
         </section>
-      } @else {
-        <section class="col-6"></section>
+      }
+      @if (selectedFatt.fG_FIELD_PEC) {
+        <section [class]="'col-' + extraInfoFattLenght">
+          <article class="form-group">
+            <h6 appRequiredAsterisk="note_ou">Pec</h6>
+            <input type="text" class="form-control" formControlName="note_ou" />
+          </article>
+        </section>
       }
     } @else {
       <section class="col-6"></section>
