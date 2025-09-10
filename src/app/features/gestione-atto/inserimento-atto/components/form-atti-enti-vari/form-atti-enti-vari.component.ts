@@ -77,6 +77,12 @@ export class FormAttiEntiVariComponent implements OnInit {
     this.#store.dispatch(GestioneAttoActions.getTipoPagamento());
     this.#store.dispatch(GestioneAttoActions.getEstrattoConcorso());
 
+    if (this.isInserzionista) {
+      this.form().get('ufficio_referente')?.setValidators([Validators.required]);
+      this.form().get('numero_telefono')?.setValidators([Validators.required]);
+      this.form().get('indirizzo_email')?.setValidators([Validators.required]);
+    }
+
     if (this.#userSessionService.userHasFunctionality('Func_Solo_Un_Ente')) {
       this.enteUtente$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((ente_inserzionista) => {
         if (ente_inserzionista) {

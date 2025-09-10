@@ -10,6 +10,7 @@ import { ResetFieldComponent } from '@features/gestione-atto/shared/reset-field/
 import { selectCodice_fatturazione, selectEnte_utente, selectSottotipo, selectTipo_pagamento } from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { EnteAutocompleteComponent } from '@features/ricerca-atti/shared/ente-autocomplete/ente-autocomplete.component';
+import { Roles } from '@models/roles';
 import { ListItem } from '@models/types/list-item.type';
 import { Store } from '@ngrx/store';
 import { RequiredAsteriskDirective } from '@providers/directives/required-asterisk.directive';
@@ -78,6 +79,12 @@ export class FormConcorsiComponent implements OnInit {
     this.#store.dispatch(GestioneAttoActions.getEnteUtente());
     this.#store.dispatch(GestioneAttoActions.getTipoPagamento());
     this.#store.dispatch(GestioneAttoActions.getEstrattoConcorso());
+
+    if (this.isInserzionista) {
+      this.form().get('ufficio_referente')?.setValidators([Validators.required]);
+      this.form().get('numero_telefono')?.setValidators([Validators.required]);
+      this.form().get('indirizzo_email')?.setValidators([Validators.required]);
+    }
 
     if (this.#userSessionService.userHasFunctionality('Func_Solo_Un_Ente')) {
       this.enteUtente$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((ente_inserzionista) => {
@@ -278,5 +285,8 @@ export class FormConcorsiComponent implements OnInit {
   }
   get codice_fatturazione() {
     return this.form().get('codice_fatturazione')?.value;
+  }
+  get isInserzionista(): boolean {
+    return this.#userSessionService.selectedRole()?.code.toLocaleLowerCase() === Roles.NEW_INSERZIONISTA.toLocaleLowerCase();
   }
 }
