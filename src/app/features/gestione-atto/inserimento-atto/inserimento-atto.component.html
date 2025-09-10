@@ -307,18 +307,18 @@
                   type="button"
                   *appHasFunctionality="'Azione_Atto_Valida'"
                   class="btn btn-success"
-                  (click)="validate()"
+                  (click)="openSendValidate(5)"
                   title="Valida"
                   [disabled]="form.invalid || isRejectedOrDeleted()">
                   VALIDA
                 </button>
               }
-              @if (isInserzionista) {
+              @if (isInserzionista && (attoDetail?.()?.fK_STATO === 1 || !attoDetail?.()?.fK_STATO)) {
                 <button
                   type="button"
                   *appHasFunctionality="'Azione_Atto_Invia'"
                   class="btn btn-success"
-                  (click)="send()"
+                  (click)="openSendValidate(4)"
                   title="Invia"
                   [disabled]="form.invalid || isRejectedOrDeleted()">
                   INVIA

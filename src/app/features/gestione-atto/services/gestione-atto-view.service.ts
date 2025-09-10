@@ -418,7 +418,7 @@ export class GestioneAttoViewService {
     const atto = (form?.get('extra_fields') as FormGroup).getRawValue();
 
     request.fkIpaOu = atto.codice_fatturazione;
-    request.codUniOu = atto.cod_uni;
+    request.codUniOu = atto.cod_uni_ou;
     request.noteOu = atto.note_ou;
     request.cig = atto.cig;
     request.cup = atto.cup;
@@ -445,7 +445,7 @@ export class GestioneAttoViewService {
     request.codEnte = atto.ente_autore_code;
     request.fk_ENTE_TIPO = atto.ente_autore_type;
     request.fkIpaOu = atto.codice_fatturazione;
-    request.codUniOu = atto.cod_uni;
+    request.codUniOu = atto.cod_uni_ou;
     request.noteOu = atto.note_ou;
     request.cig = atto.cig;
     request.cup = atto.cup;
@@ -472,7 +472,7 @@ export class GestioneAttoViewService {
     request.fk_ENTE_TIPO = atto.ente_autore_type;
     request.codEnte = atto.ente_autore_code;
     request.fkIpaOu = atto.codice_fatturazione;
-    request.codUniOu = atto.cod_uni;
+    request.codUniOu = atto.cod_uni_ou;
     request.noteOu = atto.note_ou;
     request.cig = atto.cig;
     request.cup = atto.cup;
@@ -499,7 +499,7 @@ export class GestioneAttoViewService {
     request.codEnte = atto.ente_autore_code;
     request.fk_ENTE_TIPO = atto.ente_autore_type;
     request.fkIpaOu = atto.codice_fatturazione;
-    request.codUniOu = atto.cod_uni;
+    request.codUniOu = atto.cod_uni_ou;
     request.noteOu = atto.note_ou;
     request.cig = atto.cig;
     request.cup = atto.cup;
@@ -527,7 +527,7 @@ export class GestioneAttoViewService {
     request.codEnte = atto.ente_autore_code;
     request.fk_ENTE_TIPO = atto.ente_autore_type;
     request.fkIpaOu = atto.codice_fatturazione;
-    request.codUniOu = atto.cod_uni;
+    request.codUniOu = atto.cod_uni_ou;
     request.noteOu = atto.note_ou;
     request.codStruttura = atto.struttura_code;
     request.cig = atto.cig;
@@ -647,7 +647,7 @@ export class GestioneAttoViewService {
       ente_inserzionista_type: new FormControl<number | null>(data?.fK_ENTE_INSERZIONISTA_TIPO ?? null),
       ente_autore_code: new FormControl<string>(data?.cod_ente ?? '', { nonNullable: true, validators: [Validators.required] }),
       ente_autore_type: new FormControl<number | null>(data?.fK_ENTE_TIPO ?? null),
-      cod_uni: new FormControl<string | null>(data?.coD_UNI_OU ?? null),
+      cod_uni_ou: new FormControl<string | null>(data?.coD_UNI_OU ?? null),
       note_ou: new FormControl<string | null>(data?.notE_OU ?? null),
       cig: new FormControl<string | null>(data?.cig ?? null),
       cup: new FormControl<string | null>(data?.cup ?? null),
@@ -668,7 +668,7 @@ export class GestioneAttoViewService {
       ente_autore_code: new FormControl<string>(data?.cod_ente ?? '', { nonNullable: true, validators: [Validators.required] }),
       ente_autore_type: new FormControl<number | null>(data?.fK_ENTE_TIPO ?? null),
       codice_fatturazione: new FormControl<number | undefined>(data?.fK_IPA_OU, { nonNullable: true, validators: [Validators.required] }),
-      cod_uni: new FormControl<string | null>(data?.coD_UNI_OU ?? null),
+      cod_uni_ou: new FormControl<string | null>(data?.coD_UNI_OU ?? null),
       note_ou: new FormControl<string | null>(data?.notE_OU ?? null),
       cig: new FormControl<string | null>(data?.cig ?? null),
       cup: new FormControl<string | null>(data?.cup ?? null),
@@ -693,7 +693,7 @@ export class GestioneAttoViewService {
       ente_autore_code: new FormControl<string>(data?.cod_ente ?? '', { nonNullable: true, validators: [Validators.required] }),
       ente_autore_type: new FormControl<number | null>(data?.fK_ENTE_TIPO ?? null),
       codice_fatturazione: new FormControl<number | undefined>(data?.fK_IPA_OU, { nonNullable: true, validators: [Validators.required] }),
-      cod_uni: new FormControl<string | null>(data?.coD_UNI_OU ?? null),
+      cod_uni_ou: new FormControl<string | null>(data?.coD_UNI_OU ?? null),
       note_ou: new FormControl<string | null>(data?.notE_OU ?? null),
       cig: new FormControl<string | null>(data?.cig ?? null),
       cup: new FormControl<string | null>(data?.cup ?? null),
@@ -729,7 +729,7 @@ export class GestioneAttoViewService {
       ente_autore_code: new FormControl<string>(data?.cod_ente ?? '', { nonNullable: true, validators: [Validators.required] }),
       ente_autore_type: new FormControl<number | null>(data?.fK_ENTE_TIPO ?? null),
       struttura_code: new FormControl<string>(data?.coD_STRUTTURA ?? ''),
-      cod_uni: new FormControl<string | null>(data?.coD_UNI_OU ?? null),
+      cod_uni_ou: new FormControl<string | null>(data?.coD_UNI_OU ?? null),
       note_ou: new FormControl<string | null>(data?.notE_OU ?? null),
       cig: new FormControl<string | null>(data?.cig ?? null),
       cup: new FormControl<string | null>(data?.cup ?? null),
@@ -788,7 +788,7 @@ export class GestioneAttoViewService {
   private getPasPviaForm(data: AttoDetail | null = null): FormGroup<PasPviaForm> {
     return new FormGroup<PasPviaForm>({
       codice_fatturazione: new FormControl<number | undefined>(data?.fK_IPA_OU, { nonNullable: true, validators: [Validators.required] }),
-      cod_uni: new FormControl<string>(data?.coD_UNI_OU ?? '', { nonNullable: true, validators: [Validators.required] }),
+      cod_uni_ou: new FormControl<string>(data?.coD_UNI_OU ?? '', { nonNullable: true, validators: [Validators.required] }),
       note_ou: new FormControl<string>(data?.notE_OU ?? '', { nonNullable: true, validators: [Validators.required] }),
       cig: new FormControl<string | null>(data?.cig ?? ''),
       cup: new FormControl<string | null>(data?.cup ?? ''),

@@ -21,11 +21,9 @@ export class SendActModalComponent {
   }
 
   accept() {
-    if (this.data?.confirm) {
-      this.data.confirm();
+    if (this.config.data && this.config.data.confirm) {
+      this.config.data.confirm();
     }
-
-    this.ref.close(true);
   }
 
   discard() {

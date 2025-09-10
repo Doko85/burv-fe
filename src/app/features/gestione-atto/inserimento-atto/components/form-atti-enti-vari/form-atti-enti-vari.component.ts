@@ -58,7 +58,7 @@ export class FormAttiEntiVariComponent implements OnInit {
 
   enteUtente$: Observable<Ente | undefined>;
   codice_fatturazione$: Observable<CodiceFatturazione[]>;
-  codice_fatturazione?: CodiceFatturazione[];
+  codici_fatturazione?: CodiceFatturazione[];
   selectedFatt?: CodiceFatturazione;
   tipo_pagamento$?: Observable<ListItem[]>;
   materia$: Observable<ListItem[]>;
@@ -118,9 +118,9 @@ export class FormAttiEntiVariComponent implements OnInit {
     }
 
     this.codice_fatturazione$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((codici_fatturazione) => {
-      this.codice_fatturazione = codici_fatturazione;
+      this.codici_fatturazione = codici_fatturazione;
       if (this.form().get('codice_fatturazione') && !this.selectedFatt) {
-        this.selectedFatt = this.codice_fatturazione?.find((x) => x.id == this.form().get('codice_fatturazione')?.value);
+        this.selectedFatt = this.codici_fatturazione?.find((x) => x.id == this.form().get('codice_fatturazione')?.value);
         this.setExtraInfoFattLenght();
       }
     });
@@ -131,7 +131,7 @@ export class FormAttiEntiVariComponent implements OnInit {
       .subscribe({
         next: (value: number) => {
           if (value) {
-            this.selectedFatt = this.codice_fatturazione?.find((x) => x.id == value);
+            this.selectedFatt = this.codici_fatturazione?.find((x) => x.id == value);
 
             this.form().get('split_payment')?.setValidators([]);
             this.form().get('tipo_pagamento')?.setValidators([]);
@@ -157,6 +157,16 @@ export class FormAttiEntiVariComponent implements OnInit {
     if (this.selectedFatt?.fG_FIELD_NOTE) total++;
     if (this.selectedFatt?.fG_FIELD_PEC) total++;
     this.extraInfoFattLenght = total > 0 ? 6 / total : total;
+    this.form().get('cod_uni_ou')?.setValidators([]);
+    switch (this.codice_fatturazione) {
+      case '0':
+      case '-99': {
+        if (this.selectedFatt?.fG_FIELD_CODDESTINATARIO || this.selectedFatt?.fG_FIELD_CODUFFICIO)
+          this.form().get('cod_uni_ou')?.setValidators([Validators.required]);
+        break;
+      }
+    }
+    this.form().get('cod_uni_ou')?.updateValueAndValidity();
   }
 
   extraInfoFattLenght = 0;
@@ -202,5 +212,9 @@ export class FormAttiEntiVariComponent implements OnInit {
 
   get isInserzionista(): boolean {
     return this.#userSessionService.selectedRole()?.code.toLocaleLowerCase() === Roles.NEW_INSERZIONISTA.toLocaleLowerCase();
+  }
+
+  get codice_fatturazione() {
+    return this.form().get('codice_fatturazione')?.value;
   }
 }

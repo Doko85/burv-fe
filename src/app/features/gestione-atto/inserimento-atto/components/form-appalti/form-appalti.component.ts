@@ -58,7 +58,7 @@ export class FormAppaltiComponent implements OnInit {
   sottotipo$: Observable<ListItem[]>;
   enteUtente$: Observable<Ente | undefined>;
   codice_fatturazione$: Observable<CodiceFatturazione[]>;
-  codice_fatturazione?: CodiceFatturazione[];
+  codici_fatturazione?: CodiceFatturazione[];
   selectedFatt?: CodiceFatturazione;
   tipo_pagamento$?: Observable<ListItem[]>;
 
@@ -104,8 +104,8 @@ export class FormAppaltiComponent implements OnInit {
       this.#store.dispatch(GestioneAttoActions.getEnteAutore({ id_tipo_ente: this.form().get('tipo_ente')?.value as number }));
     }
 
-    this.codice_fatturazione$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((prefisso_strutture) => {
-      this.codice_fatturazione = prefisso_strutture;
+    this.codice_fatturazione$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((codici_fatturazione) => {
+      this.codici_fatturazione = codici_fatturazione;
     });
 
     this.form()
@@ -114,7 +114,7 @@ export class FormAppaltiComponent implements OnInit {
       .subscribe({
         next: (value: number) => {
           if (value) {
-            this.selectedFatt = this.codice_fatturazione?.find((x) => x.id == value);
+            this.selectedFatt = this.codici_fatturazione?.find((x) => x.id == value);
 
             this.form().get('split_payment')?.setValidators([]);
             this.form().get('tipo_pagamento')?.setValidators([]);
@@ -124,10 +124,31 @@ export class FormAppaltiComponent implements OnInit {
             }
             this.form().get('split_payment')?.updateValueAndValidity();
             this.form().get('tipo_pagamento')?.updateValueAndValidity();
+            this.setExtraInfoFattLenght();
           }
         },
       });
     this.updateCodFatturazione();
+  }
+
+  extraInfoFattLenght = 0;
+  setExtraInfoFattLenght() {
+    let total = 0;
+    if (this.selectedFatt?.fG_FIELD_CODDESTINATARIO) total++;
+    if (this.selectedFatt?.fG_FIELD_CODUFFICIO) total++;
+    if (this.selectedFatt?.fG_FIELD_NOTE) total++;
+    if (this.selectedFatt?.fG_FIELD_PEC) total++;
+    this.extraInfoFattLenght = total > 0 ? 6 / total : total;
+    this.form().get('cod_uni_ou')?.setValidators([]);
+    switch (this.codice_fatturazione) {
+      case '0':
+      case '-99': {
+        if (this.selectedFatt?.fG_FIELD_CODDESTINATARIO || this.selectedFatt?.fG_FIELD_CODUFFICIO)
+          this.form().get('cod_uni_ou')?.setValidators([Validators.required]);
+        break;
+      }
+    }
+    this.form().get('cod_uni_ou')?.updateValueAndValidity();
   }
 
   getEnti(e: AutoCompleteCompleteEvent) {
@@ -163,5 +184,9 @@ export class FormAppaltiComponent implements OnInit {
 
   get ente_inserzionista_code() {
     return this.form().get('ente_inserzionista_code')?.value;
+  }
+
+  get codice_fatturazione() {
+    return this.form().get('codice_fatturazione')?.value;
   }
 }
