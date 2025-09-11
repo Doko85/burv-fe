@@ -6,7 +6,6 @@ import { ResetFieldEvent } from '@features/gestione-atto/shared/reset-field/rese
 import { ResetFieldComponent } from '@features/gestione-atto/shared/reset-field/reset-field.component';
 import { selectAtto_integrale, selectAzione, selectFormule, selectMateria, selectPrefisso_strutture } from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
-import { StrutturaAutocompleteComponent } from '@features/ricerca-atti/shared/struttura-autocomplete/struttura-autocomplete.component';
 import { DefaultField } from '@models/types/default-field.type';
 import { ListItem } from '@models/types/list-item.type';
 import { Store } from '@ngrx/store';
@@ -21,15 +20,7 @@ import { combineLatest, Observable, withLatestFrom } from 'rxjs';
 
 @Component({
   selector: 'app-form-dscr-ddcr-pcr',
-  imports: [
-    ReactiveFormsModule,
-    ResetFieldComponent,
-    Ckeditor4WrapperComponent,
-    AsyncPipe,
-    AttachmentsComponent,
-    RequiredAsteriskDirective,
-    StrutturaAutocompleteComponent,
-  ],
+  imports: [ReactiveFormsModule, ResetFieldComponent, Ckeditor4WrapperComponent, AsyncPipe, AttachmentsComponent, RequiredAsteriskDirective],
   templateUrl: './form-dscr-ddcr-pcr.component.html',
   styleUrl: './form-dscr-ddcr-pcr.component.scss',
 })
