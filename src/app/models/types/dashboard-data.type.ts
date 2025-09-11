@@ -34,3 +34,11 @@ export type InserzioniBurvNonValidatiI_II_Type =
 export type InserzioniBurvNonValidatiIII_IV_Type = 'BOZZA' | 'ATTI_PARTE_III_DA_VALIDARE' | 'ATTI_PARTE_IV_DA_VALIDARE' | 'AVVISI_PRESIDENTE_DA_VALIDARE';
 
 export type BollettiniType = 'BOZZA' | 'DA_CONFERMARE' | 'DA_FIRMARE' | 'FIRMATI' | 'PUBBLICATI';
+
+export type DashboardBollettiniType = {
+  statoId: number;
+  statoDescr: string;
+  countburv: number;
+  countburvPers: number;
+  totalCount: number;
+};

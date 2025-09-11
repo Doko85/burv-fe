@@ -167,11 +167,14 @@ export class GestioneAttoEffects {
 
               return dialogRef.onClose.pipe(
                 filter((value) => !!value),
-                // map(() => GestioneAttoActions.saveAttoSuccess({ atto_id })),
                 mergeMap(() => {
                   switch (request.action) {
                     case 'validate':
                       return of(AttoActions.setActionExecuted({ actionExecuted: true }));
+                    case 'send': {
+                      this.#notifService.addNotification('L’ atto [' + atto_id + '] inviato con successo]');
+                      return of(AttoActions.setActionExecuted({ actionExecuted: true }));
+                    }
                     case 'save':
                       return success$;
                     default:
@@ -180,13 +183,19 @@ export class GestioneAttoEffects {
                 }),
               );
             } else {
-              this.#notifService.addNotification('Atto salvato con successo e visibile all\'interno della sezione "Gestione Inserzioni"');
-
               switch (request.action) {
-                case 'validate':
+                case 'validate': {
+                  this.#notifService.addNotification('Atto validato con successo.');
                   return of(AttoActions.setActionExecuted({ actionExecuted: true }));
-                case 'save':
+                }
+                case 'send': {
+                  this.#notifService.addNotification('L’ atto [' + atto_id + '] inviato con successo]');
+                  return of(AttoActions.setActionExecuted({ actionExecuted: true }));
+                }
+                case 'save': {
+                  this.#notifService.addNotification('Atto salvato con successo e visibile all\'interno della sezione "Gestione Inserzioni"');
                   return success$;
+                }
                 default:
                   return success$;
               }

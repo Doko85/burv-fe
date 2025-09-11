@@ -79,7 +79,6 @@ export class BaseRicercaBollettinoComponent {
     }
     this.setRequest();
     this.store.dispatch(BollettinoActions.getAttiAssociabili({ request: this.getRequest() }));
-
     // Reset selection when searching, unless resetPaging is false
     // This is to ensure that the table does not keep previous selections when filters change
     // and the user is not changing the page.

@@ -28,8 +28,8 @@ export default class Nv12BozzaComponent extends BaseRicercaComponent implements 
   bollettinoDelPersonaleTpl = viewChild('bollettinoDelPersonaleTpl', { read: TemplateRef });
   form!: FormGroup;
 
-  constructor(dialogService: DialogService) {
-    super(dialogService);
+  constructor() {
+    super(inject(DialogService));
     this.attoSearchType = AttoSearchType.NONVALIDATI_I_II_BOZZA;
     this.form = this.#viewService.getEmptyForm();
   }

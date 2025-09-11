@@ -1,0 +1,11 @@
+<h6>Procedere a selezionare il formato in cui si desidera scaricare il Bollettino</h6>
+<select class="form-select burv-filter-select mb-3 w-50" (change)="setSelectedFormat($event)">
+  <option disabled selected>Seleziona il formato</option>
+  @for (format of formats; track format) {
+    <option [value]="format">{{ format }}</option>
+  }
+</select>
+<div>
+  <button type="button" class="btn btn-success me-3" [disabled]="!selectedFormat" (click)="confirm()">Conferma</button>
+  <button type="button" class="btn btn-secondary" (click)="dialogRef.close()">Annulla</button>
+</div>

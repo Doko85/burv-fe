@@ -1,11 +1,11 @@
-import { DashboardCounterFilter } from '@models/types/dashboard-counter-filter.type';
-import { DashboardDataItem, DashboardDataKey } from '@models/types/dashboard-data.type';
+import { DashboardBollettiniFilter, DashboardCounterFilter } from '@models/types/dashboard-counter-filter.type';
+import { DashboardBollettiniType, DashboardDataItem } from '@models/types/dashboard-data.type';
 import { DashboardHttpService } from '@providers/services/http/dashboard-http.service';
 
 import { inject } from '@angular/core';
 import { ActivatedRouteSnapshot, ResolveFn } from '@angular/router';
 
-import { map, Observable, of } from 'rxjs';
+import { map, Observable } from 'rxjs';
 
 // export const dashboardDataReolver: ResolveFn<DashboardData> = (route: ActivatedRouteSnapshot) => {
 //   const httpService = inject(DashboardHttpService);
@@ -13,15 +13,18 @@ import { map, Observable, of } from 'rxjs';
 //   return httpService.data(mode);
 // };
 
-export const dashboardMainDataResolver: ResolveFn<Observable<Partial<Record<DashboardDataKey, DashboardDataItem[]>>>> = (route: ActivatedRouteSnapshot) => {
+export const dashboardInserzioniResolver: ResolveFn<Observable<DashboardDataItem[]>> = (route: ActivatedRouteSnapshot) => {
   const http = inject(DashboardHttpService);
-  const filter = route.data['filter'] as DashboardCounterFilter;
+  const filter = route.data['filter'].inserzioni as DashboardCounterFilter;
 
-  if (!filter) {
-    return of({ inserzioni: [], bollettini: [] }); // Return an empty array if no filter is provided
-  }
+  return http.dashboardData(filter);
+};
 
-  return http.dashboardData(route.data['filter'] as DashboardCounterFilter).pipe(map((inserzioni) => ({ inserzioni, bollettini: [] })));
+export const dashboardBollettiniResolver: ResolveFn<Observable<DashboardBollettiniType[]>> = (route: ActivatedRouteSnapshot) => {
+  const http = inject(DashboardHttpService);
+  const filter = route.data['filter'].bollettini as DashboardBollettiniFilter;
+
+  return http.dashboardBollettiniData(filter);
 };
 
 export const dashboardDataResolver: ResolveFn<Observable<DashboardDataItem | undefined>> = (route: ActivatedRouteSnapshot) => {

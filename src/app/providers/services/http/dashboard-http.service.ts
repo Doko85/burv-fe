@@ -1,6 +1,6 @@
 import { DASHBOARD_CONFIG } from '@features/dashboard/configs/dashboard.config';
-import { DashboardCounterFilter } from '@models/types/dashboard-counter-filter.type';
-import { DashboardData, DashboardDataItem } from '@models/types/dashboard-data.type';
+import { DashboardBollettiniFilter, DashboardCounterFilter } from '@models/types/dashboard-counter-filter.type';
+import { DashboardBollettiniType, DashboardData, DashboardDataItem } from '@models/types/dashboard-data.type';
 
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
@@ -35,24 +35,10 @@ export class DashboardHttpService {
     return of(DASHBOARD_CONFIG['dashboard_burv']);
   }
 
-  // gestioneInserzioniData(): Observable<DashboardData> {
-  //   return of({
-  //     inserzioni: {
-  //       BOZZA: 5,
-  //       INVIATI: 5,
-  //       RIFIUTATI: 20,
-  //     },
-  //   });
-  // }
-  // gestioneBollettiniData(): Observable<DashboardData> {
-  //   return of({
-  //     bollettini: {
-  //       BOZZA: 5,
-  //       DA_CONFERMARE: 3,
-  //       DA_FIRMARE: 2,
-  //       FIRMATI: 45,
-  //       PUBBLICATI: 40,
-  //     },
-  //   });
-  // }
+  dashboardBollettiniData(body: DashboardBollettiniFilter): Observable<DashboardBollettiniType[]> {
+    return this.#http.post<DashboardBollettiniType[]>(
+      `${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/GetBollettiniDashBoardCounter`,
+      body,
+    );
+  }
 }

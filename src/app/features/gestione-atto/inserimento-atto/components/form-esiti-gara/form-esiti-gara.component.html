@@ -1,45 +1,26 @@
 @if (form()) {
   <form class="row g-3" [formGroup]="form()">
-    <section class="col-4">
+    <section class="col-6">
       <article class="inserimento-atto-materia mb-3">
-        <h6 appRequiredAsterisk="ente_inserzionista">Ente Inserzionista</h6>
-        <app-ente-inserzionista-autocomplete
-          [defaultValue]="getEnteListItem()"
-          [customHeader]="true"
-          [form]="form()"
-          [suggestions]="entiInserzionista$ | async"
-          (selectedItem)="enteSelected($event)"
-          formControlName="ente_inserzionista" />
+        <h6 appRequiredAsterisk="ente_inserzionista_code">Ente Inserzionista</h6>
+        <app-ente-autocomplete context="ente_inserzionista_code" formControlName="ente_inserzionista_code" (selectedItem)="inserzionistaSelected($event)" />
       </article>
     </section>
-    <section class="col-4">
+    <section class="col-6">
       <article class="inserimento-atto-materia mb-3">
-        <h6 appRequiredAsterisk="tipo_ente">Tipo Ente Autore</h6>
-        <section class="select-wrapper w-100">
-          <select formControlName="tipo_ente">
-            @for (tipoEnte of tipologieEnti$ | async; track tipoEnte.value) {
-              <option [value]="tipoEnte.value">{{ tipoEnte.text }}</option>
-            }
-          </select>
-        </section>
-      </article>
-    </section>
-    <section class="col-4">
-      <article class="inserimento-atto-materia mb-3">
-        <h6 appRequiredAsterisk="ente_autore">Ente Autore</h6>
-        <section class="select-wrapper w-100">
-          <select formControlName="ente_autore">
-            @for (ente_autore of enti_autore$ | async; track ente_autore.value) {
-              <option [value]="ente_autore.value">{{ ente_autore.text }}</option>
-            }
-          </select>
-        </section>
+        <h6 appRequiredAsterisk="ente_autore_code">Ente Autore</h6>
+        <app-ente-autocomplete context="ente_autore_code" formControlName="ente_autore_code" (selectedItem)="autoreSelected($event)" />
       </article>
     </section>
 
     <section class="col-6">
       <article class="inserimento-atto-materia mb-3">
-        <h6 appRequiredAsterisk="codice_fatturazione">Codice Fatturazione</h6>
+        <h6 appRequiredAsterisk="codice_fatturazione">
+          Codice Fatturazione
+          @if (codice_fatturazione === '-99') {
+            <span class="title-desc">(Da compilare Codice Destinatario o Pec per la validazione)</span>
+          }
+        </h6>
         <section class="select-wrapper w-100">
           <select formControlName="codice_fatturazione">
             @for (cod_fatt of codice_fatturazione$ | async; track cod_fatt.id) {
@@ -50,42 +31,38 @@
       </article>
     </section>
 
-    @if (selectedFatt) {
+    @if (selectedFatt && extraInfoFattLenght) {
       @if (selectedFatt.fG_FIELD_CODDESTINATARIO) {
-        <section class="col-3">
+        <section [class]="'col-' + extraInfoFattLenght">
           <article class="form-group">
-            <h6 appRequiredAsterisk="cod_uni">Codice Destinatario</h6>
-            <input type="text" class="form-control" formControlName="cod_uni" />
+            <h6 appRequiredAsterisk="cod_uni_ou">Codice Destinatario</h6>
+            <input type="text" class="form-control" formControlName="cod_uni_ou" />
           </article>
         </section>
       }
-      @if (selectedFatt.fG_FIELD_PEC) {
-        <section class="col-3">
-          <article class="form-group">
-            <h6 appRequiredAsterisk="note_ou">PEC/Codice Univoco</h6>
-            <input type="text" class="form-control" formControlName="note_ou" />
-          </article>
-        </section>
-      }
-
       @if (selectedFatt.fG_FIELD_CODUFFICIO) {
-        <section class="col-3">
+        <section [class]="'col-' + extraInfoFattLenght">
           <article class="form-group">
-            <h6 appRequiredAsterisk="cod_uni">Codice Ufficio</h6>
-            <input type="text" class="form-control" formControlName="cod_uni" />
+            <h6 appRequiredAsterisk="cod_uni_ou">Codice Ufficio</h6>
+            <input type="text" class="form-control" formControlName="cod_uni_ou" />
           </article>
         </section>
       }
       @if (selectedFatt.fG_FIELD_NOTE) {
-        <section class="col-3">
+        <section [class]="'col-' + extraInfoFattLenght">
           <article class="form-group">
             <h6 appRequiredAsterisk="note_ou">Note</h6>
             <input type="text" class="form-control" formControlName="note_ou" />
           </article>
         </section>
       }
-      @if (!selectedFatt.fG_FIELD_CODDESTINATARIO && !selectedFatt.fG_FIELD_PEC && !selectedFatt.fG_FIELD_CODUFFICIO && !selectedFatt.fG_FIELD_NOTE) {
-        <section class="col-6"></section>
+      @if (selectedFatt.fG_FIELD_PEC) {
+        <section [class]="'col-' + extraInfoFattLenght">
+          <article class="form-group">
+            <h6 appRequiredAsterisk="note_ou">Pec</h6>
+            <input type="text" class="form-control" formControlName="note_ou" />
+          </article>
+        </section>
       }
     } @else {
       <section class="col-6"></section>
@@ -180,5 +157,26 @@
           (filesChanged)="filesChanged.emit($event)" />
       </article>
     </section>
+
+    @if (isInserzionista) {
+      <section class="col-3">
+        <article class="form-group">
+          <h6 appRequiredAsterisk="ufficio_referente">Ufficio Riferimento</h6>
+          <input type="text" class="form-control" formControlName="ufficio_referente" />
+        </article>
+      </section>
+      <section class="col-3">
+        <article class="form-group">
+          <h6 appRequiredAsterisk="numero_telefono">Numero Telefono</h6>
+          <input type="text" class="form-control" formControlName="numero_telefono" />
+        </article>
+      </section>
+      <section class="col-3">
+        <article class="form-group">
+          <h6 appRequiredAsterisk="indirizzo_email">Indirizzo Email</h6>
+          <input type="text" class="form-control" formControlName="indirizzo_email" />
+        </article>
+      </section>
+    }
   </form>
 }

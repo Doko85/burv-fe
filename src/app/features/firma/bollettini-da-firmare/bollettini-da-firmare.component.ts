@@ -14,8 +14,10 @@ import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, inject, OnInit, TemplateRef, viewChild } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
+import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { Observable } from 'rxjs';
 
+import { FirmaBollettinoComponent } from '../firma-bollettino/firma-bollettino.component';
 import { BollettinoDaFirmareRequest } from '../models/bollettino-da-firmare-request.type';
 import { BollettiniDaFirmareViewService } from './services/bollettini-da-firmare.view.service';
 
@@ -29,6 +31,8 @@ import { BollettiniDaFirmareViewService } from './services/bollettini-da-firmare
 export default class BollettiniDaFirmareComponent implements OnInit, AfterViewInit {
   readonly #store = inject(Store);
   readonly #viewService = inject(BollettiniDaFirmareViewService);
+  readonly #dialogService = inject(DialogService);
+  dialogRef?: DynamicDialogRef;
 
   dataPubblicazioneTpl = viewChild('dataPubblicazioneTpl', { read: TemplateRef });
 
@@ -48,7 +52,7 @@ export default class BollettiniDaFirmareComponent implements OnInit, AfterViewIn
   }
 
   ngOnInit(): void {
-    this.#store.dispatch(BollettinoActions.getTipologiaBollettino());
+    this.#store.dispatch(BollettinoActions.getTipologiaBollettino({ idtypebollettino: null }));
   }
 
   ngAfterViewInit(): void {
@@ -75,7 +79,17 @@ export default class BollettiniDaFirmareComponent implements OnInit, AfterViewIn
   }
 
   firma(row: BollettinoDaFirmare) {
-    console.log('Firma', row);
+    this.dialogRef = this.#dialogService.open(FirmaBollettinoComponent, {
+      data: {
+        bollettino: row,
+        onConfirm: (alias: string, pin: string) => {
+          console.log(alias, pin);
+          this.#store.dispatch(BollettinoActions.firmaBollettino({ id: row.id_bollettino, alias, pin }));
+        },
+      },
+      header: 'Firma Bollettino',
+      width: '70%',
+    });
   }
 
   anteprima(row: BollettinoDaFirmare) {

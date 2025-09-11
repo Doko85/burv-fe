@@ -28,14 +28,8 @@
       </section>
       <section class="col-6">
         <article class="inserimento-atto-materia mb-3">
-          <h6 appRequiredAsterisk="materia">Struttura</h6>
-          <section class="select-wrapper w-100">
-            <select formControlName="struttura_ente_autore_code">
-              @for (struttura of strutture; track struttura.value) {
-                <option [value]="struttura.value">{{ struttura.text }}</option>
-              }
-            </select>
-          </section>
+          <h6>Struttura</h6>
+          <label class="struttura">{{ struttura_default_desc }}</label>
         </article>
       </section>
       <section class="col-6">

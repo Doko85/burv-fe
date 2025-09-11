@@ -1,0 +1,19 @@
+<p class="nota-campo">Sicuro di voler firmare il bollettino {{ data?.bollettino?.numero_bollettino }} del {{ data?.bollettino?.data_pubblicazione }}</p>
+<section class="col-2">
+  <article class="form-group">
+    <h6 appRequiredAsterisk="cig">Alias</h6>
+    <input type="text" class="form-control" [(ngModel)]="alias" />
+  </article>
+</section>
+<section class="col-2">
+  <article class="form-group">
+    <h6 appRequiredAsterisk="cig">Pin</h6>
+    <input type="text" class="form-control" [(ngModel)]="pin" />
+  </article>
+</section>
+<footer>
+  <section class="action-groups">
+    <button type="button" class="btn btn-custom btn-outline-secondary" (click)="dialogRef.close()">Annulla</button>
+    <button type="button" class="btn btn-custom btn-action" [disabled]="!alias || !pin" (click)="conferma()" title="Conferma">Conferma</button>
+  </section>
+</footer>
