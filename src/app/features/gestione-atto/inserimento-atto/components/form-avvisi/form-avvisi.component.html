@@ -29,7 +29,12 @@
 
     <section class="col-6">
       <article class="inserimento-atto-materia mb-3">
-        <h6 appRequiredAsterisk="codice_fatturazione">Codice Fatturazione</h6>
+        <h6 appRequiredAsterisk="codice_fatturazione">
+          Codice Fatturazione
+          @if (codice_fatturazione === '-99') {
+            <span class="title-desc">(Da compilare Codice Destinatario o Pec per la validazione)</span>
+          }
+        </h6>
         <section class="select-wrapper w-100">
           <select formControlName="codice_fatturazione">
             @let codice_fatturazione_list = codice_fatturazione$ | async;

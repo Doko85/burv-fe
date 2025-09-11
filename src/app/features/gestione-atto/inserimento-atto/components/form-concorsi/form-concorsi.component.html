@@ -29,7 +29,12 @@
 
     <section class="col-6">
       <article class="inserimento-atto-materia mb-3">
-        <h6 appRequiredAsterisk="codice_fatturazione">Codice Fatturazione</h6>
+        <h6 appRequiredAsterisk="codice_fatturazione">
+          Codice Fatturazione
+          @if (codice_fatturazione === '99') {
+            <span class="title-desc">(Da compilare Codice Destinatario o Pec per la validazione)</span>
+          }
+        </h6>
         <section class="select-wrapper w-100">
           <select formControlName="codice_fatturazione">
             @let codici_fatturazione = codice_fatturazione$ | async;
@@ -77,7 +82,7 @@
     } @else if (isCodUniRequired) {
       <section class="col-6">
         <article class="form-group">
-          <h6 [ngClass]="{ 'title-desc-alert': cod_uni?.invalid }">
+          <h6 [ngClass]="{ 'title-desc-alert': cod_uni_ou?.invalid }">
             Codice
             <span class="title-desc"
               >(Testo oltre 1500 caratteri, limite per le inserzioni gratuite. Inserisci codice di fatturazione o riduci il testo.)*</span
