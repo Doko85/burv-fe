@@ -152,5 +152,26 @@
           (filesChanged)="filesChanged.emit($event)" />
       </article>
     </section>
+
+    @if (isInserzionista) {
+      <section class="col-3">
+        <article class="form-group">
+          <h6 appRequiredAsterisk="ufficio_referente">Ufficio Riferimento</h6>
+          <input type="text" class="form-control" formControlName="ufficio_referente" />
+        </article>
+      </section>
+      <section class="col-3">
+        <article class="form-group">
+          <h6 appRequiredAsterisk="numero_telefono">Numero Telefono</h6>
+          <input type="text" class="form-control" formControlName="numero_telefono" />
+        </article>
+      </section>
+      <section class="col-3">
+        <article class="form-group">
+          <h6 appRequiredAsterisk="indirizzo_email">Indirizzo Email</h6>
+          <input type="text" class="form-control" formControlName="indirizzo_email" />
+        </article>
+      </section>
+    }
   </form>
 }

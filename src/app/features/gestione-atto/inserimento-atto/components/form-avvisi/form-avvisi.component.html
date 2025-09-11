@@ -141,12 +141,14 @@
         <input type="date" class="form-control" formControlName="data_atto" />
       </article>
     </section>
-    <section class="col-4">
-      <article class="mb-3">
-        <h6 appRequiredAsterisk="struttura_code">Struttura</h6>
-        <app-struttura-autocomplete context="struttura_code" formControlName="struttura_code" (selectedItem)="structSelected($event)" />
-      </article>
-    </section>
+    @if (sottotipo === '6') {
+      <section class="col-4">
+        <article class="mb-3">
+          <h6 appRequiredAsterisk="struttura_code">Struttura</h6>
+          <app-struttura-autocomplete context="struttura_code" formControlName="struttura_code" (selectedItem)="structSelected($event)" />
+        </article>
+      </section>
+    }
     <section class="col-12">
       <article class="form-group">
         <h6 appRequiredAsterisk="oggetto">Oggetto</h6>
@@ -185,5 +187,26 @@
           (filesChanged)="filesChanged.emit($event)" />
       </article>
     </section>
+
+    @if (isInserzionista) {
+      <section class="col-3">
+        <article class="form-group">
+          <h6 appRequiredAsterisk="ufficio_referente">Ufficio Riferimento</h6>
+          <input type="text" class="form-control" formControlName="ufficio_referente" />
+        </article>
+      </section>
+      <section class="col-3">
+        <article class="form-group">
+          <h6 appRequiredAsterisk="numero_telefono">Numero Telefono</h6>
+          <input type="text" class="form-control" formControlName="numero_telefono" />
+        </article>
+      </section>
+      <section class="col-3">
+        <article class="form-group">
+          <h6 appRequiredAsterisk="indirizzo_email">Indirizzo Email</h6>
+          <input type="text" class="form-control" formControlName="indirizzo_email" />
+        </article>
+      </section>
+    }
   </form>
 }
