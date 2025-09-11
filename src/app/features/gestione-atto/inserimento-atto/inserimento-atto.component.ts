@@ -374,8 +374,8 @@ export default class InserimentoAttoComponent implements OnInit {
       confirmLabel: 'Conferma',
       rejectLabel: 'Annulla',
       confirm: () => {
-        //window.history.back();
-        this.router.navigate(['/inserimento-atto']);
+        window.history.back();
+        //this.router.navigate(['/inserimento-atto']);
       },
     };
 
