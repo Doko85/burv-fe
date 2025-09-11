@@ -28,14 +28,8 @@
       </section>
       <section class="col-6">
         <article class="inserimento-atto-materia mb-3">
-          <h6 appRequiredAsterisk="materia">Struttura</h6>
-          <section class="select-wrapper w-100">
-            <select formControlName="struttura_ente_autore_code">
-              @for (struttura of strutture$ | async; track struttura.value) {
-                <option [value]="struttura.value">{{ struttura.text }}</option>
-              }
-            </select>
-          </section>
+          <h6 appRequiredAsterisk="struttura_ente_autore_code">Struttura</h6>
+          <app-struttura-autocomplete context="struttura_ente_autore_code" formControlName="struttura_ente_autore_code" />
         </article>
       </section>
       <section class="col-6">

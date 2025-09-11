@@ -4,8 +4,9 @@ import { Ckeditor4WrapperComponent } from '@components/form/ckeditor4-wrapper/ck
 import { WordCountConfig } from '@components/form/ckeditor4-wrapper/types/wordcount-config.type';
 import { ResetFieldEvent } from '@features/gestione-atto/shared/reset-field/reset-field-event.type';
 import { ResetFieldComponent } from '@features/gestione-atto/shared/reset-field/reset-field.component';
-import { selectAtto_integrale, selectAzione, selectFormule, selectMateria, selectPrefisso_strutture, selectStrutture } from '@features/gestione-atto/store';
+import { selectAtto_integrale, selectAzione, selectFormule, selectMateria, selectPrefisso_strutture } from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
+import { StrutturaAutocompleteComponent } from '@features/ricerca-atti/shared/struttura-autocomplete/struttura-autocomplete.component';
 import { DefaultField } from '@models/types/default-field.type';
 import { ListItem } from '@models/types/list-item.type';
 import { Store } from '@ngrx/store';
@@ -20,7 +21,15 @@ import { combineLatest, Observable, withLatestFrom } from 'rxjs';
 
 @Component({
   selector: 'app-form-dscr-ddcr-pcr',
-  imports: [ReactiveFormsModule, ResetFieldComponent, Ckeditor4WrapperComponent, AsyncPipe, AttachmentsComponent, RequiredAsteriskDirective],
+  imports: [
+    ReactiveFormsModule,
+    ResetFieldComponent,
+    Ckeditor4WrapperComponent,
+    AsyncPipe,
+    AttachmentsComponent,
+    RequiredAsteriskDirective,
+    StrutturaAutocompleteComponent,
+  ],
   templateUrl: './form-dscr-ddcr-pcr.component.html',
   styleUrl: './form-dscr-ddcr-pcr.component.scss',
 })
@@ -39,8 +48,8 @@ export class FormDscrDdcrPcrComponent implements OnInit {
 
   integrale$: Observable<ListItem[]>;
   materia$: Observable<ListItem[]>;
-  strutture$: Observable<ListItem[]>;
   formule$!: Observable<DefaultField[]>;
+  struttura_default_desc?: string;
   azione$: Observable<DefaultField | undefined>;
 
   prefisso_strutture: ListItem[] = [];
@@ -49,7 +58,6 @@ export class FormDscrDdcrPcrComponent implements OnInit {
   constructor() {
     this.integrale$ = this.#store.select(selectAtto_integrale);
     this.materia$ = this.#store.select(selectMateria);
-    this.strutture$ = this.#store.select(selectStrutture);
     this.azione$ = this.#store.select(selectAzione);
   }
 
@@ -57,7 +65,6 @@ export class FormDscrDdcrPcrComponent implements OnInit {
     this.#store.dispatch(GestioneAttoActions.getAttoIntegrale());
     this.#store.dispatch(GestioneAttoActions.getMateria());
     this.#store.dispatch(GestioneAttoActions.getPrefissoStrutture());
-    this.#store.dispatch(GestioneAttoActions.getStrutture({ tipoAtto: this.tipo_atto()?.value as number }));
     this.#store.dispatch(GestioneAttoActions.getFormule({ filter: { idtipoAtto: this.tipo_atto().value as number } }));
     this.#store.dispatch(GestioneAttoActions.getAzione({ filter: { idtipoAtto: this.tipo_atto().value as number, codeFiled: 'AZIONE' } }));
 
@@ -98,20 +105,6 @@ export class FormDscrDdcrPcrComponent implements OnInit {
         },
       });
 
-    this.strutture$.pipe(withLatestFrom(this.#store.select(selectFormule)), takeUntilDestroyed(this.#destroyRef)).subscribe({
-      next: ([strutture, formule]) => {
-        if (strutture?.length) {
-          this.strutture = strutture;
-
-          const struttura_field = this.form().get('struttura_ente_autore_code');
-          const struttura_default = formule?.find((x) => x.codeField == 'IDSTRUTTURA_DEFAULT');
-          if (struttura_default) {
-            struttura_field?.setValue(struttura_default?.defaultField);
-          }
-        }
-      },
-    });
-
     combineLatest<[ListItem[], DefaultField[]]>([this.#store.select(selectPrefisso_strutture), this.#store.select(selectFormule)])
       .pipe(takeUntilDestroyed(this.#destroyRef))
       .subscribe({
@@ -126,9 +119,10 @@ export class FormDscrDdcrPcrComponent implements OnInit {
                 soggetto_adottante!.setValue(formula.defaultField);
               }
 
-              const struttura_default = formule?.find((x) => x.codeField == 'IDSTRUTTURA_DEFAULT');
-              if (struttura_default && struttura_default.defaultField && this.strutture.some((x) => x.value === struttura_default?.defaultField)) {
-                this.form().get('struttura_ente_autore_code')?.setValue(struttura_default?.defaultField);
+              this.struttura_default_desc = formule?.find((x) => x.codeField == 'DESC_STRUTTURA_DEFAULT')?.defaultField;
+              const struttura_default_code = formule?.find((x) => x.codeField == 'IDSTRUTTURA_DEFAULT');
+              if (struttura_default_code?.defaultField) {
+                this.form().get('struttura_ente_autore_code')?.setValue(struttura_default_code?.defaultField);
               }
             }
           }
