@@ -256,7 +256,7 @@ export class FormAvvisiComponent implements OnInit {
 
     if (!node) {
       // Se non esiste, lo aggiungo in coda (o dove preferisci).
-      node = document.createElement('span');
+      node = document.createElement('p');
       node.setAttribute('data-slot', 'struct');
       container.appendChild(node);
     }

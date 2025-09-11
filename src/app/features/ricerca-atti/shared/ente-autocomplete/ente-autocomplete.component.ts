@@ -137,9 +137,8 @@ export class EnteAutocompleteComponent implements ControlValueAccessor {
       this.displayValue = item ?? null;
 
       this.onChange(code);
-      this.selectedItem.emit(item?.value ?? {});
       if (item) {
-        this.selectedItem.emit(item.value);
+        this.selectedItem.emit(item);
       }
     } else {
       this.value = null;
