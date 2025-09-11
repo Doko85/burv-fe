@@ -6,6 +6,7 @@ import { ResetFieldEvent } from '@features/gestione-atto/shared/reset-field/rese
 import { ResetFieldComponent } from '@features/gestione-atto/shared/reset-field/reset-field.component';
 import { selectAtto_integrale, selectAzione, selectMateria, selectPrefisso_strutture, selectStrutture } from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
+import { StrutturaAutocompleteComponent } from '@features/ricerca-atti/shared/struttura-autocomplete/struttura-autocomplete.component';
 import { DefaultField } from '@models/types/default-field.type';
 import { ListItem } from '@models/types/list-item.type';
 import { Store } from '@ngrx/store';
@@ -25,7 +26,15 @@ import { Observable, withLatestFrom } from 'rxjs';
 
 @Component({
   selector: 'app-form-ddr-odr',
-  imports: [ReactiveFormsModule, ResetFieldComponent, Ckeditor4WrapperComponent, AsyncPipe, AttachmentsComponent, RequiredAsteriskDirective],
+  imports: [
+    ReactiveFormsModule,
+    ResetFieldComponent,
+    Ckeditor4WrapperComponent,
+    AsyncPipe,
+    AttachmentsComponent,
+    RequiredAsteriskDirective,
+    StrutturaAutocompleteComponent,
+  ],
   templateUrl: './form-ddr-odr.component.html',
   styleUrl: './form-ddr-odr.component.scss',
 })
