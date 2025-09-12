@@ -284,6 +284,7 @@ export class FormConcorsiComponent implements OnInit {
 
   inserzionistaSelected(selected: ListItem | null) {
     this.form().get('ente_inserzionista_type')?.setValue(selected?.grouped);
+    this.form().get('ente_inserzionista_desc')?.setValue(selected?.description);
     this.updateCodFatturazione();
   }
 
