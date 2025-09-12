@@ -192,6 +192,7 @@ export type PasPviaForm = {
 export type ConcorsoForm = {
   // sottotipo
   tipo_Concorso: FormControl<number | undefined>;
+  ente_inserzionista_desc: FormControl<string | null>;
   ente_inserzionista_code: FormControl<string | null>;
   ente_inserzionista_type: FormControl<number | null>;
   ente_autore_code: FormControl<string | null>;
@@ -221,6 +222,7 @@ export type ConcorsoForm = {
 };
 
 export type AppaltiForm = {
+  ente_inserzionista_desc: FormControl<string | null>;
   ente_inserzionista_code: FormControl<string | null>;
   ente_inserzionista_type: FormControl<number | null>;
   ente_autore_code: FormControl<string | null>;
@@ -248,6 +250,7 @@ export type AppaltiForm = {
 };
 
 export type EsitiGaraForm = {
+  ente_inserzionista_desc: FormControl<string | null>;
   ente_inserzionista_code: FormControl<string | null>;
   ente_inserzionista_type: FormControl<number | null>;
   ente_autore_code: FormControl<string | null>;
@@ -277,6 +280,7 @@ export type EsitiGaraForm = {
 export type AvvisiForm = {
   // sottotipo
   tipo_Avviso: FormControl<number | undefined>;
+  ente_inserzionista_desc: FormControl<string | null>;
   ente_inserzionista_code: FormControl<string | null>;
   ente_inserzionista_type: FormControl<number | null>;
   ente_autore_code: FormControl<string | null>;
@@ -307,6 +311,7 @@ export type AvvisiForm = {
 };
 
 export type AttiEntiVariForm = {
+  ente_inserzionista_desc: FormControl<string | null>;
   ente_inserzionista_code: FormControl<string | null>;
   ente_inserzionista_type: FormControl<number | null>;
   ente_autore_code: FormControl<string | null>;

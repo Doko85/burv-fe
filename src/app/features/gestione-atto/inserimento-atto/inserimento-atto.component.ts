@@ -123,6 +123,8 @@ export default class InserimentoAttoComponent implements OnInit {
 
   tariffario_atto$?: Observable<TariffarioAtto | undefined>;
 
+  hideTariffario = false;
+
   tipi_atto = TipoAtto;
 
   canViewPromulgaButton = computed(() => {
@@ -224,6 +226,10 @@ export default class InserimentoAttoComponent implements OnInit {
       }
     }
 
+    if (this.act_id) {
+      this.calcolaTariffario();
+    }
+
     this.#store
       .select(selectActionExecuted)
       .pipe(
@@ -231,7 +237,7 @@ export default class InserimentoAttoComponent implements OnInit {
         takeUntilDestroyed(this.#destroyRef),
       )
       .subscribe({
-        next: () => (window.location.href = '/'),
+        next: () => this.router.navigate(['/']),
       });
 
     this.#store
@@ -263,7 +269,13 @@ export default class InserimentoAttoComponent implements OnInit {
           if (act_number_valid) {
             const attoRequest = this.getAttoRequest(this.isInserzionista ? 4 : 5) as AttoRequest;
             const { numAtto, dtDataAtto } = attoRequest;
-            const atto = { numAtto, dtDataAtto, dsOggetto: attoRequest?.dsOggetto, dsTipoAtto: this.tipo_atto?.text } as AttoResponse;
+            const atto = {
+              numAtto,
+              dtDataAtto,
+              dsOggetto: attoRequest?.dsOggetto,
+              dsTipoAtto: this.tipo_atto?.text,
+              enteInserzionistaName: attoRequest.descEnteInserzionista,
+            } as AttoResponse;
             this.dialogRef = this.isInserzionista ? this.getPopupInvia(atto, attoRequest) : this.getPopupValida(atto, attoRequest);
           }
         },
@@ -281,8 +293,6 @@ export default class InserimentoAttoComponent implements OnInit {
           // atto.fk = numBollettino;
           console.log('Valida e Associa atto al bollettino', numBollettino);
           this.#store.dispatch(GestioneAttoActions.saveAtto({ atto_request: attoRequest, attachments: this.fileItems, action: 'validate' }));
-        },
-        onClose: () => {
           this.dialogRef?.close();
         },
       },
@@ -333,6 +343,10 @@ export default class InserimentoAttoComponent implements OnInit {
     }
   }
 
+  manageTariffario(hide: boolean) {
+    this.hideTariffario = hide;
+  }
+
   updateAttachments(attachments: FileItem[]) {
     this.fileItems = structuredClone(attachments);
   }
@@ -341,7 +355,9 @@ export default class InserimentoAttoComponent implements OnInit {
     const extra_fields = this.form?.get('extra_fields');
     this.fieldsToReset().forEach((field) => {
       const fieldCtrl = extra_fields?.get(field);
-      fieldCtrl?.setValue(this.#ckEditorUtilsService.cleanText(fieldCtrl?.value));
+      if (fieldCtrl?.value) {
+        fieldCtrl?.setValue(this.#ckEditorUtilsService.cleanText(fieldCtrl?.value));
+      }
     });
   }
 

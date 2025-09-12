@@ -442,6 +442,7 @@ export class GestioneAttoViewService {
     request.fkSottotipologiaAtto = atto.tipo_Concorso;
     request.codEnteInserzionista = atto.ente_inserzionista_code;
     request.fK_ENTE_INSERZIONISTA_TIPO = atto.ente_inserzionista_type;
+    request.descEnteInserzionista = atto.ente_inserzionista_desc;
     request.codEnte = atto.ente_autore_code;
     request.fk_ENTE_TIPO = atto.ente_autore_type;
     request.fkIpaOu = atto.codice_fatturazione;
@@ -469,6 +470,7 @@ export class GestioneAttoViewService {
 
     request.codEnteInserzionista = atto.ente_inserzionista_code;
     request.fK_ENTE_INSERZIONISTA_TIPO = atto.ente_inserzionista_type;
+    request.descEnteInserzionista = atto.ente_inserzionista_desc;
     request.fk_ENTE_TIPO = atto.ente_autore_type;
     request.codEnte = atto.ente_autore_code;
     request.fkIpaOu = atto.codice_fatturazione;
@@ -496,6 +498,7 @@ export class GestioneAttoViewService {
 
     request.codEnteInserzionista = atto.ente_inserzionista_code;
     request.fK_ENTE_INSERZIONISTA_TIPO = atto.ente_inserzionista_type;
+    request.descEnteInserzionista = atto.ente_inserzionista_desc;
     request.codEnte = atto.ente_autore_code;
     request.fk_ENTE_TIPO = atto.ente_autore_type;
     request.fkIpaOu = atto.codice_fatturazione;
@@ -524,6 +527,7 @@ export class GestioneAttoViewService {
     request.fkSottotipologiaAtto = atto.tipo_Avviso;
     request.codEnteInserzionista = atto.ente_inserzionista_code;
     request.fK_ENTE_INSERZIONISTA_TIPO = atto.ente_inserzionista_type;
+    request.descEnteInserzionista = atto.ente_inserzionista_desc;
     request.codEnte = atto.ente_autore_code;
     request.fk_ENTE_TIPO = atto.ente_autore_type;
     request.fkIpaOu = atto.codice_fatturazione;
@@ -553,6 +557,7 @@ export class GestioneAttoViewService {
     const atto = (form?.get('extra_fields') as FormGroup).getRawValue();
     request.codEnteInserzionista = atto.ente_inserzionista_code;
     request.fK_ENTE_INSERZIONISTA_TIPO = atto.ente_inserzionista_type;
+    request.descEnteInserzionista = atto.ente_inserzionista_desc;
     request.codEnte = atto.ente_autore_code;
     request.fk_ENTE_TIPO = atto.ente_autore_type;
     request.fkIpaOu = atto.codice_fatturazione;
@@ -645,6 +650,7 @@ export class GestioneAttoViewService {
       split_payment: new FormControl<boolean | null>(data?.split_payment ?? null, { nonNullable: true, validators: [Validators.required] }),
       ente_inserzionista_code: new FormControl<string>(data?.cod_ente_inserzionista ?? '', { nonNullable: true, validators: [Validators.required] }),
       ente_inserzionista_type: new FormControl<number | null>(data?.fK_ENTE_INSERZIONISTA_TIPO ?? null),
+      ente_inserzionista_desc: new FormControl<string | null>(data?.dS_ENTE_INSERZIONISTA ?? null),
       ente_autore_code: new FormControl<string>(data?.cod_ente ?? '', { nonNullable: true, validators: [Validators.required] }),
       ente_autore_type: new FormControl<number | null>(data?.fK_ENTE_TIPO ?? null),
       cod_uni_ou: new FormControl<string | null>(data?.coD_UNI_OU ?? null),
@@ -665,6 +671,7 @@ export class GestioneAttoViewService {
     return new FormGroup<AppaltiForm>({
       ente_inserzionista_code: new FormControl<string>(data?.cod_ente_inserzionista ?? '', { nonNullable: true, validators: [Validators.required] }),
       ente_inserzionista_type: new FormControl<number | null>(data?.fK_ENTE_INSERZIONISTA_TIPO ?? null),
+      ente_inserzionista_desc: new FormControl<string | null>(data?.dS_ENTE_INSERZIONISTA ?? null),
       ente_autore_code: new FormControl<string>(data?.cod_ente ?? '', { nonNullable: true, validators: [Validators.required] }),
       ente_autore_type: new FormControl<number | null>(data?.fK_ENTE_TIPO ?? null),
       codice_fatturazione: new FormControl<number | undefined>(data?.fK_IPA_OU, { nonNullable: true, validators: [Validators.required] }),
@@ -690,6 +697,7 @@ export class GestioneAttoViewService {
     return new FormGroup<EsitiGaraForm>({
       ente_inserzionista_code: new FormControl<string>(data?.cod_ente_inserzionista ?? '', { nonNullable: true, validators: [Validators.required] }),
       ente_inserzionista_type: new FormControl<number | null>(data?.fK_ENTE_INSERZIONISTA_TIPO ?? null),
+      ente_inserzionista_desc: new FormControl<string | null>(data?.dS_ENTE_INSERZIONISTA ?? null),
       ente_autore_code: new FormControl<string>(data?.cod_ente ?? '', { nonNullable: true, validators: [Validators.required] }),
       ente_autore_type: new FormControl<number | null>(data?.fK_ENTE_TIPO ?? null),
       codice_fatturazione: new FormControl<number | undefined>(data?.fK_IPA_OU, { nonNullable: true, validators: [Validators.required] }),
@@ -726,6 +734,7 @@ export class GestioneAttoViewService {
       split_payment: new FormControl<boolean | null>(data?.split_payment ?? null, { nonNullable: true, validators: [Validators.required] }),
       ente_inserzionista_code: new FormControl<string>(data?.cod_ente_inserzionista ?? '', { nonNullable: true, validators: [Validators.required] }),
       ente_inserzionista_type: new FormControl<number | null>(data?.fK_ENTE_INSERZIONISTA_TIPO ?? null),
+      ente_inserzionista_desc: new FormControl<string | null>(data?.dS_ENTE_INSERZIONISTA ?? null),
       ente_autore_code: new FormControl<string>(data?.cod_ente ?? '', { nonNullable: true, validators: [Validators.required] }),
       ente_autore_type: new FormControl<number | null>(data?.fK_ENTE_TIPO ?? null),
       struttura_code: new FormControl<string>(data?.coD_STRUTTURA ?? ''),
@@ -749,6 +758,7 @@ export class GestioneAttoViewService {
     return new FormGroup<AttiEntiVariForm>({
       ente_inserzionista_code: new FormControl<string>(data?.cod_ente_inserzionista ?? '', { nonNullable: true, validators: [Validators.required] }),
       ente_inserzionista_type: new FormControl<number | null>(data?.fK_ENTE_INSERZIONISTA_TIPO ?? null),
+      ente_inserzionista_desc: new FormControl<string | null>(data?.dS_ENTE_INSERZIONISTA ?? null),
       ente_autore_code: new FormControl<string>(data?.cod_ente ?? '', { nonNullable: true, validators: [Validators.required] }),
       ente_autore_type: new FormControl<number | null>(data?.fK_ENTE_TIPO ?? null),
       codice_fatturazione: new FormControl<number | undefined>(data?.fK_IPA_OU, { nonNullable: true, validators: [Validators.required] }),

@@ -47,6 +47,7 @@ export class FormConcorsiComponent implements OnInit {
   resetField = output<ResetFieldEvent>();
   fileItems = input<FileItem[]>([]);
   filesChanged = output<FileItem[]>();
+  hideTariffario = output<boolean>();
   tipo_atto = input.required<ListItem>();
   wordcountConfigOggetto = input.required<Partial<WordCountConfig> | undefined>();
   id_act = input<number>();
@@ -162,6 +163,7 @@ export class FormConcorsiComponent implements OnInit {
       .subscribe({
         next: (): void => {
           this.setCodUniRequired();
+          this.manageTariffario();
         },
       });
     this.form()
@@ -170,6 +172,7 @@ export class FormConcorsiComponent implements OnInit {
       .subscribe({
         next: (): void => {
           this.setCodUniRequired();
+          this.manageTariffario();
         },
       });
     this.form()
@@ -178,6 +181,7 @@ export class FormConcorsiComponent implements OnInit {
       .subscribe({
         next: (): void => {
           this.setCodUniRequired();
+          this.manageTariffario();
         },
       });
     this.form()
@@ -237,9 +241,14 @@ export class FormConcorsiComponent implements OnInit {
   }
 
   revalutateCodFatt() {
+    this.manageTariffario();
     this.managePayment();
     this.manageFattExtraFields();
     this.setExtraInfoFattLenght();
+  }
+
+  manageTariffario() {
+    this.hideTariffario.emit(this.codice_fatturazione == '-1' && !this.isCodUniRequired);
   }
 
   extraInfoFattLenght = 0;
@@ -253,8 +262,7 @@ export class FormConcorsiComponent implements OnInit {
   }
 
   setCodUniRequired() {
-    const codFatt = this.form().get('codice_fatturazione')?.value;
-    if (codFatt == '-1') {
+    if (this.codice_fatturazione == '-1') {
       if (this.isCodUniRequired) {
         this.form().get('cod_uni_ou')?.setValidators([Validators.required]);
       } else {
@@ -265,9 +273,7 @@ export class FormConcorsiComponent implements OnInit {
   }
 
   get isCodUniRequired(): boolean {
-    const codiceFatt = this.form().get('codice_fatturazione')?.value;
-
-    return codiceFatt === '-1' && this.isTextGreaterThan;
+    return this.codice_fatturazione === '-1' && this.isTextGreaterThan;
   }
 
   get isTextGreaterThan() {
@@ -284,6 +290,7 @@ export class FormConcorsiComponent implements OnInit {
 
   inserzionistaSelected(selected: ListItem | null) {
     this.form().get('ente_inserzionista_type')?.setValue(selected?.grouped);
+    this.form().get('ente_inserzionista_desc')?.setValue(selected?.description);
     this.updateCodFatturazione();
   }
 
@@ -307,7 +314,7 @@ export class FormConcorsiComponent implements OnInit {
   }
 
   get showCodUfficio() {
-    return this.form().get('codice_fatturazione')?.value == -1;
+    return this.codice_fatturazione == '-1';
   }
 
   get sottotipo() {

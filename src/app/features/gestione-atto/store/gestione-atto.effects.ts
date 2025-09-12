@@ -151,8 +151,15 @@ export class GestioneAttoEffects {
           switchMap((atto_id: number) => {
             const success$: Observable<Action> = iif(
               () => request.attachments.some((file) => !file.idAllegato),
-              of(GestioneAttoActions.saveAttoSuccess({ atto_id }), AttoActions.getActAttachemnts({ act_id: atto_id })),
-              of(GestioneAttoActions.saveAttoSuccess({ atto_id })),
+              of(
+                GestioneAttoActions.saveAttoSuccess({ atto_id }),
+                GestioneAttoActions.getTariffarioAtto({ atto_request: request.atto_request, attachments: request.attachments }),
+                AttoActions.getActAttachemnts({ act_id: atto_id }),
+              ),
+              of(
+                GestioneAttoActions.saveAttoSuccess({ atto_id }),
+                GestioneAttoActions.getTariffarioAtto({ atto_request: request.atto_request, attachments: request.attachments }),
+              ),
             );
 
             if (!request.atto_request.idAtto && !!atto_id) {
@@ -172,7 +179,7 @@ export class GestioneAttoEffects {
                     case 'validate':
                       return of(AttoActions.setActionExecuted({ actionExecuted: true }));
                     case 'send': {
-                      this.#notifService.addNotification('L’ atto [' + atto_id + '] inviato con successo]');
+                      this.#notifService.addNotification('L’ atto [' + atto_id + '] inviato con successo]', 'success', 5000);
                       return of(AttoActions.setActionExecuted({ actionExecuted: true }));
                     }
                     case 'save':
@@ -185,15 +192,15 @@ export class GestioneAttoEffects {
             } else {
               switch (request.action) {
                 case 'validate': {
-                  this.#notifService.addNotification('Atto validato con successo.');
+                  this.#notifService.addNotification('Atto validato con successo.', 'success', 5000);
                   return of(AttoActions.setActionExecuted({ actionExecuted: true }));
                 }
                 case 'send': {
-                  this.#notifService.addNotification('L’ atto [' + atto_id + '] inviato con successo]');
+                  this.#notifService.addNotification('L’ atto [' + atto_id + '] inviato con successo]', 'success', 5000);
                   return of(AttoActions.setActionExecuted({ actionExecuted: true }));
                 }
                 case 'save': {
-                  this.#notifService.addNotification('Atto salvato con successo e visibile all\'interno della sezione "Gestione Inserzioni"');
+                  this.#notifService.addNotification('Atto salvato con successo e visibile all\'interno della sezione "Gestione Inserzioni"', 'success', 5000);
                   return success$;
                 }
                 default:

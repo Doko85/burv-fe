@@ -30,6 +30,7 @@ export class FormPasPviaComponent implements OnInit {
   resetField = output<ResetFieldEvent>();
   fileItems = input<FileItem[]>([]);
   filesChanged = output<FileItem[]>();
+  hideTariffario = output<boolean>();
   tipo_atto = input.required<ListItem>();
   wordcountConfigOggetto = input.required<Partial<WordCountConfig> | undefined>();
   id_act = input<number>();
@@ -65,8 +66,16 @@ export class FormPasPviaComponent implements OnInit {
             }
             this.form().get('split_payment')?.updateValueAndValidity();
             this.form().get('tipo_pagamento')?.updateValueAndValidity();
+            this.manageTariffario();
           }
         },
       });
+  }
+  manageTariffario() {
+    this.hideTariffario.emit(this.codice_fatturazione == '-1');
+  }
+
+  get codice_fatturazione() {
+    return this.form().get('codice_fatturazione')?.value?.toString();
   }
 }

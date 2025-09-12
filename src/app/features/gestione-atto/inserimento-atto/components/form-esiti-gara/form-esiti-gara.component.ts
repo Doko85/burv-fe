@@ -46,6 +46,7 @@ export class FormEsitiGaraComponent implements OnInit {
   resetField = output<ResetFieldEvent>();
   fileItems = input<FileItem[]>([]);
   filesChanged = output<FileItem[]>();
+  hideTariffario = output<boolean>();
   tipo_atto = input.required<ListItem>();
   wordcountConfigOggetto = input.required<Partial<WordCountConfig> | undefined>();
   id_act = input<number>();
@@ -188,9 +189,14 @@ export class FormEsitiGaraComponent implements OnInit {
   }
 
   revalutateCodFatt() {
+    this.manageTariffario();
     this.managePayment();
     this.manageFattExtraFields();
     this.setExtraInfoFattLenght();
+  }
+
+  manageTariffario() {
+    this.hideTariffario.emit(this.codice_fatturazione == '-1');
   }
 
   extraInfoFattLenght = 0;
@@ -209,6 +215,7 @@ export class FormEsitiGaraComponent implements OnInit {
 
   inserzionistaSelected(selected: ListItem | null) {
     this.form().get('ente_inserzionista_type')?.setValue(selected?.grouped);
+    this.form().get('ente_inserzionista_desc')?.setValue(selected?.description);
     this.updateCodFatturazione();
   }
   autoreSelected(selected: ListItem | null) {

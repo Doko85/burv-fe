@@ -18,7 +18,9 @@ function toGroups(dict: Record<string, ListItem[]> | null): SelectItemGroup<List
   const out: SelectItemGroup<ListItem>[] = [];
   for (const [label, arr] of Object.entries(dict)) {
     if (!arr?.length) continue;
-    const items = arr.slice(0, 200).map((v) => ({ value: v.code, label: v.description, grouped: v.grouped }) as SelectItem<ListItem>);
+    const items = arr
+      .slice(0, 200)
+      .map((v) => ({ value: v.code, label: v.description, description: v.description, grouped: v.grouped }) as SelectItem<ListItem>);
     out.push({ label, items });
   }
   return out;

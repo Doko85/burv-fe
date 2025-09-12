@@ -34,6 +34,7 @@ export type AttoRequest = {
   dtDataDetermina?: Date;
   // fkEnteInserzionista?: number;
   codEnteInserzionista?: string;
+  descEnteInserzionista?: string;
   fK_ENTE_INSERZIONISTA_TIPO?: number;
   fkEnte?: number;
   codEnte?: string;
