@@ -17,6 +17,7 @@ import { Observable } from 'rxjs';
 })
 export class CalcolaImportiComponent implements OnInit {
   tariffarioAtto = input<TariffarioAtto | undefined | null>();
+  hideTariffario = input<boolean>(false);
   calcolaTariffa = output();
   actState = input<number>();
 

@@ -47,6 +47,7 @@ export class FormAppaltiComponent implements OnInit {
   resetField = output<ResetFieldEvent>();
   fileItems = input<FileItem[]>([]);
   filesChanged = output<FileItem[]>();
+  hideTariffario = output<boolean>();
   id_act = input<number>();
 
   tipo_atto = input.required<ListItem>();
@@ -184,9 +185,14 @@ export class FormAppaltiComponent implements OnInit {
   }
 
   revalutateCodFatt() {
+    this.manageTariffario();
     this.managePayment();
     this.manageFattExtraFields();
     this.setExtraInfoFattLenght();
+  }
+
+  manageTariffario() {
+    this.hideTariffario.emit(this.codice_fatturazione == '-1');
   }
 
   extraInfoFattLenght = 0;

@@ -226,6 +226,10 @@ export default class InserimentoAttoComponent implements OnInit {
       }
     }
 
+    if (this.act_id) {
+      this.calcolaTariffario();
+    }
+
     this.#store
       .select(selectActionExecuted)
       .pipe(
@@ -234,7 +238,6 @@ export default class InserimentoAttoComponent implements OnInit {
       )
       .subscribe({
         next: () => this.router.navigate(['/']),
-        // next: () => (window.location.href = '/'),
       });
 
     this.#store
