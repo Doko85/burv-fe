@@ -355,7 +355,9 @@ export default class InserimentoAttoComponent implements OnInit {
     const extra_fields = this.form?.get('extra_fields');
     this.fieldsToReset().forEach((field) => {
       const fieldCtrl = extra_fields?.get(field);
-      fieldCtrl?.setValue(this.#ckEditorUtilsService.cleanText(fieldCtrl?.value));
+      if (fieldCtrl?.value) {
+        fieldCtrl?.setValue(this.#ckEditorUtilsService.cleanText(fieldCtrl?.value));
+      }
     });
   }
 
