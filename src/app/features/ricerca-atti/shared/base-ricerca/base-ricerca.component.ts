@@ -41,6 +41,7 @@ export class BaseRicercaComponent {
   attoSearchType!: AttoSearchType;
 
   readonly router = inject(Router);
+  readonly dialogService = inject(DialogService);
   readonly store: Store<AppState> = inject(Store);
   readonly destroyRef = inject(DestroyRef);
   readonly userSessionService = inject(UserSessionService);
@@ -51,7 +52,7 @@ export class BaseRicercaComponent {
     return this.tableRef()?.selectedItems || [];
   }
 
-  constructor(protected dialogService: DialogService) {
+  constructor() {
     this.store
       .select(selectActionExecuted)
       .pipe(filter((actionExecuted) => !!actionExecuted))

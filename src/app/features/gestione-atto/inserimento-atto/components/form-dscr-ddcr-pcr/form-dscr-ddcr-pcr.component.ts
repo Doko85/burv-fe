@@ -66,13 +66,14 @@ export class FormDscrDdcrPcrComponent implements OnInit {
         next: ([atto_integrale_value, azione]) => {
           if (atto_integrale_value === 'S') {
             const soggetto_adottante = this.form().get('soggetto_adottante');
+            const newSogg = this.prefisso_strutture.find((x) => x.value == soggetto_adottante)?.description;
             this.form().addControl('materia', new FormControl<number | undefined>(undefined, { nonNullable: true, validators: [Validators.required] }));
             this.form().addControl('note_trasparenza', new FormControl<string | null>(null));
             this.form().addControl('art_23', new FormControl<boolean>(false));
             this.form().addControl('art_26', new FormControl<boolean>(false));
             this.form().addControl(
               'dirigente',
-              new FormControl<string | null>(soggetto_adottante?.value, { nonNullable: true, validators: [Validators.required] }),
+              new FormControl<string | null>(newSogg ?? soggetto_adottante?.value, { nonNullable: true, validators: [Validators.required] }),
             );
             this.form().addControl('premessa', new FormControl<string | null>(null));
             this.form().addControl('azione', new FormControl<string | null>({ value: azione?.defaultField ?? null, disabled: true }));
@@ -92,7 +93,12 @@ export class FormDscrDdcrPcrComponent implements OnInit {
       ?.valueChanges.pipe(takeUntilDestroyed(this.#destroyRef))
       .subscribe({
         next: (soggetto_adottante: string) => {
-          this.updateDirigente(soggetto_adottante);
+          const newSogg = this.prefisso_strutture.find((x) => x.value == soggetto_adottante)?.description;
+          if (newSogg) {
+            this.updateDirigente(newSogg);
+          } else {
+            this.updateDirigente(soggetto_adottante);
+          }
         },
       });
 
