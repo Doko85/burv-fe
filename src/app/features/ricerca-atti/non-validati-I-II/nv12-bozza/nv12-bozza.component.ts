@@ -29,7 +29,7 @@ export default class Nv12BozzaComponent extends BaseRicercaComponent implements 
   form!: FormGroup;
 
   constructor() {
-    super(inject(DialogService));
+    super();
     this.attoSearchType = AttoSearchType.NONVALIDATI_I_II_BOZZA;
     this.form = this.#viewService.getEmptyForm();
   }

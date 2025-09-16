@@ -31,7 +31,7 @@ export default class Nv34AvvPresValidareComponent extends BaseRicercaComponent i
   form!: FormGroup<NV34AvvPresValidareForm>;
 
   constructor() {
-    super(inject(DialogService));
+    super();
     this.attoSearchType = AttoSearchType.NONVALIDATI_III_IV_AVVISI_PRESIDENTE_DA_VALIDARE;
     this.form = this.#viewService.getEmptyForm();
   }

@@ -38,7 +38,7 @@ export default class Nv34VediTuttiComponent extends BaseRicercaComponent impleme
   attoStates$: Observable<ListItem[]>;
 
   constructor() {
-    super(inject(DialogService));
+    super();
     this.attoSearchType = AttoSearchType.NONVALIDATI_III_IV_TUTTI;
     this.form = this.#viewService.getEmptyForm();
     this.attoTypes$ = this.store.select(selectTypes);

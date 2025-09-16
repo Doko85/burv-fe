@@ -41,7 +41,7 @@ export default class V34VediTuttiComponent extends BaseRicercaComponent implemen
   entiInserzionista$: Observable<Record<string, ListItem[]>>;
 
   constructor() {
-    super(inject(DialogService));
+    super();
     this.attoSearchType = AttoSearchType.VALIDATI_III_IV_TUTTI;
     this.form = this.#viewService.getEmptyForm();
     this.attoTypes$ = this.store.select(selectTypes);

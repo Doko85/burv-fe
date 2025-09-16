@@ -37,7 +37,7 @@ export default class Nv34ValidareP3Component extends BaseRicercaComponent implem
   attoTypes$: Observable<ListItem[]>;
 
   constructor() {
-    super(inject(DialogService));
+    super();
     this.attoSearchType = AttoSearchType.NONVALIDATI_III_IV_ATTI_PARTE_III_DA_VALIDARE;
     this.form = this.#viewService.getEmptyForm();
     this.attoTypes$ = this.store.select(selectTypes);

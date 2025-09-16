@@ -28,7 +28,7 @@ export default class Nv12DdrOdrIntValidareComponent extends BaseRicercaComponent
   form!: FormGroup;
 
   constructor() {
-    super(inject(DialogService));
+    super();
     this.form = this.#viewService.getEmptyForm();
     this.attoSearchType = AttoSearchType.NONVALIDATI_I_II_DDR_ODR_INTEGRALI_DA_VALIDARE;
   }

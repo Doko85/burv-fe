@@ -29,7 +29,7 @@ export default class Nv12DdrOdrInt143Component extends BaseRicercaComponent impl
   form!: FormGroup;
 
   constructor() {
-    super(inject(DialogService));
+    super();
 
     this.form = this.#viewService.getEmptyForm();
     this.attoSearchType = AttoSearchType.NONVALIDATI_I_II_DDR_ODR_143;

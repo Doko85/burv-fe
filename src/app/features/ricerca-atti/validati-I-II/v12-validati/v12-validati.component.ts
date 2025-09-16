@@ -37,7 +37,7 @@ export default class V12ValidatiComponent extends BaseRicercaComponent implement
   attoTypes$: Observable<ListItem[]>;
 
   constructor() {
-    super(inject(DialogService));
+    super();
     this.attoSearchType = AttoSearchType.VALIDATI_I_II_ATTI_VALIDATI;
     this.form = this.#viewService.getEmptyForm();
     this.attoTypes$ = this.store.select(selectTypes);

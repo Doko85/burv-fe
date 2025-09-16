@@ -13,7 +13,6 @@ import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, inject, OnInit, TemplateRef, viewChild } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
-import { DialogService } from 'primeng/dynamicdialog';
 import { Observable } from 'rxjs';
 
 import { Nv12VediTuttiViewService } from './services/nv12-vedi-tutti.view.service';
@@ -37,7 +36,7 @@ export default class Nv12VediTuttiComponent extends BaseRicercaComponent impleme
   attoTypes$: Observable<ListItem[]>;
 
   constructor() {
-    super(inject(DialogService));
+    super();
     this.attoSearchType = AttoSearchType.NONVALIDATI_I_II_TUTTI;
     this.form = this.#viewService.getEmptyForm();
     this.attoStates$ = this.store.select(selectStati_atto);

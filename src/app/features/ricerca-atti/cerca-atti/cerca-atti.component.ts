@@ -53,7 +53,7 @@ export default class CercaAttiComponent extends BaseRicercaComponent implements 
   }
 
   constructor() {
-    super(inject(DialogService));
+    super();
     this.attoSearchType = AttoSearchType.CERCA_ATTO;
     this.form = this.#viewService.getEmptyForm();
     this.attoStates$ = this.store.select(selectStati_atto);
