@@ -70,6 +70,10 @@
   {{ row.dtDataAtto | date }}
 </ng-template>
 
+<ng-template #fgIntegraleTpl let-row>
+  {{ row.fgIntegrale ? 'INTEGRALE' : 'SOLO OGGETTO' }}
+</ng-template>
+
 <ng-template #actionsTemplate let-row>
   <ul class="list-unstyled d-flex justify-content-center align-items-center mb-0">
     @if (row.canModify) {

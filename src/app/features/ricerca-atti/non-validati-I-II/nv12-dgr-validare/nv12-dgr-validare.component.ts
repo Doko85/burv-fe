@@ -24,6 +24,7 @@ export default class Nv12DgrValidareComponent extends BaseRicercaComponent imple
   readonly #viewService = inject(Nv12DgrValidareViewService);
 
   dataAttoTpl = viewChild('dataAttoTpl', { read: TemplateRef });
+  fgIntegraleTpl = viewChild('fgIntegraleTpl', { read: TemplateRef });
 
   form!: FormGroup;
 
@@ -34,7 +35,7 @@ export default class Nv12DgrValidareComponent extends BaseRicercaComponent imple
   }
 
   ngAfterViewInit(): void {
-    this.columns = this.#viewService.getColumns(this.dataAttoTpl()!);
+    this.columns = this.#viewService.getColumns(this.dataAttoTpl()!, this.fgIntegraleTpl()!);
     this.cercaAtto$ = this.store.select(selectCercaAtto);
     this.search();
   }
