@@ -22,7 +22,7 @@ CKEDITOR.plugins.add('customCss', {
               property = property.trim().toLowerCase();
               value = value.trim();
 
-              if ((property === 'margin-bottom' || property === 'margin-left') && !/!important$/i.test(value)) {
+              if ((property === 'margin-top' || property === 'margin-bottom' || property === 'margin-left') && !/!important$/i.test(value)) {
                 value += ' !important';
               }
 

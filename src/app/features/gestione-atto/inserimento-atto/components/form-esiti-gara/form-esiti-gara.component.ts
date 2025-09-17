@@ -114,8 +114,8 @@ export class FormEsitiGaraComponent implements OnInit {
       this.#store.dispatch(GestioneAttoActions.getEnteAutore({ id_tipo_ente: this.form().get('tipo_ente')?.value as number }));
     }
 
-    this.codice_fatturazione$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((prefisso_strutture) => {
-      this.codici_fatturazione = prefisso_strutture;
+    this.codice_fatturazione$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((codici_fatturazione) => {
+      this.codici_fatturazione = codici_fatturazione;
       this.revalutateCodFatt();
       if (this.ente_inserzionista_code === '227') {
         const new_cod_fatt = this.codici_fatturazione?.find((x) => x.id == -1);

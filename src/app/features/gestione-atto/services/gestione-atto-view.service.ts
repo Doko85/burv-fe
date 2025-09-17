@@ -1068,6 +1068,8 @@ export class GestioneAttoViewService {
       showWordCount: false,
       showCharCount: true,
       showRemaining: true,
+      countSpacesAsChars: true,
+      countLineBreaks: true,
       countHTML: false,
       hardLimit: true,
       maxCharCount: 2000,

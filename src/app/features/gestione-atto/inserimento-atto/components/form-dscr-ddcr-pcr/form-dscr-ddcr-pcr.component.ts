@@ -65,7 +65,7 @@ export class FormDscrDdcrPcrComponent implements OnInit {
       .subscribe({
         next: ([atto_integrale_value, azione]) => {
           if (atto_integrale_value === 'S') {
-            const soggetto_adottante = this.form().get('soggetto_adottante');
+            const soggetto_adottante = this.form().get('soggetto_adottante')?.value;
             const newSogg = this.prefisso_strutture.find((x) => x.value == soggetto_adottante)?.description;
             this.form().addControl('materia', new FormControl<number | undefined>(undefined, { nonNullable: true, validators: [Validators.required] }));
             this.form().addControl('note_trasparenza', new FormControl<string | null>(null));

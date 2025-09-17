@@ -521,23 +521,47 @@ export default class InserimentoAttoComponent implements OnInit {
     const isPartIII_IV = this.#viewService.isPartIII_IVType(this.tipo_atto?.text);
     if (isPartIII_IV) {
       let field = '';
+      let count = 0;
 
       if (this.formHasFieldAndIsEmpty('numero_determina')) {
+        count++;
         field = 'Numero Determina';
-      } else if (this.formHasFieldAndIsEmpty('data_determina')) {
-        field = 'Data Determina';
-      } else if (this.formHasFieldAndIsEmpty('cig')) {
-        field = 'CIG';
-      } else if (this.formHasFieldAndIsEmpty('cup')) {
-        field = 'CUP';
-      } else {
-        field = '';
       }
 
-      if (field) {
+      if (this.formHasFieldAndIsEmpty('data_determina')) {
+        count++;
+        if (field.length > 0) {
+          field = field + ', ';
+        }
+        field = field + 'Data Determina';
+      }
+
+      if (this.formHasFieldAndIsEmpty('cig')) {
+        count++;
+        if (field.length > 0) {
+          field = field + ', ';
+        }
+        field = field + 'CIG';
+      }
+
+      if (this.formHasFieldAndIsEmpty('cup')) {
+        count++;
+        if (field.length > 0) {
+          field = field + ', ';
+        }
+        field = field + 'CUP';
+      }
+
+      if (count > 0) {
+        let message = '';
+        if (count == 1) {
+          message = `Il campo ${field} non è obbligatorio ai fini della validazione.<br />Se è necesario inserirlo, clicca su <strong>Annulla</strong> per tornare alla compilazione, <br />altrimenti clicca sul tasto <strong>Conferma</strong>.`;
+        } else {
+          message = `I campi ${field} non sono obbligatori ai fini della validazione.<br />Se è necesario inserirli, clicca su <strong>Annulla</strong> per tornare alla compilazione, <br />altrimenti clicca sul tasto <strong>Conferma</strong>.`;
+        }
         this.dialogRef = this.#dialogService.open(ConfirmDialogComponent, {
           data: {
-            message: `Il campo ${field} non è obbligatorio ai fini della validazione.<br />Se è necesario inserirlo, clicca su <strong>Annulla</strong> per tornare alla compilazione, <br />altrimenti clicca sul tasto <strong>Conferma</strong>.`,
+            message: message,
             confirmLabel: 'Conferma',
             rejectLabel: 'Annulla',
           },

@@ -10,17 +10,17 @@ import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto
 import { ListItem } from '@models/types/list-item.type';
 import { Store } from '@ngrx/store';
 import { RequiredAsteriskDirective } from '@providers/directives/required-asterisk.directive';
+import { atLeastOneSibling } from '@providers/validators/atLeastOneWhenBothVisible';
 
-import { AsyncPipe } from '@angular/common';
 import { Component, DestroyRef, inject, input, OnInit, output } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
-import { Observable, withLatestFrom } from 'rxjs';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-form-pas-pvia',
-  imports: [ReactiveFormsModule, ResetFieldComponent, Ckeditor4WrapperComponent, AsyncPipe, AttachmentsComponent, RequiredAsteriskDirective],
+  imports: [ReactiveFormsModule, ResetFieldComponent, Ckeditor4WrapperComponent, AttachmentsComponent, RequiredAsteriskDirective],
   templateUrl: './form-pas-pvia.component.html',
   styleUrl: './form-pas-pvia.component.scss',
 })
@@ -35,12 +35,12 @@ export class FormPasPviaComponent implements OnInit {
   wordcountConfigOggetto = input.required<Partial<WordCountConfig> | undefined>();
   id_act = input<number>();
 
-  selectedFatt?: CodiceFatturazione;
-
   readonly #store = inject(Store);
   readonly #destroyRef = inject(DestroyRef);
 
   codice_fatturazione$: Observable<CodiceFatturazione[]>;
+  codici_fatturazione?: CodiceFatturazione[];
+  cod_fatt_deafult?: number;
 
   constructor() {
     this.codice_fatturazione$ = this.#store.select(selectCodice_fatturazione);
@@ -50,32 +50,102 @@ export class FormPasPviaComponent implements OnInit {
     this.#store.dispatch(GestioneAttoActions.getMateria());
     this.#store.dispatch(GestioneAttoActions.getCodiceFatturazione({ idTipologiaAtto: this.tipo_atto().value as number }));
 
+    this.codice_fatturazione$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((codici_fatturazione) => {
+      this.codici_fatturazione = codici_fatturazione;
+      this.revalutateCodFatt();
+    });
+
     this.form()
       .get('codice_fatturazione')
-      ?.valueChanges.pipe(withLatestFrom(this.codice_fatturazione$), takeUntilDestroyed(this.#destroyRef))
+      ?.valueChanges.pipe(takeUntilDestroyed(this.#destroyRef))
       .subscribe({
-        next: ([value, codice_fatturazione]) => {
+        next: (value: number) => {
           if (value) {
-            this.selectedFatt = codice_fatturazione?.find((x) => x.id == value);
-
-            this.form().get('split_payment')?.setValidators([]);
-            this.form().get('tipo_pagamento')?.setValidators([]);
-            if (value != -1) {
-              this.form().get('split_payment')?.setValidators([Validators.required]);
-              this.form().get('tipo_pagamento')?.setValidators([Validators.required]);
-            }
-            this.form().get('split_payment')?.updateValueAndValidity();
-            this.form().get('tipo_pagamento')?.updateValueAndValidity();
-            this.manageTariffario();
+            this.revalutateCodFatt();
           }
         },
       });
+    this.form()
+      .get('cod_uni_ou')
+      ?.valueChanges.pipe(takeUntilDestroyed(this.#destroyRef))
+      .subscribe(() => this.form().get('note_ou')?.updateValueAndValidity({ onlySelf: true, emitEvent: false }));
+
+    this.form()
+      .get('note_ou')
+      ?.valueChanges.pipe(takeUntilDestroyed(this.#destroyRef))
+      .subscribe(() => this.form().get('cod_uni_ou')?.updateValueAndValidity({ onlySelf: true, emitEvent: false }));
   }
+
+  revalutateCodFatt() {
+    this.manageTariffario();
+    this.managePayment();
+    this.manageFattExtraFields();
+    this.setExtraInfoFattLenght();
+  }
+
+  managePayment() {
+    this.form().get('split_payment')?.setValidators([]);
+    this.form().get('tipo_pagamento')?.setValidators([]);
+    if (this.codice_fatturazione != -1) {
+      this.form().get('split_payment')?.setValidators([Validators.required]);
+      this.form().get('tipo_pagamento')?.setValidators([Validators.required]);
+    }
+    this.form().get('split_payment')?.updateValueAndValidity();
+    this.form().get('tipo_pagamento')?.updateValueAndValidity();
+  }
+
+  manageFattExtraFields() {
+    if (this.cod_fatt_deafult != this.codice_fatturazione) {
+      this.form().get('cod_uni_ou')?.reset();
+      this.form().get('note_ou')?.reset();
+      this.cod_fatt_deafult = this.codice_fatturazione;
+    }
+
+    this.form().get('cod_uni_ou')?.setValidators([]);
+    this.form().get('note_ou')?.setValidators([]);
+
+    switch (this.codice_fatturazione) {
+      case '0':
+        if (this.selectedFatt?.fG_FIELD_CODDESTINATARIO || this.selectedFatt?.fG_FIELD_CODUFFICIO)
+          this.form().get('cod_uni_ou')?.setValidators([Validators.required]);
+        break;
+      case '-99': {
+        if (this.selectedFatt?.fG_FIELD_CODDESTINATARIO || this.selectedFatt?.fG_FIELD_CODUFFICIO)
+          this.form()
+            .get('cod_uni_ou')
+            ?.setValidators([atLeastOneSibling('note_ou')]);
+        this.form()
+          .get('note_ou')
+          ?.setValidators([atLeastOneSibling('cod_uni_ou')]);
+        break;
+      }
+    }
+    this.form().get('cod_uni_ou')?.updateValueAndValidity();
+    this.form().get('note_ou')?.updateValueAndValidity();
+  }
+
+  extraInfoFattLenght = 0;
+  setExtraInfoFattLenght() {
+    let total = 0;
+    if (this.selectedFatt?.fG_FIELD_CODDESTINATARIO) total++;
+    if (this.selectedFatt?.fG_FIELD_CODUFFICIO) total++;
+    if (this.selectedFatt?.fG_FIELD_NOTE) total++;
+    if (this.selectedFatt?.fG_FIELD_PEC) total++;
+    this.extraInfoFattLenght = total > 0 ? 6 / total : total;
+  }
+
   manageTariffario() {
     this.hideTariffario.emit(this.codice_fatturazione == '-1');
   }
 
   get codice_fatturazione() {
     return this.form().get('codice_fatturazione')?.value?.toString();
+  }
+
+  get selectedFatt() {
+    if (this.codice_fatturazione) {
+      return this.codici_fatturazione?.find((x) => x.id == this.codice_fatturazione);
+    }
+    return null;
   }
 }

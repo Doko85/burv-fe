@@ -120,6 +120,12 @@ export class FormAppaltiComponent implements OnInit {
     this.codice_fatturazione$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((codici_fatturazione) => {
       this.codici_fatturazione = codici_fatturazione;
       this.revalutateCodFatt();
+      if (this.ente_inserzionista_code === '227') {
+        const new_cod_fatt = this.codici_fatturazione?.find((x) => x.id == -1);
+        if (new_cod_fatt) {
+          this.form().get('codice_fatturazione')?.setValue(new_cod_fatt.id);
+        }
+      }
     });
 
     this.form()
