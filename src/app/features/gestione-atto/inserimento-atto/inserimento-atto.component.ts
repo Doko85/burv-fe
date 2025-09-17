@@ -12,6 +12,7 @@ import { ListItem } from '@models/types/list-item.type';
 import { TariffarioAtto } from '@models/types/tariffario-atto.type';
 import { Store } from '@ngrx/store';
 import { HasFunctionalityDirective } from '@providers/directives/has-functionality.directive';
+import { NotifService } from '@providers/services/notif.service';
 import { UserSessionService } from '@providers/services/user-session.service';
 import { AttoActions } from '@store/actions/atto.actions';
 import { selectActAttachments, selectActionExecuted } from '@store/selectors/atto.selector';
@@ -100,8 +101,10 @@ export default class InserimentoAttoComponent implements OnInit {
   readonly #userSessionService = inject(UserSessionService);
   readonly #dialogService = inject(DialogService);
   readonly #ckEditorUtilsService = inject(CKEditorUtilsService);
+  readonly #notifService = inject(NotifService);
 
   act_id?: number;
+  current_status?: number;
 
   dialogRef?: DynamicDialogRef;
 
@@ -134,7 +137,7 @@ export default class InserimentoAttoComponent implements OnInit {
       (tipo_atto === TipoAtto.LEGGI_REGIONALI || tipo_atto === TipoAtto.LEGGI_REGIONALI_STATUTARIE || tipo_atto === TipoAtto.REGOLAMENTI) &&
       !!actId &&
       // id 5 => Validato
-      this.attoDetail?.()?.fK_STATO === 5
+      this.current_status === 5
     );
   });
 
@@ -193,6 +196,7 @@ export default class InserimentoAttoComponent implements OnInit {
   ngOnInit(): void {
     console.log(this.types());
     this.act_id = this.attoDetail?.()?.iD_ATTO;
+    this.current_status = this.attoDetail?.()?.fK_STATO;
     this.form = this.#viewService.initForm(this.data());
     this.tariffario_atto$ = this.#store.select(selectTariffario_atto);
 
@@ -237,7 +241,10 @@ export default class InserimentoAttoComponent implements OnInit {
         takeUntilDestroyed(this.#destroyRef),
       )
       .subscribe({
-        next: () => this.router.navigate(['/']),
+        next: () => {
+          this.current_status = this.isInserzionista ? 4 : 5;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        },
       });
 
     this.#store
@@ -245,7 +252,10 @@ export default class InserimentoAttoComponent implements OnInit {
       .pipe(takeUntilDestroyed(this.#destroyRef))
       .subscribe({
         next: (act_id) => {
-          if (!this.act_id && act_id) this.act_id = act_id;
+          if (!this.act_id && act_id) {
+            this.act_id = act_id;
+            this.current_status = 1;
+          }
         },
       });
 
@@ -359,6 +369,8 @@ export default class InserimentoAttoComponent implements OnInit {
         fieldCtrl?.setValue(this.#ckEditorUtilsService.cleanText(fieldCtrl?.value));
       }
     });
+    this.#notifService.addNotification('I campi selezionati sono stati ripuliti da eventuali spazi e invii multipli', 'success', 5000);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   downloadPromulga() {
@@ -500,7 +512,7 @@ export default class InserimentoAttoComponent implements OnInit {
       this.tipo_atto as ListItem,
       this.form as FormGroup<AttoForm>,
       this.fileItems,
-      fkStato ?? this.attoDetail?.()?.fK_STATO,
+      fkStato ?? this.current_status ?? this.attoDetail?.()?.fK_STATO,
       this.act_id,
     );
   }
@@ -509,23 +521,47 @@ export default class InserimentoAttoComponent implements OnInit {
     const isPartIII_IV = this.#viewService.isPartIII_IVType(this.tipo_atto?.text);
     if (isPartIII_IV) {
       let field = '';
+      let count = 0;
 
       if (this.formHasFieldAndIsEmpty('numero_determina')) {
+        count++;
         field = 'Numero Determina';
-      } else if (this.formHasFieldAndIsEmpty('data_determina')) {
-        field = 'Data Determina';
-      } else if (this.formHasFieldAndIsEmpty('cig')) {
-        field = 'CIG';
-      } else if (this.formHasFieldAndIsEmpty('cup')) {
-        field = 'CUP';
-      } else {
-        field = '';
       }
 
-      if (field) {
+      if (this.formHasFieldAndIsEmpty('data_determina')) {
+        count++;
+        if (field.length > 0) {
+          field = field + ', ';
+        }
+        field = field + 'Data Determina';
+      }
+
+      if (this.formHasFieldAndIsEmpty('cig')) {
+        count++;
+        if (field.length > 0) {
+          field = field + ', ';
+        }
+        field = field + 'CIG';
+      }
+
+      if (this.formHasFieldAndIsEmpty('cup')) {
+        count++;
+        if (field.length > 0) {
+          field = field + ', ';
+        }
+        field = field + 'CUP';
+      }
+
+      if (count > 0) {
+        let message = '';
+        if (count == 1) {
+          message = `Il campo ${field} non è obbligatorio ai fini della validazione.<br />Se è necesario inserirlo, clicca su <strong>Annulla</strong> per tornare alla compilazione, <br />altrimenti clicca sul tasto <strong>Conferma</strong>.`;
+        } else {
+          message = `I campi ${field} non sono obbligatori ai fini della validazione.<br />Se è necesario inserirli, clicca su <strong>Annulla</strong> per tornare alla compilazione, <br />altrimenti clicca sul tasto <strong>Conferma</strong>.`;
+        }
         this.dialogRef = this.#dialogService.open(ConfirmDialogComponent, {
           data: {
-            message: `Il campo ${field} non è obbligatorio ai fini della validazione.<br />Se è necesario inserirlo, clicca su <strong>Annulla</strong> per tornare alla compilazione, <br />altrimenti clicca sul tasto <strong>Conferma</strong>.`,
+            message: message,
             confirmLabel: 'Conferma',
             rejectLabel: 'Annulla',
           },

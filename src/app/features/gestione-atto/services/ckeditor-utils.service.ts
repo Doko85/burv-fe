@@ -86,6 +86,7 @@ export class CKEditorUtilsService {
     // rimuovi le linee extra
     newText = newText.replaceAll('(\n\r){2,}', '');
     newText = newText.replaceAll('(\n){2,}', '');
+    newText = newText.replaceAll('(&nbsp;){2,}', '');
 
     newText = newText.replaceAll('“', '&ldquo;');
     newText = newText.replaceAll('”', '&rdquo;');

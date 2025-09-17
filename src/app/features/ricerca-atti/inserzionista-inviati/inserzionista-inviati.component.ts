@@ -36,7 +36,7 @@ export default class InserzionistaInviatiComponent extends BaseRicercaComponent 
   attoTypes$: Observable<ListItem[]>;
 
   constructor() {
-    super(inject(DialogService));
+    super();
     this.attoSearchType = AttoSearchType.INSERZIONISTI_INVIATI;
     this.form = this.#viewService.getEmptyForm();
     this.attoTypes$ = this.store.select(selectTypes);

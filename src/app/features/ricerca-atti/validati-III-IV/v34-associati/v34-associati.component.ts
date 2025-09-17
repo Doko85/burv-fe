@@ -37,7 +37,7 @@ export default class V34AssociatiComponent extends BaseRicercaComponent implemen
   attoTypes$: Observable<ListItem[]>;
 
   constructor() {
-    super(inject(DialogService));
+    super();
     this.attoSearchType = AttoSearchType.VALIDATI_III_IV_ATTI_ASSOCIATI;
     this.form = this.#viewService.getEmptyForm();
     this.attoTypes$ = this.store.select(selectTypes);

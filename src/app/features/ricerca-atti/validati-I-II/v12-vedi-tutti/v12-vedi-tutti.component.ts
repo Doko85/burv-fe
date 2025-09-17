@@ -41,7 +41,7 @@ export default class V12VediTuttiComponent extends BaseRicercaComponent implemen
   attoStates$: Observable<ListItem[]>;
 
   constructor() {
-    super(inject(DialogService));
+    super();
     this.attoSearchType = AttoSearchType.VALIDATI_I_II_TUTTI;
     this.form = this.#viewService.getEmptyForm();
     this.strutture$ = this.store.select(selectStrutture);

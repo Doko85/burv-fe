@@ -47,7 +47,7 @@ export default class Nv34BozzaComponent extends BaseRicercaComponent implements 
   }
 
   constructor() {
-    super(inject(DialogService));
+    super();
     this.form = this.#viewService.getEmptyForm(this.isAdmin);
     this.attoTypes$ = this.store.select(selectTypes);
     this.attoSearchType = this.isAdmin ? AttoSearchType.NONVALIDATI_III_IV_BOZZA : AttoSearchType.INSERZIONISTI_BOZZA;

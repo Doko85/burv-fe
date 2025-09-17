@@ -32,7 +32,7 @@ export default class Nv34ValidareP4Component extends BaseRicercaComponent implem
   form!: FormGroup<NV34ValidareP4Form>;
 
   constructor() {
-    super(inject(DialogService));
+    super();
     this.form = this.#viewService.getEmptyForm();
     this.attoSearchType = AttoSearchType.NONVALIDATI_III_IV_ATTI_PARTE_IV_DA_VALIDARE;
   }
