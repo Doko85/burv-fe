@@ -261,6 +261,10 @@ export default class InserimentoAttoComponent implements OnInit {
       )
       .subscribe({
         next: () => {
+          this.dialogRef?.close();
+          this.dialogRef = undefined;
+          // Verificare e migliorare il pezzo qua sotto, l ideale sarebbe dare a selectActionExecuted anche un enum con l azione eseguita, cosi in base
+          // a quello fai quello di cui ce bisogno
           this.current_status = this.isInserzionista ? 4 : 5;
           if (this.current_status === 5) {
             this.valida_associa_label = 'Associa';
@@ -268,6 +272,7 @@ export default class InserimentoAttoComponent implements OnInit {
             this.valida_associa_label = 'Valida/Associa';
           }
           window.scrollTo({ top: 0, behavior: 'smooth' });
+          this.#store.dispatch(AttoActions.setActionExecuted({ actionExecuted: false }));
         },
       });
 
@@ -311,6 +316,7 @@ export default class InserimentoAttoComponent implements OnInit {
               enteInserzionistaName: attoRequest.descEnteInserzionista,
             } as AttoResponse;
             this.dialogRef = this.isInserzionista ? this.getPopupInvia(atto, attoRequest) : this.getPopupValida(atto, attoRequest);
+            this.#store.dispatch(GestioneAttoActions.checkActNumberIsValid({ act_number_valid: false }));
           }
         },
       });
