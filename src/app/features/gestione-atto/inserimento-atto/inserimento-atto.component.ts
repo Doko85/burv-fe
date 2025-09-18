@@ -108,6 +108,8 @@ export default class InserimentoAttoComponent implements OnInit {
 
   dialogRef?: DynamicDialogRef;
 
+  valida_associa_label = 'Valida/Associa';
+
   form: FormGroup<AttoForm> | undefined = undefined;
   fieldsToReset = signal<string[]>([
     'oggetto',
@@ -213,6 +215,12 @@ export default class InserimentoAttoComponent implements OnInit {
 
     const atto = this.attoDetail?.() ?? null;
 
+    if (this.current_status === 5) {
+      this.valida_associa_label = 'Associa';
+    } else {
+      this.valida_associa_label = 'Valida/Associa';
+    }
+
     console.log('ATTO');
     console.log(JSON.stringify(atto));
 
@@ -254,6 +262,11 @@ export default class InserimentoAttoComponent implements OnInit {
       .subscribe({
         next: () => {
           this.current_status = this.isInserzionista ? 4 : 5;
+          if (this.current_status === 5) {
+            this.valida_associa_label = 'Associa';
+          } else {
+            this.valida_associa_label = 'Valida/Associa';
+          }
           window.scrollTo({ top: 0, behavior: 'smooth' });
         },
       });
@@ -317,7 +330,7 @@ export default class InserimentoAttoComponent implements OnInit {
           this.dialogRef?.close();
         },
       },
-      header: 'Valida/Associa Atto',
+      header: this.valida_associa_label + ' Atto',
       width: '70%',
     });
   }
@@ -328,8 +341,6 @@ export default class InserimentoAttoComponent implements OnInit {
         atto,
         confirm: () => {
           this.#store.dispatch(GestioneAttoActions.saveAtto({ atto_request: { ...attoRequest, sendAct: true }, attachments: this.fileItems, action: 'send' }));
-        },
-        onClose: () => {
           this.dialogRef?.close();
         },
       },

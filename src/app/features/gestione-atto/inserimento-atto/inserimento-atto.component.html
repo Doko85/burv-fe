@@ -317,7 +317,7 @@
                   (click)="openSendValidate(5)"
                   title="Valida"
                   [disabled]="form.invalid || isRejectedOrDeleted()">
-                  VALIDA
+                  {{ valida_associa_label | uppercase }}
                 </button>
               }
               @if (isInserzionista && (attoDetail?.()?.fK_STATO === 1 || !attoDetail?.()?.fK_STATO)) {
