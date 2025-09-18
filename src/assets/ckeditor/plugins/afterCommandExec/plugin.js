@@ -11,7 +11,6 @@ CKEDITOR.plugins.add('afterCommandExec', {
       //   // lascia finire il comando, poi ripulisci
       //   setTimeout(cleanCurrentListPreservingCaret, 0);
       // }
-
       if (evt.data.name === 'indent' || evt.data.name === 'outdent') {
         editor.document
           .find('p')
@@ -21,6 +20,8 @@ CKEDITOR.plugins.add('afterCommandExec', {
             if (style && style.indexOf('margin-left') !== -1 && style.indexOf('!important') === -1) {
               p.setAttribute('style', style.replace(/margin-left:\s*(\d+px)/, 'margin-left:$1 !important'));
             }
+
+            editor.fire('saveSnapshot');
           });
       }
       if (evt.data.name === 'removeFormat') {

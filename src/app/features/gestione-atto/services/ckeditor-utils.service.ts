@@ -13,16 +13,21 @@ export class CKEditorUtilsService {
     return newText;
   }
 
-  mergeSpecialEmptyParagraphsPreferTxt(newText: string): string {
-    const p1 = String.raw`<p\s+class=["']commait["']\s+style=["']text-align:\s*justify["']>\s*&nbsp;\s*<\/p>`;
-    const p2 = String.raw`<p\s+class=["']commatxt["']\s+style=["']text-align:\s*justify;\s*margin-left:\s*48px\s*!important["']>\s*&nbsp;\s*<\/p>`;
-    const seq = new RegExp(`(${p1}|${p2})(?:\\s*(?:${p1}|${p2})){1,}`, 'gi');
+  // mergeSpecialEmptyParagraphsPreferTxt(newText: string): string {
+  //   const p1 = String.raw`<p\s+class=["']commait["']\s+style=["']text-align:\s*justify["']>\s*&nbsp;\s*<\/p>`;
+  //   const p2 = String.raw`<p\s+class=["']commatxt["']\s+style=["']text-align:\s*justify;\s*margin-left:\s*48px\s*!important["']>\s*&nbsp;\s*<\/p>`;
+  //   const seq = new RegExp(`(${p1}|${p2})(?:\\s*(?:${p1}|${p2})){1,}`, 'gi');
 
-    return newText.replace(seq, (m) =>
-      /class=["']commatxt["']/i.test(m)
-        ? `<p class="commatxt" style="text-align: justify; margin-left: 48px !important">&nbsp;</p>`
-        : `<p class="commait" style="text-align: justify">&nbsp;</p>`,
-    );
+  //   return newText.replace(seq, (m) =>
+  //     /class=["']commatxt["']/i.test(m)
+  //       ? `<p class="commatxt" style="text-align: justify; margin-left: 48px !important">&nbsp;</p>`
+  //       : `<p class="commait" style="text-align: justify">&nbsp;</p>`,
+  //   );
+  // }
+  mergeSpecialEmptyParagraphsPreferTxt(newText: string): string {
+    // Matcha: <p ...> (qualsiasi attributo) + solo &nbsp; (o &#160; o U+00A0) + </p>
+    const rx = /<p\b[^>]*>\s*(?:&nbsp;|&#160;|\u00A0)\s*<\/p>/gi;
+    return newText.replace(rx, '<p>&nbsp;</p>');
   }
 
   cleanLineEndings(text: string): string {
@@ -30,12 +35,11 @@ export class CKEditorUtilsService {
 
     //Rimuove tutti gli stili strani di word ecc..
     newText = this.removeWordTags(newText);
+    newText = this.mergeSpecialEmptyParagraphsPreferTxt(newText);
 
     newText = newText.replaceAll('<p>\r\n\t&nbsp;</p>\r\n<p>\r\n\t&nbsp;</p>\r\n', '<p>\r\n\t&nbsp;</p>\r\n');
     newText = newText.replaceAll('<div>\r\n\t&nbsp;</div>\r\n<div>\r\n\t&nbsp;</div>\r\n', '<div>\r\n\t&nbsp;</div>\r\n');
     newText = newText.replaceAll('<p>\r\n&nbsp;</p>\r\n<p>\r\n&nbsp;</p>\r\n', '<p>\r\n&nbsp;</p>\r\n');
-
-    newText = this.mergeSpecialEmptyParagraphsPreferTxt(newText);
 
     //Elimino anche gli a capi singoli (vuoti)
     //se il testo finisce con un a capo lo elimino

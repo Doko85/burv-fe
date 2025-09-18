@@ -141,6 +141,17 @@ export default class InserimentoAttoComponent implements OnInit {
     );
   });
 
+  get canViewPromulga() {
+    const tipo_atto = this.tipo_atto?.text;
+    const actId = this.act_id;
+    return (
+      (tipo_atto === TipoAtto.LEGGI_REGIONALI || tipo_atto === TipoAtto.LEGGI_REGIONALI_STATUTARIE || tipo_atto === TipoAtto.REGOLAMENTI) &&
+      !!actId &&
+      // id 5 => Validato
+      this.current_status === 5
+    );
+  }
+
   promulgaEmanazioneText = computed(() => {
     const tipo_atto = this.tipo_atto?.text;
     return tipo_atto === TipoAtto.LEGGI_REGIONALI || tipo_atto === TipoAtto.LEGGI_REGIONALI_STATUTARIE
