@@ -63,7 +63,6 @@ export class BollettinoActionsEffects {
     { dispatch: false },
   );
 
-  
   firmaBollettino$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(BollettinoActions.firmaBollettino),
