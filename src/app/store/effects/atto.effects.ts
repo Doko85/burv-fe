@@ -1,6 +1,7 @@
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { DownloadService } from '@providers/services/download.service';
 import { AttoHttpService } from '@providers/services/http/atto-http.service';
+import { NotifService } from '@providers/services/notif.service';
 import { AttoActions } from '@store/actions/atto.actions';
 
 import { HttpResponse } from '@angular/common/http';
@@ -13,6 +14,7 @@ export class AttoEffects {
   readonly #actions = inject(Actions);
   readonly #httpService = inject(AttoHttpService);
   readonly #downloadService = inject(DownloadService);
+  readonly #notifService = inject(NotifService);
 
   actHistory$ = createEffect(() => {
     return this.#actions.pipe(
@@ -39,7 +41,12 @@ export class AttoEffects {
     return this.#actions.pipe(
       ofType(AttoActions.validateActsAsync),
       exhaustMap(({ ids, numBollettino }) =>
-        this.#httpService.validateActsAsync(ids, numBollettino).pipe(map(() => AttoActions.setActionExecuted({ actionExecuted: true }))),
+        this.#httpService.validateActsAsync(ids, numBollettino).pipe(
+          tap(() => {
+            this.#notifService.addNotification('Validazione eseguita correttamente', 'success', 5000);
+          }),
+          mergeMap(() => [AttoActions.setActionExecuted({ actionExecuted: true })]),
+        ),
       ),
     );
   });
@@ -54,7 +61,14 @@ export class AttoEffects {
   deleteActs$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(AttoActions.deleteActsAsync),
-      exhaustMap(({ ids }) => this.#httpService.deleteActsAsync(ids).pipe(map(() => AttoActions.setActionExecuted({ actionExecuted: true })))),
+      exhaustMap(({ ids }) =>
+        this.#httpService.deleteActsAsync(ids).pipe(
+          tap(() => {
+            this.#notifService.addNotification('Eliminazione eseguita correttamente', 'success', 5000);
+          }),
+          mergeMap(() => [AttoActions.deleteActSuccess(), AttoActions.setActionExecuted({ actionExecuted: true })]),
+        ),
+      ),
     );
   });
 
@@ -75,7 +89,14 @@ export class AttoEffects {
   deleteAct$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(AttoActions.deleteAct),
-      exhaustMap(({ id }) => this.#httpService.deleteActAsync(id).pipe(map(() => AttoActions.setActionExecuted({ actionExecuted: true })))),
+      exhaustMap(({ id }) =>
+        this.#httpService.deleteActAsync(id).pipe(
+          tap(() => {
+            this.#notifService.addNotification('Eliminazione eseguita correttamente', 'success', 5000);
+          }),
+          mergeMap(() => [AttoActions.deleteActSuccess(), AttoActions.setActionExecuted({ actionExecuted: true })]),
+        ),
+      ),
     );
   });
 
