@@ -17,10 +17,10 @@ CKEDITOR.plugins.add('afterCommandExec', {
           .toArray()
           .forEach(function (p) {
             var style = p.getAttribute('style');
-            if (style && style.indexOf('margin-left') !== -1 && style.indexOf('!important') === -1) {
-              p.setAttribute('style', style.replace(/margin-left:\s*(\d+px)/, 'margin-left:$1 !important'));
+            if (style && (style.includes('margin-left') || style.includes('text-indent'))) {
+              const patched = style.replace(/((?:margin-left|text-indent)\s*:\s*[^;!]+)(?!\s*!important)(?=\s*(?:;|$))/gi, '$1 !important');
+              p.setAttribute('style', patched);
             }
-
             editor.fire('saveSnapshot');
           });
       }
