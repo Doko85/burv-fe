@@ -163,32 +163,48 @@ export class GestioneAttoEffects {
             );
 
             if (!request.atto_request.idAtto && !!atto_id) {
-              const dialogRef = this.#dialogService.open(ConfirmDialogComponent, {
-                data: {
-                  message: 'Atto inserito con successo <br> Codice interno: <strong>' + atto_id + '</strong>',
-                  showReject: false,
-                  confirmLabel: 'Ok',
-                },
-                header: 'Salvataggio atto',
-              });
+              if (request.action == 'send') {
+                const dialogRef = this.#dialogService.open(ConfirmDialogComponent, {
+                  data: {
+                    message: 'Atto inviato con successo <br> Codice interno: <strong>' + atto_id + '</strong>',
+                    showReject: false,
+                    confirmLabel: 'Chiudi',
+                    confirm: () => {
+                      window.location.href = '/';
+                    },
+                  },
+                  header: 'Invio atto',
+                });
 
-              return dialogRef.onClose.pipe(
-                filter((value) => !!value),
-                mergeMap(() => {
-                  switch (request.action) {
-                    case 'validate':
-                      return of(AttoActions.setActionExecuted({ actionExecuted: true }));
-                    case 'send': {
-                      this.#notifService.addNotification('L’ atto [' + atto_id + '] inviato con successo]', 'success', 5000);
-                      return of(AttoActions.setActionExecuted({ actionExecuted: true }));
+                return dialogRef.onClose.pipe(
+                  filter((value) => !!value),
+                  mergeMap(() => {
+                    return of(AttoActions.setActionExecuted({ actionExecuted: true }));
+                  }),
+                );
+              } else {
+                const dialogRef = this.#dialogService.open(ConfirmDialogComponent, {
+                  data: {
+                    message: 'Atto inserito con successo <br> Codice interno: <strong>' + atto_id + '</strong>',
+                    showReject: false,
+                    confirmLabel: 'Ok',
+                  },
+                  header: 'Salvataggio atto',
+                });
+                return dialogRef.onClose.pipe(
+                  filter((value) => !!value),
+                  mergeMap(() => {
+                    switch (request.action) {
+                      case 'validate':
+                        return of(AttoActions.setActionExecuted({ actionExecuted: true }));
+                      case 'save':
+                        return success$;
+                      default:
+                        return success$;
                     }
-                    case 'save':
-                      return success$;
-                    default:
-                      return success$;
-                  }
-                }),
-              );
+                  }),
+                );
+              }
             } else {
               switch (request.action) {
                 case 'validate': {
@@ -196,7 +212,19 @@ export class GestioneAttoEffects {
                   return of(AttoActions.setActionExecuted({ actionExecuted: true }));
                 }
                 case 'send': {
-                  this.#notifService.addNotification('L’ atto [' + atto_id + '] inviato con successo]', 'success', 5000);
+                  this.#dialogService.open(ConfirmDialogComponent, {
+                    data: {
+                      message: 'Atto inviato con successo',
+                      confirmLabel: 'Chiudi',
+                      showReject: false,
+                      confirm: () => {
+                        window.location.href = '/';
+                      },
+                    },
+                    width: '30%',
+                    modal: true,
+                  });
+                  // this.#notifService.addNotification('L’ atto [' + atto_id + '] inviato con successo', 'success', 5000);
                   return of(AttoActions.setActionExecuted({ actionExecuted: true }));
                 }
                 case 'save': {
