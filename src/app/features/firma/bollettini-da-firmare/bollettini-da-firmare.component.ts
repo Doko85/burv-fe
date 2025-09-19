@@ -11,15 +11,18 @@ import { BollettinoActions } from '@store/actions/bollettino.actions';
 import { selectBollettiniDaFirmare, selectTipologiaBollettino } from '@store/selectors/bollettino.selector';
 
 import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component, inject, OnInit, TemplateRef, viewChild } from '@angular/core';
+import { AfterViewInit, Component, DestroyRef, inject, OnInit, TemplateRef, viewChild } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
-import { Observable } from 'rxjs';
+import { filter, Observable } from 'rxjs';
 
 import { FirmaBollettinoComponent } from '../firma-bollettino/firma-bollettino.component';
 import { BollettinoDaFirmareRequest } from '../models/bollettino-da-firmare-request.type';
 import { BollettiniDaFirmareViewService } from './services/bollettini-da-firmare.view.service';
+import { selectActionExecuted } from '@store/selectors/atto.selector';
+import { AttoActions } from '@store/actions/atto.actions';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-bollettini-da-firmare',
@@ -33,6 +36,7 @@ export default class BollettiniDaFirmareComponent implements OnInit, AfterViewIn
   readonly #viewService = inject(BollettiniDaFirmareViewService);
   readonly #dialogService = inject(DialogService);
   dialogRef?: DynamicDialogRef;
+  readonly #destroyRef = inject(DestroyRef);
 
   dataPubblicazioneTpl = viewChild('dataPubblicazioneTpl', { read: TemplateRef });
 
@@ -53,6 +57,20 @@ export default class BollettiniDaFirmareComponent implements OnInit, AfterViewIn
 
   ngOnInit(): void {
     this.#store.dispatch(BollettinoActions.getTipologiaBollettino({ idtypebollettino: null }));
+
+    this.#store
+      .select(selectActionExecuted)
+      .pipe(
+        filter((actionExecuted) => !!actionExecuted),
+        takeUntilDestroyed(this.#destroyRef),
+      )
+      .subscribe({
+        next: () => {
+          this.dialogRef?.close();
+          this.dialogRef = undefined;
+          this.#store.dispatch(AttoActions.setActionExecuted({ actionExecuted: false }));
+        },
+      });
   }
 
   ngAfterViewInit(): void {

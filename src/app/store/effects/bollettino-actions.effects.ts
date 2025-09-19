@@ -7,12 +7,15 @@ import { HttpResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 
 import { map, switchMap, tap } from 'rxjs';
+import { AttoActions } from '@store/actions/atto.actions';
+import { NotifService } from '@providers/services/notif.service';
 
 @Injectable()
 export class BollettinoActionsEffects {
   readonly #actions = inject(Actions);
   readonly #downloadService = inject(DownloadService);
   readonly #httpService = inject(BollettinoHttpService);
+  readonly #notificationService = inject(NotifService);
 
   previewPdf$ = createEffect(() => {
     return this.#actions.pipe(
@@ -60,10 +63,14 @@ export class BollettinoActionsEffects {
     { dispatch: false },
   );
 
+  
   firmaBollettino$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(BollettinoActions.firmaBollettino),
-      switchMap(({ id, alias, pin }) => this.#httpService.firmaBollettino(id, alias, pin).pipe(map(() => BollettinoActions.firmaBollettinoSuccess()))),
+      switchMap(({ id, alias, pin }) => this.#httpService.firmaBollettino(id, alias, pin).pipe(map(() => {
+        this.#notificationService.addNotification("Firma eseguita con successo");
+        return AttoActions.setActionExecuted({ actionExecuted: true })
+      }))),
     );
   });
 }
