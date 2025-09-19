@@ -12,6 +12,7 @@ import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { AttoSearchType } from '@features/ricerca-atti/models/atto-search-type.enum';
 import { AttoUserActions, AttoUserActionsType } from '@features/ricerca-atti/models/atto-user-actions.type';
 import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
+import { Roles } from '@models/roles';
 import { GridData } from '@models/types/grid-data.type';
 import { PagingFilter } from '@models/types/pagin-filter.type';
 import { Store } from '@ngrx/store';
@@ -180,6 +181,7 @@ export class BaseRicercaComponent {
   }
 
   rejectItem(atto: AttoResponse) {
+    console.log('rejectItem');
     if (this.actions.includes(AttoUserActions.Rifiuta)) {
       this.dialogRef = this.dialogService.open(RifiutaAttoComponent, {
         inputValues: { id_atto: atto.idAtto },
@@ -191,6 +193,7 @@ export class BaseRicercaComponent {
   }
 
   removeMany(): void {
+    console.log('removeMany');
     const atti: AttoResponse[] = structuredClone(this.tableRef()?.getSelectedItems()) || [];
     const data: ConfirmDialogConfig = {
       message: 'Sei sicuro di voler eliminare gli atti selezionati?',
@@ -212,7 +215,7 @@ export class BaseRicercaComponent {
 
   // #region Single Actions
   edit(atto: AttoResponse) {
-    if (this.actions.includes(AttoUserActions.Modifica)) {
+    if (this.actions.includes(AttoUserActions.Modifica) && atto.fkStato && (!this.isInserzionista || atto.fkStato === 1)) {
       this.router.navigateByUrl('/modifica-atto/' + atto.idAtto);
     }
   }
@@ -309,4 +312,8 @@ export class BaseRicercaComponent {
     }
   }
   // #endregion
+
+  get isInserzionista(): boolean {
+    return this.userSessionService.selectedRole()?.code.toLocaleLowerCase() === Roles.NEW_INSERZIONISTA.toLocaleLowerCase();
+  }
 }

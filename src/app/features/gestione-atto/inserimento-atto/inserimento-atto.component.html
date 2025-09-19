@@ -320,7 +320,7 @@
                   {{ valida_associa_label | uppercase }}
                 </button>
               }
-              @if (isInserzionista && (attoDetail?.()?.fK_STATO === 1 || !attoDetail?.()?.fK_STATO)) {
+              @if (isInserzionista && (!attoDetail?.()?.fK_STATO || attoDetail?.()?.fK_STATO === 1 || attoDetail?.()?.fK_STATO === 12)) {
                 <button
                   type="button"
                   *appHasFunctionality="'Azione_Atto_Invia'"

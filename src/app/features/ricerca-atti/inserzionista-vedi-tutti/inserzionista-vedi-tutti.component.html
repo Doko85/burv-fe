@@ -105,14 +105,17 @@
 
 <ng-template #actionsTemplate let-row>
   @let isDeleted = row.fkStato === 13;
+  @let not_yet_sended = row.fkStato === 1;
   <ul class="list-unstyled d-flex justify-content-center align-items-center mb-0">
-    <li class="p-1" *appHasFunctionality="'Azione_Atto_Modifica'">
-      <i class="pi pi-pencil" [title]="isDeleted ? 'Apri dettaglio' : 'Modifica'" (click)="$event.stopPropagation(); edit(row)"></i>
-    </li>
-    @if (!isDeleted) {
+    @if (not_yet_sended) {
+      <li class="p-1" *appHasFunctionality="'Azione_Atto_Modifica'">
+        <i class="pi pi-pencil" [title]="isDeleted ? 'Apri dettaglio' : 'Modifica'" (click)="$event.stopPropagation(); edit(row)"></i>
+      </li>
       <li class="p-1" *appHasFunctionality="'Azione_Atto_Invia'">
         <i class="pi pi-send" title="Invia" (click)="$event.stopPropagation(); send(row)"></i>
       </li>
+    }
+    @if (!isDeleted) {
       <li class="p-1" *appHasFunctionality="'Azione_Atto_Elimina'">
         <i class="pi pi-trash" title="Elimina" (click)="$event.stopPropagation(); remove(row)"></i>
       </li>

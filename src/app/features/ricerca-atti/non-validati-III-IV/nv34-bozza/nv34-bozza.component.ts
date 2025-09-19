@@ -42,10 +42,6 @@ export default class Nv34BozzaComponent extends BaseRicercaComponent implements 
     return userRoleCode === Roles.NEW_AMMINISTRATORE.toLocaleLowerCase() || userRoleCode === Roles.NEW_AMM_FIRMA.toLocaleLowerCase();
   }
 
-  get isInserzionista(): boolean {
-    return this.userSessionService.selectedRole()?.code.toLocaleLowerCase() === Roles.NEW_INSERZIONISTA.toLocaleLowerCase();
-  }
-
   constructor() {
     super();
     this.form = this.#viewService.getEmptyForm(this.isAdmin);

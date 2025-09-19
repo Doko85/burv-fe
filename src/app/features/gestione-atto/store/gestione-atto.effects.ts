@@ -179,7 +179,7 @@ export class GestioneAttoEffects {
                     case 'validate':
                       return of(AttoActions.setActionExecuted({ actionExecuted: true }));
                     case 'send': {
-                      this.#notifService.addNotification('L’ atto [' + atto_id + '] inviato con successo]', 'success', 5000);
+                      this.#notifService.addNotification('L’ atto [' + atto_id + '] inviato con successo', 'success', 5000);
                       return of(AttoActions.setActionExecuted({ actionExecuted: true }));
                     }
                     case 'save':
@@ -196,7 +196,7 @@ export class GestioneAttoEffects {
                   return of(AttoActions.setActionExecuted({ actionExecuted: true }));
                 }
                 case 'send': {
-                  this.#notifService.addNotification('L’ atto [' + atto_id + '] inviato con successo]', 'success', 5000);
+                  this.#notifService.addNotification('L’ atto [' + atto_id + '] inviato con successo', 'success', 5000);
                   return of(AttoActions.setActionExecuted({ actionExecuted: true }));
                 }
                 case 'save': {
