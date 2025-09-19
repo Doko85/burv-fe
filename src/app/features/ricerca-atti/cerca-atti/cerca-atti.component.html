@@ -112,7 +112,7 @@
 <ng-template #actionsTemplate let-row>
   @let isRejectedOrDeleted = row.fkStato === 12 || row.fkStato === 13;
   <ul class="list-unstyled d-flex justify-content-center align-items-center mb-0">
-    @if (row.canModify) {
+    @if (row.canModify && row.fkStato !== 12) {
       <li class="p-1" *appHasFunctionality="'Azione_Atto_Modifica'">
         <i class="pi pi-pencil" [title]="isRejectedOrDeleted ? 'Apri Dettaglio' : 'Modifica'" (click)="$event.stopPropagation(); edit(row)"></i>
       </li>
@@ -122,8 +122,8 @@
         <i class="pi pi-file-check" title="Valida" (click)="$event.stopPropagation(); validateMany(row)"></i>
       </li>
     }
-    @if (row.canReject) {
-      @if (row.isInserzionista) {
+    @if (row.canReject && row.fkStato === 4) {
+      @if (row.isInserzionista && row.fkStato === 4) {
         <li class="p-1" *appHasFunctionality="'Azione_Atto_Rifiuta'">
           <i class="pi pi-times-circle" title="Rifiuta" (click)="$event.stopPropagation(); rejectItem(row)"></i>
         </li>

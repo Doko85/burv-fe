@@ -215,7 +215,11 @@ export class BaseRicercaComponent {
 
   // #region Single Actions
   edit(atto: AttoResponse) {
-    if (this.actions.includes(AttoUserActions.Modifica) && atto.fkStato && (!this.isInserzionista || atto.fkStato === 1)) {
+    if (
+      this.actions.includes(AttoUserActions.Modifica) &&
+      atto.fkStato &&
+      ((!this.isInserzionista && atto.fkStato !== 12) || (this.isInserzionista && [1, 12].includes(atto.fkStato)))
+    ) {
       this.router.navigateByUrl('/modifica-atto/' + atto.idAtto);
     }
   }

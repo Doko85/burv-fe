@@ -1,6 +1,7 @@
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { DownloadService } from '@providers/services/download.service';
 import { AttoHttpService } from '@providers/services/http/atto-http.service';
+import { NotifService } from '@providers/services/notif.service';
 import { AttoActions } from '@store/actions/atto.actions';
 
 import { HttpResponse } from '@angular/common/http';
@@ -13,6 +14,7 @@ export class AttoEffects {
   readonly #actions = inject(Actions);
   readonly #httpService = inject(AttoHttpService);
   readonly #downloadService = inject(DownloadService);
+  readonly #notifService = inject(NotifService);
 
   actHistory$ = createEffect(() => {
     return this.#actions.pipe(
@@ -39,7 +41,18 @@ export class AttoEffects {
     return this.#actions.pipe(
       ofType(AttoActions.validateActsAsync),
       exhaustMap(({ ids, numBollettino }) =>
-        this.#httpService.validateActsAsync(ids, numBollettino).pipe(map(() => AttoActions.setActionExecuted({ actionExecuted: true }))),
+        this.#httpService.validateActsAsync(ids, numBollettino).pipe(
+          map(() => {
+            let message: string;
+            if (ids.length > 1) {
+              message = 'Atti validati con successo';
+            } else {
+              message = 'Atto con ' + ids[0] + ' validato con successo.';
+            }
+            this.#notifService.addNotification(message);
+            return AttoActions.setActionExecuted({ actionExecuted: true });
+          }),
+        ),
       ),
     );
   });
@@ -47,7 +60,20 @@ export class AttoEffects {
   rejectActs$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(AttoActions.rejectActsAsync),
-      exhaustMap(({ ids }) => this.#httpService.rejectActsAsync(ids).pipe(map(() => AttoActions.setActionExecuted({ actionExecuted: true })))),
+      exhaustMap(({ ids }) =>
+        this.#httpService.rejectActsAsync(ids).pipe(
+          map(() => {
+            let message: string;
+            if (ids.length > 1) {
+              message = 'Atti rifiutati con successo';
+            } else {
+              message = 'Atto con ' + ids[0] + ' rifiutato con successo.';
+            }
+            this.#notifService.addNotification(message);
+            return AttoActions.setActionExecuted({ actionExecuted: true });
+          }),
+        ),
+      ),
     );
   });
 
@@ -68,7 +94,14 @@ export class AttoEffects {
   rejectAct$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(AttoActions.rejectAct),
-      exhaustMap((request) => this.#httpService.rejectActAsync(request.reject_act).pipe(map(() => AttoActions.setActionExecuted({ actionExecuted: true })))),
+      exhaustMap((request) =>
+        this.#httpService.rejectActAsync(request.reject_act).pipe(
+          map(() => {
+            this.#notifService.addNotification('Atto con ' + request.reject_act.id_atto + ' rifiutato con successo.');
+            return AttoActions.setActionExecuted({ actionExecuted: true });
+          }),
+        ),
+      ),
     );
   });
 
@@ -200,7 +233,14 @@ export class AttoEffects {
   sendActById$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(AttoActions.sendActById),
-      exhaustMap(({ id }) => this.#httpService.sendActById(id).pipe(map(() => AttoActions.setActionExecuted({ actionExecuted: true })))),
+      exhaustMap(({ id }) =>
+        this.#httpService.sendActById(id).pipe(
+          map(() => {
+            this.#notifService.addNotification('Atto con id ' + id + ' inviato con successo.');
+            return AttoActions.setActionExecuted({ actionExecuted: true });
+          }),
+        ),
+      ),
     );
   });
 

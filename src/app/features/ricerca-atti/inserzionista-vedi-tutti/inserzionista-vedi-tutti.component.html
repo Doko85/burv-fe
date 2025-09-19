@@ -105,7 +105,7 @@
 
 <ng-template #actionsTemplate let-row>
   @let isDeleted = row.fkStato === 13;
-  @let not_yet_sended = row.fkStato === 1;
+  @let not_yet_sended = row.fkStato === 1 || row.fkStato === 12;
   <ul class="list-unstyled d-flex justify-content-center align-items-center mb-0">
     @if (not_yet_sended) {
       <li class="p-1" *appHasFunctionality="'Azione_Atto_Modifica'">

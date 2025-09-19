@@ -283,21 +283,21 @@ export default class InserimentoAttoComponent implements OnInit {
           // Verificare e migliorare il pezzo qua sotto, l ideale sarebbe dare a selectActionExecuted anche un enum con l azione eseguita, cosi in base
           // a quello fai quello di cui ce bisogno
 
-          if (this.isInserzionista) {
-            const data: ConfirmDialogConfig = {
-              message: 'Atto inviato con successo',
-              confirmLabel: 'Chiudi',
-              showReject: false,
-              confirm: () => {
-                window.location.href = '/';
-              },
-            };
-            this.#dialogService.open(ConfirmDialogComponent, {
-              data: data,
-              width: '30%',
-              modal: true,
-            });
-          }
+          // if (this.isInserzionista) {
+          //   const data: ConfirmDialogConfig = {
+          //     message: 'Atto inviato con successo',
+          //     confirmLabel: 'Chiudi',
+          //     showReject: false,
+          //     confirm: () => {
+          //       window.location.href = '/';
+          //     },
+          //   };
+          //   this.#dialogService.open(ConfirmDialogComponent, {
+          //     data: data,
+          //     width: '30%',
+          //     modal: true,
+          //   });
+          // }
 
           this.current_status = this.isInserzionista ? 4 : 5;
           if (this.current_status === 5) {
