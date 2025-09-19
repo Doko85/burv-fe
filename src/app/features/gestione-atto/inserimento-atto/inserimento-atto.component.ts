@@ -108,6 +108,8 @@ export default class InserimentoAttoComponent implements OnInit {
 
   dialogRef?: DynamicDialogRef;
 
+  valida_associa_label = 'Valida/Associa';
+
   form: FormGroup<AttoForm> | undefined = undefined;
   fieldsToReset = signal<string[]>([
     'oggetto',
@@ -161,12 +163,13 @@ export default class InserimentoAttoComponent implements OnInit {
         : '';
   });
 
-  isRejectedOrDeleted = computed(() => this.attoDetail?.()?.fK_STATO === 12 || this.attoDetail?.()?.fK_STATO === 13);
+  isRejectedOrDeleted = computed(() => (this.attoDetail?.()?.fK_STATO === 12 && this.isAdmin) || this.attoDetail?.()?.fK_STATO === 13);
 
   get isAdmin(): boolean {
     return (
       this.#userSessionService.selectedRole()?.code.toLocaleLowerCase() === Roles.NEW_AMMINISTRATORE.toLocaleLowerCase() ||
-      this.#userSessionService.selectedRole()?.code.toLocaleLowerCase() === Roles.NEW_AMM_FIRMA.toLocaleLowerCase()
+      this.#userSessionService.selectedRole()?.code.toLocaleLowerCase() === Roles.NEW_AMM_FIRMA.toLocaleLowerCase() ||
+      this.#userSessionService.selectedRole()?.code.toLocaleLowerCase() === Roles.NEW_SUPERUSER.toLocaleLowerCase()
     );
   }
 
@@ -205,7 +208,6 @@ export default class InserimentoAttoComponent implements OnInit {
   wordcountConfigOggetto: Partial<WordCountConfig> = this.#viewService.wordcountOggettoConfig();
 
   ngOnInit(): void {
-    console.log(this.types());
     this.act_id = this.attoDetail?.()?.iD_ATTO;
     this.current_status = this.attoDetail?.()?.fK_STATO;
     this.form = this.#viewService.initForm(this.data());
@@ -213,8 +215,31 @@ export default class InserimentoAttoComponent implements OnInit {
 
     const atto = this.attoDetail?.() ?? null;
 
+    if (this.current_status === 5) {
+      this.valida_associa_label = 'Associa';
+    } else {
+      this.valida_associa_label = 'Valida/Associa';
+    }
+
     console.log('ATTO');
     console.log(JSON.stringify(atto));
+
+    if (this.current_status == 4 && this.isInserzionista) {
+      const data: ConfirmDialogConfig = {
+        message: "L'atto selezionato non è visualizzabile in quanto da Validare.",
+        confirmLabel: 'Chiudi',
+        showReject: false,
+        confirm: () => {
+          window.location.href = '/';
+        },
+      };
+      this.#dialogService.open(ConfirmDialogComponent, {
+        data: data,
+        header: 'Attenzione',
+        width: '30%',
+        modal: true,
+      });
+    }
 
     this.form
       .get('tipo_atto')
@@ -253,8 +278,35 @@ export default class InserimentoAttoComponent implements OnInit {
       )
       .subscribe({
         next: () => {
+          this.dialogRef?.close();
+          this.dialogRef = undefined;
+          // Verificare e migliorare il pezzo qua sotto, l ideale sarebbe dare a selectActionExecuted anche un enum con l azione eseguita, cosi in base
+          // a quello fai quello di cui ce bisogno
+
+          // if (this.isInserzionista) {
+          //   const data: ConfirmDialogConfig = {
+          //     message: 'Atto inviato con successo',
+          //     confirmLabel: 'Chiudi',
+          //     showReject: false,
+          //     confirm: () => {
+          //       window.location.href = '/';
+          //     },
+          //   };
+          //   this.#dialogService.open(ConfirmDialogComponent, {
+          //     data: data,
+          //     width: '30%',
+          //     modal: true,
+          //   });
+          // }
+
           this.current_status = this.isInserzionista ? 4 : 5;
+          if (this.current_status === 5) {
+            this.valida_associa_label = 'Associa';
+          } else {
+            this.valida_associa_label = 'Valida/Associa';
+          }
           window.scrollTo({ top: 0, behavior: 'smooth' });
+          this.#store.dispatch(AttoActions.setActionExecuted({ actionExecuted: false }));
         },
       });
 
@@ -298,6 +350,7 @@ export default class InserimentoAttoComponent implements OnInit {
               enteInserzionistaName: attoRequest.descEnteInserzionista,
             } as AttoResponse;
             this.dialogRef = this.isInserzionista ? this.getPopupInvia(atto, attoRequest) : this.getPopupValida(atto, attoRequest);
+            this.#store.dispatch(GestioneAttoActions.checkActNumberIsValid({ act_number_valid: false }));
           }
         },
       });
@@ -317,7 +370,7 @@ export default class InserimentoAttoComponent implements OnInit {
           this.dialogRef?.close();
         },
       },
-      header: 'Valida/Associa Atto',
+      header: this.valida_associa_label + ' Atto',
       width: '70%',
     });
   }
@@ -328,8 +381,6 @@ export default class InserimentoAttoComponent implements OnInit {
         atto,
         confirm: () => {
           this.#store.dispatch(GestioneAttoActions.saveAtto({ atto_request: { ...attoRequest, sendAct: true }, attachments: this.fileItems, action: 'send' }));
-        },
-        onClose: () => {
           this.dialogRef?.close();
         },
       },
