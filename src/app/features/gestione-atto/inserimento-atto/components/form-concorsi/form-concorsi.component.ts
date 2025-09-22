@@ -155,6 +155,7 @@ export class FormConcorsiComponent implements OnInit {
           }
         },
       });
+
     this.updateCodFatturazione();
 
     this.form()
@@ -277,11 +278,16 @@ export class FormConcorsiComponent implements OnInit {
   }
 
   get isTextGreaterThan() {
-    const oggetto = this.form().get('oggetto')?.value || '';
-    const testo = this.form().get('testo')?.value || '';
-    const dsSottoscrivente = this.form().get('dsSottoscrivente')?.value || '';
+    const oggetto = this.stripHtml(this.form().get('oggetto')?.value || '');
+    const testo = this.stripHtml(this.form().get('testo')?.value || '');
+    const dsSottoscrivente = this.stripHtml(this.form().get('dsSottoscrivente')?.value || '');
 
-    return oggetto.length + testo.length + dsSottoscrivente.length > 1500;
+    return oggetto + testo + dsSottoscrivente > 1500;
+  }
+
+  stripHtml(html: string): number {
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    return (doc.body.textContent || '').length;
   }
 
   getEnti(e: AutoCompleteCompleteEvent) {
@@ -291,6 +297,10 @@ export class FormConcorsiComponent implements OnInit {
   inserzionistaSelected(selected: ListItem | null) {
     this.form().get('ente_inserzionista_type')?.setValue(selected?.grouped);
     this.form().get('ente_inserzionista_desc')?.setValue(selected?.description);
+    if (!this.form().get('ente_autore_code')?.value && this.ente_inserzionista_code && this.ente_inserzionista_type) {
+      this.form().get('ente_autore_code')!.setValue(this.ente_inserzionista_code);
+      this.form().get('ente_autore_type')!.setValue(this.ente_inserzionista_type);
+    }
     this.updateCodFatturazione();
   }
 
@@ -327,6 +337,10 @@ export class FormConcorsiComponent implements OnInit {
 
   get ente_inserzionista_code() {
     return this.form().get('ente_inserzionista_code')?.value;
+  }
+
+  get ente_inserzionista_type() {
+    return this.form().get('ente_inserzionista_type')?.value;
   }
 
   get cod_uni_ou() {

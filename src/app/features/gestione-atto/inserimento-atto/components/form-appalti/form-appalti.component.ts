@@ -218,6 +218,10 @@ export class FormAppaltiComponent implements OnInit {
   inserzionistaSelected(selected: ListItem | null) {
     this.form().get('ente_inserzionista_type')?.setValue(selected?.grouped);
     this.form().get('ente_inserzionista_desc')?.setValue(selected?.description);
+    if (!this.form().get('ente_autore_code')?.value && this.ente_inserzionista_code && this.ente_inserzionista_type) {
+      this.form().get('ente_autore_code')!.setValue(this.ente_inserzionista_code);
+      this.form().get('ente_autore_type')!.setValue(this.ente_inserzionista_type);
+    }
     this.updateCodFatturazione();
   }
   autoreSelected(selected: ListItem | null) {
@@ -245,6 +249,10 @@ export class FormAppaltiComponent implements OnInit {
 
   get ente_inserzionista_code() {
     return this.form().get('ente_inserzionista_code')?.value;
+  }
+
+  get ente_inserzionista_type() {
+    return this.form().get('ente_inserzionista_type')?.value;
   }
 
   get codice_fatturazione() {
