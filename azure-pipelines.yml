@@ -5,12 +5,6 @@ variables:
   DOCKER_REGISTRY: "EOSDockerHubConnection"
   DOCKERHUB_REPO: "scinieri/eos-docker-hub-registry"
 
-resources:
-  repositories:
-    - repository: self
-      type: git
-      ref: refs/heads/test
-
 pool:
   vmImage: ubuntu-latest
 
@@ -26,6 +20,11 @@ stages:
           - checkout: self
             clean: true
             displayName: "Frontend Repo Checkout"
+
+          - script: |
+              git fetch origin test
+              git checkout test
+            displayName: "Switch to test branch"
 
           - task: Docker@2
             displayName: "Building docker image"
