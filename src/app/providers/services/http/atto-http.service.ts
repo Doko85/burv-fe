@@ -7,6 +7,7 @@ import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-reque
 import { ActionResult } from '@models/types/action-result.type';
 import { GridData } from '@models/types/grid-data.type';
 import { ListItem } from '@models/types/list-item.type';
+import { RifiutaAttoSimple } from '@models/types/rifiuta-atto-simple';
 import { RifiutaAtto } from '@models/types/rifiuta-atto-type';
 import { StoricoAtto } from '@models/types/storico-atto.type';
 import { TariffarioGenericoAtto } from '@models/types/tariffario-generico-atto.type';
@@ -39,8 +40,8 @@ export class AttoHttpService {
     return this.#http.put<AttoResponse[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/validate`, { ids, numBollettino });
   }
 
-  rejectActsAsync(ids: number[]): Observable<boolean> {
-    return this.#http.put<boolean>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/reject`, { ids });
+  rejectActsAsync(request: RifiutaAttoSimple): Observable<boolean> {
+    return this.#http.put<boolean>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/rejectmany`, request);
   }
 
   deleteActsAsync(ids: number[]): Observable<AttoResponse[]> {

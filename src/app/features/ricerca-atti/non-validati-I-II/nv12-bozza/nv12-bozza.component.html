@@ -62,6 +62,15 @@
       title="Associabili a BURV Pers">
       Associabili a BURV Pers
     </button>
+    <button
+      type="button"
+      *appHasFunctionality="'Azione_Atto_Elimina_Massivo'"
+      class="btn btn-custom btn-outline-secondary"
+      (click)="removeMany()"
+      [disabled]="!selectedItems.length && disable_deleted"
+      title="Elimina">
+      Elimina
+    </button>
   </section>
 </footer>
 

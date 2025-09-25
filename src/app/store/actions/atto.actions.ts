@@ -6,6 +6,7 @@ import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
 import { GridData } from '@models/types/grid-data.type';
 import { ListItem } from '@models/types/list-item.type';
+import { RifiutaAttoSimple } from '@models/types/rifiuta-atto-simple';
 import { RifiutaAtto } from '@models/types/rifiuta-atto-type';
 import { StoricoAtto } from '@models/types/storico-atto.type';
 import { TariffarioGenericoAtto } from '@models/types/tariffario-generico-atto.type';
@@ -28,7 +29,7 @@ export const AttoActions = createActionGroup({
     // #region Massive Actions
     ValidateActsAsync: props<{ ids: number[]; numBollettino: number }>(),
     ValidateActsAsyncSuccess: emptyProps(),
-    RejectActsAsync: props<{ ids: number[] }>(),
+    RejectActsAsync: props<{ request: RifiutaAttoSimple }>(),
     RejectActsAsyncSuccess: emptyProps(),
     DeleteActsAsync: props<{ ids: number[] }>(),
     DeleteActsAsyncSuccess: emptyProps(),
