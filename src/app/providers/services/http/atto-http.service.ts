@@ -41,7 +41,11 @@ export class AttoHttpService {
   }
 
   rejectActsAsync(request: RifiutaAttoSimple): Observable<boolean> {
-    return this.#http.put<boolean>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/rejectmany`, request);
+    return this.#http.put<boolean>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/rejectMany`, request);
+  }
+
+  rejectActAsync(act: RifiutaAtto): Observable<boolean> {
+    return this.#http.put<boolean>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/rejectWithMail`, act);
   }
 
   deleteActsAsync(ids: number[]): Observable<AttoResponse[]> {
@@ -57,10 +61,6 @@ export class AttoHttpService {
       atto,
       numBollettino,
     });
-  }
-
-  rejectActAsync(act: RifiutaAtto): Observable<boolean> {
-    return this.#http.put<boolean>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/rejectSingle`, act);
   }
 
   deleteActAsync(id: number): Observable<boolean> {

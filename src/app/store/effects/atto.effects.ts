@@ -47,7 +47,7 @@ export class AttoEffects {
             if (ids.length > 1) {
               message = 'Atti validati con successo';
             } else {
-              message = 'Atto con ' + ids[0] + ' validato con successo.';
+              message = 'Atto con codice interno ' + ids[0] + ' validato con successo.';
             }
             this.#notifService.addNotification(message);
             return AttoActions.setActionExecuted({ actionExecuted: true });

@@ -5,7 +5,7 @@ import { AttoActions } from '@store/actions/atto.actions';
 import { selectActionExecuted } from '@store/selectors/atto.selector';
 
 import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component, DestroyRef, inject, input } from '@angular/core';
+import { Component, DestroyRef, inject, input, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 
@@ -18,7 +18,7 @@ import { distinctUntilChanged } from 'rxjs';
   templateUrl: './rifiuta-atto-simple.component.html',
   styleUrl: './rifiuta-atto-simple.component.scss',
 })
-export class RifiutaAttoSimpleComponent implements AfterViewInit {
+export class RifiutaAttoSimpleComponent implements OnInit {
   acts_ids = input.required<number[]>();
 
   readonly dialogRef = inject(DynamicDialogRef);
@@ -27,7 +27,8 @@ export class RifiutaAttoSimpleComponent implements AfterViewInit {
 
   form!: FormGroup<RifiutaAttoSimpleForm>;
 
-  ngAfterViewInit(): void {
+  ngOnInit(): void {
+    this.initForm();
     this.store
       .select(selectActionExecuted)
       .pipe(distinctUntilChanged(), takeUntilDestroyed(this.#destroyRef))
