@@ -47,7 +47,7 @@ export class AttoEffects {
             if (ids.length > 1) {
               message = 'Atti validati con successo';
             } else {
-              message = 'Atto con ' + ids[0] + ' validato con successo.';
+              message = 'Atto con codice interno ' + ids[0] + ' validato con successo.';
             }
             this.#notifService.addNotification(message);
             return AttoActions.setActionExecuted({ actionExecuted: true });
@@ -60,14 +60,14 @@ export class AttoEffects {
   rejectActs$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(AttoActions.rejectActsAsync),
-      exhaustMap(({ ids }) =>
-        this.#httpService.rejectActsAsync(ids).pipe(
+      exhaustMap(({ request }) =>
+        this.#httpService.rejectActsAsync(request).pipe(
           map(() => {
             let message: string;
-            if (ids.length > 1) {
+            if (request.act_ids.length > 1) {
               message = 'Atti rifiutati con successo';
             } else {
-              message = 'Atto con ' + ids[0] + ' rifiutato con successo.';
+              message = 'Atto con codice interno ' + request.act_ids[0] + ' rifiutato con successo.';
             }
             this.#notifService.addNotification(message);
             return AttoActions.setActionExecuted({ actionExecuted: true });

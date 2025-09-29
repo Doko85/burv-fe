@@ -1,0 +1,22 @@
+<section>
+  @if (acts_ids().length > 1) {
+    <p>Procedere con il rifiuto di {{ acts_ids().length }} selezionati?</p>
+  } @else {
+    <p>Procedere con il rifiuto dell atto con codice interno {{ acts_ids()[0] }}?</p>
+  }
+
+  <form [formGroup]="form">
+    <section class="col-12">
+      <article class="inserimento-atto-ndr mb-3">
+        <label class="title-in-line">Motivo rifiuto</label>
+        <textarea type="text" class="form-control" formControlName="motivo_rifiuto"></textarea>
+      </article>
+    </section>
+  </form>
+</section>
+<footer>
+  <section class="action-groups">
+    <button type="button" class="btn btn-custom btn-outline-secondary" (click)="dialogRef.close()">Annulla</button>
+    <button type="button" [disabled]="!form.valid" class="btn btn-custom btn-action" (click)="confermaRifiuto()" title="Conferma">Conferma</button>
+  </section>
+</footer>

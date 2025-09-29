@@ -1,4 +1,3 @@
-
 .fixed-top {
   display: flex;
   flex-direction: column-reverse;
@@ -7,14 +6,14 @@
   position: fixed;
   top: 0;
   right: 0;
-  z-index: 1050;
+  z-index: 99999;
   width: auto;
   pointer-events: none;
 }
 
 .toast {
   min-width: 300px;
-  max-width: 90vw;                 // ⬅️ Limita la larghezza al 90% del viewport
+  max-width: 90vw; // ⬅️ Limita la larghezza al 90% del viewport
   word-wrap: break-word;
   overflow-wrap: break-word;
   white-space: pre-wrap;
@@ -30,8 +29,8 @@
 }
 
 .fixed-top {
-  max-width: 100vw;                // ⬅️ Previene overflow orizzontale
-  overflow-x: hidden;              // ⬅️ Nasconde eventuale overflow
+  max-width: 100vw; // ⬅️ Previene overflow orizzontale
+  overflow-x: hidden; // ⬅️ Nasconde eventuale overflow
 }
 
 .bi-toast-success {

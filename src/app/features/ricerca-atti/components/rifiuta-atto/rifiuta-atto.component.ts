@@ -77,8 +77,6 @@ export class RifiutaAttoComponent implements AfterViewInit {
     };
 
     this.store.dispatch(AttoActions.rejectAct({ reject_act: request }));
-
-    this.dialogRef.close();
   }
 
   updateAnteprimaMail() {

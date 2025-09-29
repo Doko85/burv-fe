@@ -4,6 +4,7 @@ import { createPaginator, Paginator } from '@components/layout/paginator/models/
 import { TableColumn } from '@components/layout/table/models/table-column.type';
 import { TableComponent } from '@components/layout/table/table.component';
 import { ConsultaStoricoComponent } from '@features/ricerca-atti/components/consulta-storico/consulta-storico.component';
+import { RifiutaAttoSimpleComponent } from '@features/ricerca-atti/components/rifiuta-atto-simple/rifiuta-atto-simple.component';
 import { RifiutaAttoComponent } from '@features/ricerca-atti/components/rifiuta-atto/rifiuta-atto.component';
 import { SendActModalComponent } from '@features/ricerca-atti/components/send-act-modal/send-act-modal.component';
 import { SendActModalData } from '@features/ricerca-atti/components/send-act-modal/types/send-act-data.type';
@@ -16,6 +17,7 @@ import { Roles } from '@models/roles';
 import { GridData } from '@models/types/grid-data.type';
 import { PagingFilter } from '@models/types/pagin-filter.type';
 import { Store } from '@ngrx/store';
+import { NotifService } from '@providers/services/notif.service';
 import { UserSessionService } from '@providers/services/user-session.service';
 import { AttoActions } from '@store/actions/atto.actions';
 import { selectActionExecuted } from '@store/selectors/atto.selector';
@@ -46,6 +48,7 @@ export class BaseRicercaComponent {
   readonly store: Store<AppState> = inject(Store);
   readonly destroyRef = inject(DestroyRef);
   readonly userSessionService = inject(UserSessionService);
+  readonly notifService = inject(NotifService);
 
   tableRef = viewChild(TableComponent, { read: TableComponent });
 
@@ -151,10 +154,11 @@ export class BaseRicercaComponent {
   rejectMany(atto?: AttoResponse): void {
     if (
       !this.tableRef()?.getSelectedItems() ||
-      this.tableRef()
-        ?.getSelectedItems()
-        .filter((x) => x.isInserzionista)
+      this.tableRef()!
+        .getSelectedItems()
+        ?.findIndex((x) => x.source === 'BURV') >= 0
     ) {
+      this.notifService.addNotification('Azione non possibile in quanto selezionati atti non rifiutabili', 'danger', 10000);
       return;
     }
     const atti: AttoResponse[] = atto ? [atto] : structuredClone(this.tableRef()?.getSelectedItems()) || [];
@@ -163,25 +167,22 @@ export class BaseRicercaComponent {
       return;
     }
 
-    const data: ConfirmDialogConfig = {
-      message: `Sei sicuro di voler rifiutare ${atti.length > 1 ? 'gli atti selezionati' : "l'atto selezionato"}?`,
-      confirmLabel: 'Conferma',
-      rejectLabel: 'Annulla',
-      confirm: () => {
-        this.store.dispatch(AttoActions.rejectActsAsync({ ids: atti.map((atto) => atto.idAtto) }));
-      },
-    };
+    let message = 'Rifiuta atti';
+    if (atti.length === 1) {
+      message = 'Rifiuta atto';
+    }
 
-    this.dialogRef = this.dialogService.open(ConfirmDialogComponent, {
-      data,
-      header: 'Conferma rifiuto atti selezionati',
-      width: '30%',
-      modal: true,
-    });
+    if (this.actions.includes(AttoUserActions.Rifiuta)) {
+      this.dialogRef = this.dialogService.open(RifiutaAttoSimpleComponent, {
+        inputValues: { acts_ids: atti.map((atto) => atto.idAtto) },
+        header: message,
+        width: '80%',
+        modal: true,
+      });
+    }
   }
 
   rejectItem(atto: AttoResponse) {
-    console.log('rejectItem');
     if (this.actions.includes(AttoUserActions.Rifiuta)) {
       this.dialogRef = this.dialogService.open(RifiutaAttoComponent, {
         inputValues: { id_atto: atto.idAtto },
@@ -193,10 +194,22 @@ export class BaseRicercaComponent {
   }
 
   removeMany(): void {
-    console.log('removeMany');
+    if (
+      !this.tableRef()?.getSelectedItems() ||
+      this.tableRef()!
+        .getSelectedItems()
+        ?.findIndex((x) => !x.canDelete) >= 0
+    ) {
+      this.notifService.addNotification('Azione non possibile in quanto selezionati atti di parte I', 'danger', 10000);
+      return;
+    }
     const atti: AttoResponse[] = structuredClone(this.tableRef()?.getSelectedItems()) || [];
+    let message = 'Sei sicuro di voler eliminare i ' + this.tableRef()?.getSelectedItems().length + ' atti selezionati?';
+    if (this.tableRef()?.getSelectedItems().length == 1) {
+      message = "Sei sicuro di voler eliminare l'atto con codice interno " + this.tableRef()?.getSelectedItems()[0].idAtto + '?';
+    }
     const data: ConfirmDialogConfig = {
-      message: 'Sei sicuro di voler eliminare gli atti selezionati?',
+      message: message,
       confirmLabel: 'Conferma',
       rejectLabel: 'Annulla',
       confirm: () => {
