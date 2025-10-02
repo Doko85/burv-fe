@@ -176,7 +176,7 @@ export class GestioneAttoEffects {
                   header: 'Invio atto',
                 });
 
-                return dialogRef.onClose.pipe(
+                return dialogRef!.onClose.pipe(
                   filter((value) => !!value),
                   mergeMap(() => {
                     return of(AttoActions.setActionExecuted({ actionExecuted: true }));
@@ -191,7 +191,7 @@ export class GestioneAttoEffects {
                   },
                   header: 'Salvataggio atto',
                 });
-                return dialogRef.onClose.pipe(
+                return dialogRef!.onClose.pipe(
                   filter((value) => !!value),
                   mergeMap(() => {
                     switch (request.action) {

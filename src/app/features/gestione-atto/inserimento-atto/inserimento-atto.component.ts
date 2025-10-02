@@ -21,7 +21,6 @@ import { CommonModule } from '@angular/common';
 import { Component, computed, DestroyRef, inject, input, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
 
 import { CKEditorModule } from 'ckeditor4-angular';
 import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
@@ -93,8 +92,6 @@ export default class InserimentoAttoComponent implements OnInit {
   attoDetail? = input<AttoDetail>();
   data = input<{ tipo_atto: ListItem } | undefined>();
 
-  private router = inject(Router);
-
   readonly #viewService = inject(GestioneAttoViewService);
   readonly #destroyRef = inject(DestroyRef);
   readonly #store = inject(Store);
@@ -106,7 +103,7 @@ export default class InserimentoAttoComponent implements OnInit {
   act_id?: number;
   current_status?: number;
 
-  dialogRef?: DynamicDialogRef;
+  dialogRef: DynamicDialogRef | null = null;
 
   valida_associa_label = 'Valida/Associa';
 
@@ -279,7 +276,7 @@ export default class InserimentoAttoComponent implements OnInit {
       .subscribe({
         next: () => {
           this.dialogRef?.close();
-          this.dialogRef = undefined;
+          this.dialogRef = null;
           // Verificare e migliorare il pezzo qua sotto, l ideale sarebbe dare a selectActionExecuted anche un enum con l azione eseguita, cosi in base
           // a quello fai quello di cui ce bisogno
 

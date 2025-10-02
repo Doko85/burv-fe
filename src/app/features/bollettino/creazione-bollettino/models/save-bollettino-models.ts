@@ -7,7 +7,7 @@ export type SaveBollettinoRequest = {
   descrbollettino: string;
   idType: number;
   idSubType?: number;
-  idCopertina: number;
+  idCopertina: number | null;
   fgMultivolume: boolean;
   numVolume?: number;
   codEnte: string;

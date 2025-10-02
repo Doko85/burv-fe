@@ -71,7 +71,7 @@ export default class RicercaBollettiniComponent implements OnInit, AfterViewInit
     return Object.entries(this.form.value).every(([, value]) => !value);
   }
 
-  protected dialogRef?: DynamicDialogRef;
+  protected dialogRef: DynamicDialogRef | null = null;
 
   columns?: TableColumn[];
   pagingFilter?: PagingFilter;

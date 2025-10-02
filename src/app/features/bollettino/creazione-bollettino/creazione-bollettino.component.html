@@ -1,11 +1,11 @@
-<div class="container mt-5">
-  <h2>Bollettino - Creazione e composizione</h2>
+<section class="d-flex flex-column g-3 p-3">
+  <h3>Bollettino - Creazione e composizione</h3>
 
   <form class="mt-4">
     <div class="row">
       <div class="col-md-6">
         <div class="mb-3">
-          <label for="dataPubblicazione" class="input-title">Data di pubblicazione</label>
+          <label for="dataPubblicazione" class="input-title">Data di pubblicazione *</label>
           <input
             type="date"
             class="form-control"
@@ -49,7 +49,7 @@
 
       <div class="col-md-6">
         <div class="mb-3">
-          <label for="tipologia" class="input-title">Tipologia Bollettino</label>
+          <label for="tipologia" class="input-title">Tipologia Bollettino *</label>
           @let tipologieBollettino = tipologieBollettino$ | async;
           <select
             class="form-select burv-filter-select"
@@ -66,7 +66,7 @@
         @if (selectedTipologiaBollettino?.hasSottotipologia) {
           @let sottoTipologieBollettino = sottoTipologieBollettino$ | async;
           <div class="mb-3">
-            <label for="tipologiaSupplemento" class="input-title">Tipologia Supplemento</label>
+            <label for="tipologiaSupplemento" class="input-title">Tipologia Supplemento *</label>
             <select
               class="form-select burv-filter-select"
               id="tipologiaSupplemento"
@@ -82,20 +82,25 @@
 
         @if (selectedTipologiaBollettino?.hasTipologiaAssociabile) {
           <div class="mb-3">
-            <label for="associaBollettinoOrdinario" class="input-title">Associa a Bollettino Ordinario</label>
-            <select class="form-select burv-filter-select" id="associaBollettinoOrdinario">
+            <label for="associaBollettinoOrdinario" class="input-title">Associa a Bollettino Ordinario *</label>
+            <select
+              class="form-select burv-filter-select"
+              id="associaBollettinoOrdinario"
+              [(ngModel)]="selectedBollettinoAssociato"
+              name="bollettinoAssociato"
+              (ngModelChange)="onBollettinoAssociatoChange($event)">
               @let bollettiniOrdinariSupplemento = bollettiniOrdinariSupplemento$ | async;
               @for (bollettino of bollettiniOrdinariSupplemento; track bollettino) {
-                <option [ngValue]="bollettino.value">{{ bollettino.text }}</option>
+                <option [value]="bollettino.value">{{ bollettino.text }}</option>
               } @empty {
-                <option value="" disabled>Nessuna bollettino ordinario disponibile</option>
+                <option value="" disabled>Nessun bollettino ordinario disponibile</option>
               }
             </select>
           </div>
         }
 
         @if (selectedTipologiaBollettino?.hasMultiVolume) {
-          <div class="mb-3">
+          <div class="mb-3" style="padding-top: 2.4rem">
             <div class="form-check">
               <input
                 class="form-check-input"
@@ -263,22 +268,27 @@
     </div>
   }
 
-  <div class="container mt-3">
-    <div class="d-flex justify-content-between">
-      <div class="d-flex gap-2">
-        @if (bollettinoId) {
-          <button class="btn btn-warning" (click)="openAnteprimaPdf()">Anteprima pdf</button>
-          <button class="btn btn-warning" (click)="openAnteprimaHtml()">Anteprima html</button>
-        }
-      </div>
-      <div class="d-flex gap-2">
-        <button class="btn btn-secondary">Annulla</button>
-        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#confermaSalvataggioModal">Salva</button>
-        <!--<button class="btn btn-success">Da confermare</button>-->
-        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#confermaModal">Da confermare</button>
-      </div>
+  <div class="row mt-3">
+    <div class="col-6 gap-2">
+      @if (bollettinoId) {
+        <button class="btn btn-warning" (click)="openAnteprimaPdf()">Anteprima pdf</button>
+        <button class="btn btn-warning" (click)="openAnteprimaHtml()">Anteprima html</button>
+      }
     </div>
-    <div style="height: 50px"></div>
+    <div class="col-6 d-flex justify-content-end gap-2">
+      <button class="btn btn-secondary">Annulla</button>
+      <button
+        class="btn btn-primary"
+        data-bs-toggle="modal"
+        data-bs-target="#confermaSalvataggioModal"
+        [disabled]="!dataPubblicazione || !selectedTipologiaBollettino">
+        Salva
+      </button>
+      <!--<button class="btn btn-success">Da confermare</button>-->
+      @if (bollettinoId && AttiAssociabili?.length) {
+        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#confermaModal">Da confermare</button>
+      }
+    </div>
   </div>
 
   <div class="modal fade modal-conferma-salvataggio" id="confermaSalvataggioModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
@@ -312,4 +322,4 @@
       </div>
     </div>
   </div>
-</div>
+</section>

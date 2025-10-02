@@ -36,7 +36,7 @@ export const BollettinoActions = createActionGroup({
     GetSottoTipoBollettinoSuccess: props<{ sottoTipoBollettino: SottoTipologiaBollettino[] }>(),
     GetCopertinaBollettino: props<{ getCopertinaRequest: GetCopertinaRequest }>(),
     GetCopertinaBollettinoSuccess: props<{ copertinaBollettino: GetCopertinaResponse[] }>(),
-    GetBollettiniAssociabili: props<{ getBollettiniAssociabiliRequest: GetBollettiniAssociabiliRequest }>(),
+    GetBollettiniAssociabili: props<{ request: GetBollettiniAssociabiliRequest }>(),
     GetBollettiniAssociabiliSuccess: props<{ bollettiniAssociabili: GetBollettiniAssociabiliResponse[] }>(),
     GetBollettinoNewNumero: props<{ getNewNumeroBollettinoRequest: GetNewNumeroBollettinoRequest }>(),
     GetBollettinoNewNumeroSuccess: props<{ newNumeroBollettino: string }>(),

@@ -21,7 +21,7 @@ import {
 
 import { CdkDragDrop, DragDropModule, moveItemInArray } from '@angular/cdk/drag-drop';
 import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component, DestroyRef, inject, OnInit, TemplateRef, viewChild } from '@angular/core';
+import { AfterViewInit, Component, inject, OnInit, TemplateRef, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 
@@ -34,7 +34,7 @@ import { AttiAssociabiliSearch } from '../models/atti-associabili-search.enum';
 import { GalleriaBollettinoComponent } from './components/galleria-bollettino/galleria-bollettino.component';
 import { RicercaAttiBollettinoComponent } from './components/ricerca-atti-bollettino/ricerca-atti-bollettino.component';
 import { AttoAssociabile } from './models/atto-associabile.type';
-import { GetBollettiniAssociabiliRequest, GetBollettiniAssociabiliResponse } from './models/get-bollettini-associabili-models';
+import { GetBollettiniAssociabiliResponse } from './models/get-bollettini-associabili-models';
 import { GetNewNumeroBollettinoRequest, GetNewNumeroBollettinoResponse } from './models/get-bollettino-new-numero-models';
 import { GetCopertinaRequest, GetCopertinaResponse } from './models/get-copertina-models';
 import { getPreviewRequest } from './models/get-preview-request';
@@ -52,10 +52,9 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
   readonly #dialogService = inject(DialogService);
   readonly #store = inject(Store);
   readonly #viewService = inject(CreazioneBollettinoViewService);
-  readonly #destroyRef = inject(DestroyRef);
   readonly #notifService = inject(NotifService);
 
-  dialogRef: DynamicDialogRef | undefined;
+  dialogRef: DynamicDialogRef | null = null;
   searchTerm = '';
   dataPubblicazione = '';
   numeroBollettino = '';
@@ -77,6 +76,7 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
   copertine$: Observable<GetCopertinaResponse[] | undefined>;
   selectedTipologiaBollettino: TipologiaBollettino | undefined;
   selectedSottoTipologiaBollettino: SottoTipologiaBollettino | undefined;
+  selectedBollettinoAssociato: GetBollettiniAssociabiliResponse | undefined;
   bollettiniOrdinariSupplemento$: Observable<GetBollettiniAssociabiliResponse[] | undefined>;
   AttiAssociabili: GetBollettiniAssociabiliResponse[] | undefined;
   AttiAssociabiliT: GetBollettiniAssociabiliResponse[] = [];
@@ -131,7 +131,7 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
         },
       });
 
-    this.salvaResult$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((result) => {
+    this.salvaResult$.pipe(takeUntilDestroyed()).subscribe((result) => {
       if (result) {
         this.bollettinoId = result.ret_value;
         this.#notifService.addNotification('Salvataggio avvenuto correttamente', 'success');
@@ -195,13 +195,9 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
     }
 
     this.getCopertinaOnChange();
-    this.getNumeroBollettino();
   }
 
   onSottoTipologiaBollettinoChange(selected: SottoTipologiaBollettino): void {
-    // this.getCopertinaOnChange();
-    // this.getNumeroBollettino();
-
     this.bollettinoRequest = {
       ...this.bollettinoRequest,
       sottoTipoBollettinoid: selected?.id ?? undefined,
@@ -211,6 +207,29 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
     if (selected.id === 2 && this.selectedTrimestre) {
       this.#store.dispatch(BollettinoActions.getAttiAssociabili({ request: { ...this.bollettinoRequest, trimestre: this.selectedTrimestre } }));
     }
+
+    if (this.dataPubblicazione) {
+      const request = {
+        publishDate: new Date(this.dataPubblicazione).toISOString(),
+        idSubType: selected.id,
+      };
+
+      this.#store.dispatch(BollettinoActions.getBollettiniAssociabili({ request }));
+    }
+  }
+
+  onBollettinoAssociatoChange(selected: number): void {
+    const getNewNumeroBollettinoRequest: GetNewNumeroBollettinoRequest = {
+      idTipoBollettino: this.bollettinoRequest.tipoBollettinoid ?? 0,
+      publishDate: new Date(this.dataPubblicazione).toISOString(),
+      numberBollettinoParent: Number(selected) || 0,
+    };
+
+    if (this.bollettinoId) {
+      getNewNumeroBollettinoRequest.idBollettino = this.bollettinoId;
+    }
+
+    this.#store.dispatch(BollettinoActions.getBollettinoNewNumero({ getNewNumeroBollettinoRequest }));
   }
 
   onTrimestreChange(): void {
@@ -277,23 +296,12 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
   }
 
   onDataPubblicazioneChange(): void {
-    const getBollettiniAssociabiliRequest: GetBollettiniAssociabiliRequest = {
-      date: new Date(this.dataPubblicazione).toISOString(),
-    };
-    this.#store.dispatch(BollettinoActions.getBollettiniAssociabili({ getBollettiniAssociabiliRequest }));
-
-    this.getNumeroBollettino();
-  }
-
-  getNumeroBollettino(): void {
-    if (this.selectedTipologiaBollettino?.id && this.dataPubblicazione) {
-      const getNewNumeroBollettinoRequest: GetNewNumeroBollettinoRequest = {
-        idTipoBollettino: this.selectedTipologiaBollettino?.id ?? 0,
+    if (this.bollettinoRequest.sottoTipoBollettinoid) {
+      const request = {
         publishDate: new Date(this.dataPubblicazione).toISOString(),
-        numberBollettinoParent: 0,
+        idSubType: this.bollettinoRequest.sottoTipoBollettinoid,
       };
-
-      this.#store.dispatch(BollettinoActions.getBollettinoNewNumero({ getNewNumeroBollettinoRequest }));
+      this.#store.dispatch(BollettinoActions.getBollettiniAssociabili({ request }));
     }
   }
 
@@ -396,7 +404,7 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
       descrbollettino: this.descrizioneBollettino,
       idType: this.selectedTipologiaBollettino?.id ?? 0,
       //idSubType: 0,
-      idCopertina: this.selectedCopertina?.id ?? 0,
+      idCopertina: this.selectedCopertina?.id ?? null,
       fgMultivolume: this.isBollettinoMultiVolume,
       //numVolume: parseInt(this.volumeBollettino),
       codEnte: '0',

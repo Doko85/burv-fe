@@ -62,9 +62,9 @@ export class BollettinoEffects {
   bollettiniAssociabili$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(BollettinoActions.getBollettiniAssociabili),
-      switchMap((request) =>
+      switchMap(({ request }) =>
         this.#httpService
-          .getBollettiniAssociabili(request.getBollettiniAssociabiliRequest)
+          .getBollettiniAssociabili(request)
           .pipe(map((bollettiniAssociabili) => BollettinoActions.getBollettiniAssociabiliSuccess({ bollettiniAssociabili }))),
       ),
     );
