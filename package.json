@@ -27,7 +27,7 @@
     "@ngrx/store": "^20.0.1",
     "@ngrx/store-devtools": "^20.0.1",
     "@primeng/themes": "^20.2.0",
-    "angular-auth-oidc-client": "^20.0.2",
+    "angular-auth-oidc-client": "^19.0.2",
     "bootstrap-italia": "^2.16.2",
     "ckeditor4": "^4.25.1",
     "ckeditor4-angular": "^4.0.1",
