@@ -129,7 +129,7 @@
 
         @if (selectedSottoTipologiaBollettino?.hasTrimestre) {
           <div class="mb-3">
-            <label for="trimestre" class="input-title">Trimestre</label>
+            <label for="trimestre" class="input-title">Trimestre *</label>
             <select
               class="form-select burv-filter-select"
               id="trimestre"
@@ -276,14 +276,8 @@
       }
     </div>
     <div class="col-6 d-flex justify-content-end gap-2">
-      <button class="btn btn-secondary">Annulla</button>
-      <button
-        class="btn btn-primary"
-        data-bs-toggle="modal"
-        data-bs-target="#confermaSalvataggioModal"
-        [disabled]="!dataPubblicazione || !selectedTipologiaBollettino">
-        Salva
-      </button>
+      <button class="btn btn-secondary" (click)="handleDiscard()">Annulla</button>
+      <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#confermaSalvataggioModal" [disabled]="saveDisabled()">Salva</button>
       <!--<button class="btn btn-success">Da confermare</button>-->
       @if (bollettinoId && AttiAssociabili?.length) {
         <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#confermaModal">Da confermare</button>

@@ -153,6 +153,13 @@ export const DASHBOARD_ROUTES: Routes = [
     canActivate: [authorizedRolesGuard, AutoLoginPartialRoutesGuard],
   },
   {
+    path: 'Bollettino/Composizione/:id',
+    loadComponent: () => import('../bollettino/creazione-bollettino/creazione-bollettino.component'),
+    title: `${environment.app.title} - Modifica Bollettino`,
+    data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_AMM_FIRMA], filter: { firstLevelKey: null, secondLevelKey: null } },
+    canActivate: [authorizedRolesGuard, AutoLoginPartialRoutesGuard],
+  },
+  {
     path: 'cerca-bollettino',
     loadComponent: () => import('../ricerca-bollettini/ricerca-bollettini.component'),
     title: `${environment.app.title} - Ricerca Bollettini`,

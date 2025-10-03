@@ -1,4 +1,6 @@
-export type BollettinoResponse = {
+import { AttoAssociabile } from '@features/bollettino/creazione-bollettino/models/atto-associabile.type';
+
+export type BaseBollettinoResponse = {
   id: number;
   numero: string;
   dataPubblicazione: Date;
@@ -14,10 +16,21 @@ export type BollettinoResponse = {
   isMultivolume: boolean;
   numeroVolume: number;
   galleryImgId: number;
+};
+
+export type BollettinoResponse = BaseBollettinoResponse & {
   origine: string;
   // esitoInvioConservazione?: 'ok' | 'ko' | 'pending' | null | undefined;
   azioniStatoIcon: ActionByState[];
   azioniStatoDdl: ActionByState[];
+};
+
+export type BollettinoDetailResponse = BaseBollettinoResponse & {
+  lst_atti: AttoAssociabile[];
+  anno: number;
+  trimestre: number;
+  numeroBurvParent?: string;
+  idBurvParent?: number;
 };
 
 export type ActionByState = {

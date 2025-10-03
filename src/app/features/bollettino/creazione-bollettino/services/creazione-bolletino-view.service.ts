@@ -1,10 +1,12 @@
 import { TableColumn } from '@components/layout/table/models/table-column.type';
 import { BaseAttiAssociabiliRequest } from '@features/bollettino/models/atti-associabili-request.type';
 import { AttiAssociabiliSearch } from '@features/bollettino/models/atti-associabili-search.enum';
+import { BollettinoDetailResponse } from '@features/ricerca-bollettini/types/bollettino-response.type';
 
 import { Injectable, TemplateRef } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 
+import { BollettinoFormControls } from '../models/bollettino-form.type';
 import { RicercaAttiForm } from '../models/ricerca-atti-form.type';
 
 @Injectable()
@@ -38,6 +40,33 @@ export class CreazioneBollettinoViewService {
       { propName: 'Sposta', label: 'Sposta', template: null },
       { propName: 'Rimuovi', label: 'Rimuovi', template: null },
     ];
+  }
+
+  bollettinoForm(bollettino?: BollettinoDetailResponse): FormGroup<BollettinoFormControls> {
+    const form = new FormGroup<BollettinoFormControls>({
+      idBurv: new FormControl<number | null>(bollettino?.id ?? null),
+      publishDate: new FormControl<Date | null>(bollettino?.dataPubblicazione ?? null, { validators: [Validators.required] }),
+      idType: new FormControl<number | null>(bollettino?.tipoBollettinoId ?? null, { validators: [Validators.required] }),
+      descrbollettino: new FormControl<string | null>(bollettino?.descrizioneBollettino ?? null),
+      idTypeCopertina: new FormControl<number | null>(bollettino?.tipoCopertinaId ?? null),
+      numburv: new FormControl<string | null>({ value: bollettino?.numero ?? null, disabled: true }),
+    });
+
+    if (bollettino?.id) {
+      if (bollettino?.tipoBollettinoId === 2) {
+        form.addControl('idSubType', new FormControl<number | null>(bollettino?.sottoTipoBollettinoId ?? null, { validators: [Validators.required] }));
+        form.addControl('numberBurvParent', new FormControl<string | null>(bollettino?.numeroBurvParent ?? null, { validators: [Validators.required] }));
+        form.addControl(
+          'trimestre',
+          new FormControl<string | null>(bollettino?.trimestre ? bollettino?.trimestre.toString() : null, { validators: [Validators.required] }),
+        );
+      } else {
+        form.addControl('fgMultivolume', new FormControl<boolean | null>(bollettino?.isMultivolume ?? null));
+        form.addControl('numVolume', new FormControl<number | null>(bollettino?.numeroVolume ?? null));
+      }
+    }
+
+    return form;
   }
 
   getForm(bollettinoRequest: BaseAttiAssociabiliRequest): FormGroup<RicercaAttiForm> {

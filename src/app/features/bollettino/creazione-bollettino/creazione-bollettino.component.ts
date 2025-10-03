@@ -21,9 +21,10 @@ import {
 
 import { CdkDragDrop, DragDropModule, moveItemInArray } from '@angular/cdk/drag-drop';
 import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component, inject, OnInit, TemplateRef, viewChild } from '@angular/core';
+import { AfterViewInit, Component, inject, input, OnInit, TemplateRef, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
 import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { filter, Observable } from 'rxjs';
@@ -49,7 +50,10 @@ import { CreazioneBollettinoViewService } from './services/creazione-bolletino-v
   providers: [CreazioneBollettinoViewService],
 })
 export default class CreazioneBollettinoComponent implements OnInit, AfterViewInit {
+  id = input<number>();
+
   readonly #dialogService = inject(DialogService);
+  readonly #router = inject(Router);
   readonly #store = inject(Store);
   readonly #viewService = inject(CreazioneBollettinoViewService);
   readonly #notifService = inject(NotifService);
@@ -156,6 +160,10 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
   }
 
   ngOnInit(): void {
+    if (this.id()) {
+      console.log('id bollettino', this.id());
+    }
+
     this.#store.dispatch(BollettinoActions.getTrimestri());
     this.#store.dispatch(BollettinoActions.getTipologiaBollettino({ idtypebollettino: null }));
   }
@@ -590,6 +598,37 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
     ).subscribe(({ response }) => {
       console.log("Anteprima HTML ricevuta:", response);      
       });*/
+    }
+  }
+
+  handleDiscard(): void {
+    const data: ConfirmDialogConfig = {
+      message: 'Sei sicuro di voler annullare le modifiche? Tutti i dati non salvati andranno persi.',
+      confirmLabel: 'Conferma',
+      rejectLabel: 'Annulla',
+      confirm: () => {
+        this.#router.navigateByUrl('/');
+      },
+    };
+
+    this.dialogRef = this.#dialogService.open(ConfirmDialogComponent, {
+      data,
+      header: 'Annulla modifiche',
+      width: '30%',
+      modal: true,
+    });
+  }
+
+  saveDisabled() {
+    if (!this.dataPubblicazione || !this.selectedTipologiaBollettino) {
+      return true;
+    } else {
+      // se hai selezionato Supplemento come tipologia bollettino
+      if (this.selectedTipologiaBollettino?.id === 2) {
+        return !this.selectedSottoTipologiaBollettino?.id || !this.selectedBollettinoAssociato?.value || !this.selectedTrimestre;
+      }
+
+      return false;
     }
   }
 }

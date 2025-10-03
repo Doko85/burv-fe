@@ -20,6 +20,7 @@ import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, computed, inject, input, OnInit, Signal, TemplateRef, viewChild, viewChildren, ViewEncapsulation } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
 import { MenuItem } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
@@ -56,7 +57,7 @@ export default class RicercaBollettiniComponent implements OnInit, AfterViewInit
   readonly #dialogService = inject(DialogService);
   readonly #viewService = inject(RicercaBollettiniViewService);
   readonly #store: Store<AppState> = inject(Store);
-  // readonly #router = inject(Router);
+  readonly #router = inject(Router);
   // readonly #destroyRef = inject(DestroyRef);
   readonly userSessionService = inject(UserSessionService);
 
@@ -195,6 +196,10 @@ export default class RicercaBollettiniComponent implements OnInit, AfterViewInit
       };
 
       this.confirm(bollettino, data);
+    }
+
+    if (actionDescr === 'dettaglio') {
+      this.#router.navigateByUrl('/Bollettino/Composizione/' + bollettino.id);
     }
   }
 
