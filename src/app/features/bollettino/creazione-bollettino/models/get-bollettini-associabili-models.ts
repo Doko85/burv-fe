@@ -10,5 +10,6 @@ export type GetBollettiniAssociabiliResponse = {
 };
 
 export type GetBollettiniAssociabiliRequest = {
-  date: string;
+  publishDate: string;
+  idSubType: number;
 };

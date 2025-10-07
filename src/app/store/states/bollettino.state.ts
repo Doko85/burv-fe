@@ -2,7 +2,7 @@ import { AttoAssociabile } from '@features/bollettino/creazione-bollettino/model
 import { GetBollettiniAssociabiliResponse } from '@features/bollettino/creazione-bollettino/models/get-bollettini-associabili-models';
 import { GetCopertinaResponse, GetGalleryResponse } from '@features/bollettino/creazione-bollettino/models/get-copertina-models';
 import { SaveBollettinoResponse } from '@features/bollettino/creazione-bollettino/models/save-bollettino-models';
-import { BollettinoResponse } from '@features/ricerca-bollettini/types/bollettino-response.type';
+import { BollettinoDetailResponse, BollettinoResponse } from '@features/ricerca-bollettini/types/bollettino-response.type';
 import { BollettinoDaFirmare } from '@models/types/bollettino-da-firmare.type';
 import { GridData } from '@models/types/grid-data.type';
 import { ListItem } from '@models/types/list-item.type';
@@ -23,4 +23,5 @@ export type BollettinoState = {
   trimestri?: ListItem[] | undefined;
   ricercaBollettini?: GridData<BollettinoResponse> | undefined;
   statiBollettino?: ListItem[] | undefined;
+  bollettino?: BollettinoDetailResponse | undefined;
 };

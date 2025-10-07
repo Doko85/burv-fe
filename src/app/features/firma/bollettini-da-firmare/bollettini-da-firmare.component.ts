@@ -7,11 +7,14 @@ import { PagingFilter } from '@models/types/pagin-filter.type';
 import { TipologiaBollettino } from '@models/types/tipologia-bollettino';
 import { Store } from '@ngrx/store';
 import { CustomDatePipe } from '@providers/pipes/custom-date.pipe';
+import { AttoActions } from '@store/actions/atto.actions';
 import { BollettinoActions } from '@store/actions/bollettino.actions';
+import { selectActionExecuted } from '@store/selectors/atto.selector';
 import { selectBollettiniDaFirmare, selectTipologiaBollettino } from '@store/selectors/bollettino.selector';
 
 import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, DestroyRef, inject, OnInit, TemplateRef, viewChild } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
@@ -20,9 +23,6 @@ import { filter, Observable } from 'rxjs';
 import { FirmaBollettinoComponent } from '../firma-bollettino/firma-bollettino.component';
 import { BollettinoDaFirmareRequest } from '../models/bollettino-da-firmare-request.type';
 import { BollettiniDaFirmareViewService } from './services/bollettini-da-firmare.view.service';
-import { selectActionExecuted } from '@store/selectors/atto.selector';
-import { AttoActions } from '@store/actions/atto.actions';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-bollettini-da-firmare',
@@ -35,7 +35,7 @@ export default class BollettiniDaFirmareComponent implements OnInit, AfterViewIn
   readonly #store = inject(Store);
   readonly #viewService = inject(BollettiniDaFirmareViewService);
   readonly #dialogService = inject(DialogService);
-  dialogRef?: DynamicDialogRef;
+  dialogRef: DynamicDialogRef | null = null;
   readonly #destroyRef = inject(DestroyRef);
 
   dataPubblicazioneTpl = viewChild('dataPubblicazioneTpl', { read: TemplateRef });
@@ -67,7 +67,7 @@ export default class BollettiniDaFirmareComponent implements OnInit, AfterViewIn
       .subscribe({
         next: () => {
           this.dialogRef?.close();
-          this.dialogRef = undefined;
+          this.dialogRef = null;
           this.#store.dispatch(AttoActions.setActionExecuted({ actionExecuted: false }));
         },
       });
