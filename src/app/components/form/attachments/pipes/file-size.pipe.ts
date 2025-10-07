@@ -7,7 +7,6 @@ export class FileSizePipe implements PipeTransform {
   transform(size: number, format: 'B' | 'KB' | 'MB' | 'GB' = 'MB'): string {
     let result: number;
     let unit = format;
-
     switch (format) {
       case 'B':
         result = size;
@@ -15,7 +14,7 @@ export class FileSizePipe implements PipeTransform {
         break;
 
       case 'KB':
-        result = size / 1024;
+        result = size / 1000;
         unit = 'KB';
         break;
 
