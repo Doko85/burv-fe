@@ -88,8 +88,12 @@ export class FormAvvisiComponent implements OnInit {
 
     if (this.isInserzionista) {
       this.form().get('ufficio_referente')?.setValidators([Validators.required]);
-      this.form().get('numero_telefono')?.setValidators([Validators.required]);
-      this.form().get('indirizzo_email')?.setValidators([Validators.required]);
+      //this.form().get('numero_telefono')?.setValidators([Validators.required]);
+      //this.form().get('indirizzo_email')?.setValidators([Validators.required]);
+      this.form()
+        .get('numero_telefono')
+        ?.setValidators([Validators.required, Validators.pattern('^[0-9\\s+\\-]{7,15}$')]);
+      this.form().get('indirizzo_email')?.setValidators([Validators.required, Validators.email]);
     }
 
     if (this.#userSessionService.userHasFunctionality('Func_Solo_Un_Ente')) {
@@ -193,12 +197,18 @@ export class FormAvvisiComponent implements OnInit {
       case '0':
         if (this.selectedFatt?.fG_FIELD_CODDESTINATARIO || this.selectedFatt?.fG_FIELD_CODUFFICIO)
           this.form().get('cod_uni_ou')?.setValidators([Validators.required]);
+        if (this.isInserzionista == false) {
+          this.form().get('cod_uni_ou')?.setValue('0000000');
+        }
         break;
       case '-99': {
         if (this.selectedFatt?.fG_FIELD_CODDESTINATARIO || this.selectedFatt?.fG_FIELD_CODUFFICIO)
           this.form()
             .get('cod_uni_ou')
             ?.setValidators([atLeastOneSibling('note_ou')]);
+        if (this.isInserzionista == false) {
+          this.form().get('cod_uni_ou')?.setValue('0000000');
+        }
         this.form()
           .get('note_ou')
           ?.setValidators([atLeastOneSibling('cod_uni_ou')]);

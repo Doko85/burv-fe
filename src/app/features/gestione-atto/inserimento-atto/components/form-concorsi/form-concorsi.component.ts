@@ -225,12 +225,18 @@ export class FormConcorsiComponent implements OnInit {
       case '0':
         if (this.selectedFatt?.fG_FIELD_CODDESTINATARIO || this.selectedFatt?.fG_FIELD_CODUFFICIO)
           this.form().get('cod_uni_ou')?.setValidators([Validators.required]);
+        if (this.isInserzionista == false) {
+          this.form().get('cod_uni_ou')?.setValue('0000000');
+        }
         break;
       case '-99': {
         if (this.selectedFatt?.fG_FIELD_CODDESTINATARIO || this.selectedFatt?.fG_FIELD_CODUFFICIO)
           this.form()
             .get('cod_uni_ou')
             ?.setValidators([atLeastOneSibling('note_ou')]);
+        if (this.isInserzionista == false) {
+          this.form().get('cod_uni_ou')?.setValue('0000000');
+        }
         this.form()
           .get('note_ou')
           ?.setValidators([atLeastOneSibling('cod_uni_ou')]);
