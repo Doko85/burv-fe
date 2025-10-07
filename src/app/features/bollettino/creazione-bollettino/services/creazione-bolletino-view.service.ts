@@ -6,8 +6,10 @@ import { BollettinoDetailResponse } from '@features/ricerca-bollettini/types/bol
 import { Injectable, TemplateRef } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 
-import { BollettinoFormControls } from '../models/bollettino-form.type';
+import { BollettinoFormControls, BollettinoFormGroup } from '../models/bollettino-form.type';
+import { GetCopertinaResponse } from '../models/get-copertina-models';
 import { RicercaAttiForm } from '../models/ricerca-atti-form.type';
+import { AttiAssociati, SaveBollettinoRequest } from '../models/save-bollettino-models';
 
 @Injectable()
 export class CreazioneBollettinoViewService {
@@ -43,12 +45,13 @@ export class CreazioneBollettinoViewService {
   }
 
   bollettinoForm(bollettino?: BollettinoDetailResponse): FormGroup<BollettinoFormControls> {
+    const publishDate = bollettino?.dataPubblicazione.toString().substring(0, 10) ?? null;
     const form = new FormGroup<BollettinoFormControls>({
       idBurv: new FormControl<number | null>(bollettino?.id ?? null),
-      publishDate: new FormControl<Date | null>(bollettino?.dataPubblicazione ?? null, { validators: [Validators.required] }),
+      publishDate: new FormControl<string | null>(publishDate, { validators: [Validators.required] }),
       idType: new FormControl<number | null>(bollettino?.tipoBollettinoId ?? null, { validators: [Validators.required] }),
       descrbollettino: new FormControl<string | null>(bollettino?.descrizioneBollettino ?? null),
-      idTypeCopertina: new FormControl<number | null>(bollettino?.tipoCopertinaId ?? null),
+      idTypeCopertina: new FormControl<number | null>(bollettino?.tipoCopertinaId ?? null, { validators: [Validators.required] }),
       numburv: new FormControl<string | null>({ value: bollettino?.numero ?? null, disabled: true }),
     });
 
@@ -92,5 +95,60 @@ export class CreazioneBollettinoViewService {
     }
 
     return form;
+  }
+
+  createSaveRequest(
+    form: BollettinoFormGroup,
+    attiAssociati: AttiAssociati[],
+    idStato: number,
+    selectedCopertina?: GetCopertinaResponse,
+  ): SaveBollettinoRequest {
+    const {
+      publishDate,
+      numburv,
+      numberBurvParent,
+      fgMultivolume,
+      descrbollettino,
+      idType,
+      idSubType,
+      numVolume,
+      idTypeCopertina,
+      idImgCopertinaGallery,
+      trimestre,
+    } = form!.getRawValue();
+
+    const saveBollettinoRequest: Partial<SaveBollettinoRequest> = {
+      publishDate: new Date(publishDate ?? ''),
+      numburv: numburv ?? '',
+      idStato,
+      fgstoricizzato: false,
+      descrbollettino: descrbollettino ?? '',
+      codEnte: '0',
+      lst_AttiAssociati: attiAssociati,
+    };
+
+    if (idType) {
+      saveBollettinoRequest.idType = +idType;
+
+      if (idType === 2) {
+        saveBollettinoRequest.idSubType = +idSubType!;
+        saveBollettinoRequest.numberBurvParent = numberBurvParent ?? undefined;
+        saveBollettinoRequest.trimestre = trimestre ?? undefined;
+      }
+    }
+
+    if (fgMultivolume !== undefined && fgMultivolume !== null) {
+      saveBollettinoRequest.fgMultivolume = fgMultivolume;
+      saveBollettinoRequest.numVolume = Number(numVolume) || 0;
+    }
+
+    if (idTypeCopertina) {
+      saveBollettinoRequest.idCopertina = idTypeCopertina;
+
+      if (selectedCopertina?.hasImage && idImgCopertinaGallery) {
+        saveBollettinoRequest.idImgCopertinaGallery = idImgCopertinaGallery;
+      }
+    }
+    return saveBollettinoRequest as SaveBollettinoRequest;
   }
 }

@@ -228,7 +228,7 @@ export default class RicercaBollettiniComponent implements OnInit, AfterViewInit
         break;
       }
       case 'Report': {
-        this.#store.dispatch(BollettinoActions.reportExcel({ bollettino }));
+        this.#store.dispatch(BollettinoActions.reportExcel({ id: bollettino.id }));
         break;
       }
     }
@@ -248,14 +248,15 @@ export default class RicercaBollettiniComponent implements OnInit, AfterViewInit
   }
 
   preview(bollettino: BollettinoResponse): void {
+    const { id } = bollettino;
     const data: PreviewBollettinoConfig = {
       confirm: (format: PreviewBollettinoFormat | null) => {
         switch (format) {
           case 'PDF':
-            this.#store.dispatch(BollettinoActions.previewPdf({ bollettino }));
+            this.#store.dispatch(BollettinoActions.previewPdfById({ id }));
             break;
           case 'HTML':
-            this.#store.dispatch(BollettinoActions.previewHtml({ bollettino }));
+            this.#store.dispatch(BollettinoActions.previewHtmlById({ id }));
             break;
           default:
             break;

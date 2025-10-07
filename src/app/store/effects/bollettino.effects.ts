@@ -4,7 +4,6 @@ import { BollettinoHttpService } from '@providers/services/http/bollettino-http.
 import { BollettinoActions } from '@store/actions/bollettino.actions';
 import { selectStatiBollettino } from '@store/selectors/bollettino.selector';
 
-import { HttpResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 
 import { map, of, switchMap, withLatestFrom } from 'rxjs';
@@ -149,20 +148,11 @@ export class BollettinoEffects {
     );
   });
 
-  previewPdfById$ = createEffect(() => {
+  bollettinoDetails$ = createEffect(() => {
     return this.#actions.pipe(
-      ofType(BollettinoActions.previewPdfById),
-      switchMap(({ bollettino }) =>
-        this.#httpService.previewPdfById(bollettino).pipe(map((response: HttpResponse<Blob>) => BollettinoActions.previewPdfSuccess({ response }))),
-      ),
-    );
-  });
-
-  previewHtmlById$ = createEffect(() => {
-    return this.#actions.pipe(
-      ofType(BollettinoActions.previewHtmlById),
-      switchMap(({ bollettino }) =>
-        this.#httpService.previewHtmlById(bollettino).pipe(map((response: HttpResponse<Blob>) => BollettinoActions.previewHtmlSuccess({ response }))),
+      ofType(BollettinoActions.getBollettinoDetails),
+      switchMap(({ id }) =>
+        this.#httpService.getBollettinoDetails(id).pipe(map((bollettino) => BollettinoActions.getBollettinoDetailsSuccess({ bollettino }))),
       ),
     );
   });

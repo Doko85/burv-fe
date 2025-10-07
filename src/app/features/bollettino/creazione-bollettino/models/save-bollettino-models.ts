@@ -8,7 +8,7 @@ export type SaveBollettinoRequest = {
   idType: number;
   idSubType?: number;
   idCopertina: number | null;
-  fgMultivolume: boolean;
+  fgMultivolume?: boolean | null;
   numVolume?: number;
   codEnte: string;
   lst_AttiAssociati: AttiAssociati[];

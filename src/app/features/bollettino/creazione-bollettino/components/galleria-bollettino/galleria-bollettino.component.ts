@@ -1,49 +1,54 @@
+import { Paginator } from '@components/layout/paginator/models/paginator.view';
+import { PaginatorComponent } from '@components/layout/paginator/paginator.component';
 import { GridData } from '@models/types/grid-data.type';
 import { Store } from '@ngrx/store';
 import { BollettinoActions } from '@store/actions/bollettino.actions';
 import { selectGetGallery } from '@store/selectors/bollettino.selector';
 import { AppState } from '@store/states/app.state';
 
-import { DatePipe } from '@angular/common';
-import { Component, inject, OnInit } from '@angular/core';
+import { AsyncPipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, inject, OnInit, signal, viewChildren } from '@angular/core';
 
+import { DynamicDialogConfig, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { Observable } from 'rxjs';
 
-import { GetGalleryRequest, GetGalleryResponse, IGalleryItem } from '../../models/get-copertina-models';
+import { GetGalleryRequest, GetGalleryResponse } from '../../models/get-copertina-models';
+import { GalleryItemComponent } from './gallery-item/gallery-item.component';
+import { GalleriaBollettinoConfig } from './types/galleria-bollettino-config.type';
 
 @Component({
   selector: 'app-galleria-bollettino',
-  imports: [DatePipe],
+  imports: [AsyncPipe, GalleryItemComponent, PaginatorComponent],
   templateUrl: './galleria-bollettino.component.html',
   styleUrl: './galleria-bollettino.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GalleriaBollettinoComponent implements OnInit {
-  gallery: GridData<GetGalleryResponse> | undefined;
-  pagedGallery: IGalleryItem[] = [];
   readonly store: Store<AppState> = inject(Store);
-  getGallery$: Observable<GridData<GetGalleryResponse> | undefined>;
+  readonly config: DynamicDialogConfig<GalleriaBollettinoConfig> = inject(DynamicDialogConfig);
+  readonly ref = inject(DynamicDialogRef);
 
-  constructor() {
-    this.getGallery$ = this.store.select(selectGetGallery);
+  get data(): GalleriaBollettinoConfig | undefined {
+    return this.config.data;
   }
 
-  // Paginazione
-  currentPage = 1;
-  itemsPerPage = 9;
-  totalPages = 0;
-  pages: number[] = [];
-  visiblePages: number[] = []; // solo quelle da mostrare (max 5)
+  gallery$: Observable<GridData<GetGalleryResponse> | undefined>;
+  selectedImage = signal<number | null>(null);
+
+  elements = viewChildren<GalleryItemComponent>(GalleryItemComponent);
+
+  constructor() {
+    this.gallery$ = this.store.select(selectGetGallery);
+  }
 
   ngOnInit(): void {
-    //this.gallery = this.mockGallery(); // Dati fittizi
-    this.updatePagination();
     this.getGallery();
   }
 
-  getGallery() {
-    const req: GetGalleryRequest = {
-      pageSize: this.itemsPerPage,
-      pageIndex: this.currentPage - 1, // backend vuole 0-based
+  getGallery(pageIndex = 0, pageSize = 5): void {
+    const getGalleryRequest: GetGalleryRequest = {
+      pageSize,
+      pageIndex,
       fgAssociatedBurv: false,
       fgPubblicato: true,
       numBurv: '',
@@ -51,59 +56,15 @@ export class GalleriaBollettinoComponent implements OnInit {
       typeOrder: '',
     };
 
-    this.store.dispatch(BollettinoActions.getGallery({ getGalleryRequest: req }));
-    this.store.select(selectGetGallery).subscribe((data) => {
-      this.gallery = data;
-
-      if (data?.totalCount) {
-        this.totalPages = Math.ceil(data.totalCount / this.itemsPerPage);
-        this.pages = Array.from({ length: this.totalPages }, (_, i) => i + 1);
-        this.updatePagesToShow();
-      }
-    });
+    this.store.dispatch(BollettinoActions.getGallery({ getGalleryRequest }));
   }
 
-  updatePagesToShow(): void {
-    const maxVisible = 5;
-    let start = Math.max(1, this.currentPage - Math.floor(maxVisible / 2));
-    let end = start + maxVisible - 1;
-
-    if (end > this.totalPages) {
-      end = this.totalPages;
-      start = Math.max(1, end - maxVisible + 1);
-    }
-
-    this.visiblePages = this.pages.slice(start - 1, end);
+  paginationChange(event: Paginator): void {
+    this.getGallery(event.currentPage, event.pageSize);
   }
 
-  updatePagination(): void {
-    if (this.gallery) {
-      this.totalPages = Math.ceil(this.gallery?.totalCount / this.itemsPerPage);
-      this.pages = Array.from({ length: this.totalPages }, (_, i) => i + 1);
-    }
-  }
-
-  goToPage(page: number): void {
-    this.currentPage = page;
-    this.getGallery();
-  }
-
-  prevPage(): void {
-    if (this.currentPage > 1) {
-      this.currentPage--;
-      this.getGallery();
-    }
-  }
-
-  nextPage(): void {
-    if (this.currentPage < this.totalPages) {
-      this.currentPage++;
-      this.getGallery();
-    }
-  }
-
-  getImageSrc(): string {
-    // fallback
-    return 'assets/img-placeholder.jpg';
+  handleSelection(id: number): void {
+    this.selectedImage.set(id);
+    this.elements().forEach((e) => e.isSelected.set(e.item().idGallery === id));
   }
 }
