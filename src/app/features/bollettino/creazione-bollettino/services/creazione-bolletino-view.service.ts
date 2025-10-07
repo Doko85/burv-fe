@@ -143,7 +143,7 @@ export class CreazioneBollettinoViewService {
     }
 
     if (idTypeCopertina) {
-      saveBollettinoRequest.idCopertina = idTypeCopertina;
+      saveBollettinoRequest.idTypeCopertina = +idTypeCopertina;
 
       if (selectedCopertina?.hasImage && idImgCopertinaGallery) {
         saveBollettinoRequest.idImgCopertinaGallery = idImgCopertinaGallery;
