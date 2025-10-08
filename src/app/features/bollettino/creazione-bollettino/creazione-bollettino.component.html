@@ -121,7 +121,7 @@
               (ngModelChange)="onTrimestreChange()" -->
                 @let trimestri = trimestri$ | async;
                 @for (trimestre of trimestri; track trimestre.value) {
-                  <option [value]="trimestre.value">{{ trimestre.text }}</option>
+                  <option [value]="trimestre.text">{{ trimestre.text }}</option>
                 }
               </select>
             </div>

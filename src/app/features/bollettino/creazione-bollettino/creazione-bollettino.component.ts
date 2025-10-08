@@ -167,7 +167,7 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
 
   ngOnInit(): void {
     if (this.id()) {
-      this.#store.dispatch(BollettinoActions.getBollettinoDetails({ id: this.id()! }));
+      this.#store.dispatch(BollettinoActions.getBollettinoDetails({ id: +this.id()! }));
     } else {
       this.setupStaticFormListeners();
     }
