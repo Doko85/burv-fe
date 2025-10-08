@@ -18,6 +18,8 @@ import {
   AttoDdrOdrSoloOggettoForm,
   AttoDgrIntegraleForm,
   AttoDgrSoloOggettoForm,
+  AttoDpcrIntegraleForm,
+  AttoDpcrSoloOggettoForm,
   AttoDPGROPGRIntegraleForm,
   AttoDPGROPGRSoloOggettoForm,
   AttoDscrDdcrPcrIntegraleForm,
@@ -77,15 +79,24 @@ export class GestioneAttoViewService {
         }
       case TipoAtto.DECRETI_DEL_SEGRETARIO_GENERALE_DEL_CONSIGLIO:
       case TipoAtto.DECRETI_DEI_DIRIGENTI_DEL_CONSIGLIO:
+        if (data) {
+          if (data?.fG_ATTO_INTEGRALE) {
+            return this.getDscrDdcrIntegraleForm(data);
+          } else {
+            return this.getDscrDdcrSoloOggettoForm(data);
+          }
+        } else {
+          return this.getDscrDdcrSoloOggettoForm(data);
+        }
       case TipoAtto.DECRETI_DEL_PRESIDENTE_DEL_CONSIGLIO:
         if (data) {
           if (data?.fG_ATTO_INTEGRALE) {
-            return this.getDscrDdcrPcrIntegraleForm(data);
+            return this.getDpcrIntegraleForm(data);
           } else {
-            return this.getDscrDdcrPcrSoloOggettoForm(data);
+            return this.getDpcrSoloOggettoForm(data);
           }
         } else {
-          return this.getDscrDdcrPcrSoloOggettoForm(data);
+          return this.getDpcrSoloOggettoForm(data);
         }
       case TipoAtto.DELIBERAZIONI_UFFICIO_DI_PRESIDENZA_DEL_CONSIGLIO_REGIONALE:
         if (data) {
@@ -169,8 +180,9 @@ export class GestioneAttoViewService {
         return this.buildDdrOdrFormRequest(request, form, fileItems);
       case TipoAtto.DECRETI_DEL_SEGRETARIO_GENERALE_DEL_CONSIGLIO:
       case TipoAtto.DECRETI_DEI_DIRIGENTI_DEL_CONSIGLIO:
+        return this.buildDscrDdcrFormRequest(request, form, fileItems);
       case TipoAtto.DECRETI_DEL_PRESIDENTE_DEL_CONSIGLIO:
-        return this.buildDscrDdcrPcrFormRequest(request, form, fileItems);
+        return this.buildDpcrFormRequest(request, form, fileItems);
       case TipoAtto.DELIBERAZIONI_UFFICIO_DI_PRESIDENZA_DEL_CONSIGLIO_REGIONALE:
         return this.buildDupcrFormRequest(request, form, fileItems);
       case TipoAtto.DELIBERAZIONI_DEL_CONSIGLIO_REGIONALE:
@@ -308,7 +320,7 @@ export class GestioneAttoViewService {
     return request;
   }
 
-  buildDscrDdcrPcrFormRequest(request: AttoRequest, form: FormGroup<AttoForm>, fileItems: FileItem[]) {
+  buildDscrDdcrFormRequest(request: AttoRequest, form: FormGroup<AttoForm>, fileItems: FileItem[]) {
     const atto = (form?.get('extra_fields') as FormGroup).getRawValue();
 
     request.isIntegrale = atto.atto_integrale == 'S';
@@ -330,6 +342,34 @@ export class GestioneAttoViewService {
       request.dsAzione = atto.azione;
       request.deDispositivo = atto.dispositivo;
       request.dsSottoscrivente = atto.dsSottoscrivente;
+      request.deNdr = atto.ndr;
+      request.lst_elencoAllegati = fileItems;
+    }
+    return request;
+  }
+
+  buildDpcrFormRequest(request: AttoRequest, form: FormGroup<AttoForm>, fileItems: FileItem[]) {
+    const atto = (form?.get('extra_fields') as FormGroup).getRawValue();
+
+    request.isIntegrale = atto.atto_integrale == 'S';
+
+    request.dsPrefissoStruttura = atto.soggetto_adottante;
+    request.codStruttura = atto.struttura_ente_autore_code;
+    request.numAtto = parseInt(atto.numero_atto);
+    request.dtDataAtto = atto.data_atto as unknown as Date;
+    request.dsOggetto = atto.oggetto as unknown as string;
+    request.isBollettinoPersonale = atto.bollettino_personale;
+    request.fkMateria = atto.materia;
+    request.dsSottoscrivente = atto.dsSottoscrivente;
+
+    if (request.isIntegrale) {
+      request.notePerTrasparenza = atto.note_trasparenza;
+      request.fgArt23 = atto.art_23;
+      request.fgArt26 = atto.art_26;
+      request.dsDirigente = atto.dirigente;
+      request.dePremessa = atto.premessa;
+      request.dsAzione = atto.azione;
+      request.deDispositivo = atto.dispositivo;
       request.deNdr = atto.ndr;
       request.lst_elencoAllegati = fileItems;
     }
@@ -890,7 +930,7 @@ export class GestioneAttoViewService {
     });
   }
 
-  private getDscrDdcrPcrSoloOggettoForm(data: AttoDetail | null = null): FormGroup<AttoDscrDdcrPcrSoloOggettoForm> {
+  private getDscrDdcrSoloOggettoForm(data: AttoDetail | null = null): FormGroup<AttoDscrDdcrPcrSoloOggettoForm> {
     return new FormGroup<AttoDscrDdcrPcrSoloOggettoForm>({
       atto_integrale: new FormControl<string>(data ? (data.fG_ATTO_INTEGRALE ? 'S' : 'N') : '', { nonNullable: true, validators: [Validators.required] }),
       numero_atto: this.getNumeroAttoField(data),
@@ -915,10 +955,44 @@ export class GestioneAttoViewService {
     });
   }
 
-  private getDscrDdcrPcrIntegraleForm(data: AttoDetail | null = null): FormGroup<AttoDscrDdcrPcrIntegraleForm> {
+  private getDscrDdcrIntegraleForm(data: AttoDetail | null = null): FormGroup<AttoDscrDdcrPcrIntegraleForm> {
     return new FormGroup<AttoDscrDdcrPcrIntegraleForm>({
-      ...this.getDscrDdcrPcrSoloOggettoForm(data).controls,
+      ...this.getDscrDdcrSoloOggettoForm(data).controls,
       ...this.initDscrDdcrPcrIntegraleForm(data).controls,
+    });
+  }
+
+  private getDpcrSoloOggettoForm(data: AttoDetail | null = null): FormGroup<AttoDpcrSoloOggettoForm> {
+    return new FormGroup<AttoDpcrSoloOggettoForm>({
+      atto_integrale: new FormControl<string>(data ? (data.fG_ATTO_INTEGRALE ? 'S' : 'N') : '', { nonNullable: true, validators: [Validators.required] }),
+      numero_atto: this.getNumeroAttoField(data),
+      data_atto: this.getDataAttoField(data),
+      oggetto: new FormControl<string>(data?.dS_OGGETTO ?? '', { nonNullable: true, validators: [Validators.required, Validators.maxLength(2000)] }),
+      soggetto_adottante: new FormControl<string | null>(data?.dS_PREFISSO_STRUTTURA ?? null, { nonNullable: true }),
+      struttura_ente_autore_code: new FormControl<string | null>(data?.coD_STRUTTURA ?? null, { nonNullable: true, validators: [Validators.required] }),
+      materia: new FormControl<number | null>(data?.fK_MATERIA ?? null),
+      dsSottoscrivente: new FormControl<string | null>(data?.dS_SOTTOSCRIVENTE ?? null),
+    });
+  }
+
+  initDpcrIntegraleForm(data: AttoDetail | null = null) {
+    return new FormGroup({
+      materia: new FormControl<number | undefined>(data?.fK_MATERIA, { nonNullable: true, validators: [Validators.required] }),
+      note_trasparenza: new FormControl<string | null>(data?.dE_FORMULAZIONE ?? null),
+      art_23: new FormControl<boolean>(data?.fG_ART23 ?? false, { nonNullable: true }),
+      art_26: new FormControl<boolean>(data?.fG_ART23 ?? false, { nonNullable: true }),
+      dirigente: new FormControl<string>(data?.dS_DIRIGENTE ?? '', { nonNullable: true, validators: [Validators.required] }),
+      premessa: new FormControl<string | null>(data?.dE_PREMESSA ?? null, { nonNullable: true, validators: [Validators.required] }),
+      azione: new FormControl<string | null>(data?.dS_AZIONE ?? null, { nonNullable: true, validators: [Validators.required] }),
+      dispositivo: new FormControl<string | null>(data?.dE_DISPOSITIVO ?? null),
+      ndr: new FormControl<string | null>(data?.dE_NDR ?? null),
+    });
+  }
+
+  private getDpcrIntegraleForm(data: AttoDetail | null = null): FormGroup<AttoDpcrIntegraleForm> {
+    return new FormGroup<AttoDpcrIntegraleForm>({
+      ...this.getDpcrSoloOggettoForm(data).controls,
+      ...this.initDpcrIntegraleForm(data).controls,
     });
   }
 

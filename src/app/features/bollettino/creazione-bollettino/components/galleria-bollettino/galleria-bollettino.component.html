@@ -1,72 +1,25 @@
-<div class="container mt-4">
-  <h2>Galleria</h2>
-
+@if (data) {
   <div class="row">
-    @for (item of gallery?.values; track $index) {
-      <div class="col-md-4 mb-4">
-        <div class="card h-100 shadow-sm">
-          <img [src]="getImageSrc()" class="card-img-top" [alt]="item.descrDidascalia || 'Immagine'" onerror="this.src='/assets/img-placeholder.jpg'" />
-          <div class="card-body">
-            <h5 class="card-title">{{ item.descrSoggetto }}</h5>
-            <p class="card-text">
-              <strong>Luogo:</strong> {{ item.descrLuogo }}<br />
-              <strong>Didascalia:</strong> {{ item.descrDidascalia }}<br />
-              <strong>Archivio:</strong> {{ item.descrArchivio }}
-            </p>
+    @let gallery = gallery$ | async;
+    <div class="col-12">
+      <div class="row">
+        @for (item of gallery?.values; track $index) {
+          <div class="col-md-4 mb-4">
+            <app-gallery-item [item]="item" (selectedImage)="handleSelection($event)" />
           </div>
-          <div class="card-footer text-muted small">Modificato il {{ item.dataModifica | date: 'dd/MM/yyyy HH:mm' }}</div>
+        }
+      </div>
+      <div class="row">
+        <div class="col-12">
+          <app-paginator [paginatorInput]="{ totalCount: gallery?.totalCount ?? 0 }" (paginatorChange)="paginationChange($event)" />
         </div>
       </div>
-    }
+    </div>
+    <div class="row">
+      <div class="col-12 gap-2 d-flex justify-content-center align-items-center">
+        <button type="button" class="btn btn-secondary" (click)="ref.close()">Annulla</button>
+        <button type="button" class="btn btn-primary" (click)="data.confirm(selectedImage())">Conferma</button>
+      </div>
+    </div>
   </div>
-
-  <!-- Paginatore -->
-  @if (totalPages > 1) {
-    <nav aria-label="Paginazione Galleria">
-      <ul class="pagination justify-content-center">
-        <!-- Precedente -->
-        <li class="page-item" [class.disabled]="currentPage === 1">
-          <button class="page-link" (click)="prevPage()">«</button>
-        </li>
-
-        <!-- Primo + "..." -->
-        @if (visiblePages[0] > 1) {
-          <li class="page-item">
-            <button class="page-link" (click)="goToPage(1)">1</button>
-          </li>
-        }
-        @if (visiblePages[0] > 2) {
-          <li class="page-item disabled">
-            <span class="page-link">…</span>
-          </li>
-        }
-
-        <!-- Pagine visibili -->
-        @for (page of visiblePages; track $index) {
-          <li class="page-item" [class.active]="currentPage === page">
-            <button class="page-link" (click)="goToPage(page)">
-              {{ page }}
-            </button>
-          </li>
-        }
-
-        <!-- Ultimo + "..." -->
-        @if (visiblePages[visiblePages.length - 1] < totalPages - 1) {
-          <li class="page-item disabled">
-            <span class="page-link">…</span>
-          </li>
-        }
-        @if (visiblePages[visiblePages.length - 1] < totalPages) {
-          <li class="page-item">
-            <button class="page-link" (click)="goToPage(totalPages)">{{ totalPages }}</button>
-          </li>
-        }
-
-        <!-- Successivo -->
-        <li class="page-item" [class.disabled]="currentPage === totalPages">
-          <button class="page-link" (click)="nextPage()">»</button>
-        </li>
-      </ul>
-    </nav>
-  }
-</div>
+}

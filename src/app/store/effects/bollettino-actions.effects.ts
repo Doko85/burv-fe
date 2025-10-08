@@ -1,14 +1,14 @@
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { DownloadService } from '@providers/services/download.service';
 import { BollettinoHttpService } from '@providers/services/http/bollettino-http.service';
+import { NotifService } from '@providers/services/notif.service';
+import { AttoActions } from '@store/actions/atto.actions';
 import { BollettinoActions } from '@store/actions/bollettino.actions';
 
 import { HttpResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 
 import { map, switchMap, tap } from 'rxjs';
-import { AttoActions } from '@store/actions/atto.actions';
-import { NotifService } from '@providers/services/notif.service';
 
 @Injectable()
 export class BollettinoActionsEffects {
@@ -20,8 +20,15 @@ export class BollettinoActionsEffects {
   previewPdf$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(BollettinoActions.previewPdf),
-      switchMap(({ bollettino }) =>
-        this.#httpService.previewPdf(bollettino).pipe(map((response: HttpResponse<Blob>) => BollettinoActions.previewPdfSuccess({ response }))),
+      switchMap(({ request }) => this.#httpService.saveBollettino(request).pipe(map(({ ret_value: id }) => BollettinoActions.previewPdfById({ id })))),
+    );
+  });
+
+  previewPdfById$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(BollettinoActions.previewPdfById),
+      switchMap(({ id }) =>
+        this.#httpService.previewPdfById(id).pipe(map((response: HttpResponse<Blob>) => BollettinoActions.previewPdfSuccess({ response }))),
       ),
     );
   });
@@ -29,8 +36,15 @@ export class BollettinoActionsEffects {
   previewHtml$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(BollettinoActions.previewHtml),
-      switchMap(({ bollettino }) =>
-        this.#httpService.previewHtml(bollettino).pipe(map((response: HttpResponse<Blob>) => BollettinoActions.previewHtmlSuccess({ response }))),
+      switchMap(({ request }) => this.#httpService.saveBollettino(request).pipe(map(({ ret_value: id }) => BollettinoActions.previewPdfById({ id })))),
+    );
+  });
+
+  previewHtmlById$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(BollettinoActions.previewHtmlById),
+      switchMap(({ id }) =>
+        this.#httpService.previewHtmlById(id).pipe(map((response: HttpResponse<Blob>) => BollettinoActions.previewHtmlSuccess({ response }))),
       ),
     );
   });
@@ -38,18 +52,14 @@ export class BollettinoActionsEffects {
   previewDocx$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(BollettinoActions.previewDocx),
-      switchMap(({ bollettino }) =>
-        this.#httpService.previewDocx(bollettino).pipe(map((response: HttpResponse<Blob>) => BollettinoActions.previewDocxSuccess({ response }))),
-      ),
+      switchMap(({ id }) => this.#httpService.previewDocx(id).pipe(map((response: HttpResponse<Blob>) => BollettinoActions.previewDocxSuccess({ response })))),
     );
   });
 
   reportExcel$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(BollettinoActions.reportExcel),
-      switchMap(({ bollettino }) =>
-        this.#httpService.reportExcel(bollettino).pipe(map((response: HttpResponse<Blob>) => BollettinoActions.reportExcelSuccess({ response }))),
-      ),
+      switchMap(({ id }) => this.#httpService.reportExcel(id).pipe(map((response: HttpResponse<Blob>) => BollettinoActions.reportExcelSuccess({ response })))),
     );
   });
 
@@ -66,10 +76,14 @@ export class BollettinoActionsEffects {
   firmaBollettino$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(BollettinoActions.firmaBollettino),
-      switchMap(({ id, alias, pin }) => this.#httpService.firmaBollettino(id, alias, pin).pipe(map(() => {
-        this.#notificationService.addNotification("Firma eseguita con successo");
-        return AttoActions.setActionExecuted({ actionExecuted: true })
-      }))),
+      switchMap(({ id, alias, pin }) =>
+        this.#httpService.firmaBollettino(id, alias, pin).pipe(
+          map(() => {
+            this.#notificationService.addNotification('Firma eseguita con successo');
+            return AttoActions.setActionExecuted({ actionExecuted: true });
+          }),
+        ),
+      ),
     );
   });
 }

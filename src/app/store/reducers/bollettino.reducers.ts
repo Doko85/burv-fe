@@ -15,10 +15,12 @@ const INIT_STATE: BollettinoState = {
   trimestri: undefined,
   ricercaBollettini: undefined,
   statiBollettino: undefined,
+  bollettino: undefined,
 };
 
 export const bollettinoReducers = createReducer(
   INIT_STATE,
+  on(BollettinoActions.getBollettinoDetailsSuccess, (state, { bollettino }) => ({ ...state, bollettino })),
   on(BollettinoActions.getBollettiniDaFirmareSuccess, (state, { bollettiniDaFirmare }) => ({ ...state, bollettiniDaFirmare })),
   on(BollettinoActions.getTipologiaBollettinoSuccess, (state, { tipologiaBollettino }) => ({ ...state, tipologiaBollettino })),
   on(BollettinoActions.getSottoTipoBollettinoSuccess, (state, { sottoTipoBollettino }) => ({ ...state, sottoTipoBollettino })),

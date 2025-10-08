@@ -77,6 +77,11 @@ export class FormLeggiComponent implements OnInit {
             .get('formula_finale')!
             .setValue(formule.find((x) => x.codeField == 'FORMULA_FINALE')?.defaultField);
         }
+        if (!this.form().get('articoli')?.value) {
+          this.form()
+            .get('articoli')!
+            .setValue(formule.find((x) => x.codeField == 'DIVISORE_SEZIONI')?.defaultField);
+        }
       }
     });
 

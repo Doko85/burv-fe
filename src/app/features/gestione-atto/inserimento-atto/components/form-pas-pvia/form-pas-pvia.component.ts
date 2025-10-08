@@ -7,9 +7,11 @@ import { ResetFieldEvent } from '@features/gestione-atto/shared/reset-field/rese
 import { ResetFieldComponent } from '@features/gestione-atto/shared/reset-field/reset-field.component';
 import { selectCodice_fatturazione } from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
+import { Roles } from '@models/roles';
 import { ListItem } from '@models/types/list-item.type';
 import { Store } from '@ngrx/store';
 import { RequiredAsteriskDirective } from '@providers/directives/required-asterisk.directive';
+import { UserSessionService } from '@providers/services/user-session.service';
 import { atLeastOneSibling } from '@providers/validators/atLeastOneWhenBothVisible';
 
 import { Component, DestroyRef, inject, input, OnInit, output } from '@angular/core';
@@ -35,6 +37,7 @@ export class FormPasPviaComponent implements OnInit {
   wordcountConfigOggetto = input.required<Partial<WordCountConfig> | undefined>();
   id_act = input<number>();
 
+  readonly #userSessionService = inject(UserSessionService);
   readonly #store = inject(Store);
   readonly #destroyRef = inject(DestroyRef);
 
@@ -108,12 +111,18 @@ export class FormPasPviaComponent implements OnInit {
       case '0':
         if (this.selectedFatt?.fG_FIELD_CODDESTINATARIO || this.selectedFatt?.fG_FIELD_CODUFFICIO)
           this.form().get('cod_uni_ou')?.setValidators([Validators.required]);
+        if (this.isInserzionista == false) {
+          this.form().get('cod_uni_ou')?.setValue('0000000');
+        }
         break;
       case '-99': {
         if (this.selectedFatt?.fG_FIELD_CODDESTINATARIO || this.selectedFatt?.fG_FIELD_CODUFFICIO)
           this.form()
             .get('cod_uni_ou')
             ?.setValidators([atLeastOneSibling('note_ou')]);
+        if (this.isInserzionista == false) {
+          this.form().get('cod_uni_ou')?.setValue('0000000');
+        }
         this.form()
           .get('note_ou')
           ?.setValidators([atLeastOneSibling('cod_uni_ou')]);
@@ -147,5 +156,9 @@ export class FormPasPviaComponent implements OnInit {
       return this.codici_fatturazione?.find((x) => x.id == this.codice_fatturazione);
     }
     return null;
+  }
+
+  get isInserzionista(): boolean {
+    return this.#userSessionService.selectedRole()?.code.toLocaleLowerCase() === Roles.NEW_INSERZIONISTA.toLocaleLowerCase();
   }
 }

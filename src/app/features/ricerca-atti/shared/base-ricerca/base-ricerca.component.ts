@@ -34,7 +34,7 @@ import { filter, Observable } from 'rxjs';
   template: '',
 })
 export class BaseRicercaComponent {
-  protected dialogRef?: DynamicDialogRef;
+  protected dialogRef: DynamicDialogRef | null = null;
 
   columns?: TableColumn[];
   pagingFilter?: PagingFilter;
@@ -63,7 +63,7 @@ export class BaseRicercaComponent {
       .subscribe({
         next: () => {
           this.dialogRef?.close();
-          this.dialogRef = undefined;
+          this.dialogRef = null;
           this.search();
           this.store.dispatch(AttoActions.setActionExecuted({ actionExecuted: false }));
         },

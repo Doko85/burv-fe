@@ -65,7 +65,7 @@
                 <i class="pi pi-caret-down" (click)="moveDown(idx)" title="Sposta in giu"></i>
               </td>
               <td>{{ item.nomeFileOriginale }}</td>
-              <td style="text-align: center">{{ item.dimensione! | filesize }}</td>
+              <td style="text-align: center">{{ item.dimensione! | filesize: 'KB' }}</td>
               <td style="text-align: center">
                 <i class="pi pi-trash" (click)="onRemoveFile(idx)" title="Elimina"></i>
                 <i class="pi pi-download" (click)="downloadFile(item)" title="Scarica"></i>

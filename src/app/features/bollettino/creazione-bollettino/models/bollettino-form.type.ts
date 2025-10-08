@@ -1,8 +1,8 @@
-import { FormArray, FormControl, FormGroup } from '@angular/forms';
+import { FormControl, FormGroup } from '@angular/forms';
 
 export type BaseBollettinoFormControls = {
   idBurv?: FormControl<number | null>;
-  publishDate?: FormControl<Date | null>;
+  publishDate?: FormControl<string | null>;
   numburv?: FormControl<string | null>;
   idStato?: FormControl<number | null>;
   descrbollettino?: FormControl<string | null>;
@@ -10,7 +10,6 @@ export type BaseBollettinoFormControls = {
   idSubType?: FormControl<number | null>;
   idTypeCopertina?: FormControl<number | null>;
   codEnte?: FormControl<string | null>;
-  lstAttiAssociati?: FormArray<FormGroup<AttoAssociatoFormControls>>;
 };
 
 export type BollettinoFormControls = BaseBollettinoFormControls & {
@@ -19,6 +18,7 @@ export type BollettinoFormControls = BaseBollettinoFormControls & {
   numVolume?: FormControl<number | null>;
   idImgCopertinaGallery?: FormControl<number | null>;
   trimestre?: FormControl<string | null>;
+  numberBurvParent?: FormControl<string | null>;
 };
 
 export type AttoAssociatoFormControls = {

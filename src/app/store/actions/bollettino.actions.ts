@@ -10,12 +10,11 @@ import {
   GetGalleryRequest,
   GetGalleryResponse,
 } from '@features/bollettino/creazione-bollettino/models/get-copertina-models';
-import { getPreviewRequest } from '@features/bollettino/creazione-bollettino/models/get-preview-request';
 import { SaveBollettinoRequest, SaveBollettinoResponse } from '@features/bollettino/creazione-bollettino/models/save-bollettino-models';
 import { AttiAssociabiliRequest, BaseAttiAssociabiliRequest } from '@features/bollettino/models/atti-associabili-request.type';
 import { BollettinoDaFirmareRequest } from '@features/firma/models/bollettino-da-firmare-request.type';
 import { BollettinoRequest } from '@features/ricerca-bollettini/types/bollettino-request.type';
-import { BollettinoResponse } from '@features/ricerca-bollettini/types/bollettino-response.type';
+import { BollettinoDetailResponse, BollettinoResponse } from '@features/ricerca-bollettini/types/bollettino-response.type';
 import { BollettinoDaFirmare } from '@models/types/bollettino-da-firmare.type';
 import { GridData } from '@models/types/grid-data.type';
 import { ListItem } from '@models/types/list-item.type';
@@ -28,6 +27,8 @@ import { HttpResponse } from '@angular/common/http';
 export const BollettinoActions = createActionGroup({
   source: 'Bollettino',
   events: {
+    GetBollettinoDetails: props<{ id: number }>(),
+    GetBollettinoDetailsSuccess: props<{ bollettino: BollettinoDetailResponse }>(),
     GetBollettiniDaFirmare: props<BollettinoDaFirmareRequest>(),
     GetBollettiniDaFirmareSuccess: props<{ bollettiniDaFirmare: GridData<BollettinoDaFirmare> }>(),
     GetTipologiaBollettino: props<{ idtypebollettino: number | null }>(),
@@ -36,7 +37,7 @@ export const BollettinoActions = createActionGroup({
     GetSottoTipoBollettinoSuccess: props<{ sottoTipoBollettino: SottoTipologiaBollettino[] }>(),
     GetCopertinaBollettino: props<{ getCopertinaRequest: GetCopertinaRequest }>(),
     GetCopertinaBollettinoSuccess: props<{ copertinaBollettino: GetCopertinaResponse[] }>(),
-    GetBollettiniAssociabili: props<{ getBollettiniAssociabiliRequest: GetBollettiniAssociabiliRequest }>(),
+    GetBollettiniAssociabili: props<{ request: GetBollettiniAssociabiliRequest }>(),
     GetBollettiniAssociabiliSuccess: props<{ bollettiniAssociabili: GetBollettiniAssociabiliResponse[] }>(),
     GetBollettinoNewNumero: props<{ getNewNumeroBollettinoRequest: GetNewNumeroBollettinoRequest }>(),
     GetBollettinoNewNumeroSuccess: props<{ newNumeroBollettino: string }>(),
@@ -55,17 +56,17 @@ export const BollettinoActions = createActionGroup({
     ResetRicercaBollettini: emptyProps(),
     GetStatiBollettino: emptyProps(),
     GetStatiBollettinoSuccess: props<{ statiBollettino: ListItem[] }>(),
-    PreviewPdf: props<{ bollettino: BollettinoResponse }>(),
+    PreviewPdf: props<{ request: SaveBollettinoRequest }>(),
     PreviewPdfSuccess: props<{ response: HttpResponse<Blob> }>(),
-    PreviewHtml: props<{ bollettino: BollettinoResponse }>(),
+    PreviewHtml: props<{ request: SaveBollettinoRequest }>(),
     PreviewHtmlSuccess: props<{ response: HttpResponse<Blob> }>(),
-    PreviewDocx: props<{ bollettino: BollettinoResponse }>(),
+    PreviewDocx: props<{ id: number }>(),
     PreviewDocxSuccess: props<{ response: HttpResponse<Blob> }>(),
-    ReportExcel: props<{ bollettino: BollettinoResponse }>(),
+    ReportExcel: props<{ id: number }>(),
     ReportExcelSuccess: props<{ response: HttpResponse<Blob> }>(),
-    PreviewPdfById: props<{ bollettino: getPreviewRequest }>(),
+    PreviewPdfById: props<{ id: number }>(),
     PreviewPdfByIdSuccess: props<{ response: HttpResponse<Blob> }>(),
-    PreviewHtmlById: props<{ bollettino: getPreviewRequest }>(),
+    PreviewHtmlById: props<{ id: number }>(),
     PreviewHtmlByIdSuccess: props<{ response: HttpResponse<Blob> }>(),
     FirmaBollettino: props<{ id: number; alias: string; pin: string }>(),
     FirmaBollettinoSuccess: emptyProps(),

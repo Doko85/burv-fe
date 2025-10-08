@@ -21,7 +21,6 @@ import { CommonModule } from '@angular/common';
 import { Component, computed, DestroyRef, inject, input, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
 
 import { CKEditorModule } from 'ckeditor4-angular';
 import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
@@ -46,8 +45,9 @@ import { FormConcorsiComponent } from './components/form-concorsi/form-concorsi.
 import { FormDcrComponent } from './components/form-dcr/form-dcr.component';
 import { FormDdrOdrComponent } from './components/form-ddr-odr/form-ddr-odr.component';
 import { FormDgrComponent } from './components/form-dgr/form-dgr.component';
+import { FormDpcrComponent } from './components/form-dpcr/form-dpcr.component';
 import { FormDpgrOpgrComponent } from './components/form-dpgr-opgr/form-dpgr-opgr.component';
-import { FormDscrDdcrPcrComponent } from './components/form-dscr-ddcr-pcr/form-dscr-ddcr-pcr.component';
+import { FormDscrDdcrComponent } from './components/form-dscr-ddcr/form-dscr-ddcr.component';
 import { FormDupcrComponent } from './components/form-dupcr/form-dupcr.component';
 import { FormEcarComponent } from './components/form-ecar/form-ecar.component';
 import { FormEsitiGaraComponent } from './components/form-esiti-gara/form-esiti-gara.component';
@@ -73,7 +73,7 @@ import { FormSorComponent } from './components/form-sor/form-sor.component';
     HasFunctionalityDirective,
     FormsModule,
     FormDdrOdrComponent,
-    FormDscrDdcrPcrComponent,
+    FormDscrDdcrComponent,
     FormDupcrComponent,
     FormDcrComponent,
     FormDgrComponent,
@@ -83,6 +83,7 @@ import { FormSorComponent } from './components/form-sor/form-sor.component';
     FormEsitiGaraComponent,
     FormAvvisiComponent,
     FormEcarComponent,
+    FormDpcrComponent,
   ],
   templateUrl: './inserimento-atto.component.html',
   styleUrl: './inserimento-atto.component.scss',
@@ -92,8 +93,6 @@ export default class InserimentoAttoComponent implements OnInit {
   types = input.required<ListItem[]>();
   attoDetail? = input<AttoDetail>();
   data = input<{ tipo_atto: ListItem } | undefined>();
-
-  private router = inject(Router);
 
   readonly #viewService = inject(GestioneAttoViewService);
   readonly #destroyRef = inject(DestroyRef);
@@ -106,7 +105,7 @@ export default class InserimentoAttoComponent implements OnInit {
   act_id?: number;
   current_status?: number;
 
-  dialogRef?: DynamicDialogRef;
+  dialogRef: DynamicDialogRef | null = null;
 
   valida_associa_label = 'Valida/Associa';
 
@@ -279,7 +278,7 @@ export default class InserimentoAttoComponent implements OnInit {
       .subscribe({
         next: () => {
           this.dialogRef?.close();
-          this.dialogRef = undefined;
+          this.dialogRef = null;
           // Verificare e migliorare il pezzo qua sotto, l ideale sarebbe dare a selectActionExecuted anche un enum con l azione eseguita, cosi in base
           // a quello fai quello di cui ce bisogno
 

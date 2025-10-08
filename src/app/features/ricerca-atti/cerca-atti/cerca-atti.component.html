@@ -122,8 +122,8 @@
         <i class="pi pi-file-check" title="Valida" (click)="$event.stopPropagation(); validateMany(row)"></i>
       </li>
     }
-    @if (row.canReject && row.fkStato === 4) {
-      @if (row.isInserzionista && row.fkStato === 4) {
+    @if (row.canReject) {
+      @if (row.isInserzionista) {
         <li class="p-1" *appHasFunctionality="'Azione_Atto_Rifiuta'">
           <i class="pi pi-times-circle" title="Rifiuta" (click)="$event.stopPropagation(); rejectItem(row)"></i>
         </li>
