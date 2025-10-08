@@ -77,15 +77,18 @@
               (filesChanged)="updateAttachments($event)"
               [wordcountConfigOggetto]="wordcountConfigOggetto" />
 
-            <app-form-dscr-ddcr-pcr
-              *showField="
-                [
-                  tipi_atto.DECRETI_DEL_SEGRETARIO_GENERALE_DEL_CONSIGLIO,
-                  tipi_atto.DECRETI_DEI_DIRIGENTI_DEL_CONSIGLIO,
-                  tipi_atto.DECRETI_DEL_PRESIDENTE_DEL_CONSIGLIO,
-                ];
-                tipoAtto: tipo_atto?.text
-              "
+            <app-form-dscr-ddcr
+              *showField="[tipi_atto.DECRETI_DEL_SEGRETARIO_GENERALE_DEL_CONSIGLIO, tipi_atto.DECRETI_DEI_DIRIGENTI_DEL_CONSIGLIO]; tipoAtto: tipo_atto?.text"
+              [tipo_atto]="tipo_atto!"
+              [form]="form.controls.extra_fields"
+              [id_act]="act_id"
+              [fieldsToReset]="fieldsToReset()"
+              [fileItems]="fileItems"
+              (resetField)="toggleFieldToReset($event)"
+              (filesChanged)="updateAttachments($event)"
+              [wordcountConfigOggetto]="wordcountConfigOggetto" />
+            <app-form-dpcr
+              *showField="[tipi_atto.DECRETI_DEL_PRESIDENTE_DEL_CONSIGLIO]; tipoAtto: tipo_atto?.text"
               [tipo_atto]="tipo_atto!"
               [form]="form.controls.extra_fields"
               [id_act]="act_id"

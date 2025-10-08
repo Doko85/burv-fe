@@ -19,12 +19,12 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { combineLatest, Observable, withLatestFrom } from 'rxjs';
 
 @Component({
-  selector: 'app-form-dscr-ddcr-pcr',
+  selector: 'app-form-dpcr',
   imports: [ReactiveFormsModule, ResetFieldComponent, Ckeditor4WrapperComponent, AsyncPipe, AttachmentsComponent, RequiredAsteriskDirective],
-  templateUrl: './form-dscr-ddcr-pcr.component.html',
-  styleUrl: './form-dscr-ddcr-pcr.component.scss',
+  templateUrl: './form-dpcr.component.html',
+  styleUrl: './form-dpcr.component.scss',
 })
-export class FormDscrDdcrPcrComponent implements OnInit {
+export class FormDpcrComponent implements OnInit {
   form = input.required<FormGroup>();
   fieldsToReset = input.required<string[]>();
   resetField = output<ResetFieldEvent>();
@@ -84,6 +84,9 @@ export class FormDscrDdcrPcrComponent implements OnInit {
             ['materia', 'note_trasparenza', 'art_23', 'art_26', 'dirigente', 'premessa', 'azione', 'dispositivo', 'dsSottoscrivente', 'ndr'].forEach((field) =>
               this.form().removeControl(field),
             );
+
+            this.form().addControl('materia', new FormControl<number | undefined>(undefined));
+            this.form().addControl('dsSottoscrivente', new FormControl<number | null>(null));
           }
         },
       });
