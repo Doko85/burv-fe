@@ -12,7 +12,32 @@ CKEDITOR.plugins.add('pasteTabReplace', {
         
         data = data.replace(/(&nbsp;){2} /g, '');
 
-        evt.data.dataValue = data;
+        const container = document.createElement('div');
+        container.innerHTML = data;
+
+        // Funzione helper: rimuove eventuali proprietà esistenti e imposta i margini a 0
+        const setZeroBlockMargins = (el) => {
+          const curr = el.getAttribute('style') || '';
+          // rimuovi eventuali margin-block-* già presenti per evitare duplicati
+          let next = curr
+            .replace(/(?:^|;)\s*margin-block-start\s*:[^;]*;?/gi, '')
+            .replace(/(?:^|;)\s*margin-block-end\s*:[^;]*;?/gi, '')
+            .trim();
+          // assicurati che finisca con ';' se non è vuoto
+          if (next && !/;\s*$/.test(next)) next += '; ';
+          // aggiungi le proprietà desiderate
+          // next += 'margin-block-start: 0;';
+          next += 'margin-block-start: 0; margin-block-end: 0;';
+          el.setAttribute('style', next);
+        };
+
+        // Applica a tutti i li e ol
+        container.querySelectorAll('li, ol').forEach(setZeroBlockMargins);
+
+        // Reimposta l'HTML trasformato
+        evt.data.dataValue = container.innerHTML;
+
+        // evt.data.dataValue = data;
       }
     });
   }

@@ -5,29 +5,41 @@ import { Injectable } from '@angular/core';
 export class CKEditorUtilsService {
   cleanText(text: string): string {
     let newText = structuredClone(text);
-    newText = newText.replaceAll('&nbsp; ', '&nbsp;');
-    newText = newText.replaceAll('&nbsp;&nbsp;', '&nbsp;');
-    newText = newText.replaceAll(' &nbsp;', '&nbsp;');
-    newText = this.cleanLineEndings(newText);
+    // newText = newText.replaceAll('&nbsp; ', '&nbsp;');
+    // newText = newText.replaceAll('&nbsp;&nbsp;', '&nbsp;');
+    // newText = newText.replaceAll(' &nbsp;', '&nbsp;');
+    // newText = this.cleanLineEndings(newText);
 
+    newText = this.removeWordTags(newText);
+    newText = this.removeMultipleSpaces(newText);
+    newText = this.removeEmptyParagraphs(newText);
     return newText;
   }
 
-  // mergeSpecialEmptyParagraphsPreferTxt(newText: string): string {
-  //   const p1 = String.raw`<p\s+class=["']commait["']\s+style=["']text-align:\s*justify["']>\s*&nbsp;\s*<\/p>`;
-  //   const p2 = String.raw`<p\s+class=["']commatxt["']\s+style=["']text-align:\s*justify;\s*margin-left:\s*48px\s*!important["']>\s*&nbsp;\s*<\/p>`;
-  //   const seq = new RegExp(`(${p1}|${p2})(?:\\s*(?:${p1}|${p2})){1,}`, 'gi');
-
-  //   return newText.replace(seq, (m) =>
-  //     /class=["']commatxt["']/i.test(m)
-  //       ? `<p class="commatxt" style="text-align: justify; margin-left: 48px !important">&nbsp;</p>`
-  //       : `<p class="commait" style="text-align: justify">&nbsp;</p>`,
-  //   );
-  // }
   mergeSpecialEmptyParagraphsPreferTxt(newText: string): string {
-    // Matcha: <p ...> (qualsiasi attributo) + solo &nbsp; (o &#160; o U+00A0) + </p>
     const rx = /<p\b[^>]*>\s*(?:&nbsp;|&#160;|\u00A0)\s*<\/p>/gi;
     return newText.replace(rx, '<p>&nbsp;</p>');
+  }
+  removeEmptyParagraphs(html: string): string {
+    if (!html) return '';
+
+    let s = html;
+
+    // normalizza tutte le forme di NBSP per rendere la regex più affidabile
+    s = s.replace(/&#160;|&#xA0;|\u00A0/gi, '&nbsp;');
+
+    // 1) elimina QUALSIASI <p> "vuoto"
+    //    - consente solo spazi, &nbsp;, <br>, e wrapper inline comuni (span/b/strong/i/em/u/font/o:p)
+    const emptyP = /<p\b[^>]*>(?:\s|&nbsp;|<br\s*\/?>|<(?:span|b|strong|i|em|u|font|o:p)\b[^>]*>|<\/(?:span|b|strong|i|em|u|font|o:p)>)*<\/p>/gi;
+    s = s.replace(emptyP, '');
+
+    // 2) compatta <br> multipli in uno
+    s = s.replace(/(?:\s*<br\s*\/?>\s*){2,}/gi, '<br>');
+
+    // 3) rimuove <br> iniziali e finali (righe vuote ai bordi)
+    s = s.replace(/^(?:\s*<br\s*\/?>)+/i, '').replace(/(?:<br\s*\/?>\s*)+$/i, '');
+
+    return s;
   }
 
   cleanLineEndings(text: string): string {
@@ -35,6 +47,8 @@ export class CKEditorUtilsService {
 
     //Rimuove tutti gli stili strani di word ecc..
     newText = this.removeWordTags(newText);
+    newText = this.removeMultipleSpaces(newText);
+    newText = this.removeEmptyParagraphs(newText);
     newText = this.mergeSpecialEmptyParagraphsPreferTxt(newText);
 
     newText = newText.replaceAll('<p>\r\n\t&nbsp;</p>\r\n<p>\r\n\t&nbsp;</p>\r\n', '<p>\r\n\t&nbsp;</p>\r\n');
@@ -88,14 +102,23 @@ export class CKEditorUtilsService {
     // elimina element v:
     newText = newText.replaceAll("\s+v:\w+=''[^'']+''", '');
     // rimuovi le linee extra
-    newText = newText.replaceAll('(\n\r){2,}', '');
-    newText = newText.replaceAll('(\n){2,}', '');
-    newText = newText.replaceAll('(&nbsp;){2,}', '');
 
     newText = newText.replaceAll('“', '&ldquo;');
     newText = newText.replaceAll('”', '&rdquo;');
     newText = newText.replaceAll('–', '&mdash;');
 
+    return newText;
+  }
+
+  removeMultipleSpaces(text: string): string {
+    let newText = structuredClone(text);
+    newText = newText
+      .replaceAll('&nbsp; ', '&nbsp;')
+      .replace(/&nbsp;|\u00A0/g, ' ')
+      .replace(/[ \t]{2,}/g, ' ')
+      .trim();
+    newText = newText.replaceAll('(\n\r){2,}', '');
+    newText = newText.replaceAll('(\n){2,}', '');
     return newText;
   }
 }
