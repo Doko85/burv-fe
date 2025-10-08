@@ -125,6 +125,26 @@ export type AttoDscrDdcrPcrIntegraleForm = {
   ndr: FormControl<string | null>;
 } & AttoDscrDdcrPcrSoloOggettoForm;
 
+export type AttoDpcrSoloOggettoForm = {
+  soggetto_adottante: FormControl<string | null>;
+  struttura_ente_autore_code: FormControl<string | null>;
+  atto_integrale: FormControl<string>;
+  materia: FormControl<number | null>;
+  dsSottoscrivente: FormControl<string | null>;
+} & BaseExtraFieldsType;
+
+export type AttoDpcrIntegraleForm = {
+  note_trasparenza: FormControl<string | null>;
+  art_23: FormControl<boolean>;
+  art_26: FormControl<boolean>;
+  dirigente: FormControl<string>;
+  premessa: FormControl<string | null>;
+  azione: FormControl<string | null>;
+  dispositivo: FormControl<string | null>;
+  // sottoscrivente: FormControl<number | undefined>;
+  ndr: FormControl<string | null>;
+} & AttoDscrDdcrPcrSoloOggettoForm;
+
 export type AttoDupcrSoloOggettoForm = {
   materia: FormControl<number | undefined>;
   atto_integrale: FormControl<string>;

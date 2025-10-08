@@ -45,8 +45,9 @@ import { FormConcorsiComponent } from './components/form-concorsi/form-concorsi.
 import { FormDcrComponent } from './components/form-dcr/form-dcr.component';
 import { FormDdrOdrComponent } from './components/form-ddr-odr/form-ddr-odr.component';
 import { FormDgrComponent } from './components/form-dgr/form-dgr.component';
+import { FormDpcrComponent } from './components/form-dpcr/form-dpcr.component';
 import { FormDpgrOpgrComponent } from './components/form-dpgr-opgr/form-dpgr-opgr.component';
-import { FormDscrDdcrPcrComponent } from './components/form-dscr-ddcr-pcr/form-dscr-ddcr-pcr.component';
+import { FormDscrDdcrComponent } from './components/form-dscr-ddcr/form-dscr-ddcr.component';
 import { FormDupcrComponent } from './components/form-dupcr/form-dupcr.component';
 import { FormEcarComponent } from './components/form-ecar/form-ecar.component';
 import { FormEsitiGaraComponent } from './components/form-esiti-gara/form-esiti-gara.component';
@@ -72,7 +73,7 @@ import { FormSorComponent } from './components/form-sor/form-sor.component';
     HasFunctionalityDirective,
     FormsModule,
     FormDdrOdrComponent,
-    FormDscrDdcrPcrComponent,
+    FormDscrDdcrComponent,
     FormDupcrComponent,
     FormDcrComponent,
     FormDgrComponent,
@@ -82,6 +83,7 @@ import { FormSorComponent } from './components/form-sor/form-sor.component';
     FormEsitiGaraComponent,
     FormAvvisiComponent,
     FormEcarComponent,
+    FormDpcrComponent,
   ],
   templateUrl: './inserimento-atto.component.html',
   styleUrl: './inserimento-atto.component.scss',
