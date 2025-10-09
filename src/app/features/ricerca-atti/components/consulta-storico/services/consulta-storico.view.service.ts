@@ -11,7 +11,7 @@ export class ConsultaStoricoViewService {
       { propName: 'dataInserimento', label: 'Data e Ora', template: dataAttoTpl },
       { propName: 'operazione', label: 'operazione', template: null },
       { propName: 'statoDescr', label: 'stato attuale', template: null },
-      { propName: 'statoPrecDescr', label: 'stato precedente', template: null },
+      //{ propName: 'statoPrecDescr', label: 'stato precedente', template: null },
       { propName: 'statoSuccessivoDescr', label: 'stato successivo', template: null },
       { propName: 'utenteInsert', label: 'responsabile', template: null },
     ];
