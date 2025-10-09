@@ -86,4 +86,18 @@ export class BollettinoActionsEffects {
       ),
     );
   });
+
+  disassociaAtti$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(BollettinoActions.disassociaAtti),
+      switchMap(({ request }) =>
+        this.#httpService.disassociaAtto(request).pipe(
+          map((response: unknown) => {
+            this.#notificationService.addNotification('Atto disassociato con successo');
+            return BollettinoActions.disassociaAttiSuccess({ response });
+          }),
+        ),
+      ),
+    );
+  });
 }

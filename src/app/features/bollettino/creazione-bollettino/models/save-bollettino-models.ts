@@ -15,6 +15,7 @@ export type SaveBollettinoRequest = {
   numberBurvParent?: string;
   idImgCopertinaGallery?: number;
   trimestre?: string;
+  trimestreDescription?: string;
 };
 
 export type AttiAssociati = {

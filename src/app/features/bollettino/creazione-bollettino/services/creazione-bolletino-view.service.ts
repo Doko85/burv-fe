@@ -61,7 +61,9 @@ export class CreazioneBollettinoViewService {
         form.addControl('numberBurvParent', new FormControl<string | null>(bollettino?.numeroBurvParent ?? null, { validators: [Validators.required] }));
         form.addControl(
           'trimestre',
-          new FormControl<string | null>(bollettino?.trimestre ? bollettino?.trimestre.toString() : null, { validators: [Validators.required] }),
+          new FormControl<string | null>(bollettino?.trimestre && bollettino?.anno ? `${bollettino.anno}_${bollettino?.trimestre}` : null, {
+            validators: [Validators.required],
+          }),
         );
       } else {
         form.addControl('fgMultivolume', new FormControl<boolean | null>(bollettino?.isMultivolume ?? null));
@@ -99,7 +101,7 @@ export class CreazioneBollettinoViewService {
 
   createSaveRequest(
     form: BollettinoFormGroup,
-    attiAssociati: AttiAssociati[],
+    lst_AttiAssociati: AttiAssociati[],
     idStato: number,
     selectedCopertina?: GetCopertinaResponse,
   ): SaveBollettinoRequest {
@@ -124,13 +126,13 @@ export class CreazioneBollettinoViewService {
       fgstoricizzato: false,
       descrbollettino: descrbollettino ?? '',
       codEnte: '0',
-      lst_AttiAssociati: attiAssociati,
+      lst_AttiAssociati,
     };
 
     if (idType) {
       saveBollettinoRequest.idType = +idType;
 
-      if (idType === 2) {
+      if (+idType === 2) {
         saveBollettinoRequest.idSubType = +idSubType!;
         saveBollettinoRequest.numberBurvParent = numberBurvParent ?? undefined;
         saveBollettinoRequest.trimestre = trimestre ?? undefined;

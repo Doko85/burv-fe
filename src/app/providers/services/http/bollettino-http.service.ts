@@ -1,5 +1,5 @@
 import { BOLLETTINI_DA_FIRMARE } from '@data/bollettini-da-firmare';
-import { AttoAssociabile } from '@features/bollettino/creazione-bollettino/models/atto-associabile.type';
+import { AttoAssociabile, RemoveAttoAssociabileRequest } from '@features/bollettino/creazione-bollettino/models/atto-associabile.type';
 import {
   GetBollettiniAssociabiliRequest,
   GetBollettiniAssociabiliResponse,
@@ -161,5 +161,9 @@ export class BollettinoHttpService {
   firmaBollettino(id: number, alias: string, pin: string): Observable<boolean> {
     console.log(alias, pin);
     return this.#http.post<boolean>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/${id}/FirmaBollettino`, { alias, pin });
+  }
+
+  disassociaAtto(request: RemoveAttoAssociabileRequest): Observable<unknown> {
+    return this.#http.post<unknown>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/RemoveAttoFromBollettino`, request);
   }
 }

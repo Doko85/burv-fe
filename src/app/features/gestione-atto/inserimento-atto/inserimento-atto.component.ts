@@ -93,6 +93,7 @@ export default class InserimentoAttoComponent implements OnInit {
   types = input.required<ListItem[]>();
   attoDetail? = input<AttoDetail>();
   data = input<{ tipo_atto: ListItem } | undefined>();
+  popupMode = input<boolean>(false);
 
   readonly #viewService = inject(GestioneAttoViewService);
   readonly #destroyRef = inject(DestroyRef);

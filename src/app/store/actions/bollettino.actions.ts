@@ -1,4 +1,4 @@
-import { AttoAssociabile } from '@features/bollettino/creazione-bollettino/models/atto-associabile.type';
+import { AttoAssociabile, RemoveAttoAssociabileRequest } from '@features/bollettino/creazione-bollettino/models/atto-associabile.type';
 import {
   GetBollettiniAssociabiliRequest,
   GetBollettiniAssociabiliResponse,
@@ -70,5 +70,7 @@ export const BollettinoActions = createActionGroup({
     PreviewHtmlByIdSuccess: props<{ response: HttpResponse<Blob> }>(),
     FirmaBollettino: props<{ id: number; alias: string; pin: string }>(),
     FirmaBollettinoSuccess: emptyProps(),
+    DisassociaAtti: props<{ request: RemoveAttoAssociabileRequest }>(),
+    DisassociaAttiSuccess: props<{ response: unknown }>(),
   },
 });
