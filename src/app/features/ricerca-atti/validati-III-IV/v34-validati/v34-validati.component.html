@@ -121,6 +121,19 @@
     <li class="p-1" *appHasFunctionality="'Azione_Atto_Valida'">
       <i class="pi pi-file-check" title="Associa" (click)="$event.stopPropagation(); validateMany(row)"></i>
     </li>
+
+    @if (row.canReject) {
+      @if (row.isInserzionista) {
+        <li class="p-1" *appHasFunctionality="'Azione_Atto_Rifiuta'">
+          <i class="pi pi-times-circle" title="Rifiuta" (click)="$event.stopPropagation(); rejectItem(row)"></i>
+        </li>
+      } @else {
+        <li class="p-1" *appHasFunctionality="'Azione_Atto_Rifiuta'">
+          <i class="pi pi-times-circle" title="Rifiuta" (click)="$event.stopPropagation(); rejectMany(row)"></i>
+        </li>
+      }
+    }
+
     @if (row.canDelete) {
       <li class="p-1" *appHasFunctionality="'Azione_Atto_Elimina'">
         <i class="pi pi-trash" title="Elimina" (click)="$event.stopPropagation(); remove(row)"></i>
