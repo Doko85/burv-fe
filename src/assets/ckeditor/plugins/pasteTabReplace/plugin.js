@@ -31,6 +31,28 @@ CKEDITOR.plugins.add('pasteTabReplace', {
           el.setAttribute('style', next);
         };
 
+        container.querySelectorAll('table').forEach(table => {
+          table.removeAttribute('border');
+          table.style.borderCollapse = 'collapse';
+          table.style.border = '1px solid black';
+        });
+
+        container.querySelectorAll('h1').forEach(h1 => {
+          const span = document.createElement('span');
+          span.style.fontFamily = 'Times New Roman';
+          span.style.fontWeight = 'bold';
+          span.style.fontSize = '10pt';
+
+          span.innerHTML = h1.innerHTML;
+
+          h1.parentNode.replaceChild(span, h1);
+        });
+
+        container.querySelectorAll('td, th').forEach(cell => {
+          cell.style.border = '1px solid black'; 
+          cell.style.padding = '2px';
+        });
+
         // Applica a tutti i li e ol
         container.querySelectorAll('li, ol').forEach(setZeroBlockMargins);
 
