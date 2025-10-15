@@ -10,6 +10,7 @@ import { ResetFieldComponent } from '@features/gestione-atto/shared/reset-field/
 import { selectCodice_fatturazione, selectEnte_utente, selectSottotipo, selectTipo_pagamento } from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { EnteAutocompleteComponent } from '@features/ricerca-atti/shared/ente-autocomplete/ente-autocomplete.component';
+import { StrutturaAutocompleteComponent } from '@features/ricerca-atti/shared/struttura-autocomplete/struttura-autocomplete.component';
 import { Roles } from '@models/roles';
 import { ListItem } from '@models/types/list-item.type';
 import { Store } from '@ngrx/store';
@@ -36,6 +37,7 @@ import { distinctUntilChanged, Observable } from 'rxjs';
     RequiredAsteriskDirective,
     AutoCompleteModule,
     EnteAutocompleteComponent,
+    StrutturaAutocompleteComponent,
   ],
   templateUrl: './form-esiti-gara.component.html',
   styleUrl: './form-esiti-gara.component.scss',
@@ -207,6 +209,38 @@ export class FormEsitiGaraComponent implements OnInit {
 
   manageTariffario() {
     this.hideTariffario.emit(this.codice_fatturazione == '-1');
+  }
+
+  structSelected(selected: ListItem | null) {
+    this.form()
+      .get('oggetto')
+      ?.setValue(
+        this.upsertStructFragment(this.oggetto ?? '', selected?.description as string)
+          .toLowerCase()
+          .replace(/\b(\w)/g, (s) => s.toUpperCase()),
+      );
+  }
+
+  get oggetto(): string {
+    return this.form().get('oggetto')?.value;
+  }
+
+  private PLACEHOLDER_SEL = '[data-slot="struct"], [name="tagToReplace"]';
+  private upsertStructFragment(fragment: string, value: string): string {
+    const container = document.createElement('div');
+    container.innerHTML = fragment || '';
+
+    let node = container.querySelector(this.PLACEHOLDER_SEL) as HTMLElement | null;
+
+    if (!node) {
+      // Se non esiste, lo aggiungo in coda (o dove preferisci).
+      node = document.createElement('p');
+      node.setAttribute('data-slot', 'struct');
+      container.appendChild(node);
+    }
+
+    node.textContent = value ?? '';
+    return container.innerHTML; // restituisce di nuovo il FRAMMENTO
   }
 
   extraInfoFattLenght = 0;
