@@ -266,6 +266,7 @@ export type AppaltiForm = {
   numero_telefono: FormControl<string | null>;
   indirizzo_email: FormControl<string | null>;
   split_payment: FormControl<boolean | null>;
+  struttura_code: FormControl<string | null>;
   // importo_con_iva: FormControl<number | undefined>;
 };
 
@@ -294,6 +295,7 @@ export type EsitiGaraForm = {
   numero_telefono: FormControl<string | null>;
   indirizzo_email: FormControl<string | null>;
   split_payment: FormControl<boolean | null>;
+  struttura_code: FormControl<string | null>;
   // importo_con_iva: FormControl<number | undefined>;
 };
 

@@ -5,9 +5,24 @@
         <h6 appRequiredAsterisk="tipo_Avviso">Tipo Avviso</h6>
         <section class="select-wrapper w-100">
           <select formControlName="tipo_Avviso">
-            @let tipo_concorso_list = sottotipo$ | async;
-            @for (tipo_concorso of tipo_concorso_list; track tipo_concorso.value) {
-              <option [value]="tipo_concorso.value">{{ tipo_concorso.text }}</option>
+            @if (isInserzionista) {
+              @let profilo = profile$ | async;
+              @if (profilo?.isEnteEsterno) {
+                @let tipo_concorso_list = sottotipo$ | async;
+                @for (tipo_concorso of tipo_concorso_list; track tipo_concorso.value) {
+                  <option [value]="tipo_concorso.value">{{ tipo_concorso.text }}</option>
+                }
+              } @else {
+                @let tipo_concorso_list = sottotipo$ | async;
+                @for (tipo_concorso of tipo_concorso_list; track tipo_concorso.value) {
+                  <option [value]="tipo_concorso.value">{{ tipo_concorso.text }}</option>
+                }
+              }
+            } @else {
+              @let tipo_concorso_list = sottotipo$ | async;
+              @for (tipo_concorso of tipo_concorso_list; track tipo_concorso.value) {
+                <option [value]="tipo_concorso.value">{{ tipo_concorso.text }}</option>
+              }
             }
           </select>
         </section>
@@ -146,19 +161,20 @@
         <input type="date" class="form-control" formControlName="data_atto" />
       </article>
     </section>
-    @if (sottotipo === '6') {
-      <section class="col-4">
-        <article class="mb-3">
-          <h6 appRequiredAsterisk="struttura_code">Struttura</h6>
-          <app-struttura-autocomplete context="struttura_code" formControlName="struttura_code" (selectedItem)="structSelected($event)" />
-        </article>
-      </section>
-    }
+
+    <section class="col-4">
+      <article class="mb-3">
+        <h6 appRequiredAsterisk="struttura_code">Struttura</h6>
+        <app-struttura-autocomplete context="struttura_code" formControlName="struttura_code" (selectedItem)="structSelected($event)" />
+      </article>
+    </section>
+
     <section class="col-12">
       <article class="form-group">
         <h6 appRequiredAsterisk="oggetto">Oggetto</h6>
         <app-reset-field (changed)="resetField.emit($event)" fieldName="oggetto" [fieldsToReset]="fieldsToReset()" />
-        <app-ckeditor4-wrapper [form]="form()" fieldName="oggetto" [wordcountConfig]="wordcountConfigOggetto()" />
+        <app-ckeditor4-wrapper [form]="form()" fieldName="oggetto" />
+        <!-- [wordcountConfig]="wordcountConfigOggetto()" -->
       </article>
     </section>
     <section class="col-12">
