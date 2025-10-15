@@ -119,11 +119,19 @@
       </article>
     </section>
 
+    <section class="col-4">
+      <article class="mb-3">
+        <h6 appRequiredAsterisk="struttura_code">Struttura</h6>
+        <app-struttura-autocomplete context="struttura_code" formControlName="struttura_code" (selectedItem)="structSelected($event)" />
+      </article>
+    </section>
+
     <section class="col-12">
       <article class="form-group">
         <h6 appRequiredAsterisk="oggetto">Oggetto</h6>
         <app-reset-field (changed)="resetField.emit($event)" fieldName="oggetto" [fieldsToReset]="fieldsToReset()" />
-        <app-ckeditor4-wrapper [form]="form()" fieldName="oggetto" [wordcountConfig]="wordcountConfigOggetto()" />
+        <app-ckeditor4-wrapper [form]="form()" fieldName="oggetto" />
+        <!-- [wordcountConfig]="wordcountConfigOggetto()" -->
       </article>
     </section>
     <section class="col-12">

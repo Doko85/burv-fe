@@ -13,10 +13,12 @@ import { EnteAutocompleteComponent } from '@features/ricerca-atti/shared/ente-au
 import { StrutturaAutocompleteComponent } from '@features/ricerca-atti/shared/struttura-autocomplete/struttura-autocomplete.component';
 import { Roles } from '@models/roles';
 import { ListItem } from '@models/types/list-item.type';
+import { User } from '@models/types/user.type';
 import { Store } from '@ngrx/store';
 import { RequiredAsteriskDirective } from '@providers/directives/required-asterisk.directive';
 import { UserSessionService } from '@providers/services/user-session.service';
 import { atLeastOneSibling } from '@providers/validators/atLeastOneWhenBothVisible';
+import { selectUser } from '@store/selectors/account.selectors';
 
 import { AsyncPipe } from '@angular/common';
 import { Component, DestroyRef, inject, input, OnInit, output } from '@angular/core';
@@ -50,11 +52,13 @@ export class FormAvvisiComponent implements OnInit {
   fileItems = input<FileItem[]>([]);
   filesChanged = output<FileItem[]>();
   hideTariffario = output<boolean>();
+  profile$: Observable<User | undefined>;
 
   tipo_atto = input.required<ListItem>();
   id_act = input<number>();
 
   cod_fatt_deafult?: number;
+  IsEnteEsterno?: boolean;
 
   splitPaymentList: ListItem[] = SPLIT_PAYMENT;
 
@@ -74,6 +78,7 @@ export class FormAvvisiComponent implements OnInit {
     this.enteUtente$ = this.#store.select(selectEnte_utente);
     this.codice_fatturazione$ = this.#store.select(selectCodice_fatturazione);
     this.tipo_pagamento$ = this.#store.select(selectTipo_pagamento);
+    this.profile$ = this.#store.select(selectUser);
   }
 
   ngOnInit(): void {
@@ -83,6 +88,8 @@ export class FormAvvisiComponent implements OnInit {
     this.#store.dispatch(GestioneAttoActions.getEstrattoConcorso());
 
     this.cod_fatt_deafult = this.codice_fatturazione;
+
+    //this.IsEnteEsterno = this.profile$.isEnteEsterno();
 
     this.updateCodFatturazione();
 
