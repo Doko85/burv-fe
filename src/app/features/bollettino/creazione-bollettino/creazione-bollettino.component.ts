@@ -508,27 +508,6 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
     return saveBollettinoRequest;
   }
 
-  get filteredItems() {
-    //if (!this.searchTerm) return this.selectedItems.values;
-
-    const lowerSearch = this.searchTerm.toLowerCase();
-
-    const selectedItems = { values: [...this.selectedItems.values], totalCount: this.selectedItems.totalCount } as GridData<AttoAssociabile>;
-    if (this.bollettinoRequest.attoAssociableSearchType) {
-       selectedItems.values = [
-         ...selectedItems.values.filter((item) => item.bollettinoAttiAssociablesSearchType === this.bollettinoRequest.attoAssociableSearchType),
-       ];
-      selectedItems.totalCount = selectedItems.values.length;
-    }
-
-    return selectedItems.values.filter(
-      (item) =>
-        item.oggetto?.toLowerCase().includes(lowerSearch) ||
-        item.codInternoAtto?.toString().toLowerCase().includes(lowerSearch) ||
-        item.numAtto?.toString().toLowerCase().includes(lowerSearch),
-    );
-  }
-
   // Metodo placeholder per invio del form o salvataggio dati
   /* onSubmit(): void {
     
