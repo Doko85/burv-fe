@@ -294,15 +294,17 @@
                 (click)="resetFields()">
                 PULISCI CAMPI
               </button>
-              <button
-                type="button"
-                *appHasFunctionality="'Azione_Atto_Annulla'"
-                class="btn btn-secondary me-3"
-                (click)="abort()"
-                title="Annulla"
-                [disabled]="isRejectedOrDeleted()">
-                ANNULLA
-              </button>
+              @if (!popupMode()) {
+                <button
+                  type="button"
+                  *appHasFunctionality="'Azione_Atto_Annulla'"
+                  class="btn btn-secondary me-3"
+                  (click)="abort()"
+                  title="Annulla"
+                  [disabled]="isRejectedOrDeleted()">
+                  ANNULLA
+                </button>
+              }
               <button
                 type="button"
                 *appHasFunctionality="'Azione_Atto_Salva'"

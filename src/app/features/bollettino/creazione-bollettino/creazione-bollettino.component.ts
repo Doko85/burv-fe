@@ -1,17 +1,21 @@
 import { ConfirmDialogComponent } from '@components/layout/confirm-dialog/confirm-dialog.component';
 import { ConfirmDialogConfig } from '@components/layout/confirm-dialog/types/confirm-dialog-config.type';
 import { TableColumn } from '@components/layout/table/models/table-column.type';
+import InserimentoAttoComponent from '@features/gestione-atto/inserimento-atto/inserimento-atto.component';
+import { selectTypes } from '@features/gestione-atto/store';
+import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { BollettinoDetailResponse } from '@features/ricerca-bollettini/types/bollettino-response.type';
 import { GridData } from '@models/types/grid-data.type';
 import { ListItem } from '@models/types/list-item.type';
 import { SottoTipologiaBollettino } from '@models/types/sotto-tipologia-bollettino';
 import { TipologiaBollettino } from '@models/types/tipologia-bollettino';
 import { Store } from '@ngrx/store';
-import { NotifService } from '@providers/services/notif.service';
+// import { NotifService } from '@providers/services/notif.service';
+import { AttoActions } from '@store/actions/atto.actions';
 import { BollettinoActions } from '@store/actions/bollettino.actions';
+import { selectAttoDetails } from '@store/selectors/atto.selector';
 import {
   SaveBollettino,
-  selectAttiAssociabili,
   selectBollettiniAssociabili,
   selectBollettino,
   selectBollettinoNewNumero,
@@ -22,22 +26,21 @@ import {
 } from '@store/selectors/bollettino.selector';
 
 import { CdkDragDrop, DragDropModule, moveItemInArray } from '@angular/cdk/drag-drop';
-import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component, DestroyRef, inject, input, OnInit, TemplateRef, viewChild } from '@angular/core';
+import { CommonModule, DatePipe } from '@angular/common';
+import { AfterViewInit, Component, DestroyRef, effect, inject, input, model, OnInit, signal, TemplateRef, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 
 import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
-import { debounceTime, distinctUntilChanged, filter, Observable, withLatestFrom } from 'rxjs';
+import { combineLatest, debounceTime, distinctUntilChanged, filter, map, Observable } from 'rxjs';
 
-import { CustomDatePipe } from '../../../providers/pipes/custom-date.pipe';
 import { AttiAssociabiliRequest } from '../models/atti-associabili-request.type';
 import { AttiAssociabiliSearch } from '../models/atti-associabili-search.enum';
 import { GalleriaBollettinoComponent } from './components/galleria-bollettino/galleria-bollettino.component';
 import { GalleriaBollettinoConfig } from './components/galleria-bollettino/types/galleria-bollettino-config.type';
 import { RicercaAttiBollettinoComponent } from './components/ricerca-atti-bollettino/ricerca-atti-bollettino.component';
-import { AttoAssociabile } from './models/atto-associabile.type';
+import { AttoAssociabile, RemoveAttoAssociabileRequest } from './models/atto-associabile.type';
 import { BollettinoFormGroup } from './models/bollettino-form.type';
 import { GetBollettiniAssociabiliResponse } from './models/get-bollettini-associabili-models';
 import { GetNewNumeroBollettinoRequest } from './models/get-bollettino-new-numero-models';
@@ -47,7 +50,7 @@ import { CreazioneBollettinoViewService } from './services/creazione-bolletino-v
 
 @Component({
   selector: 'app-creazione-bollettino',
-  imports: [CommonModule, ReactiveFormsModule, FormsModule, CustomDatePipe, DragDropModule],
+  imports: [CommonModule, ReactiveFormsModule, FormsModule, DatePipe, DragDropModule],
   templateUrl: './creazione-bollettino.component.html',
   styleUrl: './creazione-bollettino.component.scss',
   providers: [CreazioneBollettinoViewService],
@@ -60,13 +63,13 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
   readonly #router = inject(Router);
   readonly #store = inject(Store);
   readonly #viewService = inject(CreazioneBollettinoViewService);
-  readonly #notifService = inject(NotifService);
+  // readonly #notifService = inject(NotifService);
 
   dialogRef: DynamicDialogRef | null = null;
 
   bollettino: BollettinoDetailResponse | undefined;
 
-  searchTerm = '';
+  searchTerm = model<string>('');
   selectedCopertina: GetCopertinaResponse | undefined;
 
   selectedPt = 1;
@@ -82,20 +85,18 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
   selectedSottoTipologiaBollettino: SottoTipologiaBollettino | undefined;
   selectedBollettinoAssociato: GetBollettiniAssociabiliResponse | undefined;
   bollettiniOrdinariSupplemento$: Observable<GetBollettiniAssociabiliResponse[] | undefined>;
-  AttiAssociabili: GetBollettiniAssociabiliResponse[] | undefined;
-  AttiAssociabiliT: GetBollettiniAssociabiliResponse[] = [];
   trimestri$: Observable<ListItem[] | undefined>;
 
-  selectedItems: GridData<AttoAssociabile> = {
+  selectedItems = signal<GridData<AttoAssociabile>>({
     totalCount: 0,
     values: [],
-  };
+  });
+
+  filteredItems = signal<AttoAssociabile[]>([]);
 
   bollettinoRequest: AttiAssociabiliRequest = {
     attoAssociableSearchType: AttiAssociabiliSearch.VALIDATI_PARTE_I_II_TUTTI,
   };
-
-  showRicercaAtti = false;
 
   columns?: TableColumn[];
 
@@ -108,6 +109,27 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
     this.trimestri$ = this.#store.select(selectTrimestri);
     this.bollettiniOrdinariSupplemento$ = this.#store.select(selectBollettiniAssociabili);
 
+    effect(() => {
+      const lowerSearch = this.searchTerm().toLowerCase();
+
+      const selectedItems = { values: [...this.selectedItems().values], totalCount: this.selectedItems().totalCount } as GridData<AttoAssociabile>;
+      if (this.bollettinoRequest.attoAssociableSearchType) {
+        selectedItems.values = [
+          ...selectedItems.values.filter((item) => item.bollettinoAttiAssociablesSearchType === this.bollettinoRequest.attoAssociableSearchType),
+        ];
+        selectedItems.totalCount = selectedItems.values.length;
+      }
+
+      this.filteredItems.set(
+        selectedItems.values.filter(
+          (item) =>
+            item.oggetto?.toLowerCase().includes(lowerSearch) ||
+            item.codInternoAtto?.toString().toLowerCase().includes(lowerSearch) ||
+            item.numAtto?.toString().toLowerCase().includes(lowerSearch),
+        ),
+      );
+    });
+
     this.#store
       .select(selectBollettinoNewNumero)
       .pipe(takeUntilDestroyed())
@@ -116,48 +138,62 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
       });
 
     this.#store
-      .select(selectAttiAssociabili)
-      .pipe(
-        filter(() => this.selectedSottoTipologiaBollettino?.id === 2),
-        takeUntilDestroyed(),
-      )
-      .subscribe({
-        next: (attiAssociabili: GridData<AttoAssociabile> | undefined) => {
-          this.selectedItems.values.push(...(attiAssociabili?.values ?? []));
-          this.selectedItems.totalCount += attiAssociabili?.totalCount ?? 0;
-        },
-      });
-
-    this.#store
       .select(SaveBollettino)
       .pipe(takeUntilDestroyed())
       .subscribe((result) => {
         if (result) {
           this.#router.navigateByUrl('/Bollettino/Composizione/' + result.ret_value);
-          this.#notifService.addNotification('Salvataggio avvenuto correttamente', 'success');
         }
       });
 
     this.#store
       .select(selectBollettino)
-      .pipe(takeUntilDestroyed())
+      .pipe(
+        filter((bollettino) => !!bollettino),
+        takeUntilDestroyed(),
+      )
       .subscribe({
         next: (bollettino) => {
           this.bollettino = bollettino;
           this.form = this.#viewService.bollettinoForm(bollettino);
           this.setupStaticFormListeners();
           this.setupIdTypeChangeFormListeners();
-          this.setupIdSubTypeChangeFormListeners();
+          // this.setupIdSubTypeChangeFormListeners();
           this.setupMultiVolumeFormListeners();
-          this.setupCopertinaFormListeners();
 
           this.form.get('idTypeCopertina')?.updateValueAndValidity({ emitEvent: true });
           this.form.get('idType')?.updateValueAndValidity({ emitEvent: true });
           this.form.get('idSubType')?.updateValueAndValidity({ emitEvent: true });
 
-          this.selectedItems.values = [...(bollettino?.lst_atti ?? [])];
-          this.selectedItems.totalCount = bollettino?.lst_atti?.length ?? 0;
+          this.selectedItems.set({ values: [...(bollettino?.lst_atti ?? [])], totalCount: bollettino?.lst_atti?.length ?? 0 });
+          this.getCopertine();
         },
+      });
+
+    combineLatest([
+      this.#store.select(selectAttoDetails).pipe(filter((atto) => !!atto)),
+      this.#store.select(selectTypes).pipe(filter((types) => !!types && !!types.length)),
+    ])
+      .pipe(
+        map(([attoDetail, types]) => {
+          this.dialogRef = this.#dialogService.open(InserimentoAttoComponent, {
+            inputValues: {
+              types,
+              attoDetail,
+              data: { tipo_atto: types.find((t) => t.value === attoDetail.fK_TIPO_ATTO) },
+              popupMode: true,
+            },
+            modal: true,
+            closable: true,
+            width: '80%',
+          });
+
+          return this.dialogRef?.onClose;
+        }),
+        takeUntilDestroyed(),
+      )
+      .subscribe({
+        next: () => (this.dialogRef = null),
       });
   }
 
@@ -169,10 +205,12 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
     if (this.id()) {
       this.#store.dispatch(BollettinoActions.getBollettinoDetails({ id: +this.id()! }));
     } else {
+      this.form = this.#viewService.bollettinoForm();
       this.setupStaticFormListeners();
     }
 
     this.#store.dispatch(BollettinoActions.getTipologiaBollettino({ idtypebollettino: null }));
+    this.#store.dispatch(BollettinoActions.getTrimestri());
   }
 
   ngAfterViewInit(): void {
@@ -182,6 +220,18 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
   onChangeTipologiaBollettino(idType: number | null | undefined, tipologieBollettino: TipologiaBollettino[] | undefined): void {
     const id = Number(idType);
     this.selectedTipologiaBollettino = tipologieBollettino?.find((t) => t.id === id);
+    this.selectedSottoTipologiaBollettino = undefined;
+
+    this.form?.get('numburv')?.reset();
+    this.form?.get('idTypeCopertina')?.reset();
+
+    if (this.form?.get('idSubType')) {
+      this.form?.get('idSubType')?.reset();
+    }
+
+    if (this.form?.get('numberBurvParent')) {
+      this.form?.get('numberBurvParent')?.reset();
+    }
 
     this.bollettinoRequest = {
       ...this.bollettinoRequest,
@@ -215,16 +265,16 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
           this.setupMultiVolumeFormListeners();
         }
 
-        // trigger change per prendere il nuovo numero bollettino
-        this.onChangeBollettinoAssociato(null);
-
         this.form?.removeControl('idSubType');
         this.form?.removeControl('numberBurvParent');
         this.form?.removeControl('trimestre');
+
+        // trigger change per prendere il nuovo numero bollettino
+        this.onChangeBollettinoAssociato(null);
       }
     }
 
-    this.getCopertinaOnChange();
+    this.getCopertine();
   }
 
   onChangeSottotipologiaBollettino(idSubType: number | null | undefined, sottotipologieBollettino: SottoTipologiaBollettino[] | undefined): void {
@@ -239,16 +289,16 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
     if (!this.id()) {
       if (this.selectedSottoTipologiaBollettino?.hasTrimestre) {
         this.form?.addControl('trimestre', new FormControl<string | null>(null, { validators: [Validators.required] }));
-        this.setupIdSubTypeChangeFormListeners();
-        this.#store.dispatch(BollettinoActions.getTrimestri());
-      }
-    } else {
-      /* bollettino del personale */
-      const trimestre = this.form?.get('trimestre')?.value;
-      if (id === 2 && trimestre) {
-        this.#store.dispatch(BollettinoActions.getAttiAssociabili({ request: { ...this.bollettinoRequest, trimestre } }));
+        // this.setupIdSubTypeChangeFormListeners();
       }
     }
+    //  else {
+    //   /* bollettino del personale */
+    //   const trimestre = this.form?.get('trimestre')?.value;
+    //   if (id === 2 && trimestre) {
+    //     this.onChangeTrimestre(trimestre);
+    //   }
+    // }
 
     const publishDate = this.form?.get('publishDate')?.value;
     if (publishDate && id) {
@@ -260,7 +310,7 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
       this.#store.dispatch(BollettinoActions.getBollettiniAssociabili({ request }));
     }
 
-    this.getCopertinaOnChange();
+    this.getCopertine();
   }
 
   onChangeBollettinoAssociato(selected: string | null | undefined): void {
@@ -278,72 +328,19 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
     this.#store.dispatch(BollettinoActions.getBollettinoNewNumero({ getNewNumeroBollettinoRequest }));
   }
 
-  onChangeTrimestre(trimestre: string | null | undefined): void {
-    /* bollettino del personale */
-    if (this.selectedSottoTipologiaBollettino?.id === 2 && trimestre) {
-      this.#store.dispatch(BollettinoActions.getAttiAssociabili({ request: { ...this.bollettinoRequest, trimestre } }));
-    }
-  }
-
-  riceviAssociazione(itemsSelezionati: AttoAssociabile[]) {
-    document.body.style.overflow = ''; // sblocca scroll
-
-    this.selectedItems.values = itemsSelezionati;
-    this.selectedItems.totalCount = itemsSelezionati.length;
-    this.showRicercaAtti = false;
-  }
-
-  pt1Selected(): void {
-    this.selectedPt = 1;
-    console.log('pt1 Sel');
-
-    //this.bollettinoRequest.attoAssociableSearchType = AttiAssociabiliSearch.VALIDATI_PARTE_I_II_TUTTI;
-    //Cambiato perchè per qualche ragione l'oggetto è congelato
-    this.bollettinoRequest = {
-      ...this.bollettinoRequest,
-      attoAssociableSearchType: AttiAssociabiliSearch.VALIDATI_PARTE_I_II_TUTTI,
-    };
-    this.getColumnsPt1();
-  }
-
-  pt2Selected(): void {
-    this.selectedPt = 2;
-    console.log('pt2 Sel');
-    console.log(this.selectedItems);
-
-    //Cambiato perchè per qualche ragione l'oggetto è congelato
-    this.bollettinoRequest = {
-      ...this.bollettinoRequest,
-      attoAssociableSearchType: AttiAssociabiliSearch.VALIDATI_PARTE_III_IV_TUTTI,
-    };
-    //this.bollettinoRequest.attoAssociableSearchType = AttiAssociabiliSearch.VALIDATI_PARTE_III_IV_TUTTI;
-    this.getColumnsPt2();
-  }
-
-  getValue(item: AttoAssociabile, prop: string) {
-    return item[prop as keyof AttoAssociabile];
-  }
-
-  getColumnsPt1(): void {
-    this.columns = [...this.#viewService.getColumnsPt1(this.dataAttoTpl()!, this.dataInvioAttoTpl()!), ...this.#viewService.getActionColumns()];
-  }
-
-  getColumnsPt2(): void {
-    this.columns = [...this.#viewService.getColumnsPt2(this.dataInvioAttoTpl()!, this.dataInsertAttoTpl()!), ...this.#viewService.getActionColumns()];
-  }
+  // onChangeTrimestre(trimestre: string | null | undefined): void {
+  //   /* bollettino del personale */
+  //   if (this.selectedSottoTipologiaBollettino?.id === 2 && trimestre) {
+  //     const idAttiAssociatiBollettino: number[] = [...(this.bollettino?.lst_atti?.map((atto) => atto.codInternoAtto) || [])] as number[];
+  //     const idSelectedAttiAssociati: number[] = [...new Set(this.selectedItems.values.map((a) => a.codInternoAtto))] as number[];
+  //     const lstIdsAttiToExclude = [...new Set([...idAttiAssociatiBollettino, ...idSelectedAttiAssociati])] as number[];
+  //     this.#store.dispatch(BollettinoActions.getAttiAssociabili({ request: { ...this.bollettinoRequest, trimestre, lstIdsAttiToExclude } }));
+  //   }
+  // }
 
   onChangeCopertina(idCopertina: number | null | undefined, copertine: GetCopertinaResponse[] | undefined): void {
     const id = Number(idCopertina);
     this.selectedCopertina = copertine?.find((c) => c.id === id);
-  }
-
-  getCopertinaOnChange(): void {
-    const getCopertinaRequest: GetCopertinaRequest = {
-      idTipoBollettino: this.selectedTipologiaBollettino?.id ?? undefined,
-      idSottoTipoBollettino: this.selectedSottoTipologiaBollettino?.id ?? undefined,
-    };
-
-    this.#store.dispatch(BollettinoActions.getCopertinaBollettino({ getCopertinaRequest }));
   }
 
   onChangeDataPubblicazione(date: string | null | undefined): void {
@@ -372,12 +369,48 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
     } else {
       this.form?.removeControl('numVolume');
     }
+  }
 
-    console.log(event);
-    console.log(this.form?.getRawValue());
-    // if (!this.isBollettinoMultiVolume) {
-    //   this.volumeBollettino = '';
-    // }
+  getCopertine(): void {
+    const getCopertinaRequest: GetCopertinaRequest = {
+      idTipoBollettino: this.selectedTipologiaBollettino?.id ?? undefined,
+      idSottoTipoBollettino: this.selectedSottoTipologiaBollettino?.id ?? undefined,
+    };
+
+    this.#store.dispatch(BollettinoActions.getCopertinaBollettino({ getCopertinaRequest }));
+  }
+
+  pt1Selected(): void {
+    this.selectedPt = 1;
+
+    this.bollettinoRequest = {
+      ...this.bollettinoRequest,
+      attoAssociableSearchType: AttiAssociabiliSearch.VALIDATI_PARTE_I_II_TUTTI,
+    };
+    this.getColumnsPt1();
+  }
+
+  pt2Selected(): void {
+    this.selectedPt = 2;
+
+    this.bollettinoRequest = {
+      ...this.bollettinoRequest,
+      attoAssociableSearchType: AttiAssociabiliSearch.VALIDATI_PARTE_III_IV_TUTTI,
+    };
+
+    this.getColumnsPt2();
+  }
+
+  getValue(item: AttoAssociabile, prop: string) {
+    return item[prop as keyof AttoAssociabile];
+  }
+
+  getColumnsPt1(): void {
+    this.columns = [...this.#viewService.getColumnsPt1(this.dataAttoTpl()!, this.dataInvioAttoTpl()!), ...this.#viewService.getActionColumns()];
+  }
+
+  getColumnsPt2(): void {
+    this.columns = [...this.#viewService.getColumnsPt2(this.dataInvioAttoTpl()!, this.dataInsertAttoTpl()!), ...this.#viewService.getActionColumns()];
   }
 
   //METODI PER DRAG DROP E BOTTONI SU TABELLA
@@ -395,32 +428,56 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
     } */
 
   updatePositions(): void {
-    // this.AttiAssociabiliT.forEach((f, i) => (f.ordinamento = i));
-    this.selectedItems.values = this.selectedItems.values.map((el, i) => ({ ...el, ordinamento: i }));
-    //this.filesChanged.emit(this.AttiAssociabiliT);
+    this.selectedItems().values = this.selectedItems().values.map((el, i) => ({ ...el, ordinamento: i }));
   }
 
-  onRemoveFile(index: number): void {
-    // this.AttiAssociabiliT.splice(index, 1);
-    this.selectedItems.values = this.selectedItems.values.toSpliced(index, 1);
-    this.updatePositions();
+  onRemoveAct(index: number, atto: AttoAssociabile): void {
+    const data: ConfirmDialogConfig = {
+      message: "Sei sicuro di voler rimuovere l'associazione per questo atto?",
+      confirm: () => {
+        // se è un atto già associato va rimosso a BE
+        if (this.bollettino?.lst_atti.some((a) => a.codInternoAtto === atto.codInternoAtto)) {
+          const { idType, idSubType } = this.form!.getRawValue();
+          const request: RemoveAttoAssociabileRequest = {
+            idBurv: this.bollettino.id,
+            idTipoBollettino: Number(idType),
+            idSottoTipoBollettino: Number(idSubType),
+            idsAtto: [atto.codInternoAtto!],
+          };
+          this.#store.dispatch(BollettinoActions.disassociaAtti({ request }));
+        } else {
+          // altrimenti lo rimuoviamo solamente dalla lista corrente
+          this.selectedItems().values = this.selectedItems().values.toSpliced(index, 1);
+          this.updatePositions();
+        }
+      },
+    };
+    this.dialogRef = this.#dialogService.open(ConfirmDialogComponent, {
+      data,
+      width: '30%',
+      header: 'Conferma disassociazione atto da bollettino',
+    });
   }
 
   moveUp(index: number): void {
     if (index <= 0) return;
-    [this.selectedItems.values[index - 1], this.selectedItems.values[index]] = [this.selectedItems.values[index], this.selectedItems.values[index - 1]];
+    [this.selectedItems().values[index - 1], this.selectedItems().values[index]] = [this.selectedItems().values[index], this.selectedItems().values[index - 1]];
     this.updatePositions();
   }
 
   moveDown(index: number): void {
-    if (index >= this.selectedItems.values.length - 1) return;
-    [this.selectedItems.values[index + 1], this.selectedItems.values[index]] = [this.selectedItems.values[index], this.selectedItems.values[index + 1]];
+    if (index >= this.selectedItems().values.length - 1) return;
+    [this.selectedItems().values[index + 1], this.selectedItems().values[index]] = [this.selectedItems().values[index], this.selectedItems().values[index + 1]];
     this.updatePositions();
   }
 
   onDrop(event: CdkDragDrop<AttoAssociabile[]>) {
-    moveItemInArray(this.selectedItems.values, event.previousIndex, event.currentIndex);
+    moveItemInArray(this.selectedItems().values, event.previousIndex, event.currentIndex);
     this.updatePositions();
+  }
+
+  resetOrder(): void {
+    console.log('reset order');
   }
 
   salva(): void {
@@ -437,7 +494,7 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
   }
 
   private getBollettinoRequest(idStato: number): SaveBollettinoRequest {
-    const allSelected = this.selectedItems.values.filter((item) => item.numAtto !== undefined);
+    const allSelected = this.selectedItems().values.filter((item) => item.numAtto !== undefined);
 
     const tipo1 = allSelected.filter((item) => item.bollettinoAttiAssociablesSearchType === 1);
     const tipo2 = allSelected.filter((item) => item.bollettinoAttiAssociablesSearchType === 2);
@@ -478,14 +535,22 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
   }*/
 
   openRicercaAttiBollettino() {
+    const idAttiAssociatiBollettino: number[] = [...(this.bollettino?.lst_atti?.map((atto) => atto.codInternoAtto) || [])] as number[];
+    const idSelectedAttiAssociati: number[] = [...new Set(this.selectedItems().values.map((a) => a.codInternoAtto))] as number[];
+    const lstIdsAttiToExclude = [...new Set([...idAttiAssociatiBollettino, ...idSelectedAttiAssociati])] as number[];
+    this.bollettinoRequest = { ...this.bollettinoRequest, lstIdsAttiToExclude };
+
     this.dialogRef = this.#dialogService.open(RicercaAttiBollettinoComponent, {
       data: {
         request: this.bollettinoRequest,
-        columns: this.columns,
-        selectedItems: this.selectedItems.values,
+        columns:
+          this.bollettinoRequest.attoAssociableSearchType === AttiAssociabiliSearch.VALIDATI_PARTE_I_II_TUTTI
+            ? this.#viewService.getColumnsPt1(this.dataAttoTpl()!, this.dataInvioAttoTpl()!)
+            : this.#viewService.getColumnsPt2(this.dataInvioAttoTpl()!, this.dataInsertAttoTpl()!),
+        selectedItems: this.selectedItems().values,
         onConfirm: (atti: AttoAssociabile[]) => {
-          this.selectedItems.values = atti;
-          this.selectedItems.totalCount = atti.length;
+          this.selectedItems().values = atti;
+          this.selectedItems().totalCount = atti.length;
           this.dialogRef?.close();
         },
       },
@@ -499,17 +564,18 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
 
   confirm() {
     const data: ConfirmDialogConfig = {
-      message: `Sei sicuro di voler confermare?`,
+      message: `Sei sicuro di impostare il bollettino come "Da Confermare"?`,
       confirmLabel: 'Conferma',
       rejectLabel: 'Annulla',
       confirm: () => {
+        console.log(this.form?.getRawValue());
         // this.#store.dispatch(AttoActions.rejectActsAsync({ ids: atti.map((atto) => atto.idAtto) }));
       },
     };
 
     this.dialogRef = this.#dialogService.open(ConfirmDialogComponent, {
       data,
-      header: 'Conferma rifiuto atti selezionati',
+      header: 'Da confermare',
       width: '30%',
       modal: true,
     });
@@ -583,10 +649,19 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
     });
   }
 
+  openAttoDetails(id: number): void {
+    if (this.bollettino?.statoId === 9) {
+      this.#store.dispatch(AttoActions.getAttoById({ id }));
+      this.#store.dispatch(GestioneAttoActions.getTypes());
+    }
+  }
+
+  // #region form listeners
   private setupStaticFormListeners(): void {
-    this.form
-      ?.get('idType')
-      ?.valueChanges.pipe(withLatestFrom(this.tipologieBollettino$), takeUntilDestroyed(this.#destroyRef))
+    if (!this.form) return;
+    const idType$ = this.form.get('idType')!.valueChanges;
+    combineLatest([idType$, this.tipologieBollettino$.pipe(filter((tipologia) => !!tipologia && tipologia.length > 0))])
+      .pipe(takeUntilDestroyed(this.#destroyRef))
       .subscribe({
         next: ([id, tipologieBollettino]) => this.onChangeTipologiaBollettino(id, tipologieBollettino),
       });
@@ -597,32 +672,39 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
       .subscribe({
         next: (date) => this.onChangeDataPubblicazione(date),
       });
+
+    const idTypeCopertina$ = this.form.get('idTypeCopertina')!.valueChanges;
+    combineLatest([idTypeCopertina$, this.copertine$.pipe(filter((copertine) => !!copertine && copertine.length > 0))])
+      .pipe(takeUntilDestroyed(this.#destroyRef))
+      .subscribe({
+        next: ([idTypeCopertina, copertine]) => this.onChangeCopertina(idTypeCopertina, copertine),
+      });
   }
 
   private setupIdTypeChangeFormListeners(): void {
-    this.form
-      ?.get('idSubType')
-      ?.valueChanges.pipe(withLatestFrom(this.sottoTipologieBollettino$), takeUntilDestroyed(this.#destroyRef))
-      .subscribe({
-        next: ([id, sottotipologieBollettino]) => this.onChangeSottotipologiaBollettino(id, sottotipologieBollettino),
-      });
-
-    this.form
-      ?.get('numberBurvParent')
-      ?.valueChanges.pipe(takeUntilDestroyed(this.#destroyRef))
-      .subscribe({
-        next: (selected) => this.onChangeBollettinoAssociato(selected),
-      });
+    // if (!this.form) return;
+    // const idSubType$ = this.form.get('idSubType')?.valueChanges;
+    // combineLatest([idSubType$, this.sottoTipologieBollettino$.pipe(filter((tipologia) => !!tipologia && tipologia.length > 0))])
+    //   .pipe(takeUntilDestroyed(this.#destroyRef))
+    //   .subscribe({
+    //     next: ([id, sottoTipologieBollettino]) => this.onChangeSottotipologiaBollettino(id, sottoTipologieBollettino),
+    //   });
+    // this.form
+    //   ?.get('numberBurvParent')
+    //   ?.valueChanges.pipe(takeUntilDestroyed(this.#destroyRef))
+    //   .subscribe({
+    //     next: (selected) => this.onChangeBollettinoAssociato(selected),
+    //   });
   }
 
-  private setupIdSubTypeChangeFormListeners(): void {
-    this.form
-      ?.get('trimestre')
-      ?.valueChanges.pipe(takeUntilDestroyed(this.#destroyRef))
-      .subscribe({
-        next: (trimestre) => this.onChangeTrimestre(trimestre),
-      });
-  }
+  // private setupIdSubTypeChangeFormListeners(): void {
+  //   this.form
+  //     ?.get('trimestre')
+  //     ?.valueChanges.pipe(takeUntilDestroyed(this.#destroyRef))
+  //     .subscribe({
+  //       next: (trimestre) => this.onChangeTrimestre(trimestre),
+  //     });
+  // }
 
   private setupMultiVolumeFormListeners(): void {
     this.form
@@ -632,13 +714,5 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
         next: (checked) => this.onChangeMultiVolume(checked ?? false),
       });
   }
-
-  private setupCopertinaFormListeners(): void {
-    this.form
-      ?.get('idTypeCopertina')
-      ?.valueChanges.pipe(withLatestFrom(this.copertine$), takeUntilDestroyed(this.#destroyRef))
-      .subscribe({
-        next: ([idTypeCopertina, copertine]) => this.onChangeCopertina(idTypeCopertina, copertine),
-      });
-  }
+  // #endregion
 }

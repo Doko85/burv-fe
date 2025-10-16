@@ -6,6 +6,7 @@ export type BaseAttiAssociabiliRequest = {
   attoAssociableSearchType: AttiAssociabiliSearch;
   tipoBollettinoid?: number;
   sottoTipoBollettinoid?: number;
+  lstIdsAttiToExclude?: number[];
 };
 
 export type AttiAssociabiliRequest = BaseAttiAssociabiliRequest & {

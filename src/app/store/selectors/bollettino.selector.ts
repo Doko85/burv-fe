@@ -2,7 +2,7 @@ import { AttoAssociabile } from '@features/bollettino/creazione-bollettino/model
 import { GetBollettiniAssociabiliResponse } from '@features/bollettino/creazione-bollettino/models/get-bollettini-associabili-models';
 import { GetCopertinaResponse, GetGalleryResponse } from '@features/bollettino/creazione-bollettino/models/get-copertina-models';
 import { SaveBollettinoResponse } from '@features/bollettino/creazione-bollettino/models/save-bollettino-models';
-import { BollettinoDetailResponse, BollettinoResponse } from '@features/ricerca-bollettini/types/bollettino-response.type';
+import { BollettinoDetailResponse, BollettinoHistoryResponse, BollettinoResponse } from '@features/ricerca-bollettini/types/bollettino-response.type';
 import { BollettinoDaFirmare } from '@models/types/bollettino-da-firmare.type';
 import { GridData } from '@models/types/grid-data.type';
 import { ListItem } from '@models/types/list-item.type';
@@ -45,3 +45,5 @@ export const selectRicercaBollettini = createSelector(
   (state: BollettinoState): GridData<BollettinoResponse> | undefined => state.ricercaBollettini,
 );
 export const selectStatiBollettino = createSelector(bollettinoState, (state: BollettinoState): ListItem[] | undefined => state.statiBollettino);
+export const selectActionExecutedBollettino = createSelector(bollettinoState, (state: BollettinoState): boolean => state.actionExecuted);
+export const selectHistoryBollettino = createSelector(bollettinoState, (state: BollettinoState): BollettinoHistoryResponse[] | undefined => state.history);

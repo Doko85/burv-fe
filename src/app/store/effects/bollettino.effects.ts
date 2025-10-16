@@ -1,8 +1,9 @@
+import { SaveBollettinoRequest } from '@features/bollettino/creazione-bollettino/models/save-bollettino-models';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
 import { BollettinoHttpService } from '@providers/services/http/bollettino-http.service';
 import { BollettinoActions } from '@store/actions/bollettino.actions';
-import { selectStatiBollettino } from '@store/selectors/bollettino.selector';
+import { selectBollettino, selectStatiBollettino, selectTrimestri } from '@store/selectors/bollettino.selector';
 
 import { inject, Injectable } from '@angular/core';
 
@@ -83,10 +84,17 @@ export class BollettinoEffects {
   saveBollettino$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(BollettinoActions.saveBollettino),
+      withLatestFrom(this.#store.select(selectBollettino)),
+      map(([{ saveBollettinoRequest }, details]) => {
+        const trimestre = details && details.trimestre && typeof details?.trimestre === 'string' ? details?.trimestre : saveBollettinoRequest.trimestre;
+        return {
+          ...saveBollettinoRequest,
+          ...details,
+          trimestre,
+        } as SaveBollettinoRequest;
+      }),
       switchMap((request) =>
-        this.#httpService
-          .saveBollettino(request.saveBollettinoRequest)
-          .pipe(map((saveBollettinoResponse) => BollettinoActions.saveBollettinoSuccess({ saveBollettinoResponse }))),
+        this.#httpService.saveBollettino(request).pipe(map((saveBollettinoResponse) => BollettinoActions.saveBollettinoSuccess({ saveBollettinoResponse }))),
       ),
     );
   });
@@ -103,13 +111,15 @@ export class BollettinoEffects {
   attiAssociabili$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(BollettinoActions.getAttiAssociabili),
-      switchMap(({ request }) =>
+      withLatestFrom(this.#store.select(selectTrimestri)),
+      map(([{ request }, trimestri]) => ({ ...request, trimestre: trimestri?.find((t) => t.value === request?.trimestre)?.value as string })),
+      switchMap((request) =>
         this.#httpService.getAttiAssociabili(request).pipe(map((attiAssociabili) => BollettinoActions.getAttiAssociabiliSuccess({ attiAssociabili }))),
       ),
     );
   });
 
-  tipoAttoAssiciabili$ = createEffect(() => {
+  tipoAttoAssociabili$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(BollettinoActions.getTipoAttoAssociabili),
       switchMap(({ request }) =>

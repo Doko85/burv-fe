@@ -9,21 +9,24 @@ import { BollettinoHistoryForm } from '../types/bollettino-history-form.type';
 export class BollettinoHistoryViewService {
   getForm(): FormGroup<BollettinoHistoryForm> {
     return new FormGroup<BollettinoHistoryForm>({
-      owner: new FormControl<string | null>(null),
-      operationId: new FormControl<number | null>(null),
-      operationDate: new FormControl<Date | null>(null),
+      utente: new FormControl<string | null>(null),
+      operazione: new FormControl<string | null>(null),
+      dataOperazione: new FormControl<Date | null>(null),
     });
   }
 
-  getColumns(dateTpl: TemplateRef<unknown>): TableColumn[] {
+  getColumns(
+    dateTpl: TemplateRef<unknown>,
+    stateTpl: TemplateRef<unknown>,
+    prevStateTpl: TemplateRef<unknown>,
+    operationTpl: TemplateRef<unknown>,
+  ): TableColumn[] {
     return [
-      { propName: 'date', label: 'Data e ora', template: dateTpl },
-      { propName: 'operationDescr', label: 'Operazione', template: null },
-      { propName: 'prevState', label: 'Stato precedente', template: null },
-      { propName: 'currState', label: 'Stato corrente', template: null },
-      { propName: 'owner', label: 'Responsabile', template: null },
-      { propName: 'notes', label: 'Dettagli/note', template: null },
-      { propName: 'version', label: 'Versione file', template: null },
+      { propName: 'dataInserimento', label: 'Data Inserimento', template: dateTpl },
+      { propName: 'operazione', label: 'Operazione', template: operationTpl },
+      { propName: 'stato', label: 'Stato precedente', template: prevStateTpl },
+      { propName: 'statoPrecedente', label: 'Stato corrente', template: stateTpl },
+      { propName: 'utente', label: 'Responsabile', template: null },
     ];
   }
 }
