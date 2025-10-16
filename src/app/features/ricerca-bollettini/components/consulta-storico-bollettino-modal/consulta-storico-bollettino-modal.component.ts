@@ -1,28 +1,28 @@
 import { TableColumn } from '@components/layout/table/models/table-column.type';
 import { TableComponent } from '@components/layout/table/table.component';
-import { selectOperazioni_atto } from '@features/gestione-atto/store';
-import { BollettinoResponse } from '@features/ricerca-bollettini/types/bollettino-response.type';
-import { ListItem } from '@models/types/list-item.type';
-import { StoricoAtto } from '@models/types/storico-atto.type';
+import { BollettinoHistoryRequest } from '@features/ricerca-bollettini/types/bollettino-request.type';
+import { BollettinoHistoryResponse, BollettinoResponse } from '@features/ricerca-bollettini/types/bollettino-response.type';
+import { ResponseEntity } from '@models/types/response-entity.type';
 import { Store } from '@ngrx/store';
-import { selectActHistory } from '@store/selectors/atto.selector';
+import { BollettinoActions } from '@store/actions/bollettino.actions';
+import { selectHistoryBollettino } from '@store/selectors/bollettino.selector';
 
 import { AsyncPipe, DatePipe } from '@angular/common';
 import { AfterViewInit, Component, inject, input, OnInit, TemplateRef, viewChild } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 import { DynamicDialogRef } from 'primeng/dynamicdialog';
-import { Observable } from 'rxjs';
+import { filter, map, Observable } from 'rxjs';
 
 import { BollettinoHistoryViewService } from './services/bollettino-history-view.service';
 import { BollettinoHistoryForm } from './types/bollettino-history-form.type';
-import { BollettinoHistoryRequest } from './types/bollettino-history-request.type';
 
 @Component({
   selector: 'app-consulta-storico-bollettino-modal',
   imports: [TableComponent, AsyncPipe, DatePipe, ReactiveFormsModule],
   templateUrl: './consulta-storico-bollettino-modal.component.html',
   styleUrl: './consulta-storico-bollettino-modal.component.scss',
+  providers: [BollettinoHistoryViewService],
 })
 export class ConsultaStoricoBollettinoModalComponent implements OnInit, AfterViewInit {
   bollettino = input.required<BollettinoResponse>();
@@ -35,24 +35,31 @@ export class ConsultaStoricoBollettinoModalComponent implements OnInit, AfterVie
   columns?: TableColumn[];
 
   dataTpl = viewChild('dataTpl', { read: TemplateRef });
+  stateTpl = viewChild('stateTpl', { read: TemplateRef });
+  prevStateTpl = viewChild('prevStateTpl', { read: TemplateRef });
+  operationTpl = viewChild('operationTpl', { read: TemplateRef });
 
-  operations$: Observable<ListItem[]>;
-  storico$: Observable<StoricoAtto[] | undefined>;
+  operations$: Observable<ResponseEntity[]> | undefined;
+  history$: Observable<BollettinoHistoryResponse[] | undefined>;
 
   constructor() {
     this.form = this.#viewService.getForm();
-    this.storico$ = this.#store.select(selectActHistory);
-    this.operations$ = this.#store.select(selectOperazioni_atto);
+    this.history$ = this.#store.select(selectHistoryBollettino);
+    this.operations$ = this.#store.select(selectHistoryBollettino).pipe(
+      filter((history) => !!history),
+      map((history) => history?.map((item, index) => ({ id: index, description: item.operazione?.description ?? '' }) as ResponseEntity)),
+    );
   }
 
   ngOnInit(): void {
     console.log('storico bollettino');
     // this.#store.dispatch(AttoActions.viewActHistory({ request: this.getRequest() }));
     // this.#store.dispatch(GestioneAttoActions.getOperazioniAtto());
+    this.search();
   }
 
   ngAfterViewInit(): void {
-    this.columns = this.#viewService.getColumns(this.dataTpl()!);
+    this.columns = this.#viewService.getColumns(this.dataTpl()!, this.stateTpl()!, this.prevStateTpl()!, this.operationTpl()!);
   }
 
   exportExcel() {
@@ -61,18 +68,16 @@ export class ConsultaStoricoBollettinoModalComponent implements OnInit, AfterVie
   }
 
   getRequest(): BollettinoHistoryRequest {
-    const { operationId, operationDate, owner } = this.form.getRawValue();
+    const { operazione, dataOperazione, utente } = this.form.getRawValue();
     return {
-      id: this.bollettino().id,
-      operationId: operationId ? +operationId : undefined,
-      operationDate: operationDate ?? undefined,
-      owner: owner ?? undefined,
+      operazione: operazione ?? undefined,
+      dataOperazione: dataOperazione ?? undefined,
+      utente: utente ?? undefined,
     };
   }
 
   search() {
-    console.log('ricerca storico bollettino');
-    // this.#store.dispatch(AttoActions.viewActHistory({ request: this.getRequest() }));
+    this.#store.dispatch(BollettinoActions.getBollettinoHistory({ id: this.bollettino().id, request: this.getRequest() }));
   }
 
   reset() {

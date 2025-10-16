@@ -30,6 +30,13 @@ export class AttoEffects {
     );
   });
 
+  attoDetails$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(AttoActions.getAttoById),
+      switchMap(({ id }) => this.#httpService.getAttoDetail(+id).pipe(map((atto) => AttoActions.getAttoByIdSuccess({ atto })))),
+    );
+  });
+
   tariffario$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(AttoActions.getTariffario),

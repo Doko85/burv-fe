@@ -85,7 +85,7 @@
       @if (azione.azioneDescr !== 'Conservazione') {
         <li class="p-1 me-3">
           <p-button
-            (click)="$event.stopPropagation(); handleClickAction(azione, row)"
+            (click)="$event.preventDefault(); handleClickAction(azione, row)"
             [icon]="getActionClass(azione)"
             [title]="azione.helpLabelAzione"
             severity="secondary"
@@ -99,7 +99,7 @@
     @if (row.azioniStatoDdl.length) {
       <p-menu #menu [model]="getBollettinoMenuItems(row)" [popup]="true" appendTo="body" title="Altre azioni" (onShow)="onMenuShow(menu)" />
       <p-button
-        (click)="$event.stopPropagation(); menu.toggle($event)"
+        (click)="menu.toggle($event)"
         icon="pi pi-ellipsis-v"
         class="bollettino-actions-button"
         severity="secondary"

@@ -1,4 +1,5 @@
 import { AllegatiAtto } from '@features/gestione-atto/models/allegati-atto.type';
+import { AttoDetail } from '@features/gestione-atto/models/atto-detail.type';
 import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { GridData } from '@models/types/grid-data.type';
 import { ListItem } from '@models/types/list-item.type';
@@ -13,4 +14,5 @@ export type AttoState = {
   act_attachments?: AllegatiAtto[];
   enti_autocomplete: Record<string, Record<string, ListItem[]>>;
   strutture_autocomplete: Record<string, ListItem[]>;
+  atto?: AttoDetail | undefined;
 };
