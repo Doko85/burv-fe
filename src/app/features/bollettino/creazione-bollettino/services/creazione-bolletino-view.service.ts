@@ -46,12 +46,13 @@ export class CreazioneBollettinoViewService {
 
   bollettinoForm(bollettino?: BollettinoDetailResponse): FormGroup<BollettinoFormControls> {
     const publishDate = bollettino?.dataPubblicazione.toString().substring(0, 10) ?? null;
+    const idTypeCopertinaValidators = bollettino?.id ? [Validators.required] : [];
     const form = new FormGroup<BollettinoFormControls>({
       idBurv: new FormControl<number | null>(bollettino?.id ?? null),
       publishDate: new FormControl<string | null>(publishDate, { validators: [Validators.required] }),
       idType: new FormControl<number | null>(bollettino?.tipoBollettinoId ?? null, { validators: [Validators.required] }),
       descrbollettino: new FormControl<string | null>(bollettino?.descrizioneBollettino ?? null),
-      idTypeCopertina: new FormControl<number | null>(bollettino?.tipoCopertinaId ?? null, { validators: [Validators.required] }),
+      idTypeCopertina: new FormControl<number | null>(bollettino?.tipoCopertinaId ?? null, { validators: [...idTypeCopertinaValidators] }),
       numburv: new FormControl<string | null>({ value: bollettino?.numero ?? null, disabled: true }),
     });
 

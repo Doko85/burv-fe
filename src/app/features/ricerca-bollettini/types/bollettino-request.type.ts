@@ -6,3 +6,14 @@ export type BollettinoRequest = {
   numBurv?: string;
   descrizione?: string;
 };
+
+export type BollettinoActionsRequest = {
+  typeId: number;
+  subTypeId?: number;
+};
+
+export type BollettinoHistoryRequest = {
+  utente?: string;
+  operazione?: string;
+  dataOperazione?: Date;
+};

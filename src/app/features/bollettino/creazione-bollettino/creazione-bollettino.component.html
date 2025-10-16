@@ -79,7 +79,7 @@
                 <!-- [(ngModel)]="selectedBollettinoAssociato"
               (ngModelChange)="onBollettinoAssociatoChange($event)"> -->
                 @let bollettiniOrdinariSupplemento = bollettiniOrdinariSupplemento$ | async;
-                @for (bollettino of bollettiniOrdinariSupplemento; track bollettino) {
+                @for (bollettino of bollettiniOrdinariSupplemento; track bollettino.value) {
                   <option [value]="bollettino.value">{{ bollettino.text }}</option>
                 } @empty {
                   <option value="" disabled>Nessun bollettino ordinario disponibile</option>
@@ -157,16 +157,22 @@
           </label>
         </div>
 
-        <div class="row align-items-end">
-          <div class="col-md-6">
-            <input type="text" class="form-control mb-3" placeholder="Ricerca full text degli atti associati" [(ngModel)]="searchTerm" />
+        <div class="row align-items-start">
+          <div class="col">
+            <input type="text" class="form-control" placeholder="Ricerca full text degli atti associati" [(ngModel)]="searchTerm" />
           </div>
-          <div class="col-md-4 text-end">
-            <button class="btn btn-dark" (click)="openRicercaAttiBollettino()">Ricerca Atti Associabili</button>
+          <div class="col">
+            <button class="btn btn-custom btn-outline-secondary" [style.height.rem]="2.4" (click)="openRicercaAttiBollettino()">
+              Ricerca Atti Associabili
+            </button>
+            @let orderChanged = true;
+            @if (orderChanged) {
+              <button class="btn btn-custom btn-outline-secondary ms-3" [style.height.rem]="2.4" (click)="resetOrder()">Ripristina Ordinamento Default</button>
+            }
           </div>
         </div>
 
-        @if (selectedItems.totalCount) {
+        @if (selectedItems().totalCount) {
           <article class="atti-table">
             <table>
               <thead>
@@ -178,8 +184,9 @@
                   }
                 </tr>
               </thead>
-              <tbody cdkDropList [cdkDropListData]="filteredItems" (cdkDropListDropped)="onDrop($event)">
-                @for (item of filteredItems; track item; let idx = $index) {
+              <tbody cdkDropList [cdkDropListData]="filteredItems">
+                <!-- (cdkDropListDropped)="onDrop($event)" -->
+                @for (item of filteredItems(); track item; let idx = $index) {
                   <tr cdkDrag (dblclick)="$event.preventDefault(); openAttoDetails(item.codInternoAtto!)">
                     @for (col of columns; track col.propName) {
                       @if (col.propName === 'Sposta') {
@@ -215,15 +222,15 @@
 
         <!-- #region templates -->
         <ng-template #dataAttoTpl let-row>
-          {{ row.dataAtto | customDate }}
+          {{ row.dataAtto | date: 'dd/MM/yyyy' }}
         </ng-template>
 
         <ng-template #dataInvioAttoTpl let-row>
-          {{ row.dataInvioAtto | customDate }}
+          {{ row.dataInvioAtto | date: 'dd/MM/yyyy' }}
         </ng-template>
 
         <ng-template #dataInsertAttoTpl let-row>
-          {{ row.dataInsertAttoTpl | customDate }}
+          {{ row.dataInsertAttoTpl | date: 'dd/MM/yyyy' }}
         </ng-template>
         <!-- #endregion templates -->
       </div>
@@ -232,16 +239,16 @@
     <div class="row mt-3">
       <div class="col-6 d-flex gap-2">
         @if (bollettino?.id) {
-          <button class="btn btn-warning" (click)="openAnteprimaPdf()">Anteprima pdf</button>
-          <button class="btn btn-warning" (click)="openAnteprimaHtml()">Anteprima html</button>
+          <button class="btn btn-warning" (click)="openAnteprimaPdf()">Anteprima PDF</button>
+          <button class="btn btn-warning" (click)="openAnteprimaHtml()" disabled>Anteprima WEB</button>
         }
       </div>
       <div class="col-6 d-flex justify-content-end gap-2">
         <button class="btn btn-secondary" (click)="handleDiscard()">Annulla</button>
         <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#confermaSalvataggioModal" [disabled]="saveDisabled()">Salva</button>
         <!--<button class="btn btn-success">Da confermare</button>-->
-        @if (bollettino?.id && selectedItems.values.length) {
-          <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#confermaModal" (click)="confirm()">Da confermare</button>
+        @if (bollettino?.id && selectedItems().values.length && form.valid) {
+          <button class="btn btn-success" (click)="confirm()">Da confermare</button>
         }
       </div>
     </div>

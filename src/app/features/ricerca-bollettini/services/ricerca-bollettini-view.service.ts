@@ -82,6 +82,9 @@ export class RicercaBollettiniViewService {
       case 'elimina':
         classList += 'pi pi-trash';
         break;
+      case 'upload file':
+        classList += 'pi pi-upload';
+        break;
       default:
         classList += '';
         break;

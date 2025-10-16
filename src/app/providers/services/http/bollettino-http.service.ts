@@ -14,15 +14,16 @@ import {
 import { SaveBollettinoRequest, SaveBollettinoResponse } from '@features/bollettino/creazione-bollettino/models/save-bollettino-models';
 import { AttiAssociabiliRequest, BaseAttiAssociabiliRequest } from '@features/bollettino/models/atti-associabili-request.type';
 import { BollettinoDaFirmareRequest } from '@features/firma/models/bollettino-da-firmare-request.type';
-import { BollettinoRequest } from '@features/ricerca-bollettini/types/bollettino-request.type';
-import { BollettinoDetailResponse, BollettinoResponse } from '@features/ricerca-bollettini/types/bollettino-response.type';
+import { BollettinoAction } from '@features/ricerca-bollettini/types/bollettino-actions.enum';
+import { BollettinoActionsRequest, BollettinoHistoryRequest, BollettinoRequest } from '@features/ricerca-bollettini/types/bollettino-request.type';
+import { BollettinoDetailResponse, BollettinoHistoryResponse, BollettinoResponse } from '@features/ricerca-bollettini/types/bollettino-response.type';
 import { BollettinoDaFirmare } from '@models/types/bollettino-da-firmare.type';
 import { GridData } from '@models/types/grid-data.type';
 import { ListItem } from '@models/types/list-item.type';
 import { SottoTipologiaBollettino } from '@models/types/sotto-tipologia-bollettino';
 import { TipologiaBollettino } from '@models/types/tipologia-bollettino';
 
-import { HttpClient, HttpResponse } from '@angular/common/http';
+import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 
 import { environment } from 'environments/environment';
@@ -96,7 +97,15 @@ export class BollettinoHttpService {
   }
 
   getTipoAttoAssociabili(request: BaseAttiAssociabiliRequest): Observable<ListItem[]> {
-    return this.#http.post<ListItem[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/GetTipologiaAttoInBurvDDL`, { request });
+    let params = new HttpParams().append('searchType', request.attoAssociableSearchType);
+    if (request.tipoBollettinoid) {
+      params = params.append('typeId', request.tipoBollettinoid);
+    }
+    if (request.sottoTipoBollettinoid) {
+      params = params.append('subTypeId', request.sottoTipoBollettinoid);
+    }
+
+    return this.#http.get<ListItem[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/GetTipologiaAttoInBurvDDL`, { params });
   }
 
   getTrimestri(): Observable<ListItem[]> {
@@ -165,5 +174,13 @@ export class BollettinoHttpService {
 
   disassociaAtto(request: RemoveAttoAssociabileRequest): Observable<unknown> {
     return this.#http.post<unknown>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/RemoveAttoFromBollettino`, request);
+  }
+
+  updateStatus(id: number, request: BollettinoActionsRequest, action: BollettinoAction): Observable<boolean> {
+    return this.#http.put<boolean>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/${id}/actions/${action}`, request);
+  }
+
+  history(id: number, request: BollettinoHistoryRequest): Observable<BollettinoHistoryResponse[]> {
+    return this.#http.post<BollettinoHistoryResponse[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/${id}/history`, request);
   }
 }

@@ -85,14 +85,14 @@ export class BollettinoEffects {
     return this.#actions.pipe(
       ofType(BollettinoActions.saveBollettino),
       withLatestFrom(this.#store.select(selectBollettino)),
-      map(
-        ([{ saveBollettinoRequest }, details]) =>
-          ({
-            ...saveBollettinoRequest,
-            ...details,
-            trimestre: typeof details?.trimestre === 'string' ? details?.trimestre : `${details?.anno}_${details?.trimestre}`,
-          }) as SaveBollettinoRequest,
-      ),
+      map(([{ saveBollettinoRequest }, details]) => {
+        const trimestre = details && details.trimestre && typeof details?.trimestre === 'string' ? details?.trimestre : saveBollettinoRequest.trimestre;
+        return {
+          ...saveBollettinoRequest,
+          ...details,
+          trimestre,
+        } as SaveBollettinoRequest;
+      }),
       switchMap((request) =>
         this.#httpService.saveBollettino(request).pipe(map((saveBollettinoResponse) => BollettinoActions.saveBollettinoSuccess({ saveBollettinoResponse }))),
       ),
@@ -119,7 +119,7 @@ export class BollettinoEffects {
     );
   });
 
-  tipoAttoAssiciabili$ = createEffect(() => {
+  tipoAttoAssociabili$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(BollettinoActions.getTipoAttoAssociabili),
       switchMap(({ request }) =>
