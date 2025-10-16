@@ -267,7 +267,7 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
     const { publishDate, idType } = this.form!.getRawValue();
     const getNewNumeroBollettinoRequest: GetNewNumeroBollettinoRequest = {
       idTipoBollettino: Number(idType),
-      publishDate: new Date(publishDate ?? '').toISOString(),
+      publishDate: publishDate ? new Date(publishDate).toISOString() : new Date().toISOString(),
       numberBollettinoParent: Number(selected) || null,
     };
 
@@ -458,9 +458,9 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
 
     const selectedItems = { values: [...this.selectedItems.values], totalCount: this.selectedItems.totalCount } as GridData<AttoAssociabile>;
     if (this.bollettinoRequest.attoAssociableSearchType) {
-      selectedItems.values = [
-        ...selectedItems.values.filter((item) => item.bollettinoAttiAssociablesSearchType === this.bollettinoRequest.attoAssociableSearchType),
-      ];
+       selectedItems.values = [
+         ...selectedItems.values.filter((item) => item.bollettinoAttiAssociablesSearchType === this.bollettinoRequest.attoAssociableSearchType),
+       ];
       selectedItems.totalCount = selectedItems.values.length;
     }
 
