@@ -16,6 +16,7 @@ const INIT_STATE: BollettinoState = {
   ricercaBollettini: undefined,
   statiBollettino: undefined,
   bollettino: undefined,
+  actionExecuted: false,
 };
 
 export const bollettinoReducers = createReducer(
@@ -35,4 +36,7 @@ export const bollettinoReducers = createReducer(
   on(BollettinoActions.getRicercaBollettiniSuccess, (state, { ricercaBollettini }) => ({ ...state, ricercaBollettini })),
   on(BollettinoActions.resetRicercaBollettini, (state) => ({ ...state, ricercaBollettini: undefined })),
   on(BollettinoActions.getStatiBollettinoSuccess, (state, { statiBollettino }) => ({ ...state, statiBollettino })),
+  on(BollettinoActions.updateStatusSuccess, (state) => ({ ...state, actionExecuted: true })),
+  on(BollettinoActions.resetActionExecuted, (state) => ({ ...state, actionExecuted: false })),
+  on(BollettinoActions.getBollettinoHistorySuccess, (state, { history }) => ({ ...state, history })),
 );

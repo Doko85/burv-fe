@@ -79,7 +79,7 @@
                 <!-- [(ngModel)]="selectedBollettinoAssociato"
               (ngModelChange)="onBollettinoAssociatoChange($event)"> -->
                 @let bollettiniOrdinariSupplemento = bollettiniOrdinariSupplemento$ | async;
-                @for (bollettino of bollettiniOrdinariSupplemento; track bollettino) {
+                @for (bollettino of bollettiniOrdinariSupplemento; track bollettino.value) {
                   <option [value]="bollettino.value">{{ bollettino.text }}</option>
                 } @empty {
                   <option value="" disabled>Nessun bollettino ordinario disponibile</option>
@@ -121,7 +121,7 @@
               (ngModelChange)="onTrimestreChange()" -->
                 @let trimestri = trimestri$ | async;
                 @for (trimestre of trimestri; track trimestre.value) {
-                  <option [value]="trimestre.text">{{ trimestre.text }}</option>
+                  <option [value]="trimestre.value">{{ trimestre.text }}</option>
                 }
               </select>
             </div>
@@ -129,124 +129,130 @@
         </div>
       </div>
     </form>
-  }
+    @if (bollettino?.id) {
+      <div class="mt-5 border rounded p-4">
+        <h5 class="fw-bold">Associazione Atti</h5>
 
-  @if (bollettino?.id) {
-    <div class="mt-5 border rounded p-4">
-      <h5 class="fw-bold">Associazione Atti</h5>
+        <div class="btn-group mb-3" role="group">
+          <input type="radio" class="btn-check" name="parte" id="parte1" [value]="1" (click)="pt1Selected()" />
 
-      <div class="btn-group mb-3" role="group">
-        <input type="radio" class="btn-check" name="parte" id="parte1" [value]="1" (click)="pt1Selected()" />
+          <label
+            [class.btn]="true"
+            [class.btn-outline-primary]="bollettinoRequest.attoAssociableSearchType === 1"
+            [class.btn-outline-secondary]="bollettinoRequest.attoAssociableSearchType !== 1"
+            for="parte1"
+            class="rounded-pill me-2 px-4 py-2">
+            Parte I e II
+          </label>
 
-        <label
-          [class.btn]="true"
-          [class.btn-outline-primary]="bollettinoRequest.attoAssociableSearchType === 1"
-          [class.btn-outline-secondary]="bollettinoRequest.attoAssociableSearchType !== 1"
-          for="parte1"
-          class="rounded-pill me-2 px-4 py-2">
-          Parte I e II
-        </label>
+          <input type="radio" class="btn-check" name="parte" id="parte2" [value]="2" (click)="pt2Selected()" />
 
-        <input type="radio" class="btn-check" name="parte" id="parte2" [value]="2" (click)="pt2Selected()" />
-
-        <label
-          [class.btn]="true"
-          [class.btn-outline-primary]="bollettinoRequest.attoAssociableSearchType === 2"
-          [class.btn-outline-secondary]="bollettinoRequest.attoAssociableSearchType !== 2"
-          for="parte2"
-          class="rounded-pill px-4 py-2">
-          Parte III e IV
-        </label>
-      </div>
-
-      <div class="row align-items-end">
-        <div class="col-md-6">
-          <input type="text" class="form-control mb-3" placeholder="Ricerca full text degli atti associati" [(ngModel)]="searchTerm" />
+          <label
+            [class.btn]="true"
+            [class.btn-outline-primary]="bollettinoRequest.attoAssociableSearchType === 2"
+            [class.btn-outline-secondary]="bollettinoRequest.attoAssociableSearchType !== 2"
+            for="parte2"
+            class="rounded-pill px-4 py-2">
+            Parte III e IV
+          </label>
         </div>
-        <div class="col-md-4 text-end">
-          <button class="btn btn-dark" (click)="openRicercaAttiBollettino()">Ricerca Atti Associabili</button>
-        </div>
-      </div>
 
-      @if (selectedItems.totalCount) {
-        <article class="atti-table">
-          <table>
-            <thead>
-              <tr>
-                @for (col of columns; track col.propName) {
-                  <th [class.text-start]="col.propName">
-                    {{ col.label }}
-                  </th>
-                }
-              </tr>
-            </thead>
-            <tbody cdkDropList [cdkDropListData]="filteredItems" (cdkDropListDropped)="onDrop($event)">
-              @for (item of filteredItems; track item; let idx = $index) {
-                <tr cdkDrag>
+        <div class="row align-items-start">
+          <div class="col">
+            <input type="text" class="form-control" placeholder="Ricerca full text degli atti associati" [(ngModel)]="searchTerm" />
+          </div>
+          <div class="col">
+            <button class="btn btn-custom btn-outline-secondary" [style.height.rem]="2.4" (click)="openRicercaAttiBollettino()">
+              Ricerca Atti Associabili
+            </button>
+            @let orderChanged = true;
+            @if (orderChanged) {
+              <button class="btn btn-custom btn-outline-secondary ms-3" [style.height.rem]="2.4" (click)="resetOrder()">Ripristina Ordinamento Default</button>
+            }
+          </div>
+        </div>
+
+        @if (selectedItems().totalCount) {
+          <article class="atti-table">
+            <table>
+              <thead>
+                <tr>
                   @for (col of columns; track col.propName) {
-                    @if (col.propName === 'Sposta') {
-                      <td style="text-align: center">
-                        <i class="pi pi-caret-up" (click)="moveUp(idx)" title="Sposta in su"></i>
-                        <i class="pi pi-caret-down" (click)="moveDown(idx)" title="Sposta in giù"></i>
-                      </td>
-                    }
-
-                    @if (col.propName === 'Rimuovi') {
-                      <td style="text-align: center">
-                        <i class="pi pi-trash" (click)="onRemoveFile(idx)" title="Elimina"></i>
-                      </td>
-                    }
-
-                    <!-- Gestione celle normali con eventuale template -->
-                    @if (col.propName && col.propName !== 'Sposta' && col.propName !== 'Rimuovi') {
-                      <td>
-                        @if (col.template) {
-                          <ng-container *ngTemplateOutlet="col.template; context: { $implicit: item }"></ng-container>
-                        } @else {
-                          {{ getValue(item, col.propName) }}
-                        }
-                      </td>
-                    }
+                    <th [class.text-start]="col.propName">
+                      {{ col.label }}
+                    </th>
                   }
                 </tr>
-              }
-            </tbody>
-          </table>
-        </article>
-      }
+              </thead>
+              <tbody cdkDropList [cdkDropListData]="filteredItems">
+                <!-- (cdkDropListDropped)="onDrop($event)" -->
+                @for (item of filteredItems(); track item; let idx = $index) {
+                  <tr cdkDrag (dblclick)="$event.preventDefault(); openAttoDetails(item.codInternoAtto!)">
+                    @for (col of columns; track col.propName) {
+                      @if (col.propName === 'Sposta') {
+                        <td style="text-align: center">
+                          <i class="pi pi-caret-up" (click)="moveUp(idx)" title="Sposta in su"></i>
+                          <i class="pi pi-caret-down" (click)="moveDown(idx)" title="Sposta in giù"></i>
+                        </td>
+                      }
 
-      <!-- #region templates -->
-      <ng-template #dataAttoTpl let-row>
-        {{ row.dataAtto | customDate }}
-      </ng-template>
+                      @if (col.propName === 'Rimuovi' && bollettino?.statoId === 9) {
+                        <td style="text-align: center">
+                          <i class="pi pi-trash" (click)="onRemoveAct(idx, item)" title="Disassocia"></i>
+                        </td>
+                      }
 
-      <ng-template #dataInvioAttoTpl let-row>
-        {{ row.dataInvioAtto | customDate }}
-      </ng-template>
+                      <!-- Gestione celle normali con eventuale template -->
+                      @if (col.propName && col.propName !== 'Sposta' && col.propName !== 'Rimuovi') {
+                        <td>
+                          @if (col.template) {
+                            <ng-container *ngTemplateOutlet="col.template; context: { $implicit: item }"></ng-container>
+                          } @else {
+                            {{ getValue(item, col.propName) }}
+                          }
+                        </td>
+                      }
+                    }
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </article>
+        }
 
-      <ng-template #dataInsertAttoTpl let-row>
-        {{ row.dataInsertAttoTpl | customDate }}
-      </ng-template>
-      <!-- #endregion templates -->
+        <!-- #region templates -->
+        <ng-template #dataAttoTpl let-row>
+          {{ row.dataAtto | date: 'dd/MM/yyyy' }}
+        </ng-template>
+
+        <ng-template #dataInvioAttoTpl let-row>
+          {{ row.dataInvioAtto | date: 'dd/MM/yyyy' }}
+        </ng-template>
+
+        <ng-template #dataInsertAttoTpl let-row>
+          {{ row.dataInsertAttoTpl | date: 'dd/MM/yyyy' }}
+        </ng-template>
+        <!-- #endregion templates -->
+      </div>
+    }
+
+    <div class="row mt-3">
+      <div class="col-6 d-flex gap-2">
+        @if (bollettino?.id) {
+          <button class="btn btn-warning" (click)="openAnteprimaPdf()">Anteprima PDF</button>
+          <button class="btn btn-warning" (click)="openAnteprimaHtml()" disabled>Anteprima WEB</button>
+        }
+      </div>
+      <div class="col-6 d-flex justify-content-end gap-2">
+        <button class="btn btn-secondary" (click)="handleDiscard()">Annulla</button>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#confermaSalvataggioModal" [disabled]="saveDisabled()">Salva</button>
+        <!--<button class="btn btn-success">Da confermare</button>-->
+        @if (bollettino?.id && selectedItems().values.length && form.valid) {
+          <button class="btn btn-success" (click)="confirm()">Da confermare</button>
+        }
+      </div>
     </div>
   }
-
-  <div class="row mt-3">
-    <div class="col-6 d-flex gap-2">
-      @if (bollettino?.id) {
-        <button class="btn btn-warning" (click)="openAnteprimaPdf()">Anteprima pdf</button>
-        <button class="btn btn-warning" (click)="openAnteprimaHtml()">Anteprima html</button>
-      }
-    </div>
-    <div class="col-6 d-flex justify-content-end gap-2">
-      <button class="btn btn-secondary" (click)="handleDiscard()">Annulla</button>
-      <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#confermaSalvataggioModal" [disabled]="saveDisabled()">Salva</button>
-      <!--<button class="btn btn-success">Da confermare</button>-->
-      @if (bollettino?.id && selectedItems.values.length) {
-        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#confermaModal">Da confermare</button>
-      }
-    </div>
-  </div>
 
   <!-- MODALE Galleria ATTO PER BOLLETTINO -->
   <!-- @if (showGalleria) {

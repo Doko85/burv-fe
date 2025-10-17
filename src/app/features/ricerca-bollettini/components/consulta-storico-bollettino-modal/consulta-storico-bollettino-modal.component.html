@@ -4,23 +4,23 @@
       <section class="row">
         <div class="col-3">
           <label class="input-title">Responsabile</label>
-          <input type="text" class="form-control" formControlName="owner" />
+          <input type="text" class="form-control" formControlName="utente" />
         </div>
         <div class="col-3">
           <label class="input-title">Operazione</label>
-          <select formControlName="operationId" class="form-select burv-filter-select">
+          <select formControlName="operazione" class="form-select burv-filter-select">
             @let operations = operations$ | async;
-            @for (operation of operations; track operation.value) {
-              <option [value]="operation.value">{{ operation.text }}</option>
+            @for (operation of operations; track operation.id) {
+              <option [value]="operation.description">{{ operation.description }}</option>
             }
           </select>
         </div>
         <div class="col-3">
           <label class="input-title">Data Operazione</label>
-          <input type="date" class="form-control" formControlName="operationDate" />
+          <input type="date" class="form-control" formControlName="dataOperazione" />
         </div>
-        <div class="col-3 d-flex align-items-center g-3">
-          <button type="button" class="btn btn-custom btn-action" (click)="search()" title="Cerca">Filtra</button>
+        <div class="col-3 d-flex align-items-end pb-2">
+          <button type="button" class="btn btn-custom btn-action me-2" (click)="search()" title="Cerca">Filtra</button>
           <button type="button" class="btn btn-custom btn-outline-secondary" (click)="reset()">Reset</button>
         </div>
       </section>
@@ -29,9 +29,9 @@
 </section>
 
 <section>
-  @let storico = storico$ | async;
-  @if (storico) {
-    <app-table [columns]="columns" [data]="storico" [totalCount]="storico.length" elementDiscriminator="id" [pagination]="false" />
+  @let history = history$ | async;
+  @if (history) {
+    <app-table [columns]="columns" [data]="history" [totalCount]="history.length" elementDiscriminator="id" [pagination]="false" />
   }
 </section>
 
@@ -43,5 +43,14 @@
 </footer>
 
 <ng-template #dataTpl let-row>
-  {{ row.date | date: 'dd/MM/yyyy HH:mm' }}
+  {{ row.dataInserimento | date: 'dd/MM/yyyy HH:mm' }}
+</ng-template>
+<ng-template #stateTpl let-row>
+  {{ row.stato.description }}
+</ng-template>
+<ng-template #prevStateTpl let-row>
+  {{ row.statoPrecedente.description }}
+</ng-template>
+<ng-template #operationTpl let-row>
+  {{ row.operazione.description }}
 </ng-template>
