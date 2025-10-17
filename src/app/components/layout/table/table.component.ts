@@ -25,6 +25,7 @@ export class TableComponent {
   dblClickableRows = input<boolean>(false);
   labelOperazioni = input<string>('OPERAZIONI');
   pagination = input<boolean>(true);
+  footerActionsTemplate = input<TemplateRef<unknown> | null>(null);
   clickedRow = output<any>();
   dblClickedRow = output<any>();
   paginatorChange = output<Paginator>();
