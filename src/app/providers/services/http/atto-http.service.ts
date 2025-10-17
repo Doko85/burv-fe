@@ -1,5 +1,6 @@
 import { FileItem } from '@components/form/attachments/models/file';
 import { AllegatiAtto } from '@features/gestione-atto/models/allegati-atto.type';
+import { AttoDetail } from '@features/gestione-atto/models/atto-detail.type';
 import { AttoRequest } from '@features/gestione-atto/models/atto-request.type';
 import { ActHistoryRequest } from '@features/ricerca-atti/components/consulta-storico/models/act-history-request.type';
 import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
@@ -34,6 +35,10 @@ export class AttoHttpService {
 
   getCercaAtto(cercaAttoRequest: CercaAttoRequest): Observable<GridData<AttoResponse>> {
     return this.#http.post<GridData<AttoResponse>>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/GetAttiAsync`, cercaAttoRequest);
+  }
+
+  getAttoDetail(id: number): Observable<AttoDetail> {
+    return this.#http.post<AttoDetail>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/GetAttoFullDetailAsync`, id);
   }
 
   validateActsAsync(ids: number[], numBollettino: number): Observable<AttoResponse[]> {

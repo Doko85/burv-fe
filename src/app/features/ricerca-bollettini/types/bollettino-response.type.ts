@@ -1,4 +1,5 @@
 import { AttoAssociabile } from '@features/bollettino/creazione-bollettino/models/atto-associabile.type';
+import { ResponseEntity } from '@models/types/response-entity.type';
 
 export type BaseBollettinoResponse = {
   id: number;
@@ -23,6 +24,7 @@ export type BollettinoResponse = BaseBollettinoResponse & {
   // esitoInvioConservazione?: 'ok' | 'ko' | 'pending' | null | undefined;
   azioniStatoIcon: ActionByState[];
   azioniStatoDdl: ActionByState[];
+  descrizioneStatoPrecedente?: string;
 };
 
 export type BollettinoDetailResponse = BaseBollettinoResponse & {
@@ -38,4 +40,14 @@ export type ActionByState = {
   azioneDescr: string;
   helpLabelAzione?: string;
   ordine: number;
+};
+
+export type BollettinoHistoryResponse = {
+  idBurv?: number;
+  idBurvPersonale?: number;
+  stato?: ResponseEntity;
+  statoPrecedente?: ResponseEntity;
+  operazione?: ResponseEntity;
+  utente?: string;
+  dataInserimento?: Date;
 };

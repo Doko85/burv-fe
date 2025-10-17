@@ -1,4 +1,4 @@
-import { AttoAssociabile } from '@features/bollettino/creazione-bollettino/models/atto-associabile.type';
+import { AttoAssociabile, RemoveAttoAssociabileRequest } from '@features/bollettino/creazione-bollettino/models/atto-associabile.type';
 import {
   GetBollettiniAssociabiliRequest,
   GetBollettiniAssociabiliResponse,
@@ -13,8 +13,9 @@ import {
 import { SaveBollettinoRequest, SaveBollettinoResponse } from '@features/bollettino/creazione-bollettino/models/save-bollettino-models';
 import { AttiAssociabiliRequest, BaseAttiAssociabiliRequest } from '@features/bollettino/models/atti-associabili-request.type';
 import { BollettinoDaFirmareRequest } from '@features/firma/models/bollettino-da-firmare-request.type';
-import { BollettinoRequest } from '@features/ricerca-bollettini/types/bollettino-request.type';
-import { BollettinoDetailResponse, BollettinoResponse } from '@features/ricerca-bollettini/types/bollettino-response.type';
+import { BollettinoAction } from '@features/ricerca-bollettini/types/bollettino-actions.enum';
+import { BollettinoActionsRequest, BollettinoHistoryRequest, BollettinoRequest } from '@features/ricerca-bollettini/types/bollettino-request.type';
+import { BollettinoDetailResponse, BollettinoHistoryResponse, BollettinoResponse } from '@features/ricerca-bollettini/types/bollettino-response.type';
 import { BollettinoDaFirmare } from '@models/types/bollettino-da-firmare.type';
 import { GridData } from '@models/types/grid-data.type';
 import { ListItem } from '@models/types/list-item.type';
@@ -70,5 +71,14 @@ export const BollettinoActions = createActionGroup({
     PreviewHtmlByIdSuccess: props<{ response: HttpResponse<Blob> }>(),
     FirmaBollettino: props<{ id: number; alias: string; pin: string }>(),
     FirmaBollettinoSuccess: emptyProps(),
+    DisassociaAtti: props<{ request: RemoveAttoAssociabileRequest }>(),
+    DisassociaAttiSuccess: props<{ response: unknown }>(),
+    UpdateStatus: props<{ id: number; request: BollettinoActionsRequest; action: BollettinoAction }>(),
+    UpdateStatusSuccess: props<{ response: boolean }>(),
+    ResetActionExecuted: emptyProps(),
+    DeleteBollettino: props<{ id: number; request: BollettinoActionsRequest }>(),
+    DeleteBollettinoSuccess: emptyProps(),
+    GetBollettinoHistory: props<{ id: number; request: BollettinoHistoryRequest }>(),
+    GetBollettinoHistorySuccess: props<{ history: BollettinoHistoryResponse[] }>(),
   },
 });

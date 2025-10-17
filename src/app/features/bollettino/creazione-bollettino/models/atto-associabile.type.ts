@@ -28,3 +28,10 @@ export type AttoAssociabile = {
   defaultSelectedForBollettinoPersonale?: boolean;
   bollettinoAttiAssociablesSearchType?: AttiAssociabiliSearch;
 };
+
+export type RemoveAttoAssociabileRequest = {
+  idBurv: number;
+  idTipoBollettino: number;
+  idSottoTipoBollettino?: number;
+  idsAtto: number[];
+};

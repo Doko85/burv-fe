@@ -1,5 +1,6 @@
 import { FileItem } from '@components/form/attachments/models/file';
 import { AllegatiAtto } from '@features/gestione-atto/models/allegati-atto.type';
+import { AttoDetail } from '@features/gestione-atto/models/atto-detail.type';
 import { AttoRequest } from '@features/gestione-atto/models/atto-request.type';
 import { ActHistoryRequest } from '@features/ricerca-atti/components/consulta-storico/models/act-history-request.type';
 import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
@@ -19,6 +20,8 @@ export const AttoActions = createActionGroup({
   events: {
     GetCercaAtto: props<{ request: CercaAttoRequest }>(),
     GetCercaAttoSuccess: props<{ cercaAtto: GridData<AttoResponse> }>(),
+    GetAttoById: props<{ id: number }>(),
+    GetAttoByIdSuccess: props<{ atto: AttoDetail }>(),
     ResetCercaAtto: emptyProps(),
     GetTariffario: emptyProps(),
     GetTariffarioSuccess: props<{ tariffario: TariffarioGenericoAtto }>(),

@@ -4,7 +4,7 @@ import { Actions, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
 import { authGuard } from '@providers/guards/auth.guard';
 import { authorizedRolesGuard } from '@providers/guards/authorized-roles.guard';
-import { GestioneAttoHttpService } from '@providers/services/http/gestione-atto-http.service';
+import { AttoHttpService } from '@providers/services/http/atto-http.service';
 
 import { inject } from '@angular/core';
 import { ActivatedRouteSnapshot, ResolveFn, Routes } from '@angular/router';
@@ -42,7 +42,7 @@ const getTypesResolverFn: ResolveFn<ListItem[]> = () => {
 };
 
 export const getAttoByIdResolverFn: ResolveFn<AttoDetail> = (route: ActivatedRouteSnapshot) => {
-  const httpService = inject(GestioneAttoHttpService);
+  const httpService = inject(AttoHttpService);
   const id = route.paramMap.get('id');
 
   if (!id) {

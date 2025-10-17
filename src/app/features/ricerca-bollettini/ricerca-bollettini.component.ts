@@ -13,12 +13,17 @@ import { Store } from '@ngrx/store';
 import { CustomDatePipe } from '@providers/pipes/custom-date.pipe';
 import { UserSessionService } from '@providers/services/user-session.service';
 import { BollettinoActions } from '@store/actions/bollettino.actions';
-import { selectRicercaBollettini, selectStatiBollettino, selectTipologiaBollettino } from '@store/selectors/bollettino.selector';
+import {
+  selectActionExecutedBollettino,
+  selectRicercaBollettini,
+  selectStatiBollettino,
+  selectTipologiaBollettino,
+} from '@store/selectors/bollettino.selector';
 import { AppState } from '@store/states/app.state';
 
 import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, computed, inject, input, OnInit, Signal, TemplateRef, viewChild, viewChildren, ViewEncapsulation } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 
@@ -26,8 +31,9 @@ import { MenuItem } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { Menu, MenuModule } from 'primeng/menu';
-import { Observable } from 'rxjs';
+import { filter, Observable } from 'rxjs';
 
+import { ConsultaStoricoBollettinoModalComponent } from './components/consulta-storico-bollettino-modal/consulta-storico-bollettino-modal.component';
 import { PreviewBollettinoModalComponent } from './components/preview-bollettino-modal/preview-bollettino-modal.component';
 import { PreviewBollettinoConfig } from './components/preview-bollettino-modal/types/preview-bollettino-config.type';
 import { PreviewBollettinoFormat } from './components/preview-bollettino-modal/types/preview-bollettino-format.type';
@@ -35,6 +41,7 @@ import { UploadFilesBollettinoConfig } from './components/upload-files-bollettin
 import { UploadFilesBollettinoData } from './components/upload-files-bollettino-modal/types/upload-files-bollettino-form.type';
 import { UploadFilesBollettinoModalComponent } from './components/upload-files-bollettino-modal/upload-files-bollettino-modal.component';
 import { RicercaBollettiniViewService } from './services/ricerca-bollettini-view.service';
+import { BollettinoAction } from './types/bollettino-actions.enum';
 import { BollettinoRequest } from './types/bollettino-request.type';
 import { ActionByState, BollettinoResponse } from './types/bollettino-response.type';
 import { BollettinoSearchForm } from './types/bollettino-search-form.type';
@@ -89,11 +96,26 @@ export default class RicercaBollettiniComponent implements OnInit, AfterViewInit
 
   constructor() {
     this.types$ = this.#store.select(selectTipologiaBollettino);
+
+    this.#store
+      .select(selectActionExecutedBollettino)
+      .pipe(
+        filter((actionExecuted) => actionExecuted),
+        takeUntilDestroyed(),
+      )
+      .subscribe({
+        next: () => {
+          this.dialogRef?.close();
+          this.dialogRef = null;
+          this.search();
+          this.#store.dispatch(BollettinoActions.resetActionExecuted());
+        },
+      });
   }
 
   ngOnInit(): void {
-    this.#store.dispatch(BollettinoActions.getTipologiaBollettino({ idtypebollettino: null }));
     this.form = this.#viewService.getForm(this.state());
+    this.#store.dispatch(BollettinoActions.getTipologiaBollettino({ idtypebollettino: null }));
     this.#store.dispatch(BollettinoActions.getStatiBollettino());
   }
 
@@ -159,17 +181,42 @@ export default class RicercaBollettiniComponent implements OnInit, AfterViewInit
   }
 
   handleClickAction(azione: ActionByState, bollettino: BollettinoResponse): void {
-    console.log('handleClickAction', azione, bollettino);
     const actionDescr = azione.azioneDescr.toLocaleLowerCase();
+
+    if (actionDescr === 'da confermare') {
+      const data: ConfirmDialogConfig = {
+        message: 'Sei sicuro di impostare il bollettino come "Da Confermare"?',
+        confirmLabel: 'Conferma',
+        rejectLabel: 'Annulla',
+        confirm: () => {
+          console.log('Da confermare bollettino', bollettino);
+          this.#store.dispatch(
+            BollettinoActions.updateStatus({
+              id: bollettino.id,
+              request: { typeId: bollettino.tipoBollettinoId, subTypeId: bollettino.sottoTipoBollettinoId },
+              action: BollettinoAction.DaConfermare,
+            }),
+          );
+        },
+      };
+
+      this.confirm(bollettino, data);
+    }
 
     if (actionDescr === 'conferma') {
       const data: ConfirmDialogConfig = {
-        message: 'Sei sicuro di confermare il bollettino? Dopo la conferma, il Boollettino non sarà più modificabile.',
+        message: 'Sei sicuro di confermare il bollettino? Dopo la conferma, il Bollettino non sarà più modificabile.',
         confirmLabel: 'Conferma',
         rejectLabel: 'Annulla',
         confirm: () => {
           console.log('Conferma bollettino', bollettino);
-          // this.#store.dispatch(AttoActions.rejectActsAsync({ ids: atti.map((atto) => atto.idAtto) }));
+          this.#store.dispatch(
+            BollettinoActions.updateStatus({
+              id: bollettino.id,
+              request: { typeId: bollettino.tipoBollettinoId, subTypeId: bollettino.sottoTipoBollettinoId },
+              action: BollettinoAction.Conferma,
+            }),
+          );
         },
       };
 
@@ -191,7 +238,13 @@ export default class RicercaBollettiniComponent implements OnInit, AfterViewInit
         confirm: (selected: boolean | undefined) => {
           console.log('conferma azione Pubblica su Internet', bollettino);
           console.log('pubblica su internet selection value', selected);
-          // this.#store.dispatch(AttoActions.rejectActsAsync({ ids: atti.map((atto) => atto.idAtto) }));
+          this.#store.dispatch(
+            BollettinoActions.updateStatus({
+              id: bollettino.id,
+              request: { typeId: bollettino.tipoBollettinoId, subTypeId: bollettino.sottoTipoBollettinoId },
+              action: BollettinoAction.Pubblica,
+            }),
+          );
         },
       };
 
@@ -206,21 +259,49 @@ export default class RicercaBollettiniComponent implements OnInit, AfterViewInit
   handleChangeAction(azione: ActionByState, bollettino: BollettinoResponse): void {
     switch (azione.azioneDescr) {
       case 'Consulta Storico': {
+        this.dialogRef = this.#dialogService.open(ConsultaStoricoBollettinoModalComponent, {
+          inputValues: { bollettino },
+          header: 'Consulta Storico Bollettino',
+          width: '70%',
+          modal: true,
+        });
         break;
       }
 
       case 'Elimina': {
+        const data = {
+          // bind property previousState when available
+          message: `Sei sicuro di voler eliminare il Bollettino? Questa azione non è reversibile.`,
+          confirmLabel: 'Elimina',
+          rejectLabel: 'Annulla',
+          confirm: () => {
+            this.#store.dispatch(
+              BollettinoActions.deleteBollettino({
+                id: bollettino.id,
+                request: { typeId: bollettino.tipoBollettinoId, subTypeId: bollettino.sottoTipoBollettinoId },
+              }),
+            );
+          },
+        };
+
+        this.confirm(bollettino, data);
         break;
       }
 
       case 'Rivedi': {
         const data = {
           // bind property previousState when available
-          message: `Sei sicuro di voler riportare il Bollettino allo stato precedente – ${'nome stato'} -? Questa azione annullerà eventuali progressi fatti."`,
+          message: `Sei sicuro di voler riportare il Bollettino allo stato precedente – ${bollettino.descrizioneStatoPrecedente} -? Questa azione annullerà eventuali progressi fatti.`,
           confirmLabel: 'Riporta allo stato precedente',
           rejectLabel: 'Annulla',
           confirm: () => {
-            console.log('conferma azione Rivedi', bollettino);
+            this.#store.dispatch(
+              BollettinoActions.updateStatus({
+                id: bollettino.id,
+                request: { typeId: bollettino.tipoBollettinoId, subTypeId: bollettino.sottoTipoBollettinoId },
+                action: BollettinoAction.Rivedi,
+              }),
+            );
           },
         };
 
@@ -229,6 +310,10 @@ export default class RicercaBollettiniComponent implements OnInit, AfterViewInit
       }
       case 'Report': {
         this.#store.dispatch(BollettinoActions.reportExcel({ id: bollettino.id }));
+        break;
+      }
+      case 'Upload file': {
+        this.uploadFiles(bollettino);
         break;
       }
     }
