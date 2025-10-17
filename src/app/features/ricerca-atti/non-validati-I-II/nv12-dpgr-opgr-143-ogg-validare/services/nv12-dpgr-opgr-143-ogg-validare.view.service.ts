@@ -18,7 +18,8 @@ export class Nv12DpgrOpgr143OggValidareViewService {
   getEmptyForm(): FormGroup {
     return new FormGroup({
       numAtto: new FormControl(),
-      dataAtto: new FormControl(),
+      dataAttoDa: new FormControl(),
+      dataAttoA: new FormControl(),
       idAtto: new FormControl(),
     });
   }

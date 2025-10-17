@@ -54,15 +54,17 @@ export default class V12ValidatiComponent extends BaseRicercaComponent implement
   }
 
   override setRequest(): CercaAttoRequest {
-    const { idStruttura, idAtto, tipologia: attoType, dataAtto, dataInvioAtto, oggetto, numAtto } = this.form.getRawValue();
+    const { idStruttura, idAtto, tipologia: attoType, dataAttoDa, dataAttoA, dataInvioAttoDa, dataInvioAttoA, oggetto, numAtto } = this.form.getRawValue();
     this.attoRequest = {
       attoSearchType: this.attoSearchType,
       attoType: attoType ?? undefined,
       strutturaCode: idStruttura ?? undefined,
       idAtto: idAtto ?? undefined,
       oggetto: oggetto ?? undefined,
-      dataAtto: dataAtto ?? undefined,
-      dataInvioAtto: dataInvioAtto ?? undefined,
+      dataAttoDa: dataAttoDa ?? undefined,
+      dataAttoA: dataAttoA ?? undefined,
+      dataInvioAttoDa: dataInvioAttoDa ?? undefined,
+      dataInvioAttoA: dataInvioAttoA ?? undefined,
       numAtto: numAtto ?? undefined,
       ...this.pagingFilter,
     };

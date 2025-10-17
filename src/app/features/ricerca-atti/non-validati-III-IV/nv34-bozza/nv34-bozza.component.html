@@ -23,11 +23,11 @@
               </select>
             </div>
           } @else if (isInserzionista) {
-            <div class="col-md-3">
+            <div class="col-md-4">
               <label class="input-title">Codice Interno</label>
               <input type="text" class="form-control" formControlName="idAtto" />
             </div>
-            <div class="col-md-3">
+            <div class="col-md-4">
               <label class="input-title">Tipologia</label>
               <select formControlName="tipologia" class="form-select burv-filter-select">
                 @for (tipologia of attoTypes; track tipologia.value) {
@@ -35,13 +35,17 @@
                 }
               </select>
             </div>
-            <div class="col-md-3">
+            <div class="col-md-4">
               <label class="input-title">Numero Atto</label>
               <input type="text" class="form-control" formControlName="numAtto" />
             </div>
-            <div class="col-md-3">
-              <label class="input-title">Data Atto</label>
-              <input type="date" class="form-control" formControlName="dataAtto" />
+            <div class="col-md-4">
+              <label class="input-title">Data Atto Da</label>
+              <input type="date" class="form-control" formControlName="dataAttoDa" />
+            </div>
+            <div class="col-md-4">
+              <label class="input-title">Data Atto a</label>
+              <input type="date" class="form-control" formControlName="dataAttoA" />
             </div>
           }
         </div>

@@ -22,7 +22,8 @@ export class InserzionistaRifiutatiViewService {
       idAtto: new FormControl<number | null>(null),
       tipologia: new FormControl<number | null>(null),
       numAtto: new FormControl<number | null>(null),
-      dataAtto: new FormControl<Date | null>(null),
+      dataAttoDa: new FormControl(),
+      dataAttoA: new FormControl(),
     });
   }
 }

@@ -46,7 +46,8 @@ export default class Nv12BozzaComponent extends BaseRicercaComponent implements 
     this.attoRequest = {
       attoSearchType: this.attoSearchType,
       numAtto: this.form.get('numAtto')?.value,
-      dataAtto: this.form.get('dataAtto')?.value,
+      dataAttoDa: this.form.get('dataAttoDa')?.value,
+      dataAttoA: this.form.get('dataAttoA')?.value,
       idAtto: this.form.get('idAtto')?.value,
       ...this.pagingFilter,
     };

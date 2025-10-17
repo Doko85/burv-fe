@@ -21,7 +21,8 @@ export class Nv12DpgrOpgr143ViewService {
       struttura: new FormControl(),
       tipologia: new FormControl(),
       oggetto: new FormControl(),
-      dataAtto: new FormControl(),
+      dataAttoDa: new FormControl(),
+      dataAttoA: new FormControl(),
       numAtto: new FormControl(),
     });
   }

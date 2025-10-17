@@ -27,8 +27,10 @@ export class V34VediTuttiViewService {
       enteInserzionistaCode: new FormControl(),
       idStato: new FormControl<number | null>(null),
       oggetto: new FormControl<string | null>(null),
-      dataAtto: new FormControl<Date | null>(null),
-      dataInvioAtto: new FormControl<Date | null>(null),
+      dataAttoDa: new FormControl(),
+      dataAttoA: new FormControl(),
+      dataInvioAttoDa: new FormControl(),
+      dataInvioAttoA: new FormControl(),
       numAtto: new FormControl<number | null>(null),
     });
   }

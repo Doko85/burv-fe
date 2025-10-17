@@ -25,7 +25,8 @@ export class InserzionistaVediTuttiViewService {
       tipologia: new FormControl(),
       stato: new FormControl(),
       oggetto: new FormControl(),
-      dataAtto: new FormControl(),
+      dataAttoDa: new FormControl(),
+      dataAttoA: new FormControl(),
       struttura: new FormControl(),
       numAtto: new FormControl(),
     });

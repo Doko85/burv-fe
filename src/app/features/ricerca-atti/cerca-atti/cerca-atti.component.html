@@ -46,29 +46,37 @@
               aria-labelledby="advancedSearchHeading">
               <div class="accordion-body">
                 <div class="row p-0-5">
-                  <div class="col-md-4">
+                  <div class="col-md-3">
                     <label class="input-title">Oggetto</label>
                     <input type="text" class="form-control" formControlName="oggetto" />
                   </div>
-                  <div class="col-md-4">
+                  <div class="col-md-3">
                     <label class="input-title">Numero Atto</label>
                     <input type="text" class="form-control" formControlName="numAtto" />
                   </div>
-                  <div class="col-md-4">
-                    <label class="input-title">Data Atto</label>
-                    <input type="date" class="form-control" formControlName="dataAtto" />
-                  </div>
-                  <div class="col-md-4">
+                  <div class="col-md-3">
                     <label class="input-title">Struttura</label>
                     <app-struttura-autocomplete context="struttura_code" formControlName="strutturaCode" />
                   </div>
-                  <div class="col-md-4">
+                  <div class="col-md-3">
                     <label class="input-title">Ente Inserzionista</label>
                     <app-ente-autocomplete context="enteInserzionistaCode" formControlName="enteInserzionistaCode" />
                   </div>
-                  <div class="col-md-4">
-                    <label class="input-title">Data invio Atto</label>
-                    <input type="date" class="form-control" formControlName="dataInvioAtto" />
+                  <div class="col-md-3">
+                    <label class="input-title">Data Atto Da</label>
+                    <input type="date" class="form-control" formControlName="dataAttoDa" />
+                  </div>
+                  <div class="col-md-3">
+                    <label class="input-title">Data Atto a</label>
+                    <input type="date" class="form-control" formControlName="dataAttoA" />
+                  </div>
+                  <div class="col-md-3">
+                    <label class="input-title">Data Invio Atto Da</label>
+                    <input type="date" class="form-control" formControlName="dataInvioAttoDa" />
+                  </div>
+                  <div class="col-md-3">
+                    <label class="input-title">Data Invio Atto A</label>
+                    <input type="date" class="form-control" formControlName="dataInvioAttoA" />
                   </div>
                 </div>
               </div>

@@ -40,7 +40,8 @@ export class Nv34BozzaViewService {
       form.addControl('idEnteInserzionista', new FormControl<number | null>(null));
     } else {
       form.addControl('numAtto', new FormControl<number | null>(null));
-      form.addControl('dataAtto', new FormControl<Date | null>(null));
+      form.addControl('dataAttoDa', new FormControl<Date | null>(null));
+      form.addControl('dataAttoA', new FormControl<Date | null>(null));
     }
 
     return form;

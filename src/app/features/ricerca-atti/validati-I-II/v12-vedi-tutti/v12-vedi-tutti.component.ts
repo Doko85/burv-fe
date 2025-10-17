@@ -63,15 +63,28 @@ export default class V12VediTuttiComponent extends BaseRicercaComponent implemen
   }
 
   override setRequest(): CercaAttoRequest {
-    const { idAtto, tipologia: attoType, dataAtto, dataInvioAtto, oggetto, numAtto, strutturaCode, stato: idStato } = this.form.getRawValue();
+    const {
+      idAtto,
+      tipologia: attoType,
+      dataAttoDa,
+      dataAttoA,
+      dataInvioAttoDa,
+      dataInvioAttoA,
+      oggetto,
+      numAtto,
+      strutturaCode,
+      stato: idStato,
+    } = this.form.getRawValue();
     this.attoRequest = {
       attoSearchType: this.attoSearchType,
       attoType: attoType ?? undefined,
       strutturaCode: strutturaCode ?? undefined,
       idAtto: idAtto ?? undefined,
       oggetto: oggetto ?? undefined,
-      dataAtto: dataAtto ?? undefined,
-      dataInvioAtto: dataInvioAtto ?? undefined,
+      dataAttoDa: dataAttoDa ?? undefined,
+      dataAttoA: dataAttoA ?? undefined,
+      dataInvioAttoDa: dataInvioAttoDa ?? undefined,
+      dataInvioAttoA: dataInvioAttoA ?? undefined,
       numAtto: numAtto ?? undefined,
       idStato: idStato ?? undefined,
       ...this.pagingFilter,
