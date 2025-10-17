@@ -34,6 +34,7 @@
       [data]="cercaAtto.values"
       [totalCount]="cercaAtto.totalCount"
       [actionsTemplate]="actionsTemplate"
+      [footerActionsTemplate]="footerTemplate"
       [selectable]="userSessionService.userHasFunctionalities(['Azione_Atto_AssociaAlPersonale', 'Azione_Atto_Valida_Massivo', 'Azione_Atto_Elimina_Massivo'])"
       elementDiscriminator="idAtto"
       [dblClickableRows]="userSessionService.userHasFunctionalities(['Azione_Atto_Modifica'])"
@@ -42,37 +43,39 @@
   }
 </section>
 
-<footer>
-  <section class="action-groups">
-    <button
-      type="button"
-      *appHasFunctionality="'Azione_Atto_Valida_Massivo'"
-      class="btn btn-custom btn-action"
-      (click)="validateMany()"
-      [disabled]="!selectedItems.length"
-      title="Valida">
-      Valida
-    </button>
-    <button
-      type="button"
-      *appHasFunctionality="'Azione_Atto_AssociaAlPersonale'"
-      class="btn btn-custom btn-action"
-      (click)="toggleAttachableStatus()"
-      [disabled]="!selectedItems.length"
-      title="Associabili a BURV Pers">
-      Associabili a BURV Pers
-    </button>
-    <button
-      type="button"
-      *appHasFunctionality="'Azione_Atto_Elimina_Massivo'"
-      class="btn btn-custom btn-outline-secondary"
-      (click)="removeMany()"
-      [disabled]="!selectedItems.length && disable_deleted"
-      title="Elimina">
-      Elimina
-    </button>
-  </section>
-</footer>
+<ng-template #footerTemplate>
+  <footer>
+    <section class="action-groups">
+      <button
+        type="button"
+        *appHasFunctionality="'Azione_Atto_Valida_Massivo'"
+        class="btn btn-custom btn-action"
+        (click)="validateMany()"
+        [disabled]="!selectedItems.length"
+        title="Valida">
+        Valida
+      </button>
+      <button
+        type="button"
+        *appHasFunctionality="'Azione_Atto_AssociaAlPersonale'"
+        class="btn btn-custom btn-action"
+        (click)="toggleAttachableStatus()"
+        [disabled]="!selectedItems.length"
+        title="Associabili a BURV Pers">
+        Associabili a BURV Pers
+      </button>
+      <button
+        type="button"
+        *appHasFunctionality="'Azione_Atto_Elimina_Massivo'"
+        class="btn btn-custom btn-outline-secondary"
+        (click)="removeMany()"
+        [disabled]="!selectedItems.length && disable_deleted"
+        title="Elimina">
+        Elimina
+      </button>
+    </section>
+  </footer>
+</ng-template>
 
 <!-- #region templates -->
 <ng-template #dataAttoTpl let-row>
@@ -97,6 +100,19 @@
     <li class="p-1" *appHasFunctionality="'Azione_Atto_Valida'">
       <i class="pi pi-file-check" title="Valida" (click)="$event.stopPropagation(); validateMany(row)"></i>
     </li>
+
+    @if (row.canReject) {
+      @if (row.isInserzionista) {
+        <li class="p-1" *appHasFunctionality="'Azione_Atto_Rifiuta'">
+          <i class="pi pi-times-circle" title="Rifiuta" (click)="$event.stopPropagation(); rejectItem(row)"></i>
+        </li>
+      } @else {
+        <li class="p-1" *appHasFunctionality="'Azione_Atto_Rifiuta'">
+          <i class="pi pi-times-circle" title="Rifiuta" (click)="$event.stopPropagation(); rejectMany(row)"></i>
+        </li>
+      }
+    }
+
     @if (row.canDelete) {
       <li class="p-1" *appHasFunctionality="'Azione_Atto_Elimina'">
         <i class="pi pi-trash" title="Elimina" (click)="$event.stopPropagation(); remove(row)"></i>

@@ -93,6 +93,7 @@ export default class InserimentoAttoComponent implements OnInit {
   types = input.required<ListItem[]>();
   attoDetail? = input<AttoDetail>();
   data = input<{ tipo_atto: ListItem } | undefined>();
+  popupMode = input<boolean>(false);
 
   readonly #viewService = inject(GestioneAttoViewService);
   readonly #destroyRef = inject(DestroyRef);
@@ -365,6 +366,12 @@ export default class InserimentoAttoComponent implements OnInit {
           // TO DO => passare bollettino al servizio per la validazione
           // atto.fk = numBollettino;
           console.log('Valida e Associa atto al bollettino', numBollettino);
+
+          //Salvo prima per seguire la logica corrretta
+          /*const atto = this.getAttoRequest() as AttoRequest;
+          this.#store.dispatch(GestioneAttoActions.saveAtto({ atto_request: atto as AttoRequest, attachments: this.fileItems, action: 'save' }));*/
+
+          //Salvo prima per seguire la logica corrretta
           this.#store.dispatch(GestioneAttoActions.saveAtto({ atto_request: attoRequest, attachments: this.fileItems, action: 'validate' }));
           this.dialogRef?.close();
         },
@@ -498,21 +505,26 @@ export default class InserimentoAttoComponent implements OnInit {
   }
 
   async openSendValidate(nextStatus: number) {
+    console.log('OpenSendValidate');
     this.#store.dispatch(GestioneAttoActions.checkActNumberIsValid({ act_number_valid: false }));
     if (!(await this.handlePartIII_IVDialogMessages())) {
       return;
     }
+
     const attoRequest = this.getAttoRequest(nextStatus) as AttoRequest;
     this.#store.dispatch(GestioneAttoActions.checkActNumber({ atto_request: attoRequest, attachments: this.fileItems }));
+    console.log('Fine OpenSendValidate');
   }
 
   async validate() {
+    console.log('Validate');
     this.#store.dispatch(GestioneAttoActions.checkActNumberIsValid({ act_number_valid: false }));
     if (!(await this.handlePartIII_IVDialogMessages())) {
       return;
     }
     const attoRequest = this.getAttoRequest(5) as AttoRequest;
     this.#store.dispatch(GestioneAttoActions.checkActNumber({ atto_request: attoRequest, attachments: this.fileItems }));
+    console.log('Fine Validate');
   }
 
   send(): void {

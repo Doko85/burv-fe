@@ -1,3 +1,4 @@
+import { BollettinoHistoryResponse } from '@features/ricerca-bollettini/types/bollettino-response.type';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { DownloadService } from '@providers/services/download.service';
 import { BollettinoHttpService } from '@providers/services/http/bollettino-http.service';
@@ -83,6 +84,43 @@ export class BollettinoActionsEffects {
             return AttoActions.setActionExecuted({ actionExecuted: true });
           }),
         ),
+      ),
+    );
+  });
+
+  disassociaAtti$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(BollettinoActions.disassociaAtti),
+      switchMap(({ request }) =>
+        this.#httpService.disassociaAtto(request).pipe(
+          map((response: unknown) => {
+            this.#notificationService.addNotification('Atto disassociato con successo');
+            return BollettinoActions.disassociaAttiSuccess({ response });
+          }),
+        ),
+      ),
+    );
+  });
+
+  updateStatus$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(BollettinoActions.updateStatus),
+      switchMap(({ id, request, action }) =>
+        this.#httpService.updateStatus(id, request, action).pipe(
+          map((response: boolean) => {
+            this.#notificationService.addNotification('Stato bollettino aggiornato con successo');
+            return BollettinoActions.updateStatusSuccess({ response });
+          }),
+        ),
+      ),
+    );
+  });
+
+  history$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(BollettinoActions.getBollettinoHistory),
+      switchMap(({ id, request }) =>
+        this.#httpService.history(id, request).pipe(map((history: BollettinoHistoryResponse[]) => BollettinoActions.getBollettinoHistorySuccess({ history }))),
       ),
     );
   });

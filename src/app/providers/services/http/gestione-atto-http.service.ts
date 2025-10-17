@@ -1,7 +1,6 @@
 import { FileItem } from '@components/form/attachments/models/file';
 import { ATTO_INTEGRALE } from '@data/atto-integrale';
 import { ActCheckNumberDate } from '@features/gestione-atto/models/act-check-num-date';
-import { AttoDetail } from '@features/gestione-atto/models/atto-detail.type';
 import { AttoRequest } from '@features/gestione-atto/models/atto-request.type';
 import { AzioneFormureRequest } from '@features/gestione-atto/models/azione-formule-request-type';
 import { CodiceFatturazioneFilter } from '@features/gestione-atto/models/codice-fatturazione-filter.type';
@@ -58,10 +57,6 @@ export class GestioneAttoHttpService {
 
   getFormule(request: AzioneFormureRequest): Observable<DefaultField[]> {
     return this.#http.post<DefaultField[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/GetDefaultFieldByTipoAtto`, request);
-  }
-
-  getAttoDetail(idAtto: number): Observable<AttoDetail> {
-    return this.#http.post<AttoDetail>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Atti/GetAttoFullDetailAsync`, idAtto);
   }
 
   getStrutture(idTipoAtto_DefaultStructure?: number, filter?: string): Observable<ListItem[]> {
