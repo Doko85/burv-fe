@@ -30,7 +30,8 @@
         <article class="form-group">
           <h6 appRequiredAsterisk="oggetto">Oggetto</h6>
           <app-reset-field (changed)="resetField.emit($event)" fieldName="oggetto" [fieldsToReset]="fieldsToReset()" />
-          <app-ckeditor4-wrapper [form]="form()" fieldName="oggetto" [wordcountConfig]="wordcountConfigOggetto()" />
+          <app-ckeditor4-wrapper [form]="form()" fieldName="oggetto" />
+          <!-- [wordcountConfig]="wordcountConfigOggetto()" -->
         </article>
       </section>
       <section class="col-6">

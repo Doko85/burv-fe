@@ -530,6 +530,7 @@ export class GestioneAttoViewService {
     request.dsEmail = atto.indirizzo_email;
     request.split_payment = atto.split_payment;
     request.lst_elencoAllegati = fileItems;
+    request.codStruttura = atto.struttura_code;
     return request;
   }
 
@@ -549,6 +550,7 @@ export class GestioneAttoViewService {
     request.numDetermina = atto.numero_determina;
     request.dtDataDetermina = atto.data_determina;
     request.fkModalitaPagamento = atto.tipo_pagamento;
+    request.codStruttura = atto.struttura_code;
     request.deTesto = atto.testo;
     request.dsOggetto = atto.oggetto;
     request.dsSottoscrivente = atto.dsSottoscrivente;
@@ -730,6 +732,7 @@ export class GestioneAttoViewService {
       numero_telefono: new FormControl<string | null>(data?.nuM_TELEFONO ?? ''),
       indirizzo_email: new FormControl<string | null>(data?.dS_EMAIL ?? ''),
       split_payment: new FormControl<boolean | null>(data?.split_payment ?? null, { nonNullable: true, validators: [Validators.required] }),
+      struttura_code: new FormControl<string>(data?.coD_STRUTTURA ?? ''),
     });
   }
 
@@ -745,6 +748,7 @@ export class GestioneAttoViewService {
       note_ou: new FormControl<string | null>(data?.notE_OU ?? null),
       cig: new FormControl<string | null>(data?.cig ?? null),
       cup: new FormControl<string | null>(data?.cup ?? null),
+      struttura_code: new FormControl<string>(data?.coD_STRUTTURA ?? ''),
       numero_determina: new FormControl<number | null>(data?.nuM_DETERMINA ?? null),
       data_determina: new FormControl<string | null>(data?.dT_DATA_DETERMINA ? (data?.dT_DATA_DETERMINA?.toString().substring(0, 10) ?? null) : null),
       tipo_pagamento: new FormControl<number | undefined>(data?.fk_modalitaPagamento, { nonNullable: true, validators: [Validators.required] }),

@@ -88,13 +88,13 @@
       [data]="cercaAtto.values"
       [totalCount]="cercaAtto.totalCount"
       [actionsTemplate]="actionsTemplate"
-      [selectable]="userSessionService.userHasFunctionalities(['Azione_Atto_Valida_Massivo'])"
       elementDiscriminator="idAtto"
       [dblClickableRows]="userSessionService.userHasFunctionalities(['Azione_Atto_Modifica'])"
       (dblClickedRow)="edit($event)"
       (paginatorChange)="onPageChanged($event)" />
   }
 </section>
+<!--       [selectable]="userSessionService.userHasFunctionalities(['Azione_Atto_Valida_Massivo'])"  -->
 
 <!-- #region templates -->
 <ng-template #dataAttoTpl let-row>

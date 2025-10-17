@@ -38,6 +38,7 @@
       [data]="cercaAtto.values"
       [totalCount]="cercaAtto.totalCount"
       [actionsTemplate]="actionsTemplate"
+      [footerActionsTemplate]="footerTemplate"
       [selectable]="userSessionService.userHasFunctionalities(['Azione_Atto_Valida_Massivo', 'Azione_Atto_Rifiuta_Massivo'])"
       elementDiscriminator="idAtto"
       [dblClickableRows]="userSessionService.userHasFunctionalities(['Azione_Atto_Modifica'])"
@@ -46,19 +47,21 @@
   }
 </section>
 
-<footer>
-  <section class="action-groups">
-    <button
-      type="button"
-      *appHasFunctionality="'Azione_Atto_Valida_Massivo'"
-      class="btn btn-custom btn-action"
-      (click)="validateMany()"
-      [disabled]="!selectedItems.length"
-      title="Valida">
-      Valida
-    </button>
-  </section>
-</footer>
+<ng-template #footerTemplate>
+  <footer>
+    <section class="action-groups">
+      <button
+        type="button"
+        *appHasFunctionality="'Azione_Atto_Valida_Massivo'"
+        class="btn btn-custom btn-action"
+        (click)="validateMany()"
+        [disabled]="!selectedItems.length"
+        title="Valida">
+        Valida
+      </button>
+    </section>
+  </footer>
+</ng-template>
 
 <!-- #region templates -->
 <ng-template #dataInvioAttoTpl let-row>

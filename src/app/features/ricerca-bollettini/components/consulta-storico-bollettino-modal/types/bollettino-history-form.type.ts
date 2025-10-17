@@ -1,7 +1,7 @@
 import { FormControl } from '@angular/forms';
 
 export type BollettinoHistoryForm = {
-  owner: FormControl<string | null>;
-  operationId: FormControl<number | null>;
-  operationDate: FormControl<Date | null>;
+  utente: FormControl<string | null>;
+  operazione: FormControl<string | null>;
+  dataOperazione: FormControl<Date | null>;
 };
