@@ -7,6 +7,6 @@ export type V12VediTuttiForm = {
   oggetto: FormControl<string | null>;
   dataAtto: FormControl<Date | null>;
   dataInvioAtto: FormControl<Date | null>;
-  idStruttura: FormControl<number | null>;
+  strutturaCode?: FormControl<number | null>;
   numAtto: FormControl<number | null>;
 };

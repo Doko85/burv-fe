@@ -23,7 +23,7 @@ export class V12VediTuttiViewService {
   getEmptyForm(): FormGroup<V12VediTuttiForm> {
     return new FormGroup<V12VediTuttiForm>({
       idAtto: new FormControl<number | null>(null),
-      idStruttura: new FormControl<number | null>(null),
+      strutturaCode: new FormControl(),
       tipologia: new FormControl<number | null>(null),
       oggetto: new FormControl<string | null>(null),
       dataAtto: new FormControl<Date | null>(null),

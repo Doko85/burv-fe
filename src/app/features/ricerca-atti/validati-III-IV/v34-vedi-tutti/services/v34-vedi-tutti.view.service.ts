@@ -24,7 +24,7 @@ export class V34VediTuttiViewService {
     return new FormGroup<V34VediTuttiForm>({
       idAtto: new FormControl<number | null>(null),
       tipologia: new FormControl<number | null>(null),
-      idEnteInserzionista: new FormControl<number | null>(null),
+      enteInserzionistaCode: new FormControl(),
       idStato: new FormControl<number | null>(null),
       oggetto: new FormControl<string | null>(null),
       dataAtto: new FormControl<Date | null>(null),
