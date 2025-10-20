@@ -124,4 +124,40 @@ export class BollettinoActionsEffects {
       ),
     );
   });
+
+  associaAtti$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(BollettinoActions.associaAtti),
+      switchMap(({ idBurv, idsAtti, idSubType, idType }) =>
+        this.#httpService.associaAtti(idBurv, idType, idSubType, idsAtti).pipe(
+          switchMap(() =>
+            this.#httpService.getAttiAssociati(idBurv, idType, idSubType).pipe(
+              map((atti) => {
+                this.#notificationService.addNotification('Atti associati con successo');
+                return BollettinoActions.associaAttiSuccess({ atti });
+              }),
+            ),
+          ),
+        ),
+      ),
+    );
+  });
+
+  reorderAtti$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(BollettinoActions.reorderAtti),
+      switchMap(({ idBurv, idType, idSubType, atti }) =>
+        this.#httpService.reorderAtti(idBurv, idType, idSubType, atti).pipe(
+          switchMap(() =>
+            this.#httpService.getAttiAssociati(idBurv, idType, idSubType).pipe(
+              map((response) => {
+                this.#notificationService.addNotification('Atti associati con successo');
+                return BollettinoActions.associaAttiSuccess({ atti: response });
+              }),
+            ),
+          ),
+        ),
+      ),
+    );
+  });
 }

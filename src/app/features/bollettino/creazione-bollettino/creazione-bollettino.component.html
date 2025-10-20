@@ -161,7 +161,7 @@
           </div>
         </div>
 
-        @if (selectedItems().totalCount) {
+        @if (attiAssociati().length) {
           <article class="atti-table">
             <table>
               <thead>
@@ -173,9 +173,8 @@
                   }
                 </tr>
               </thead>
-              <tbody cdkDropList [cdkDropListData]="filteredItems">
-                <!-- (cdkDropListDropped)="onDrop($event)" -->
-                @for (item of filteredItems(); track item; let idx = $index) {
+              <tbody cdkDropList [cdkDropListData]="attiService.filteredAtti()" (cdkDropListDropped)="onDrop($event)">
+                @for (item of attiService.filteredAtti(); track item; let idx = $index) {
                   @let first = $first;
                   @let last = $last;
                   <tr cdkDrag (dblclick)="$event.preventDefault(); openAttoDetails(item.codInternoAtto!)">
@@ -241,34 +240,12 @@
       <div class="col-6 d-flex justify-content-end gap-2">
         <button class="btn btn-secondary" (click)="handleDiscard()">Annulla</button>
         <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#confermaSalvataggioModal" [disabled]="saveDisabled()">Salva</button>
-        <!--<button class="btn btn-success">Da confermare</button>-->
-        @if (bollettino()?.id && selectedItems().values.length && form()?.valid) {
+        @if (bollettino()?.id && attiAssociati().length && form()?.valid) {
           <button class="btn btn-success" (click)="confirm()">Da confermare</button>
         }
       </div>
     </div>
   }
-
-  <!-- MODALE Galleria ATTO PER BOLLETTINO -->
-  <!-- @if (showGalleria) {
-    <div
-      class="modal fade show d-block d-flex align-items-center justify-content-center"
-      tabindex="-1"
-      style="background-color: rgba(0, 0, 0, 0.5); z-index: 1050; height: 100vh">
-      <div class="modal-dialog" style="width: 90vw; height: 90vh; max-width: none">
-        <div class="modal-content border-0 rounded-3 shadow" style="height: 100%">
-          <div class="modal-header">
-            <button type="button" class="btn-close" (click)="closeGalleria()" aria-label="Chiudi"></button>
-          </div>
-
-          <div class="modal-body p-0" style="overflow-y: auto; height: calc(100% - 58px)">
-            <app-galleria-bollettino (chiudi)="closeGalleria()" />
-          </div>
-        </div>
-      </div>
-    </div>
-  } -->
-  <!-- Fine modale galleria -->
 
   <div class="modal fade modal-conferma-salvataggio" id="confermaSalvataggioModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">

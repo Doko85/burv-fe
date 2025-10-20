@@ -35,3 +35,8 @@ export type RemoveAttoAssociabileRequest = {
   idSottoTipoBollettino?: number;
   idsAtto: number[];
 };
+
+export type AttoAssociato = {
+  idAtto: number;
+  order: number;
+};

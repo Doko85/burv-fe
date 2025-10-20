@@ -8,7 +8,7 @@ import { DatePipe } from '@angular/common';
 import { Component, computed, inject, input, output, TemplateRef, viewChild } from '@angular/core';
 
 import { AttoAssociabile } from '../../models/atto-associabile.type';
-import { CreazioneBollettinoViewService } from '../../services/creazione-bolletino-view.service';
+import { CreazioneBollettinoViewService } from '../../services/creazione-bollettino-view.service';
 
 @Component({
   selector: 'app-bollettino-atti-table',
