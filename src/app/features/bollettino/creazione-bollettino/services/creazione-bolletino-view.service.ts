@@ -4,7 +4,7 @@ import { AttiAssociabiliSearch } from '@features/bollettino/models/atti-associab
 import { BollettinoDetailResponse } from '@features/ricerca-bollettini/types/bollettino-response.type';
 
 import { Injectable, TemplateRef } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { AbstractControl, FormControl, FormGroup, Validators } from '@angular/forms';
 
 import { BollettinoFormControls, BollettinoFormGroup } from '../models/bollettino-form.type';
 import { GetCopertinaResponse } from '../models/get-copertina-models';
@@ -44,33 +44,37 @@ export class CreazioneBollettinoViewService {
     ];
   }
 
-  bollettinoForm(bollettino?: BollettinoDetailResponse): FormGroup<BollettinoFormControls> {
-    const publishDate = bollettino?.dataPubblicazione.toString().substring(0, 10) ?? null;
-    const idTypeCopertinaValidators = bollettino?.id ? [Validators.required] : [];
+  bollettinoForm(): FormGroup<BollettinoFormControls> {
     const form = new FormGroup<BollettinoFormControls>({
-      idBurv: new FormControl<number | null>(bollettino?.id ?? null),
-      publishDate: new FormControl<string | null>(publishDate, { validators: [Validators.required] }),
-      idType: new FormControl<number | null>(bollettino?.tipoBollettinoId ?? null, { validators: [Validators.required] }),
-      descrbollettino: new FormControl<string | null>(bollettino?.descrizioneBollettino ?? null),
-      idTypeCopertina: new FormControl<number | null>(bollettino?.tipoCopertinaId ?? null, { validators: [...idTypeCopertinaValidators] }),
-      numburv: new FormControl<string | null>({ value: bollettino?.numero ?? null, disabled: true }),
+      idBurv: new FormControl<number | null>(null),
+      publishDate: new FormControl<string | null>(null, { validators: [Validators.required] }),
+      idType: new FormControl<number | null>(null, { validators: [Validators.required] }),
+      idSubType: new FormControl<number | null>(null),
+      numberBurvParent: new FormControl<string | null>(null),
+      trimestre: new FormControl<string | null>({ value: null, disabled: true }),
+      descrbollettino: new FormControl<string | null>(null),
+      idTypeCopertina: new FormControl<number | null>(null),
+      idImgCopertinaGallery: new FormControl<number | null>(null),
+      numburv: new FormControl<string | null>({ value: null, disabled: true }),
+      fgMultivolume: new FormControl<boolean | null>(null),
+      numVolume: new FormControl<number | null>(null),
     });
 
-    if (bollettino?.id) {
-      if (bollettino?.tipoBollettinoId === 2) {
-        form.addControl('idSubType', new FormControl<number | null>(bollettino?.sottoTipoBollettinoId ?? null, { validators: [Validators.required] }));
-        form.addControl('numberBurvParent', new FormControl<string | null>(bollettino?.numeroBurvParent ?? null, { validators: [Validators.required] }));
-        form.addControl(
-          'trimestre',
-          new FormControl<string | null>(bollettino?.trimestre && bollettino?.anno ? `${bollettino.anno}_${bollettino?.trimestre}` : null, {
-            validators: [Validators.required],
-          }),
-        );
-      } else {
-        form.addControl('fgMultivolume', new FormControl<boolean | null>(bollettino?.isMultivolume ?? null));
-        form.addControl('numVolume', new FormControl<number | null>(bollettino?.numeroVolume ?? null));
-      }
-    }
+    // if (bollettino?.id) {
+    //   if (bollettino?.tipoBollettinoId === 2) {
+    //     form.addControl('idSubType', new FormControl<number | null>(bollettino?.sottoTipoBollettinoId ?? null, { validators: [Validators.required] }));
+    //     form.addControl('numberBurvParent', new FormControl<string | null>(bollettino?.numeroBurvParent ?? null, { validators: [Validators.required] }));
+    //     form.addControl(
+    //       'trimestre',
+    //       new FormControl<string | null>(bollettino?.trimestre && bollettino?.anno ? `${bollettino.anno}_${bollettino?.trimestre}` : null, {
+    //         validators: [Validators.required],
+    //       }),
+    //     );
+    //   } else {
+    //     form.addControl('fgMultivolume', new FormControl<boolean | null>(bollettino?.isMultivolume ?? null));
+    //     form.addControl('numVolume', new FormControl<number | null>(bollettino?.numeroVolume ?? null));
+    //   }
+    // }
 
     return form;
   }
@@ -118,6 +122,7 @@ export class CreazioneBollettinoViewService {
       idTypeCopertina,
       idImgCopertinaGallery,
       trimestre,
+      idBurv,
     } = form!.getRawValue();
 
     const saveBollettinoRequest: Partial<SaveBollettinoRequest> = {
@@ -128,6 +133,7 @@ export class CreazioneBollettinoViewService {
       descrbollettino: descrbollettino ?? '',
       codEnte: '0',
       lst_AttiAssociati,
+      idBurv: idBurv ?? 0,
     };
 
     if (idType) {
@@ -153,5 +159,33 @@ export class CreazioneBollettinoViewService {
       }
     }
     return saveBollettinoRequest as SaveBollettinoRequest;
+  }
+
+  mapBollettinoToForm(bollettino: BollettinoDetailResponse): ReturnType<BollettinoFormGroup['getRawValue']> {
+    const publishDate = bollettino.dataPubblicazione.toString().substring(0, 10);
+    const formValue: ReturnType<BollettinoFormGroup['getRawValue']> = {
+      idBurv: bollettino.id ?? null,
+      publishDate,
+      numburv: bollettino.numero ?? null,
+      descrbollettino: bollettino.descrizioneBollettino ?? null,
+      idType: bollettino.tipoBollettinoId ?? null,
+      idSubType: bollettino.sottoTipoBollettinoId ?? null,
+      idTypeCopertina: bollettino.tipoCopertinaId ?? null,
+      fgMultivolume: bollettino.isMultivolume ?? null,
+      numVolume: bollettino.numeroVolume ?? null,
+      trimestre: bollettino.trimestre && bollettino.anno ? `${bollettino.anno}_${bollettino.trimestre}` : null,
+      numberBurvParent: bollettino.numeroBurvParent ?? null,
+      idImgCopertinaGallery: bollettino.galleryImgId ?? null,
+    };
+    return formValue;
+  }
+
+  getControlName(formGroup: FormGroup, control: AbstractControl): string | null {
+    for (const [name, ctrl] of Object.entries(formGroup.controls)) {
+      if (ctrl === control) {
+        return name;
+      }
+    }
+    return null;
   }
 }

@@ -183,4 +183,9 @@ export class BollettinoHttpService {
   history(id: number, request: BollettinoHistoryRequest): Observable<BollettinoHistoryResponse[]> {
     return this.#http.post<BollettinoHistoryResponse[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/${id}/history`, request);
   }
+
+  pastQuarterByDate(date: Date): Observable<string> {
+    const params = new HttpParams().set('date', date.toISOString());
+    return this.#http.get<string>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/GetPastQuarterByDate`, { params });
+  }
 }

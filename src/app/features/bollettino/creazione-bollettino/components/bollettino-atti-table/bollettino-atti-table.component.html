@@ -1,0 +1,59 @@
+@if (items().length) {
+  <article class="atti-table">
+    <table>
+      <thead>
+        <tr>
+          @for (col of columns; track col.propName) {
+            <th [class.text-start]="col.propName">
+              {{ col.label }}
+            </th>
+          }
+        </tr>
+      </thead>
+      <!-- <tbody cdkDropList [cdkDropListData]="filteredItems" (cdkDropListDropped)="onDrop($event)">
+        @for (item of filteredItems(); track item; let idx = $index) {
+          <tr cdkDrag (dblclick)="$event.preventDefault(); openAttoDetails.emit(item.codInternoAtto!)">
+            @for (col of columns; track col.propName) {
+              @if (col.propName === 'Sposta') {
+                <td style="text-align: center">
+                  <i class="pi pi-caret-up" (click)="moveUp(idx)" title="Sposta in su"></i>
+                  <i class="pi pi-caret-down" (click)="moveDown(idx)" title="Sposta in giù"></i>
+                </td>
+              }
+
+              @if (col.propName === 'Rimuovi' && bollettino?.statoId === 9) {
+                <td style="text-align: center">
+                  <i class="pi pi-trash" (click)="onRemoveAct(idx, item)" title="Disassocia"></i>
+                </td>
+              }
+
+              @if (col.propName && col.propName !== 'Sposta' && col.propName !== 'Rimuovi') {
+                <td>
+                  @if (col.template) {
+                    <ng-container *ngTemplateOutlet="col.template; context: { $implicit: item }"></ng-container>
+                  } @else {
+                    {{ getValue(item, col.propName) }}
+                  }
+                </td>
+              }
+            }
+          </tr>
+        }
+      </tbody> -->
+    </table>
+  </article>
+}
+
+<!-- #region templates -->
+<ng-template #dataAttoTpl let-row>
+  {{ row.dataAtto | date: 'dd/MM/yyyy HH:mm' }}
+</ng-template>
+
+<ng-template #dataInvioAttoTpl let-row>
+  {{ row.dataInvioAtto | date: 'dd/MM/yyyy HH:mm' }}
+</ng-template>
+
+<ng-template #dataInsertAttoTpl let-row>
+  {{ row.dataInsertAttoTpl | date: 'dd/MM/yyyy HH:mm' }}
+</ng-template>
+<!-- #endregion templates -->
