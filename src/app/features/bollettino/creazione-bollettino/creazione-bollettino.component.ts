@@ -119,7 +119,7 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
     params: () => {
       const bollettino = this.selectedBollettinoAssociato();
 
-      // Se bollettino non valido, ritorna undefined
+      // Se bollettino non valido, ritorna undefined 
       // rxResource NON farà la chiamata HTTP
       if (!bollettino?.text || bollettino.text.length < 10) {
         return undefined;
