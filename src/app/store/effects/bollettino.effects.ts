@@ -3,7 +3,7 @@ import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
 import { BollettinoHttpService } from '@providers/services/http/bollettino-http.service';
 import { BollettinoActions } from '@store/actions/bollettino.actions';
-import { selectBollettino, selectStatiBollettino, selectTrimestri } from '@store/selectors/bollettino.selector';
+import { selectBollettino, selectStatiBollettino } from '@store/selectors/bollettino.selector';
 
 import { inject, Injectable } from '@angular/core';
 
@@ -111,9 +111,7 @@ export class BollettinoEffects {
   attiAssociabili$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(BollettinoActions.getAttiAssociabili),
-      withLatestFrom(this.#store.select(selectTrimestri)),
-      map(([{ request }, trimestri]) => ({ ...request, trimestre: trimestri?.find((t) => t.value === request?.trimestre)?.value as string })),
-      switchMap((request) =>
+      switchMap(({ request }) =>
         this.#httpService.getAttiAssociabili(request).pipe(map((attiAssociabili) => BollettinoActions.getAttiAssociabiliSuccess({ attiAssociabili }))),
       ),
     );
@@ -125,13 +123,6 @@ export class BollettinoEffects {
       switchMap(({ request }) =>
         this.#httpService.getTipoAttoAssociabili(request).pipe(map((tipologiaAtti) => BollettinoActions.getTipoAttoAssociabiliSuccess({ tipologiaAtti }))),
       ),
-    );
-  });
-
-  getTrimestri$ = createEffect(() => {
-    return this.#actions.pipe(
-      ofType(BollettinoActions.getTrimestri),
-      switchMap(() => this.#httpService.getTrimestri().pipe(map((trimestri) => BollettinoActions.getTrimestriSuccess({ trimestri })))),
     );
   });
 

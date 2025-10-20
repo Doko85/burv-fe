@@ -1,5 +1,5 @@
 import { BOLLETTINI_DA_FIRMARE } from '@data/bollettini-da-firmare';
-import { AttoAssociabile, RemoveAttoAssociabileRequest } from '@features/bollettino/creazione-bollettino/models/atto-associabile.type';
+import { AttoAssociabile, AttoAssociato, RemoveAttoAssociabileRequest } from '@features/bollettino/creazione-bollettino/models/atto-associabile.type';
 import {
   GetBollettiniAssociabiliRequest,
   GetBollettiniAssociabiliResponse,
@@ -182,5 +182,29 @@ export class BollettinoHttpService {
 
   history(id: number, request: BollettinoHistoryRequest): Observable<BollettinoHistoryResponse[]> {
     return this.#http.post<BollettinoHistoryResponse[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/${id}/history`, request);
+  }
+
+  pastQuarterByDate(date: Date): Observable<string> {
+    const params = new HttpParams().set('date', date.toISOString());
+    return this.#http.get<string>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/GetPastQuarterByDate`, { params });
+  }
+
+  associaAtti(idBurv: number, idTipoBollettino: number, ididSottoTipoBollettinoSubType: number, idsAtto: number[]): Observable<unknown> {
+    return this.#http.post<unknown>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/AddAttiToBollettino`, {
+      idBurv,
+      idTipoBollettino,
+      ididSottoTipoBollettinoSubType,
+      idsAtto,
+    });
+  }
+
+  getAttiAssociati(id: number, idType: number, idSubType: number): Observable<AttoAssociabile[]> {
+    const params = new HttpParams().set('idType', idType.toString()).set('idSubType', idSubType.toString());
+    return this.#http.get<AttoAssociabile[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/${id}/atti`, { params });
+  }
+
+  reorderAtti(idBurv: number, idType: number, idSubType: number, atti: AttoAssociato[]): Observable<unknown> {
+    const params = new HttpParams().set('idType', idType.toString()).set('idSubType', idSubType.toString());
+    return this.#http.post<unknown>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/${idBurv}/atti/reorder`, atti, { params });
   }
 }
