@@ -216,7 +216,7 @@ export class FormAppaltiComponent implements OnInit {
       case '0':
         if (this.selectedFatt?.fG_FIELD_CODDESTINATARIO || this.selectedFatt?.fG_FIELD_CODUFFICIO)
           this.form().get('cod_uni_ou')?.setValidators([Validators.required]);
-        if (this.isInserzionista == false) {
+        if (!this.form().get('cod_uni_ou')?.value && this.isInserzionista == false && this.ente_inserzionista_code !== '050') {
           this.form().get('cod_uni_ou')?.setValue('0000000');
         }
         break;
@@ -225,9 +225,9 @@ export class FormAppaltiComponent implements OnInit {
           this.form()
             .get('cod_uni_ou')
             ?.setValidators([atLeastOneSibling('note_ou')]);
-        if (this.isInserzionista == false) {
-          this.form().get('cod_uni_ou')?.setValue('0000000');
-        }
+        // if (this.isInserzionista == false) {
+        //   this.form().get('cod_uni_ou')?.setValue('0000000');
+        // }
         this.form()
           .get('note_ou')
           ?.setValidators([atLeastOneSibling('cod_uni_ou')]);
