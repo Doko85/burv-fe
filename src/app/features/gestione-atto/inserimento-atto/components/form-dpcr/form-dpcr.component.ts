@@ -86,7 +86,7 @@ export class FormDpcrComponent implements OnInit {
             );
 
             this.form().addControl('materia', new FormControl<number | undefined>(undefined));
-            this.form().addControl('dsSottoscrivente', new FormControl<number | null>(null));
+            this.form().addControl('dsSottoscrivente', new FormControl<number | null>(null, { nonNullable: true, validators: [Validators.required] }));
           }
         },
       });
