@@ -59,7 +59,7 @@ export class BaseRicercaComponent {
   constructor() {
     this.store
       .select(selectActionExecuted)
-      .pipe(filter((actionExecuted) => !!actionExecuted))
+      .pipe(filter((actionExecuted) => !!actionExecuted?.succeded))
       .subscribe({
         next: () => {
           this.dialogRef?.close();
