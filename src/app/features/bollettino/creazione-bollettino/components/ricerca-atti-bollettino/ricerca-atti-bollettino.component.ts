@@ -18,7 +18,7 @@ import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { DynamicDialogConfig } from 'primeng/dynamicdialog';
 import { Observable } from 'rxjs';
 
-import { CreazioneBollettinoViewService } from '../../services/creazione-bolletino-view.service';
+import { CreazioneBollettinoViewService } from '../../services/creazione-bollettino-view.service';
 import { RicercaAttiBollettinoConfig } from './types/ricerca-atti-bollettino-config.type';
 
 @Component({

@@ -1,20 +1,18 @@
 <section class="d-flex flex-column g-3 p-3">
   <h3>Bollettino - Creazione e composizione</h3>
 
-  @if (form) {
-    <form class="mt-4" [formGroup]="form">
+  @if (form()) {
+    <form class="mt-4" [formGroup]="form()!">
       <div class="row">
         <div class="col-md-6">
           <div class="mb-3">
             <label for="dataPubblicazione" class="input-title">Data di pubblicazione *</label>
             <input type="date" class="form-control" id="dataPubblicazione" formControlName="publishDate" name="dataPubblicazione" />
           </div>
-          <!-- [(ngModel)]="dataPubblicazione" -->
 
           <div class="mb-3">
             <label for="numeroBollettino" class="input-title">Numero del Bollettino</label>
             <input type="text" class="form-control" id="numeroBollettino" formControlName="numburv" name="numeroBollettino" />
-            <!-- disabled [(ngModel)]="numeroBollettino"  -->
           </div>
 
           <div class="mb-3">
@@ -26,19 +24,16 @@
               placeholder="Inserisci Descrizione"
               formControlName="descrbollettino"
               name="descrizioneBollettino" />
-            <!-- [(ngModel)]="descrizioneBollettino" -->
           </div>
 
           <div class="mb-3">
-            <label for="copertina" class="input-title">Tipologia di Copertina *</label>
+            <label for="copertina" class="input-title">Tipologia di Copertina</label>
             <select class="form-select burv-filter-select" id="copertina" formControlName="idTypeCopertina" name="copertina">
-              <!-- [(ngModel)]="selectedCopertina"  -->
-              @let copertine = copertine$ | async;
-              @for (copertina of copertine; track copertina.id) {
+              @for (copertina of covers(); track copertina.id) {
                 <option [value]="copertina.id">{{ copertina.nomeCopertina }}</option>
               }
             </select>
-            @if (selectedCopertina?.hasImage) {
+            @if (selectedCopertina()?.hasImage) {
               <div style="margin: 5px">
                 <button class="btn btn-primary" (click)="openGallery()">Apri galleria</button>
               </div>
@@ -49,37 +44,29 @@
         <div class="col-md-6">
           <div class="mb-3">
             <label for="tipologia" class="input-title">Tipologia Bollettino *</label>
-            @let tipologieBollettino = tipologieBollettino$ | async;
             <select class="form-select burv-filter-select" id="tipologia" formControlName="idType" name="tipologiaBollettino">
-              <!-- [(ngModel)]="selectedTipologiaBollettino" -->
-              @for (tipologia of tipologieBollettino; track tipologia.id) {
+              @for (tipologia of types(); track tipologia.id) {
                 <option [value]="tipologia.id">{{ tipologia.descrizioneTipologia }}</option>
               }
             </select>
           </div>
 
-          @if (selectedTipologiaBollettino?.hasSottotipologia) {
-            @let sottoTipologieBollettino = sottoTipologieBollettino$ | async;
+          @if (selectedTipologiaBollettino()?.hasSottotipologia) {
             <div class="mb-3">
               <label for="tipologiaSupplemento" class="input-title">Tipologia Supplemento *</label>
               <select class="form-select burv-filter-select" id="tipologiaSupplemento" formControlName="idSubType" name="tipologiaSupplemento">
-                <!-- [(ngModel)]="selectedSottoTipologiaBollettino"
-              (ngModelChange)="onSottoTipologiaBollettinoChange($event)"> -->
-                @for (supplemento of sottoTipologieBollettino; track supplemento) {
+                @for (supplemento of subTypes(); track supplemento) {
                   <option [value]="supplemento.id">{{ supplemento.nomeSottoTipologia }}</option>
                 }
               </select>
             </div>
           }
 
-          @if (selectedTipologiaBollettino?.hasTipologiaAssociabile) {
+          @if (selectedTipologiaBollettino()?.hasTipologiaAssociabile) {
             <div class="mb-3">
               <label for="associaBollettinoOrdinario" class="input-title">Associa a Bollettino Ordinario *</label>
               <select class="form-select burv-filter-select" id="associaBollettinoOrdinario" formControlName="numberBurvParent" name="bollettinoAssociato">
-                <!-- [(ngModel)]="selectedBollettinoAssociato"
-              (ngModelChange)="onBollettinoAssociatoChange($event)"> -->
-                @let bollettiniOrdinariSupplemento = bollettiniOrdinariSupplemento$ | async;
-                @for (bollettino of bollettiniOrdinariSupplemento; track bollettino.value) {
+                @for (bollettino of bollettiniAssociabili(); track bollettino.value) {
                   <option [value]="bollettino.value">{{ bollettino.text }}</option>
                 } @empty {
                   <option value="" disabled>Nessun bollettino ordinario disponibile</option>
@@ -88,18 +75,16 @@
             </div>
           }
 
-          @if (selectedTipologiaBollettino?.hasMultiVolume) {
+          @if (selectedTipologiaBollettino()?.hasMultiVolume) {
             <div class="mb-3" style="padding-top: 2.4rem">
               <div class="form-check">
                 <input class="form-check-input" type="checkbox" id="bollettinoMultiVolume" formControlName="fgMultivolume" name="isBollettinoMultiVolume" />
-                <!-- [(ngModel)]="isBollettinoMultiVolume"
-                (ngModelChange)="onMultiVolumeChange()" /> -->
                 <label class="input-title" for="bollettinoMultiVolume"> Bollettino Multi Volume </label>
               </div>
             </div>
           }
 
-          @if (selectedTipologiaBollettino?.hasMultiVolume && form.controls['fgMultivolume']?.value) {
+          @if (selectedTipologiaBollettino()?.hasMultiVolume && form()!.controls['fgMultivolume']?.value) {
             <div class="mb-3">
               <label for="volumeBollettino" class="input-title">Volume</label>
               <input
@@ -109,27 +94,31 @@
                 placeholder="Indicare il Volume"
                 formControlName="numVolume"
                 name="volumeBollettino" />
-              <!-- [(ngModel)]="volumeBollettino" -->
             </div>
           }
 
-          @if (selectedSottoTipologiaBollettino?.hasTrimestre) {
+          @if (selectedSottoTipologiaBollettino()?.hasTrimestre) {
             <div class="mb-3">
               <label for="trimestre" class="input-title">Trimestre *</label>
-              <select class="form-select burv-filter-select" id="trimestre" formControlName="trimestre" name="trimestre">
-                <!-- [(ngModel)]="selectedTrimestre"
-              (ngModelChange)="onTrimestreChange()" -->
+              <!-- <select class="form-select burv-filter-select" id="trimestre" formControlName="trimestre" name="trimestre">
                 @let trimestri = trimestri$ | async;
                 @for (trimestre of trimestri; track trimestre.value) {
                   <option [value]="trimestre.value">{{ trimestre.text }}</option>
                 }
-              </select>
+              </select> -->
+              <input
+                type="text"
+                class="form-control"
+                id="trimestre"
+                [ngModel]="selectedTrimestre()?.displayValue"
+                [ngModelOptions]="{ standalone: true }"
+                name="trimestre" />
             </div>
           }
         </div>
       </div>
     </form>
-    @if (bollettino?.id) {
+    @if (bollettino()?.id) {
       <div class="mt-5 border rounded p-4">
         <h5 class="fw-bold">Associazione Atti</h5>
 
@@ -172,7 +161,7 @@
           </div>
         </div>
 
-        @if (selectedItems().totalCount) {
+        @if (attiAssociati().length) {
           <article class="atti-table">
             <table>
               <thead>
@@ -184,19 +173,20 @@
                   }
                 </tr>
               </thead>
-              <tbody cdkDropList [cdkDropListData]="filteredItems">
-                <!-- (cdkDropListDropped)="onDrop($event)" -->
-                @for (item of filteredItems(); track item; let idx = $index) {
+              <tbody cdkDropList [cdkDropListData]="attiService.filteredAtti()" (cdkDropListDropped)="onDrop($event)">
+                @for (item of attiService.filteredAtti(); track item; let idx = $index) {
+                  @let first = $first;
+                  @let last = $last;
                   <tr cdkDrag (dblclick)="$event.preventDefault(); openAttoDetails(item.codInternoAtto!)">
                     @for (col of columns; track col.propName) {
                       @if (col.propName === 'Sposta') {
                         <td style="text-align: center">
-                          <i class="pi pi-caret-up" (click)="moveUp(idx)" title="Sposta in su"></i>
-                          <i class="pi pi-caret-down" (click)="moveDown(idx)" title="Sposta in giù"></i>
+                          <i class="pi pi-caret-up" (click)="!first ? moveUp(idx) : false" title="Sposta in su"></i>
+                          <i class="pi pi-caret-down" (click)="!last ? moveDown(idx) : false" title="Sposta in giù"></i>
                         </td>
                       }
 
-                      @if (col.propName === 'Rimuovi' && bollettino?.statoId === 9) {
+                      @if (col.propName === 'Rimuovi' && bollettino()?.statoId === 9) {
                         <td style="text-align: center">
                           <i class="pi pi-trash" (click)="onRemoveAct(idx, item)" title="Disassocia"></i>
                         </td>
@@ -213,6 +203,10 @@
                         </td>
                       }
                     }
+                  </tr>
+                } @empty {
+                  <tr>
+                    <td [attr.colspan]="columns?.length" class="text-center">Nessun atto associato per la tipologia selezionata</td>
                   </tr>
                 }
               </tbody>
@@ -238,7 +232,7 @@
 
     <div class="row mt-3">
       <div class="col-6 d-flex gap-2">
-        @if (bollettino?.id) {
+        @if (bollettino()?.id) {
           <button class="btn btn-warning" (click)="openAnteprimaPdf()">Anteprima PDF</button>
           <button class="btn btn-warning" (click)="openAnteprimaHtml()" disabled>Anteprima WEB</button>
         }
@@ -246,34 +240,12 @@
       <div class="col-6 d-flex justify-content-end gap-2">
         <button class="btn btn-secondary" (click)="handleDiscard()">Annulla</button>
         <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#confermaSalvataggioModal" [disabled]="saveDisabled()">Salva</button>
-        <!--<button class="btn btn-success">Da confermare</button>-->
-        @if (bollettino?.id && selectedItems().values.length && form.valid) {
+        @if (bollettino()?.id && attiAssociati().length && form()?.valid) {
           <button class="btn btn-success" (click)="confirm()">Da confermare</button>
         }
       </div>
     </div>
   }
-
-  <!-- MODALE Galleria ATTO PER BOLLETTINO -->
-  <!-- @if (showGalleria) {
-    <div
-      class="modal fade show d-block d-flex align-items-center justify-content-center"
-      tabindex="-1"
-      style="background-color: rgba(0, 0, 0, 0.5); z-index: 1050; height: 100vh">
-      <div class="modal-dialog" style="width: 90vw; height: 90vh; max-width: none">
-        <div class="modal-content border-0 rounded-3 shadow" style="height: 100%">
-          <div class="modal-header">
-            <button type="button" class="btn-close" (click)="closeGalleria()" aria-label="Chiudi"></button>
-          </div>
-
-          <div class="modal-body p-0" style="overflow-y: auto; height: calc(100% - 58px)">
-            <app-galleria-bollettino (chiudi)="closeGalleria()" />
-          </div>
-        </div>
-      </div>
-    </div>
-  } -->
-  <!-- Fine modale galleria -->
 
   <div class="modal fade modal-conferma-salvataggio" id="confermaSalvataggioModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
