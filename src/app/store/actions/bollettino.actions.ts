@@ -1,4 +1,4 @@
-import { AttoAssociabile, RemoveAttoAssociabileRequest } from '@features/bollettino/creazione-bollettino/models/atto-associabile.type';
+import { AttoAssociabile, AttoAssociato, RemoveAttoAssociabileRequest } from '@features/bollettino/creazione-bollettino/models/atto-associabile.type';
 import {
   GetBollettiniAssociabiliRequest,
   GetBollettiniAssociabiliResponse,
@@ -50,8 +50,6 @@ export const BollettinoActions = createActionGroup({
     GetAttiAssociabiliSuccess: props<{ attiAssociabili: GridData<AttoAssociabile> }>(),
     GetTipoAttoAssociabili: props<{ request: BaseAttiAssociabiliRequest }>(),
     GetTipoAttoAssociabiliSuccess: props<{ tipologiaAtti: ListItem[] }>(),
-    GetTrimestri: emptyProps(),
-    GetTrimestriSuccess: props<{ trimestri: ListItem[] }>(),
     GetRicercaBollettini: props<{ request: BollettinoRequest }>(),
     GetRicercaBollettiniSuccess: props<{ ricercaBollettini: GridData<BollettinoResponse> }>(),
     ResetRicercaBollettini: emptyProps(),
@@ -80,5 +78,9 @@ export const BollettinoActions = createActionGroup({
     DeleteBollettinoSuccess: emptyProps(),
     GetBollettinoHistory: props<{ id: number; request: BollettinoHistoryRequest }>(),
     GetBollettinoHistorySuccess: props<{ history: BollettinoHistoryResponse[] }>(),
+    AssociaAtti: props<{ idBurv: number; idType: number; idSubType: number; idsAtti: number[] }>(),
+    AssociaAttiSuccess: props<{ atti: AttoAssociabile[] }>(),
+    ReorderAtti: props<{ idBurv: number; idType: number; idSubType: number; atti: AttoAssociato[] }>(),
+    ReorderAttiSuccess: emptyProps(),
   },
 });

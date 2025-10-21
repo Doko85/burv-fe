@@ -85,7 +85,7 @@ export class FormDpcrComponent implements OnInit {
             ['note_trasparenza', 'art_23', 'art_26', 'dirigente', 'premessa', 'azione', 'dispositivo', 'dsSottoscrivente', 'ndr'].forEach((field) =>
               this.form().removeControl(field),
             );
-            this.form().addControl('dsSottoscrivente', new FormControl<number | null>(null));
+            this.form().addControl('dsSottoscrivente', new FormControl<number | null>(null, { nonNullable: true, validators: [Validators.required] }));
           }
           this.form().get('materia')?.updateValueAndValidity();
         },
