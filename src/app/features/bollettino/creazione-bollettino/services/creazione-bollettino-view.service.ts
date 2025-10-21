@@ -39,8 +39,8 @@ export class CreazioneBollettinoViewService {
 
   getActionColumns(): TableColumn[] {
     return [
-      { propName: 'Sposta', label: 'Sposta', template: null },
-      { propName: 'Rimuovi', label: 'Rimuovi', template: null },
+      // { propName: 'Sposta', label: 'Sposta', template: null },
+      { propName: 'Azioni', label: 'Azioni', template: null },
     ];
   }
 

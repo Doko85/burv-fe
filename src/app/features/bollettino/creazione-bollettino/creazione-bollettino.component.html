@@ -148,7 +148,12 @@
 
         <div class="row align-items-start">
           <div class="col">
-            <input type="text" class="form-control" placeholder="Ricerca full text degli atti associati" [(ngModel)]="searchTerm" />
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Ricerca full text degli atti associati"
+              [ngModel]="searchTerm()"
+              (ngModelChange)="onChangeSearchTerm($event)" />
           </div>
           <div class="col">
             <button class="btn btn-custom btn-outline-secondary" [style.height.rem]="2.4" (click)="openRicercaAttiBollettino()">
@@ -167,7 +172,7 @@
               <thead>
                 <tr>
                   @for (col of columns; track col.propName) {
-                    <th [class.text-start]="col.propName">
+                    <th [class.text-start]="col.propName" [style.min-width.px]="col.propName === 'Azioni' ? 100 : null">
                       {{ col.label }}
                     </th>
                   }
@@ -175,25 +180,30 @@
               </thead>
               <tbody cdkDropList [cdkDropListData]="attiService.filteredAtti()" (cdkDropListDropped)="onDrop($event)">
                 @for (item of attiService.filteredAtti(); track item; let idx = $index) {
-                  @let first = $first;
-                  @let last = $last;
-                  <tr cdkDrag (dblclick)="$event.preventDefault(); openAttoDetails(item.codInternoAtto!)">
+                  <!-- @let first = $first;
+                  @let last = $last; -->
+                  <tr cdkDrag>
+                    <!-- (dblclick)="$event.preventDefault(); openAttoDetails(item.codInternoAtto!)" -->
                     @for (col of columns; track col.propName) {
-                      @if (col.propName === 'Sposta') {
+                      <!-- @if (col.propName === 'Sposta') {
                         <td style="text-align: center">
                           <i class="pi pi-caret-up" (click)="!first ? moveUp(idx) : false" title="Sposta in su"></i>
                           <i class="pi pi-caret-down" (click)="!last ? moveDown(idx) : false" title="Sposta in giù"></i>
                         </td>
-                      }
+                      } -->
 
-                      @if (col.propName === 'Rimuovi' && bollettino()?.statoId === 9) {
-                        <td style="text-align: center">
-                          <i class="pi pi-trash" (click)="onRemoveAct(idx, item)" title="Disassocia"></i>
+                      @if (col.propName === 'Azioni') {
+                        <td>
+                          <i class="pi pi-pen-to-square me-2" (click)="openAttoDetails(item.codInternoAtto!)" title="Apri dettaglio"></i>
+
+                          @if (bollettino()?.statoId === 9) {
+                            <i class="pi pi-trash" (click)="onRemoveAct(idx, item)" title="Disassocia"></i>
+                          }
                         </td>
                       }
 
                       <!-- Gestione celle normali con eventuale template -->
-                      @if (col.propName && col.propName !== 'Sposta' && col.propName !== 'Rimuovi') {
+                      @if (col.propName && col.propName !== 'Azioni' && col.propName !== 'Rimuovi') {
                         <td>
                           @if (col.template) {
                             <ng-container *ngTemplateOutlet="col.template; context: { $implicit: item }"></ng-container>

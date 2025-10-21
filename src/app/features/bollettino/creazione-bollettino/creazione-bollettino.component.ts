@@ -414,17 +414,19 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
   pt1Selected(): void {
     this.selectedPt = 1;
     this.attiService.filters.update(() => ({ attoSearchType: AttiAssociabiliSearch.VALIDATI_PARTE_I_II_TUTTI, term: '' }));
-
+    this.searchTerm.set('');
     this.bollettinoRequest = {
       ...this.bollettinoRequest,
       attoAssociableSearchType: AttiAssociabiliSearch.VALIDATI_PARTE_I_II_TUTTI,
     };
+
     this.getColumnsPt1();
   }
 
   pt2Selected(): void {
     this.selectedPt = 2;
     this.attiService.filters.update(() => ({ attoSearchType: AttiAssociabiliSearch.VALIDATI_PARTE_III_IV_TUTTI, term: '' }));
+    this.searchTerm.set('');
 
     this.bollettinoRequest = {
       ...this.bollettinoRequest,
@@ -672,6 +674,10 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
       this.#store.dispatch(AttoActions.getAttoById({ id }));
       this.#store.dispatch(GestioneAttoActions.getTypes());
     }
+  }
+
+  onChangeSearchTerm(term: string): void {
+    this.attiService.filters.update(({ attoSearchType }) => ({ attoSearchType, term }));
   }
 
   private handleFormChanges(controlName: string | null, value: unknown): void {
