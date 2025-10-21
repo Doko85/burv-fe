@@ -101,6 +101,10 @@ export class FormAvvisiComponent implements OnInit {
         .get('numero_telefono')
         ?.setValidators([Validators.required, Validators.pattern('^[0-9\\s+\\-]{7,15}$')]);
       this.form().get('indirizzo_email')?.setValidators([Validators.required, Validators.email]);
+    } else {
+      this.form().get('ufficio_referente')?.disable();
+      this.form().get('numero_telefono')?.disable();
+      this.form().get('indirizzo_email')?.disable();
     }
 
     if (this.#userSessionService.userHasFunctionality('Func_Solo_Un_Ente')) {
