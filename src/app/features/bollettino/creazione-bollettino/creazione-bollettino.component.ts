@@ -118,7 +118,7 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
     params: () => {
       const bollettino = this.selectedBollettinoAssociato();
 
-      // Se bollettino non valido, ritorna undefined 
+      // Se bollettino non valido, ritorna undefined
       // rxResource NON farà la chiamata HTTP
       if (!bollettino?.text || bollettino.text.length < 10) {
         return undefined;
@@ -139,7 +139,7 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
   newNumeroResource = rxResource({
     params: () => {
       const request = this.newNumeroRequest();
-      if (!request) return;
+      if (!request || !request.publishDate) return;
       return { request };
     },
     stream: ({ params }) => this.#httpService.getBollettinoNewNumero(params?.request),
@@ -338,7 +338,7 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
     const { publishDate, idType } = this.form()!.getRawValue();
     const getNewNumeroBollettinoRequest: GetNewNumeroBollettinoRequest = {
       idTipoBollettino: Number(idType),
-      publishDate: publishDate ? new Date(publishDate).toISOString() : new Date().toISOString(),
+      publishDate: publishDate ? new Date(publishDate).toISOString() : null,
       numberBollettinoParent: Number(selected) || null,
     };
 

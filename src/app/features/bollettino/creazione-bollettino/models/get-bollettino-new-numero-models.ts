@@ -1,5 +1,5 @@
 export type GetNewNumeroBollettinoRequest = {
-  publishDate: string;
+  publishDate?: string | null;
   idTipoBollettino: number;
   numberBollettinoParent: number | null;
   idBollettino?: number;
