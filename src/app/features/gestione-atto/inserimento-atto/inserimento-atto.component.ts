@@ -276,12 +276,12 @@ export default class InserimentoAttoComponent implements OnInit {
     this.#store
       .select(selectActionExecuted)
       .pipe(
-        filter((actionExecuted) => !!actionExecuted),
+        filter((actionExecuted) => !!actionExecuted?.succeded),
         takeUntilDestroyed(this.#destroyRef),
       )
       .subscribe({
         next: (actionExecuted) => {
-          if (actionExecuted.succeded) {
+          if (actionExecuted?.succeded) {
             this.dialogRef?.close();
             this.dialogRef = null;
 

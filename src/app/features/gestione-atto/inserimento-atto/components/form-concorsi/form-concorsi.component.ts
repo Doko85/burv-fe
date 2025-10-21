@@ -90,6 +90,10 @@ export class FormConcorsiComponent implements OnInit {
       this.form().get('ufficio_referente')?.setValidators([Validators.required]);
       this.form().get('numero_telefono')?.setValidators([Validators.required]);
       this.form().get('indirizzo_email')?.setValidators([Validators.required]);
+    } else {
+      this.form().get('ufficio_referente')?.disable();
+      this.form().get('numero_telefono')?.disable();
+      this.form().get('indirizzo_email')?.disable();
     }
 
     if (this.#userSessionService.userHasFunctionality('Func_Solo_Un_Ente')) {

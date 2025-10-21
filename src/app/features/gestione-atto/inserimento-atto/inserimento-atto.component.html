@@ -305,7 +305,7 @@
                   ANNULLA
                 </button>
               }
-              @if (!isInserzionista && (!attoDetail?.()?.fK_STATO || attoDetail?.()?.fK_STATO === 4 || attoDetail?.()?.fK_STATO === 5)) {
+              @if (!isInserzionista && attoDetail?.()?.fK_STATO && (attoDetail?.()?.fK_STATO === 4 || attoDetail?.()?.fK_STATO === 5)) {
                 <button
                   type="button"
                   *showField="
