@@ -1,3 +1,5 @@
+import { UpdateBollettinoRequest } from '@features/bollettino/creazione-bollettino/models/bollettino-request.type';
+import { BollettinoAction } from '@features/ricerca-bollettini/types/bollettino-actions.enum';
 import { BollettinoHistoryResponse } from '@features/ricerca-bollettini/types/bollettino-response.type';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { DownloadService } from '@providers/services/download.service';
@@ -5,11 +7,12 @@ import { BollettinoHttpService } from '@providers/services/http/bollettino-http.
 import { NotifService } from '@providers/services/notif.service';
 import { AttoActions } from '@store/actions/atto.actions';
 import { BollettinoActions } from '@store/actions/bollettino.actions';
+import { SystemActions } from '@store/actions/system.actions';
 
 import { HttpResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 
-import { map, switchMap, tap } from 'rxjs';
+import { EMPTY, filter, iif, map, of, switchMap, tap } from 'rxjs';
 
 @Injectable()
 export class BollettinoActionsEffects {
@@ -176,6 +179,23 @@ export class BollettinoActionsEffects {
           ),
         ),
       ),
+    );
+  });
+
+  saveUpdateStatus$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(BollettinoActions.saveAndUpdateStatus),
+      switchMap(({ saveRequest, request, action, id }) => {
+        return iif(() => !!saveRequest, this.#httpService.saveBollettino(saveRequest!), of({ request, action, id } as UpdateBollettinoRequest));
+      }),
+      filter((response): response is UpdateBollettinoRequest => 'id' in response),
+      switchMap(({ action, id, request }) => {
+        if (action === BollettinoAction.Conferma) {
+          return [BollettinoActions.updateStatus({ id, request, action }), SystemActions.redirect({ url: 'gestione-bollettini' })];
+        }
+
+        return EMPTY;
+      }),
     );
   });
 }

@@ -81,5 +81,7 @@ export const BollettinoActions = createActionGroup({
     ReorderAttiSuccess: emptyProps(),
     ResetDefaultOrder: props<{ idBurv: number; idType: number; idSubType: number }>(),
     ResetDefaultOrderSuccess: emptyProps(),
+    SaveAndUpdateStatus: props<{ saveRequest?: SaveBollettinoRequest; id: number; request: BollettinoActionsRequest; action: BollettinoAction }>(),
+    SaveAndUpdateStatusSuccess: emptyProps(),
   },
 });

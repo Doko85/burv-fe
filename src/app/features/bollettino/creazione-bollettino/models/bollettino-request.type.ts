@@ -1,3 +1,6 @@
+import { BollettinoAction } from '@features/ricerca-bollettini/types/bollettino-actions.enum';
+import { BollettinoActionsRequest } from '@features/ricerca-bollettini/types/bollettino-request.type';
+
 export type BaseBollettino = {
   /** p_idBurv */
   idBurv?: number;
@@ -38,4 +41,10 @@ export type AttoAssociato = {
    * Ordine di visualizzazione dell'atto associato nel bollettino
    */
   order?: number;
+};
+
+export type UpdateBollettinoRequest = {
+  id: number;
+  request: BollettinoActionsRequest;
+  action: BollettinoAction;
 };

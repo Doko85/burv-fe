@@ -4,6 +4,7 @@ import { TableColumn } from '@components/layout/table/models/table-column.type';
 import InserimentoAttoComponent from '@features/gestione-atto/inserimento-atto/inserimento-atto.component';
 import { selectTypes } from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
+import { BollettinoAction } from '@features/ricerca-bollettini/types/bollettino-actions.enum';
 import { BollettinoDetailResponse } from '@features/ricerca-bollettini/types/bollettino-response.type';
 import { SottoTipologiaBollettino } from '@models/types/sotto-tipologia-bollettino';
 import { TipologiaBollettino } from '@models/types/tipologia-bollettino';
@@ -248,6 +249,10 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
       this.setTrimestre(trimestre && anno ? `${anno}_${trimestre}` : null);
 
       this.form()?.get('idTypeCopertina')?.setValidators([Validators.required]);
+
+      if (this.bollettino()?.statoId !== 9) {
+        this.form()?.disable();
+      }
     }
 
     this.#store.dispatch(BollettinoActions.getTipologiaBollettino({ idtypebollettino: null }));
@@ -504,16 +509,58 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
   }
 
   salva(): void {
-    this.handleSave(9);
-  }
-
-  conferma(): void {
-    this.handleSave(14);
-  }
-
-  private handleSave(idStato: number): void {
-    const saveBollettinoRequest = this.getBollettinoRequest(idStato);
+    const saveBollettinoRequest = this.getBollettinoRequest(9);
     this.#store.dispatch(BollettinoActions.saveBollettino({ saveBollettinoRequest }));
+  }
+
+  toConfirm(): void {
+    const data: ConfirmDialogConfig = {
+      message: `Sei sicuro di impostare il bollettino come "Da Confermare"?`,
+      confirmLabel: 'Conferma',
+      rejectLabel: 'Annulla',
+      confirm: () => {
+        const saveRequest = this.getBollettinoRequest(14);
+        this.#store.dispatch(
+          BollettinoActions.saveAndUpdateStatus({
+            saveRequest,
+            id: this.bollettino()!.id,
+            request: { typeId: this.bollettino()!.tipoBollettinoId, subTypeId: this.bollettino()!.sottoTipoBollettinoId },
+            action: BollettinoAction.DaConfermare,
+          }),
+        );
+      },
+    };
+
+    this.dialogRef = this.#dialogService.open(ConfirmDialogComponent, {
+      data,
+      header: 'Da confermare',
+      width: '30%',
+      modal: true,
+    });
+  }
+
+  confirm(): void {
+    const data: ConfirmDialogConfig = {
+      message: `Sei sicuro di impostare il bollettino come "Disponibile per firma"?`,
+      confirmLabel: 'Conferma',
+      rejectLabel: 'Annulla',
+      confirm: () => {
+        this.#store.dispatch(
+          BollettinoActions.saveAndUpdateStatus({
+            id: this.bollettino()!.id,
+            request: { typeId: this.bollettino()!.tipoBollettinoId, subTypeId: this.bollettino()!.sottoTipoBollettinoId },
+            action: BollettinoAction.Conferma,
+          }),
+        );
+      },
+    };
+
+    this.dialogRef = this.#dialogService.open(ConfirmDialogComponent, {
+      data,
+      header: 'Conferma',
+      width: '30%',
+      modal: true,
+    });
   }
 
   private getBollettinoRequest(idStato: number): SaveBollettinoRequest {
@@ -567,25 +614,6 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
       height: '90%',
       modal: true,
       closable: true,
-    });
-  }
-
-  confirm() {
-    const data: ConfirmDialogConfig = {
-      message: `Sei sicuro di impostare il bollettino come "Da Confermare"?`,
-      confirmLabel: 'Conferma',
-      rejectLabel: 'Annulla',
-      confirm: () => {
-        console.log(this.form()?.getRawValue());
-        // this.#store.dispatch(AttoActions.rejectActsAsync({ ids: atti.map((atto) => atto.idAtto) }));
-      },
-    };
-
-    this.dialogRef = this.#dialogService.open(ConfirmDialogComponent, {
-      data,
-      header: 'Da confermare',
-      width: '30%',
-      modal: true,
     });
   }
 

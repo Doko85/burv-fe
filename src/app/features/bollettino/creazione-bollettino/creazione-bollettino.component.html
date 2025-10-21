@@ -156,9 +156,12 @@
               (ngModelChange)="onChangeSearchTerm($event)" />
           </div>
           <div class="col">
-            <button class="btn btn-custom btn-outline-secondary" [style.height.rem]="2.4" (click)="openRicercaAttiBollettino()">
-              Ricerca Atti Associabili
-            </button>
+            @if (bollettino()?.statoId === 9) {
+              <button class="btn btn-custom btn-outline-secondary" [style.height.rem]="2.4" (click)="openRicercaAttiBollettino()">
+                Ricerca Atti Associabili
+              </button>
+            }
+
             @if (showResetDefaultOrderBtn()) {
               <button class="btn btn-custom btn-outline-secondary ms-3" [style.height.rem]="2.4" (click)="resetOrder()">Ripristina Ordinamento Default</button>
             }
@@ -238,9 +241,14 @@
       </div>
       <div class="col-6 d-flex justify-content-end gap-2">
         <button class="btn btn-secondary" (click)="handleDiscard()">Annulla</button>
-        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#confermaSalvataggioModal" [disabled]="saveDisabled()">Salva</button>
-        @if (bollettino()?.id && attiAssociati().length) {
-          <button class="btn btn-success" (click)="confirm()" [disabled]="form()?.invalid">Da confermare</button>
+        @if (!bollettino()?.id || bollettino()?.statoId === 9) {
+          <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#confermaSalvataggioModal" [disabled]="saveDisabled()">Salva</button>
+        }
+        @if (bollettino()?.id && attiAssociati().length && bollettino()?.statoId === 9) {
+          <button class="btn btn-success" (click)="toConfirm()" [disabled]="form()?.invalid">Da confermare</button>
+        }
+        @if (bollettino()?.statoId === 14) {
+          <button class="btn btn-success" (click)="confirm()">Conferma</button>
         }
       </div>
     </div>
