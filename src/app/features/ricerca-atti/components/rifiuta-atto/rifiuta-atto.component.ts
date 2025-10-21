@@ -53,7 +53,7 @@ export class RifiutaAttoComponent implements AfterViewInit {
       .pipe(distinctUntilChanged(), takeUntilDestroyed(this.#destroyRef))
       .subscribe({
         next: (actionExecuted): void => {
-          if (actionExecuted) {
+          if (actionExecuted?.succeded) {
             this.dialogRef.close();
           }
         },
