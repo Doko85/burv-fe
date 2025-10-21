@@ -9,6 +9,7 @@ const INIT_STATE: AttoState = {
   enti_autocomplete: {},
   strutture_autocomplete: {},
   atto: undefined,
+  actionExecuted: undefined,
 };
 
 export const attoReducers = createReducer(

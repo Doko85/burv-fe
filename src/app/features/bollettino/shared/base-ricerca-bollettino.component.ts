@@ -55,7 +55,7 @@ export class BaseRicercaBollettinoComponent {
           this.dialogRef?.close();
           this.dialogRef = undefined;
           this.search();
-          this.store.dispatch(AttoActions.setActionExecuted({ actionExecuted: false }));
+          this.store.dispatch(AttoActions.setActionExecuted({ actionExecuted: { succeded: false } }));
         },
         error: (error) => console.error('Error fetching action executed state:', error),
       });

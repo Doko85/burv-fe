@@ -5,6 +5,7 @@ import { AttoRequest } from '@features/gestione-atto/models/atto-request.type';
 import { ActHistoryRequest } from '@features/ricerca-atti/components/consulta-storico/models/act-history-request.type';
 import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
+import { ActionExecuted } from '@models/types/action-executed.type';
 import { GridData } from '@models/types/grid-data.type';
 import { ListItem } from '@models/types/list-item.type';
 import { RifiutaAttoSimple } from '@models/types/rifiuta-atto-simple';
@@ -68,7 +69,7 @@ export const AttoActions = createActionGroup({
     SendActById: props<{ id: number }>(),
     SendActByIdSuccess: emptyProps(),
     // #endregion
-    SetActionExecuted: props<{ actionExecuted: boolean }>(),
+    SetActionExecuted: props<{ actionExecuted: ActionExecuted }>(),
 
     GetEntiAutocomplete: props<{ context: string; query?: string; filterOnlyCode?: boolean; type_ente?: number }>(),
     GetEntiAutocompleteSuccess: props<{ enti_autocomplete: Record<string, Record<string, ListItem[]>> }>(),
