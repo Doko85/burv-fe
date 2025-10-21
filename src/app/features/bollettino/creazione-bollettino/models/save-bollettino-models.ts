@@ -1,5 +1,5 @@
 export type SaveBollettinoRequest = {
-  idBurv?: number;
+  idBurv?: number | null;
   publishDate: Date;
   numburv: string;
   idStato: number;
