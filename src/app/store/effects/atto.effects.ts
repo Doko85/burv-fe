@@ -1,3 +1,4 @@
+import { AttoUserActions } from '@features/ricerca-atti/models/atto-user-actions.type';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { DownloadService } from '@providers/services/download.service';
 import { AttoHttpService } from '@providers/services/http/atto-http.service';
@@ -57,7 +58,7 @@ export class AttoEffects {
               message = 'Atto con codice interno ' + ids[0] + ' validato con successo.';
             }
             this.#notifService.addNotification(message);
-            return AttoActions.setActionExecuted({ actionExecuted: true });
+            return AttoActions.setActionExecuted({ actionExecuted: { succeded: true, action: AttoUserActions.ValidaMassivo } });
           }),
         ),
       ),
@@ -77,7 +78,7 @@ export class AttoEffects {
               message = 'Atto con codice interno ' + request.act_ids[0] + ' rifiutato con successo.';
             }
             this.#notifService.addNotification(message);
-            return AttoActions.setActionExecuted({ actionExecuted: true });
+            return AttoActions.setActionExecuted({ actionExecuted: { succeded: true, action: AttoUserActions.RifiutaMassivo } });
           }),
         ),
       ),
@@ -87,14 +88,20 @@ export class AttoEffects {
   deleteActs$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(AttoActions.deleteActsAsync),
-      exhaustMap(({ ids }) => this.#httpService.deleteActsAsync(ids).pipe(map(() => AttoActions.setActionExecuted({ actionExecuted: true })))),
+      exhaustMap(({ ids }) =>
+        this.#httpService
+          .deleteActsAsync(ids)
+          .pipe(map(() => AttoActions.setActionExecuted({ actionExecuted: { succeded: true, action: AttoUserActions.EliminaMassivo } }))),
+      ),
     );
   });
 
   attachActs$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(AttoActions.toggleAttachableStatusActsAsync),
-      exhaustMap(({ ids }) => this.#httpService.toggleAttachableStatusActsAsync(ids).pipe(map(() => AttoActions.setActionExecuted({ actionExecuted: true })))),
+      exhaustMap(({ ids }) =>
+        this.#httpService.toggleAttachableStatusActsAsync(ids).pipe(map(() => AttoActions.setActionExecuted({ actionExecuted: { succeded: true } }))),
+      ),
     );
   });
 
@@ -105,7 +112,7 @@ export class AttoEffects {
         this.#httpService.rejectActAsync(request.reject_act).pipe(
           map(() => {
             this.#notifService.addNotification('Atto con ' + request.reject_act.id_atto + ' rifiutato con successo.');
-            return AttoActions.setActionExecuted({ actionExecuted: true });
+            return AttoActions.setActionExecuted({ actionExecuted: { succeded: true, action: AttoUserActions.Rifiuta } });
           }),
         ),
       ),
@@ -115,7 +122,11 @@ export class AttoEffects {
   deleteAct$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(AttoActions.deleteAct),
-      exhaustMap(({ id }) => this.#httpService.deleteActAsync(id).pipe(map(() => AttoActions.setActionExecuted({ actionExecuted: true })))),
+      exhaustMap(({ id }) =>
+        this.#httpService
+          .deleteActAsync(id)
+          .pipe(map(() => AttoActions.setActionExecuted({ actionExecuted: { succeded: true, action: AttoUserActions.Elimina } }))),
+      ),
     );
   });
 
@@ -232,7 +243,7 @@ export class AttoEffects {
     return this.#actions.pipe(
       ofType(AttoActions.sendAct),
       exhaustMap(({ atto, attachments }) =>
-        this.#httpService.sendAct(atto, attachments).pipe(map(() => AttoActions.setActionExecuted({ actionExecuted: true }))),
+        this.#httpService.sendAct(atto, attachments).pipe(map(() => AttoActions.setActionExecuted({ actionExecuted: { succeded: true } }))),
       ),
     );
   });
@@ -244,7 +255,7 @@ export class AttoEffects {
         this.#httpService.sendActById(id).pipe(
           map(() => {
             this.#notifService.addNotification('Atto con id ' + id + ' inviato con successo.');
-            return AttoActions.setActionExecuted({ actionExecuted: true });
+            return AttoActions.setActionExecuted({ actionExecuted: { succeded: true } });
           }),
         ),
       ),

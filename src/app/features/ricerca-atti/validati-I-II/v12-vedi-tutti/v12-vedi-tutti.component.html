@@ -151,15 +151,9 @@
     </li>
 
     @if (row.canReject) {
-      @if (row.isInserzionista) {
-        <li class="p-1" *appHasFunctionality="'Azione_Atto_Rifiuta'">
-          <i class="pi pi-times-circle" title="Rifiuta" (click)="$event.stopPropagation(); rejectItem(row)"></i>
-        </li>
-      } @else {
-        <li class="p-1" *appHasFunctionality="'Azione_Atto_Rifiuta'">
-          <i class="pi pi-times-circle" title="Rifiuta" (click)="$event.stopPropagation(); rejectMany(row)"></i>
-        </li>
-      }
+      <li class="p-1" *appHasFunctionality="'Azione_Atto_Rifiuta'">
+        <i class="pi pi-times-circle" title="Rifiuta" (click)="$event.stopPropagation(); rejectItem(row)"></i>
+      </li>
     }
 
     @if (row.canDelete) {

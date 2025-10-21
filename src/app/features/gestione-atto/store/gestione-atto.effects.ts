@@ -179,7 +179,7 @@ export class GestioneAttoEffects {
                 return dialogRef!.onClose.pipe(
                   filter((value) => !!value),
                   mergeMap(() => {
-                    return of(AttoActions.setActionExecuted({ actionExecuted: true }));
+                    return of(AttoActions.setActionExecuted({ actionExecuted: { succeded: true } }));
                   }),
                 );
               } else {
@@ -197,7 +197,7 @@ export class GestioneAttoEffects {
                     switch (request.action) {
                       case 'validate':
                         this.#notifService.addNotification('Atto validato con successo.', 'success', 5000);
-                        return merge(success$, of(AttoActions.setActionExecuted({ actionExecuted: true })));
+                        return merge(success$, of(AttoActions.setActionExecuted({ actionExecuted: { succeded: true } })));
                       case 'save':
                         return success$;
                       default:
@@ -210,7 +210,7 @@ export class GestioneAttoEffects {
               switch (request.action) {
                 case 'validate': {
                   this.#notifService.addNotification('Atto validato con successo.', 'success', 5000);
-                  return of(AttoActions.setActionExecuted({ actionExecuted: true }));
+                  return of(AttoActions.setActionExecuted({ actionExecuted: { succeded: true } }));
                 }
                 case 'send': {
                   this.#dialogService.open(ConfirmDialogComponent, {
@@ -226,7 +226,7 @@ export class GestioneAttoEffects {
                     modal: true,
                   });
                   // this.#notifService.addNotification('L’ atto [' + atto_id + '] inviato con successo', 'success', 5000);
-                  return of(AttoActions.setActionExecuted({ actionExecuted: true }));
+                  return of(AttoActions.setActionExecuted({ actionExecuted: { succeded: true } }));
                 }
                 case 'save': {
                   this.#notifService.addNotification('Atto salvato con successo e visibile all\'interno della sezione "Gestione Inserzioni"', 'success', 5000);
