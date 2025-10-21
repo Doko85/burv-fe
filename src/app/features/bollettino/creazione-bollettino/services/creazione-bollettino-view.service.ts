@@ -133,7 +133,7 @@ export class CreazioneBollettinoViewService {
       descrbollettino: descrbollettino ?? '',
       codEnte: '0',
       lst_AttiAssociati,
-      idBurv: idBurv ?? 0,
+      idBurv: idBurv,
     };
 
     if (idType) {
