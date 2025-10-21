@@ -3,7 +3,6 @@ import {
   GetBollettiniAssociabiliRequest,
   GetBollettiniAssociabiliResponse,
 } from '@features/bollettino/creazione-bollettino/models/get-bollettini-associabili-models';
-import { GetNewNumeroBollettinoRequest } from '@features/bollettino/creazione-bollettino/models/get-bollettino-new-numero-models';
 import {
   GetCopertinaRequest,
   GetCopertinaResponse,
@@ -40,8 +39,6 @@ export const BollettinoActions = createActionGroup({
     GetCopertinaBollettinoSuccess: props<{ copertinaBollettino: GetCopertinaResponse[] }>(),
     GetBollettiniAssociabili: props<{ request: GetBollettiniAssociabiliRequest }>(),
     GetBollettiniAssociabiliSuccess: props<{ bollettiniAssociabili: GetBollettiniAssociabiliResponse[] }>(),
-    GetBollettinoNewNumero: props<{ getNewNumeroBollettinoRequest: GetNewNumeroBollettinoRequest }>(),
-    GetBollettinoNewNumeroSuccess: props<{ newNumeroBollettino: string }>(),
     SaveBollettino: props<{ saveBollettinoRequest: SaveBollettinoRequest }>(),
     SaveBollettinoSuccess: props<{ saveBollettinoResponse: SaveBollettinoResponse }>(),
     GetGallery: props<{ getGalleryRequest: GetGalleryRequest }>(),
@@ -82,5 +79,7 @@ export const BollettinoActions = createActionGroup({
     AssociaAttiSuccess: props<{ atti: AttoAssociabile[] }>(),
     ReorderAtti: props<{ idBurv: number; idType: number; idSubType: number; atti: AttoAssociato[] }>(),
     ReorderAttiSuccess: emptyProps(),
+    ResetDefaultOrder: props<{ idBurv: number; idType: number; idSubType: number }>(),
+    ResetDefaultOrderSuccess: emptyProps(),
   },
 });

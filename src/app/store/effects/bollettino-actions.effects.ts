@@ -151,7 +151,25 @@ export class BollettinoActionsEffects {
           switchMap(() =>
             this.#httpService.getAttiAssociati(idBurv, idType, idSubType).pipe(
               map((response) => {
-                this.#notificationService.addNotification('Atti associati con successo');
+                this.#notificationService.addNotification('Atti riordinati con successo');
+                return BollettinoActions.associaAttiSuccess({ atti: response });
+              }),
+            ),
+          ),
+        ),
+      ),
+    );
+  });
+
+  defaultOrder$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(BollettinoActions.resetDefaultOrder),
+      switchMap(({ idBurv, idType, idSubType }) =>
+        this.#httpService.defaultOrder(idBurv, idType, idSubType).pipe(
+          switchMap(() =>
+            this.#httpService.getAttiAssociati(idBurv, idType, idSubType).pipe(
+              map((response) => {
+                this.#notificationService.addNotification('Ordine di default reimpostato con successo');
                 return BollettinoActions.associaAttiSuccess({ atti: response });
               }),
             ),

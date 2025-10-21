@@ -25,15 +25,15 @@ export class CreazioneBollettinoViewService {
     ];
   }
 
-  getColumnsPt2(dataInvioAttoTpl: TemplateRef<unknown>, dataInsertAttoTpl: TemplateRef<unknown>): TableColumn[] {
+  getColumnsPt2(dataAttoTpl: TemplateRef<unknown>, dataInvioAttoTpl: TemplateRef<unknown>): TableColumn[] {
     return [
       { propName: 'codInternoAtto', label: 'Codice Interno', template: null },
       { propName: 'enteInserzionistaName', label: 'Ente Inserzionista', template: null },
       { propName: 'tipoAttoDescr', label: 'Tipologia Atto', template: null },
       { propName: 'oggetto', label: 'Oggetto', template: null, isClampable: true },
       { propName: 'numAtto', label: 'Numero', template: null },
-      { propName: 'dataInsertAtto', label: 'Data Inserimento', template: dataInvioAttoTpl },
-      { propName: 'dataInvioAtto', label: 'Data Invio', template: dataInsertAttoTpl },
+      { propName: 'dataAtto', label: 'Data atto', template: dataAttoTpl },
+      { propName: 'dataInvioAtto', label: 'Data Invio', template: dataInvioAttoTpl },
     ];
   }
 
