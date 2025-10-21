@@ -1,5 +1,8 @@
-// import { createActionGroup } from "@ngrx/store";
+import { createActionGroup, props } from '@ngrx/store';
 
-// export const SystemActions = createActionGroup({
-//     source:
-// })
+export const SystemActions = createActionGroup({
+  source: 'System',
+  events: {
+    Redirect: props<{ url: string }>(),
+  },
+});

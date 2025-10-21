@@ -10,10 +10,25 @@ export class CreazioneBollettinoGestioneAttiService {
   atti = signal<AttoAssociabile[]>([]);
   filters = signal<{ attoSearchType: AttiAssociabiliSearch; term: string }>({ attoSearchType: AttiAssociabiliSearch.VALIDATI_PARTE_I_II_TUTTI, term: '' });
   filteredAtti = computed(() => {
-    // const filters = this.filters();
-    const atti = this.atti();
+    const filters = this.filters();
+    const atti = structuredClone(this.atti());
 
-    return atti;
+    let items: AttoAssociabile[] = [];
+    if (filters.attoSearchType) {
+      items = [...atti.filter((item) => item.bollettinoAttiAssociablesSearchType === filters.attoSearchType)];
+    }
+
+    if (filters.term) {
+      const lowerSearch = filters.term.toLowerCase();
+      items = items.filter(
+        (item) =>
+          item.oggetto?.toLowerCase().includes(lowerSearch) ||
+          item.codInternoAtto?.toString().toLowerCase().includes(lowerSearch) ||
+          item.numAtto?.toString().toLowerCase().includes(lowerSearch),
+      );
+    }
+
+    return [...items];
   });
 
   updateOrderProp(event: CdkDragDrop<AttoAssociabile[]>) {
