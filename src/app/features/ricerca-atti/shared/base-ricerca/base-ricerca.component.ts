@@ -250,24 +250,25 @@ export class BaseRicercaComponent {
   }
 
   pdfPreview(atto: AttoResponse) {
-    if (this.actions.includes(AttoUserActions.Anteprima)) {
-      const data: ConfirmDialogConfig = {
-        message: "Scaricare l'anteprima in PDF dell'atto selezionato?",
-        selectable: true,
-        selectionLabel: 'Scarica anche gli allegati',
-        confirmLabel: 'Conferma',
-        rejectLabel: 'Annulla',
-        confirm: (selected: boolean | undefined) => {
-          this.store.dispatch(AttoActions.pDFPreviewById({ id: atto.idAtto, attachments: selected ?? false }));
-        },
-      };
-      this.dialogRef = this.dialogService.open(ConfirmDialogComponent, {
-        data,
-        header: `Download anteprima PDF atto n°${atto.numAtto}`,
-        width: '30%',
-        modal: true,
-      });
-    }
+    this.store.dispatch(AttoActions.pDFPreviewById({ id: atto.idAtto, attachments: false }));
+    // if (this.actions.includes(AttoUserActions.Anteprima)) {
+    //   const data: ConfirmDialogConfig = {
+    //     message: "Scaricare l'anteprima in PDF dell'atto selezionato?",
+    //     selectable: true,
+    //     selectionLabel: 'Scarica anche gli allegati',
+    //     confirmLabel: 'Conferma',
+    //     rejectLabel: 'Annulla',
+    //     confirm: (selected: boolean | undefined) => {
+    //       this.store.dispatch(AttoActions.pDFPreviewById({ id: atto.idAtto, attachments: selected ?? false }));
+    //     },
+    //   };
+    //   this.dialogRef = this.dialogService.open(ConfirmDialogComponent, {
+    //     data,
+    //     header: `Download anteprima PDF atto n°${atto.numAtto}`,
+    //     width: '30%',
+    //     modal: true,
+    //   });
+    // }
   }
 
   htmlPreview(atto: AttoResponse) {

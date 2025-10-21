@@ -55,15 +55,28 @@ export default class Nv12VediTuttiComponent extends BaseRicercaComponent impleme
   }
 
   override setRequest(): CercaAttoRequest {
-    const { idAtto, tipologia: attoType, oggetto, numAtto, dataAtto, dataInvioAtto, stato: idStato, struttura: strutturaCode } = this.form.getRawValue();
+    const {
+      idAtto,
+      tipologia: attoType,
+      oggetto,
+      numAtto,
+      dataAttoDa,
+      dataAttoA,
+      dataInvioAttoDa,
+      dataInvioAttoA,
+      stato: idStato,
+      struttura: strutturaCode,
+    } = this.form.getRawValue();
     this.attoRequest = {
       attoSearchType: this.attoSearchType,
       idAtto,
       attoType,
       idStato,
       oggetto,
-      dataAtto,
-      dataInvioAtto,
+      dataAttoDa: dataAttoDa ?? undefined,
+      dataAttoA: dataAttoA ?? undefined,
+      dataInvioAttoDa: dataInvioAttoDa ?? undefined,
+      dataInvioAttoA: dataInvioAttoA ?? undefined,
       strutturaCode,
       numAtto,
       ...this.pagingFilter,

@@ -1,10 +1,10 @@
 import { TableComponent } from '@components/layout/table/table.component';
-import { selectEnti_inserzionista, selectStati_atto, selectTypes } from '@features/gestione-atto/store';
+import { selectStati_atto, selectTypes } from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { AttoSearchType } from '@features/ricerca-atti/models/atto-search-type.enum';
 import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
 import { BaseRicercaComponent } from '@features/ricerca-atti/shared/base-ricerca/base-ricerca.component';
-import { EnteInserzionistaAutocompleteComponent } from '@features/ricerca-atti/shared/ente-inserzionista-autocomplete/ente-inserzionista-autocomplete.component';
+import { EnteAutocompleteComponent } from '@features/ricerca-atti/shared/ente-autocomplete/ente-autocomplete.component';
 import { AttoStates } from '@models/enums/atto-states.enum';
 import { ListItem } from '@models/types/list-item.type';
 import { HasFunctionalityDirective } from '@providers/directives/has-functionality.directive';
@@ -22,7 +22,7 @@ import { V34VediTuttiForm } from './types/v34-vedi-tutti-form.type';
 
 @Component({
   selector: 'app-v34-vedi-tutti',
-  imports: [TableComponent, ReactiveFormsModule, CommonModule, EnteInserzionistaAutocompleteComponent, HasFunctionalityDirective],
+  imports: [TableComponent, ReactiveFormsModule, CommonModule, EnteAutocompleteComponent, HasFunctionalityDirective],
   templateUrl: './v34-vedi-tutti.component.html',
   styleUrl: './v34-vedi-tutti.component.scss',
   providers: [V34VediTuttiViewService, DialogService],
@@ -38,7 +38,6 @@ export default class V34VediTuttiComponent extends BaseRicercaComponent implemen
   form!: FormGroup<V34VediTuttiForm>;
   attoTypes$: Observable<ListItem[]>;
   attoStates$: Observable<ListItem[]>;
-  entiInserzionista$: Observable<Record<string, ListItem[]>>;
 
   constructor() {
     super();
@@ -46,7 +45,6 @@ export default class V34VediTuttiComponent extends BaseRicercaComponent implemen
     this.form = this.#viewService.getEmptyForm();
     this.attoTypes$ = this.store.select(selectTypes);
     this.attoStates$ = this.store.select(selectStati_atto);
-    this.entiInserzionista$ = this.store.select(selectEnti_inserzionista);
   }
 
   ngOnInit(): void {
@@ -62,17 +60,30 @@ export default class V34VediTuttiComponent extends BaseRicercaComponent implemen
   }
 
   override setRequest(): CercaAttoRequest {
-    const { idAtto, tipologia: attoType, idEnteInserzionista, idStato: idStato, oggetto, dataAtto, numAtto, dataInvioAtto } = this.form.getRawValue();
+    const {
+      idAtto,
+      tipologia: attoType,
+      enteInserzionistaCode,
+      idStato: idStato,
+      oggetto,
+      numAtto,
+      dataAttoDa,
+      dataAttoA,
+      dataInvioAttoDa,
+      dataInvioAttoA,
+    } = this.form.getRawValue();
 
     this.attoRequest = {
       attoSearchType: this.attoSearchType,
       idAtto: idAtto ?? undefined,
-      enteInserzionistaCode: idEnteInserzionista ?? undefined,
+      enteInserzionistaCode: enteInserzionistaCode ?? undefined,
       idStato: idStato ?? undefined,
       attoType: attoType ?? undefined,
       oggetto: oggetto ?? undefined,
-      dataAtto: dataAtto ?? undefined,
-      dataInvioAtto: dataInvioAtto ?? undefined,
+      dataAttoDa: dataAttoDa ?? undefined,
+      dataAttoA: dataAttoA ?? undefined,
+      dataInvioAttoDa: dataInvioAttoDa ?? undefined,
+      dataInvioAttoA: dataInvioAttoA ?? undefined,
       numAtto: numAtto ?? undefined,
       ...this.pagingFilter,
     };

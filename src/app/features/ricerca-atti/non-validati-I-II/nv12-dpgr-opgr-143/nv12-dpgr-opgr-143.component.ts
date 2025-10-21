@@ -40,14 +40,15 @@ export default class Nv12DpgrOpgr143Component extends BaseRicercaComponent imple
   }
 
   override setRequest(): CercaAttoRequest {
-    const { struttura: strutturaCode, tipologia: attoType, oggetto, numAtto, dataAtto } = this.form.getRawValue();
+    const { struttura: strutturaCode, tipologia: attoType, oggetto, numAtto, dataAttoDa, dataAttoA } = this.form.getRawValue();
     this.attoRequest = {
       attoSearchType: this.attoSearchType,
       strutturaCode,
       attoType,
       oggetto,
       numAtto,
-      dataAtto,
+      dataAttoDa: dataAttoDa ?? undefined,
+      dataAttoA: dataAttoA ?? undefined,
       ...this.pagingFilter,
     };
 

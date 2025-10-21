@@ -53,12 +53,13 @@ export default class InserzionistaInviatiComponent extends BaseRicercaComponent 
   }
 
   override setRequest(): CercaAttoRequest {
-    const { idAtto, tipologia: attoType, dataAtto, numAtto } = this.form.getRawValue();
+    const { idAtto, tipologia: attoType, dataAttoDa, dataAttoA, numAtto } = this.form.getRawValue();
     this.attoRequest = {
       attoSearchType: this.attoSearchType,
       attoType: attoType ?? undefined,
       idAtto: idAtto ?? undefined,
-      dataAtto: dataAtto ?? undefined,
+      dataAttoDa: dataAttoDa ?? undefined,
+      dataAttoA: dataAttoA ?? undefined,
       numAtto: numAtto ?? undefined,
       ...this.pagingFilter,
     };

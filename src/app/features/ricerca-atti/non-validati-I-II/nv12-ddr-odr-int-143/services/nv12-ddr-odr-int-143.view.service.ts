@@ -22,7 +22,8 @@ export class Nv12DdrOdrInt143ViewService {
       idStruttura: new FormControl(),
       tipologia: new FormControl(),
       oggetto: new FormControl(),
-      dataAtto: new FormControl(),
+      dataAttoDa: new FormControl(),
+      dataAttoA: new FormControl(),
       numAtto: new FormControl(),
     });
   }

@@ -43,12 +43,13 @@ export default class Nv34AvvPresValidareComponent extends BaseRicercaComponent i
   }
 
   override setRequest(): CercaAttoRequest {
-    const { idAtto, numAtto, dataAtto } = this.form.getRawValue();
+    const { idAtto, numAtto, dataAttoDa, dataAttoA } = this.form.getRawValue();
 
     this.attoRequest = {
       attoSearchType: this.attoSearchType,
       numAtto: numAtto ?? undefined,
-      dataAtto: dataAtto ?? undefined,
+      dataAttoDa: dataAttoDa ?? undefined,
+      dataAttoA: dataAttoA ?? undefined,
       idAtto: idAtto ?? undefined,
       ...this.pagingFilter,
     };

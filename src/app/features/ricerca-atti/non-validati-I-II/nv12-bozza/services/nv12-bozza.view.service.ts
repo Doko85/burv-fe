@@ -25,7 +25,8 @@ export class Nv12BozzaViewService {
   getEmptyForm(): FormGroup {
     return new FormGroup({
       idAtto: new FormControl(),
-      dataAtto: new FormControl(),
+      dataAttoDa: new FormControl(),
+      dataAttoA: new FormControl(),
       numAtto: new FormControl(),
     });
   }

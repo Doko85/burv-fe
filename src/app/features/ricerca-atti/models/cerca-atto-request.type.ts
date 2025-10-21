@@ -6,9 +6,12 @@ export type CercaAttoRequest = PagingFilter & {
   attoSearchType: AttoSearchType;
   attoType?: number;
   numAtto?: number;
-  dataAtto?: Date;
-  dataInsertAtto?: Date;
-  dataInvioAtto?: Date;
+  dataAttoDa?: Date;
+  dataAttoA?: Date;
+  dataInsertAttoDa?: Date;
+  dataInsertAttoA?: Date;
+  dataInvioAttoDa?: Date;
+  dataInvioAttoA?: Date;
   idAtto?: number;
   strutturaCode?: number;
   enteInserzionistaCode?: number;
