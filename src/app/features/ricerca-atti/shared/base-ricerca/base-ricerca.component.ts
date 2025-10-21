@@ -127,6 +127,16 @@ export class BaseRicercaComponent {
     }
   }
 
+  rejectItem(atto: AttoResponse) {
+    if (this.actions.includes(AttoUserActions.Rifiuta)) {
+      this.dialogRef = this.dialogService.open(RifiutaAttoComponent, {
+        inputValues: { id_atto: atto.idAtto },
+        header: `Rifiuta Atto ${atto.numAtto}`,
+        width: '80%',
+        modal: true,
+      });
+    }
+  }
   // #region Massive Actions
   validateMany(atto?: AttoResponse): void {
     const atti: AttoResponse[] = atto ? [atto] : structuredClone(this.tableRef()?.getSelectedItems()) || [];
@@ -176,17 +186,6 @@ export class BaseRicercaComponent {
       this.dialogRef = this.dialogService.open(RifiutaAttoSimpleComponent, {
         inputValues: { acts_ids: atti.map((atto) => atto.idAtto) },
         header: message,
-        width: '80%',
-        modal: true,
-      });
-    }
-  }
-
-  rejectItem(atto: AttoResponse) {
-    if (this.actions.includes(AttoUserActions.Rifiuta)) {
-      this.dialogRef = this.dialogService.open(RifiutaAttoComponent, {
-        inputValues: { id_atto: atto.idAtto },
-        header: `Rifiuta Atto ${atto.numAtto}`,
         width: '80%',
         modal: true,
       });
