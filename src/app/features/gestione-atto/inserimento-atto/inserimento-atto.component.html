@@ -333,7 +333,7 @@
                   *appHasFunctionality="'Azione_Atto_Valida'"
                   class="btn btn-success"
                   (click)="openSendValidate(5)"
-                  title="Valida"
+                  [title]="valida_associa_label"
                   [disabled]="form.invalid || isRejectedOrDeleted()">
                   {{ valida_associa_label | uppercase }}
                 </button>

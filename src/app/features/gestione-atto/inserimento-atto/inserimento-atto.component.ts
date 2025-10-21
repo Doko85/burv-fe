@@ -269,7 +269,7 @@ export default class InserimentoAttoComponent implements OnInit {
       }
     }
 
-    if (this.act_id) {
+    if (this.act_id && this.hasTariffario()) {
       this.calcolaTariffario();
     }
 
@@ -348,6 +348,21 @@ export default class InserimentoAttoComponent implements OnInit {
       });
 
     this.logFormErrors(this.form);
+  }
+
+  hasTariffario() {
+    return (
+      this.tipo_atto?.text &&
+      [
+        this.tipi_atto.PROCEDURA_ABILITATIVA_SEMPLIFICATA,
+        this.tipi_atto.PROCEDIMENTI_VIA,
+        this.tipi_atto.CONCORSI,
+        this.tipi_atto.APPALTI,
+        this.tipi_atto.ESITI_DI_GARA,
+        this.tipi_atto.AVVISI,
+        this.tipi_atto.ATTI_DI_ENTI_VARI,
+      ].indexOf(this.tipo_atto?.text) > -1
+    );
   }
 
   getPopupValida(atto: AttoResponse, attoRequest: AttoRequest) {
