@@ -70,17 +70,6 @@ export class BollettinoEffects {
     );
   });
 
-  numeroBollettino$ = createEffect(() => {
-    return this.#actions.pipe(
-      ofType(BollettinoActions.getBollettinoNewNumero),
-      switchMap((request) =>
-        this.#httpService
-          .getBollettinoNewNumero(request.getNewNumeroBollettinoRequest)
-          .pipe(map((newNumeroBollettino) => BollettinoActions.getBollettinoNewNumeroSuccess({ newNumeroBollettino }))),
-      ),
-    );
-  });
-
   saveBollettino$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(BollettinoActions.saveBollettino),
