@@ -27,7 +27,7 @@
           </div>
 
           <div class="mb-3">
-            <label for="copertina" class="input-title">Tipologia di Copertina</label>
+            <label for="copertina" class="input-title">Tipologia di Copertina {{ bollettino()?.id ? '*' : '' }}</label>
             <select class="form-select burv-filter-select" id="copertina" formControlName="idTypeCopertina" name="copertina">
               @for (copertina of covers(); track copertina.id) {
                 <option [value]="copertina.id">{{ copertina.nomeCopertina }}</option>
@@ -148,14 +148,21 @@
 
         <div class="row align-items-start">
           <div class="col">
-            <input type="text" class="form-control" placeholder="Ricerca full text degli atti associati" [(ngModel)]="searchTerm" />
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Ricerca full text degli atti associati"
+              [ngModel]="searchTerm()"
+              (ngModelChange)="onChangeSearchTerm($event)" />
           </div>
           <div class="col">
-            <button class="btn btn-custom btn-outline-secondary" [style.height.rem]="2.4" (click)="openRicercaAttiBollettino()">
-              Ricerca Atti Associabili
-            </button>
-            @let orderChanged = true;
-            @if (orderChanged) {
+            @if (bollettino()?.statoId === 9) {
+              <button class="btn btn-custom btn-outline-secondary" [style.height.rem]="2.4" (click)="openRicercaAttiBollettino()">
+                Ricerca Atti Associabili
+              </button>
+            }
+
+            @if (showResetDefaultOrderBtn()) {
               <button class="btn btn-custom btn-outline-secondary ms-3" [style.height.rem]="2.4" (click)="resetOrder()">Ripristina Ordinamento Default</button>
             }
           </div>
@@ -166,8 +173,9 @@
             <table>
               <thead>
                 <tr>
+                  <th></th>
                   @for (col of columns; track col.propName) {
-                    <th [class.text-start]="col.propName">
+                    <th [class.text-start]="col.propName" [style.min-width.px]="col.propName === 'Azioni' ? 100 : null">
                       {{ col.label }}
                     </th>
                   }
@@ -175,30 +183,28 @@
               </thead>
               <tbody cdkDropList [cdkDropListData]="attiService.filteredAtti()" (cdkDropListDropped)="onDrop($event)">
                 @for (item of attiService.filteredAtti(); track item; let idx = $index) {
-                  @let first = $first;
-                  @let last = $last;
-                  <tr cdkDrag (dblclick)="$event.preventDefault(); openAttoDetails(item.codInternoAtto!)">
+                  <tr cdkDrag>
+                    <td>
+                      <i class="pi pi-align-justify" cdkDragHandle title="Sposta riga"></i>
+                    </td>
+
                     @for (col of columns; track col.propName) {
-                      @if (col.propName === 'Sposta') {
-                        <td style="text-align: center">
-                          <i class="pi pi-caret-up" (click)="!first ? moveUp(idx) : false" title="Sposta in su"></i>
-                          <i class="pi pi-caret-down" (click)="!last ? moveDown(idx) : false" title="Sposta in giù"></i>
-                        </td>
-                      }
-
-                      @if (col.propName === 'Rimuovi' && bollettino()?.statoId === 9) {
-                        <td style="text-align: center">
-                          <i class="pi pi-trash" (click)="onRemoveAct(idx, item)" title="Disassocia"></i>
-                        </td>
-                      }
-
-                      <!-- Gestione celle normali con eventuale template -->
-                      @if (col.propName && col.propName !== 'Sposta' && col.propName !== 'Rimuovi') {
+                      @if (col.propName && col.propName !== 'Azioni') {
                         <td>
                           @if (col.template) {
                             <ng-container *ngTemplateOutlet="col.template; context: { $implicit: item }"></ng-container>
                           } @else {
                             {{ getValue(item, col.propName) }}
+                          }
+                        </td>
+                      }
+
+                      @if (col.propName === 'Azioni') {
+                        <td>
+                          <i class="pi pi-pen-to-square me-2" (click)="openAttoDetails(item.codInternoAtto!)" title="Apri dettaglio"></i>
+
+                          @if (bollettino()?.statoId === 9) {
+                            <i class="pi pi-trash" (click)="onRemoveAct(idx, item)" title="Disassocia"></i>
                           }
                         </td>
                       }
@@ -222,10 +228,6 @@
         <ng-template #dataInvioAttoTpl let-row>
           {{ row.dataInvioAtto | date: 'dd/MM/yyyy' }}
         </ng-template>
-
-        <ng-template #dataInsertAttoTpl let-row>
-          {{ row.dataInsertAttoTpl | date: 'dd/MM/yyyy' }}
-        </ng-template>
         <!-- #endregion templates -->
       </div>
     }
@@ -239,9 +241,14 @@
       </div>
       <div class="col-6 d-flex justify-content-end gap-2">
         <button class="btn btn-secondary" (click)="handleDiscard()">Annulla</button>
-        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#confermaSalvataggioModal" [disabled]="saveDisabled()">Salva</button>
-        @if (bollettino()?.id && attiAssociati().length && form()?.valid) {
-          <button class="btn btn-success" (click)="confirm()">Da confermare</button>
+        @if (!bollettino()?.id || bollettino()?.statoId === 9) {
+          <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#confermaSalvataggioModal" [disabled]="saveDisabled()">Salva</button>
+        }
+        @if (bollettino()?.id && attiAssociati().length && bollettino()?.statoId === 9) {
+          <button class="btn btn-success" (click)="toConfirm()" [disabled]="form()?.invalid">Da confermare</button>
+        }
+        @if (bollettino()?.statoId === 14) {
+          <button class="btn btn-success" (click)="confirm()">Conferma</button>
         }
       </div>
     </div>

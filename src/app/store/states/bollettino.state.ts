@@ -15,7 +15,6 @@ export type BollettinoState = {
   sottoTipoBollettino?: SottoTipologiaBollettino[] | undefined;
   copertinaBollettino?: GetCopertinaResponse[] | undefined;
   saveBollettinoResponse?: SaveBollettinoResponse | undefined;
-  newNumeroBollettino?: string | undefined;
   bollettiniAssociabili?: GetBollettiniAssociabiliResponse[] | undefined;
   getGalleryResponse?: GridData<GetGalleryResponse> | undefined;
   attiAssociabili?: GridData<AttoAssociabile> | undefined;
