@@ -246,11 +246,11 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
 
       const { trimestre, anno } = this.bollettino()!;
       this.setTrimestre(trimestre && anno ? `${anno}_${trimestre}` : null);
-      // this.selectedItems.set({ values: [...(lst_atti ?? [])], totalCount: lst_atti?.length ?? 0 });
+
+      this.form()?.get('idTypeCopertina')?.setValidators([Validators.required]);
     }
 
     this.#store.dispatch(BollettinoActions.getTipologiaBollettino({ idtypebollettino: null }));
-    // this.#store.dispatch(BollettinoActions.getTrimestri());
   }
 
   ngAfterViewInit(): void {

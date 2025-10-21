@@ -27,7 +27,7 @@
           </div>
 
           <div class="mb-3">
-            <label for="copertina" class="input-title">Tipologia di Copertina</label>
+            <label for="copertina" class="input-title">Tipologia di Copertina {{ bollettino()?.id ? '*' : '' }}</label>
             <select class="form-select burv-filter-select" id="copertina" formControlName="idTypeCopertina" name="copertina">
               @for (copertina of covers(); track copertina.id) {
                 <option [value]="copertina.id">{{ copertina.nomeCopertina }}</option>
@@ -239,8 +239,8 @@
       <div class="col-6 d-flex justify-content-end gap-2">
         <button class="btn btn-secondary" (click)="handleDiscard()">Annulla</button>
         <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#confermaSalvataggioModal" [disabled]="saveDisabled()">Salva</button>
-        @if (bollettino()?.id && attiAssociati().length && form()?.valid) {
-          <button class="btn btn-success" (click)="confirm()">Da confermare</button>
+        @if (bollettino()?.id && attiAssociati().length) {
+          <button class="btn btn-success" (click)="confirm()" [disabled]="form()?.invalid">Da confermare</button>
         }
       </div>
     </div>
