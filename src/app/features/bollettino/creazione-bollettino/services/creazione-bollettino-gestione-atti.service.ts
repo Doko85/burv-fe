@@ -5,7 +5,7 @@ import { computed, Injectable, signal } from '@angular/core';
 
 import { AttoAssociabile } from '../models/atto-associabile.type';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class CreazioneBollettinoGestioneAttiService {
   atti = signal<AttoAssociabile[]>([]);
   filters = signal<{ attoSearchType: AttiAssociabiliSearch; term: string }>({ attoSearchType: AttiAssociabiliSearch.VALIDATI_PARTE_I_II_TUTTI, term: '' });

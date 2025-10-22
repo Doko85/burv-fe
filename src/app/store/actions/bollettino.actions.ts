@@ -67,7 +67,7 @@ export const BollettinoActions = createActionGroup({
     FirmaBollettino: props<{ id: number; alias: string; pin: string }>(),
     FirmaBollettinoSuccess: emptyProps(),
     DisassociaAtti: props<{ request: RemoveAttoAssociabileRequest }>(),
-    DisassociaAttiSuccess: props<{ response: unknown }>(),
+    DisassociaAttiSuccess: props<{ attiToRemove: number[] }>(),
     UpdateStatus: props<{ id: number; request: BollettinoActionsRequest; action: BollettinoAction }>(),
     UpdateStatusSuccess: props<{ response: boolean }>(),
     ResetActionExecuted: emptyProps(),

@@ -6,6 +6,7 @@ import { BaseRicercaBollettinoComponent } from '@features/bollettino/shared/base
 import { selectAtto_integrale, selectEnti_inserzionista, selectMateria, selectStrutture } from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { EnteInserzionistaAutocompleteComponent } from '@features/ricerca-atti/shared/ente-inserzionista-autocomplete/ente-inserzionista-autocomplete.component';
+import { StrutturaAutocompleteComponent } from '@features/ricerca-atti/shared/struttura-autocomplete/struttura-autocomplete.component';
 import { GridData } from '@models/types/grid-data.type';
 import { ListItem } from '@models/types/list-item.type';
 import { BollettinoActions } from '@store/actions/bollettino.actions';
@@ -23,7 +24,7 @@ import { RicercaAttiBollettinoConfig } from './types/ricerca-atti-bollettino-con
 
 @Component({
   selector: 'app-ricerca-atti-bollettino',
-  imports: [ReactiveFormsModule, CommonModule, TableComponent, EnteInserzionistaAutocompleteComponent],
+  imports: [ReactiveFormsModule, CommonModule, TableComponent, EnteInserzionistaAutocompleteComponent, StrutturaAutocompleteComponent],
   templateUrl: './ricerca-atti-bollettino.component.html',
   styleUrl: './ricerca-atti-bollettino.component.scss',
   providers: [CreazioneBollettinoViewService],

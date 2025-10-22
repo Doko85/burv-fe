@@ -79,7 +79,7 @@ export class BollettinoEffects {
         return {
           ...saveBollettinoRequest,
           ...details,
-          trimestre,
+          trimestre: saveBollettinoRequest.idType !== 2 ? undefined : trimestre,
         } as SaveBollettinoRequest;
       }),
       switchMap((request) =>

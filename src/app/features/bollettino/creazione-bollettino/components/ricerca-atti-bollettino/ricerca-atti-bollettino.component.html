@@ -18,12 +18,13 @@
         <div class="col-md-4">
           @if (type() === 1) {
             <label class="input-title">Struttura</label>
-            <select formControlName="strutturaCode" class="form-select burv-filter-select">
+            <app-struttura-autocomplete context="strutturaCode" formControlName="strutturaCode" />
+            <!-- <select formControlName="strutturaCode" class="form-select burv-filter-select">
               @let strutture = strutture$ | async;
               @for (struttura of strutture; track struttura.code) {
                 <option [ngValue]="struttura.value">{{ struttura.text }}</option>
               }
-            </select>
+            </select> -->
           } @else if (type() === 2) {
             <app-ente-inserzionista-autocomplete [suggestions]="entiInserzionista$ | async" formControlName="enteInserzionistaCode" />
           }

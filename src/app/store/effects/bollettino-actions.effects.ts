@@ -24,7 +24,12 @@ export class BollettinoActionsEffects {
   previewPdf$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(BollettinoActions.previewPdf),
-      switchMap(({ request }) => this.#httpService.saveBollettino(request).pipe(map(({ ret_value: id }) => BollettinoActions.previewPdfById({ id })))),
+      switchMap(({ request }) =>
+        this.#httpService.saveBollettino(request).pipe(
+          map(({ ret_value }) => request.idBurv ?? ret_value),
+          map((id) => BollettinoActions.previewPdfById({ id })),
+        ),
+      ),
     );
   });
 
@@ -40,7 +45,12 @@ export class BollettinoActionsEffects {
   previewHtml$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(BollettinoActions.previewHtml),
-      switchMap(({ request }) => this.#httpService.saveBollettino(request).pipe(map(({ ret_value: id }) => BollettinoActions.previewPdfById({ id })))),
+      switchMap(({ request }) =>
+        this.#httpService.saveBollettino(request).pipe(
+          map(({ ret_value }) => request.idBurv ?? ret_value),
+          map((id) => BollettinoActions.previewPdfById({ id })),
+        ),
+      ),
     );
   });
 
@@ -96,9 +106,9 @@ export class BollettinoActionsEffects {
       ofType(BollettinoActions.disassociaAtti),
       switchMap(({ request }) =>
         this.#httpService.disassociaAtto(request).pipe(
-          map((response: unknown) => {
+          map(() => {
             this.#notificationService.addNotification('Atto disassociato con successo');
-            return BollettinoActions.disassociaAttiSuccess({ response });
+            return BollettinoActions.disassociaAttiSuccess({ attiToRemove: request.idsAtto });
           }),
         ),
       ),
