@@ -1,3 +1,4 @@
+import { BollettinoDetailResponse } from '@features/ricerca-bollettini/types/bollettino-response.type';
 import { createReducer, on } from '@ngrx/store';
 import { BollettinoActions } from '@store/actions/bollettino.actions';
 import { BollettinoState } from '@store/states/bollettino.state';
@@ -36,4 +37,11 @@ export const bollettinoReducers = createReducer(
   on(BollettinoActions.resetActionExecuted, (state) => ({ ...state, actionExecuted: false })),
   on(BollettinoActions.getBollettinoHistorySuccess, (state, { history }) => ({ ...state, history })),
   on(BollettinoActions.associaAttiSuccess, (state, { atti }) => ({ ...state, bollettino: { ...state.bollettino!, lst_atti: atti } })),
+  on(BollettinoActions.disassociaAttiSuccess, (state, { attiToRemove }) => ({
+    ...state,
+    bollettino: {
+      ...state.bollettino,
+      lst_atti: state.bollettino!.lst_atti.filter((a) => !attiToRemove.includes(a.codInternoAtto!)) ?? [],
+    } as BollettinoDetailResponse,
+  })),
 );

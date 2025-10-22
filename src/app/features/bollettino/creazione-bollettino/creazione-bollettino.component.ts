@@ -439,47 +439,25 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
     this.columns = [...this.#viewService.getColumnsPt2(this.dataAttoTpl()!, this.dataInvioAttoTpl()!), ...this.#viewService.getActionColumns()];
   }
 
-  //METODI PER DRAG DROP E BOTTONI SU TABELLA
-  /* sortByPosition(): void {
-      this.AttiAssociabili = this.AttiAssociabiliT.toSorted((a, b) => a.ordinamento - b.ordinamento);
-      this.updatePositions();
-      // this.AttiAssociabiliT.sort((a, b) => a.ordinamento - b.ordinamento);
-    }
-  
-    sortByDefault(): void {
-      this.AttiAssociabiliT = this.AttiAssociabiliT.toSorted((a, b) =>
-        a.nomeFile!.localeCompare(b.nomeFile!, undefined, { numeric: true, sensitivity: 'base' }),
-      );
-      this.updatePositions();
-    } */
-
   updatePositions(): void {
     const { tipoBollettinoid: idType, sottoTipoBollettinoid: idSubType } = this.bollettinoRequest;
     const atti = this.attiService.atti().map((el) => ({ idAtto: el.codInternoAtto!, order: el.numOrdinamentoInBurv! }));
     const request = { atti, idBurv: this.bollettino()!.id, idType: idType ?? 0, idSubType: idSubType ?? 0 };
     this.#store.dispatch(BollettinoActions.reorderAtti(request));
-    // this.selectedItems().values = this.selectedItems().values.map((el, i) => ({ ...el, ordinamento: i }));
   }
 
   onRemoveAct(index: number, atto: AttoAssociabile): void {
     const data: ConfirmDialogConfig = {
       message: "Sei sicuro di voler rimuovere l'associazione per questo atto?",
       confirm: () => {
-        // se è un atto già associato va rimosso a BE
-        if (this.bollettino()?.lst_atti.some((a) => a.codInternoAtto === atto.codInternoAtto)) {
-          const { idType, idSubType } = this.form()!.getRawValue();
-          const request: RemoveAttoAssociabileRequest = {
-            idBurv: this.bollettino()!.id,
-            idTipoBollettino: Number(idType),
-            idSottoTipoBollettino: Number(idSubType),
-            idsAtto: [atto.codInternoAtto!],
-          };
-          this.#store.dispatch(BollettinoActions.disassociaAtti({ request }));
-        } else {
-          // altrimenti lo rimuoviamo solamente dalla lista corrente
-          // this.selectedItems().values = this.selectedItems().values.toSpliced(index, 1);
-          this.updatePositions();
-        }
+        const { idType, idSubType } = this.form()!.getRawValue();
+        const request: RemoveAttoAssociabileRequest = {
+          idBurv: this.bollettino()!.id,
+          idTipoBollettino: Number(idType),
+          idSottoTipoBollettino: Number(idSubType),
+          idsAtto: [atto.codInternoAtto!],
+        };
+        this.#store.dispatch(BollettinoActions.disassociaAtti({ request }));
       },
     };
     this.dialogRef = this.#dialogService.open(ConfirmDialogComponent, {
