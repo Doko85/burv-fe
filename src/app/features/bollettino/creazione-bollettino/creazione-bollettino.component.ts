@@ -291,6 +291,10 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
       }
     }
 
+    if (!this.isSupplemento(idType)) {
+      this.onChangeBollettinoAssociato(null);
+    }
+
     this.getCopertine();
   }
 
@@ -312,14 +316,6 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
       this.form()?.get('trimestre')?.clearValidators();
       this.form()?.get('trimestre')?.patchValue(null);
     }
-    // }
-    //  else {
-    //   /* bollettino del personale */
-    //   const trimestre = this.form()?.get('trimestre')?.value;
-    //   if (id === 2 && trimestre) {
-    //     this.onChangeTrimestre(trimestre);
-    //   }
-    // }
 
     const publishDate = this.form()?.get('publishDate')?.value;
     if (publishDate && idSubType) {
@@ -618,7 +614,7 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
       return true;
     } else {
       // se hai selezionato Supplemento come tipologia bollettino
-      if (idType === 2) {
+      if (this.isSupplemento(idType)) {
         return !idSubType || !numberBurvParent || !trimestre;
       }
 
