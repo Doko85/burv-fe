@@ -24,8 +24,10 @@ export class Nv12VediTuttiViewService {
       tipologia: new FormControl(),
       stato: new FormControl(),
       oggetto: new FormControl(),
-      dataAtto: new FormControl(),
-      dataInvioAtto: new FormControl(),
+      dataAttoDa: new FormControl(),
+      dataAttoA: new FormControl(),
+      dataInvioAttoDa: new FormControl(),
+      dataInvioAttoA: new FormControl(),
       struttura: new FormControl(),
       numAtto: new FormControl(),
     });

@@ -61,14 +61,14 @@ export default class BollettiniDaFirmareComponent implements OnInit, AfterViewIn
     this.#store
       .select(selectActionExecuted)
       .pipe(
-        filter((actionExecuted) => !!actionExecuted),
+        filter((actionExecuted) => !!actionExecuted?.succeded),
         takeUntilDestroyed(this.#destroyRef),
       )
       .subscribe({
         next: () => {
           this.dialogRef?.close();
           this.dialogRef = null;
-          this.#store.dispatch(AttoActions.setActionExecuted({ actionExecuted: false }));
+          this.#store.dispatch(AttoActions.setActionExecuted({ actionExecuted: { succeded: false } }));
         },
       });
   }

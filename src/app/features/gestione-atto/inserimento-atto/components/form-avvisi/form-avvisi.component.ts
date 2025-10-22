@@ -13,10 +13,12 @@ import { EnteAutocompleteComponent } from '@features/ricerca-atti/shared/ente-au
 import { StrutturaAutocompleteComponent } from '@features/ricerca-atti/shared/struttura-autocomplete/struttura-autocomplete.component';
 import { Roles } from '@models/roles';
 import { ListItem } from '@models/types/list-item.type';
+import { User } from '@models/types/user.type';
 import { Store } from '@ngrx/store';
 import { RequiredAsteriskDirective } from '@providers/directives/required-asterisk.directive';
 import { UserSessionService } from '@providers/services/user-session.service';
 import { atLeastOneSibling } from '@providers/validators/atLeastOneWhenBothVisible';
+import { selectUser } from '@store/selectors/account.selectors';
 
 import { AsyncPipe } from '@angular/common';
 import { Component, DestroyRef, inject, input, OnInit, output } from '@angular/core';
@@ -50,11 +52,13 @@ export class FormAvvisiComponent implements OnInit {
   fileItems = input<FileItem[]>([]);
   filesChanged = output<FileItem[]>();
   hideTariffario = output<boolean>();
+  profile$: Observable<User | undefined>;
 
   tipo_atto = input.required<ListItem>();
   id_act = input<number>();
 
   cod_fatt_deafult?: number;
+  IsEnteEsterno?: boolean;
 
   splitPaymentList: ListItem[] = SPLIT_PAYMENT;
 
@@ -74,6 +78,7 @@ export class FormAvvisiComponent implements OnInit {
     this.enteUtente$ = this.#store.select(selectEnte_utente);
     this.codice_fatturazione$ = this.#store.select(selectCodice_fatturazione);
     this.tipo_pagamento$ = this.#store.select(selectTipo_pagamento);
+    this.profile$ = this.#store.select(selectUser);
   }
 
   ngOnInit(): void {
@@ -83,6 +88,8 @@ export class FormAvvisiComponent implements OnInit {
     this.#store.dispatch(GestioneAttoActions.getEstrattoConcorso());
 
     this.cod_fatt_deafult = this.codice_fatturazione;
+
+    //this.IsEnteEsterno = this.profile$.isEnteEsterno();
 
     this.updateCodFatturazione();
 
@@ -94,6 +101,10 @@ export class FormAvvisiComponent implements OnInit {
         .get('numero_telefono')
         ?.setValidators([Validators.required, Validators.pattern('^[0-9\\s+\\-]{7,15}$')]);
       this.form().get('indirizzo_email')?.setValidators([Validators.required, Validators.email]);
+    } else {
+      this.form().get('ufficio_referente')?.disable();
+      this.form().get('numero_telefono')?.disable();
+      this.form().get('indirizzo_email')?.disable();
     }
 
     if (this.#userSessionService.userHasFunctionality('Func_Solo_Un_Ente')) {
@@ -197,7 +208,7 @@ export class FormAvvisiComponent implements OnInit {
       case '0':
         if (this.selectedFatt?.fG_FIELD_CODDESTINATARIO || this.selectedFatt?.fG_FIELD_CODUFFICIO)
           this.form().get('cod_uni_ou')?.setValidators([Validators.required]);
-        if (this.isInserzionista == false) {
+        if (!this.form().get('cod_uni_ou')?.value && this.isInserzionista == false && this.ente_inserzionista_code !== '050') {
           this.form().get('cod_uni_ou')?.setValue('0000000');
         }
         break;
@@ -206,9 +217,9 @@ export class FormAvvisiComponent implements OnInit {
           this.form()
             .get('cod_uni_ou')
             ?.setValidators([atLeastOneSibling('note_ou')]);
-        if (this.isInserzionista == false) {
-          this.form().get('cod_uni_ou')?.setValue('0000000');
-        }
+        // if (this.isInserzionista == false) {
+        //   this.form().get('cod_uni_ou')?.setValue('0000000');
+        // }
         this.form()
           .get('note_ou')
           ?.setValidators([atLeastOneSibling('cod_uni_ou')]);

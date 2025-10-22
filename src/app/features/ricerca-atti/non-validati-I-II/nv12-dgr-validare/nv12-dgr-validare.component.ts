@@ -41,12 +41,13 @@ export default class Nv12DgrValidareComponent extends BaseRicercaComponent imple
   }
 
   override setRequest(): CercaAttoRequest {
-    const { numAtto, dataAtto, idAtto } = this.form.getRawValue();
+    const { numAtto, dataAttoDa, dataAttoA, idAtto } = this.form.getRawValue();
 
     this.attoRequest = {
       attoSearchType: this.attoSearchType,
       numAtto,
-      dataAtto,
+      dataAttoDa: dataAttoDa ?? undefined,
+      dataAttoA: dataAttoA ?? undefined,
       idAtto,
       ...this.pagingFilter,
     };

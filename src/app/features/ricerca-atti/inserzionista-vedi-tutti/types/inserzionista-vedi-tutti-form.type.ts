@@ -5,7 +5,8 @@ export type InserzionistaVediTuttiForm = {
   tipologia: FormControl<number | null>;
   stato: FormControl<number | null>;
   oggetto: FormControl<string | null>;
-  dataAtto: FormControl<Date | null>;
+  dataAttoDa: FormControl<Date | null>;
+  dataAttoA: FormControl<Date | null>;
   struttura: FormControl<number | null>;
   numAtto: FormControl<number | null>;
 };

@@ -20,7 +20,8 @@ export class Nv12DdrOdrOggValidareViewService {
   getEmptyForm(): FormGroup {
     return new FormGroup({
       idStruttura: new FormControl(),
-      dataAtto: new FormControl(),
+      dataAttoDa: new FormControl(),
+      dataAttoA: new FormControl(),
       numAtto: new FormControl(),
     });
   }

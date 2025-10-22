@@ -305,6 +305,19 @@
                   ANNULLA
                 </button>
               }
+              @if (!isInserzionista && attoDetail?.()?.fK_STATO && (attoDetail?.()?.fK_STATO === 4 || attoDetail?.()?.fK_STATO === 5)) {
+                <button
+                  type="button"
+                  *showField="
+                    [tipi_atto.CONCORSI, tipi_atto.APPALTI, tipi_atto.ESITI_DI_GARA, tipi_atto.AVVISI, tipi_atto.ATTI_DI_ENTI_VARI];
+                    tipoAtto: tipo_atto?.text
+                  "
+                  class="btn btn-danger me-3"
+                  (click)="rejectItem()"
+                  title="Rifiuta">
+                  RIFIUTA
+                </button>
+              }
               <button
                 type="button"
                 *appHasFunctionality="'Azione_Atto_Salva'"
@@ -320,7 +333,7 @@
                   *appHasFunctionality="'Azione_Atto_Valida'"
                   class="btn btn-success"
                   (click)="openSendValidate(5)"
-                  title="Valida"
+                  [title]="valida_associa_label"
                   [disabled]="form.invalid || isRejectedOrDeleted()">
                   {{ valida_associa_label | uppercase }}
                 </button>

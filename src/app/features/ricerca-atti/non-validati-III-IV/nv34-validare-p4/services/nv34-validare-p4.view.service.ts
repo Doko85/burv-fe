@@ -23,7 +23,8 @@ export class Nv34ValidareP4ViewService {
       idAtto: new FormControl<number | null>(null),
       idEnteInserzionista: new FormControl<number | null>(null),
       numAtto: new FormControl<number | null>(null),
-      dataAtto: new FormControl<Date | null>(null),
+      dataAttoDa: new FormControl(),
+      dataAttoA: new FormControl(),
     });
   }
 }

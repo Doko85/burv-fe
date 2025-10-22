@@ -51,24 +51,28 @@
                     <input type="text" class="form-control" formControlName="oggetto" />
                   </div>
                   <div class="col-md-4">
-                    <label class="input-title">Data Atto</label>
-                    <input type="date" class="form-control" formControlName="dataAtto" />
-                  </div>
-                  <div class="col-md-4">
-                    <label class="input-title">Data invio Atto</label>
-                    <input type="date" class="form-control" formControlName="dataInvioAtto" />
-                  </div>
-                  <div class="col-md-4">
                     <label class="input-title">Struttura</label>
-                    <select formControlName="idStruttura" class="form-select burv-filter-select">
-                      @for (struttura of strutture$ | async; track struttura.code) {
-                        <option [ngValue]="struttura.value">{{ struttura.text }}</option>
-                      }
-                    </select>
+                    <app-struttura-autocomplete context="struttura_code" formControlName="strutturaCode" />
                   </div>
                   <div class="col-md-4">
                     <label class="input-title">Numero Atto</label>
                     <input type="text" class="form-control" formControlName="numAtto" />
+                  </div>
+                  <div class="col-md-3">
+                    <label class="input-title">Data Atto Da</label>
+                    <input type="date" class="form-control" formControlName="dataAttoDa" />
+                  </div>
+                  <div class="col-md-3">
+                    <label class="input-title">Data Atto a</label>
+                    <input type="date" class="form-control" formControlName="dataAttoA" />
+                  </div>
+                  <div class="col-md-3">
+                    <label class="input-title">Data Invio Atto Da</label>
+                    <input type="date" class="form-control" formControlName="dataInvioAttoDa" />
+                  </div>
+                  <div class="col-md-3">
+                    <label class="input-title">Data Invio Atto A</label>
+                    <input type="date" class="form-control" formControlName="dataInvioAttoA" />
                   </div>
                 </div>
               </div>
@@ -92,6 +96,7 @@
       [data]="cercaAtto.values"
       [totalCount]="cercaAtto.totalCount"
       [actionsTemplate]="actionsTemplate"
+      [footerActionsTemplate]="footerTemplate"
       [selectable]="userSessionService.userHasFunctionalities(['Azione_Atto_Valida_Massivo'])"
       elementDiscriminator="idAtto"
       [dblClickableRows]="userSessionService.userHasFunctionalities(['Azione_Atto_Modifica'])"
@@ -100,19 +105,21 @@
   }
 </section>
 
-<footer>
-  <section class="action-groups">
-    <button
-      type="button"
-      *appHasFunctionality="'Azione_Atto_Valida_Massivo'"
-      class="btn btn-custom btn-action"
-      (click)="validateMany()"
-      [disabled]="!selectedItems.length"
-      title="Valida/Associa">
-      Associa
-    </button>
-  </section>
-</footer>
+<ng-template #footerTemplate>
+  <footer>
+    <section class="action-groups">
+      <button
+        type="button"
+        *appHasFunctionality="'Azione_Atto_Valida_Massivo'"
+        class="btn btn-custom btn-action"
+        (click)="validateMany()"
+        [disabled]="!selectedItems.length"
+        title="Valida/Associa">
+        Associa
+      </button>
+    </section>
+  </footer>
+</ng-template>
 
 <!-- #region templates -->
 <ng-template #dataAttoTpl let-row>
@@ -142,6 +149,19 @@
         "
         (click)="$event.stopPropagation(); validateMany(row)"></i>
     </li>
+
+    @if (row.canReject) {
+      <li class="p-1" *appHasFunctionality="'Azione_Atto_Rifiuta'">
+        <i class="pi pi-times-circle" title="Rifiuta" (click)="$event.stopPropagation(); rejectItem(row)"></i>
+      </li>
+    }
+
+    @if (row.canDelete) {
+      <li class="p-1" *appHasFunctionality="'Azione_Atto_Elimina'">
+        <i class="pi pi-trash" title="Elimina" (click)="$event.stopPropagation(); remove(row)"></i>
+      </li>
+    }
+
     <li class="p-1" *appHasFunctionality="'Azione_Atto_Anteprima'">
       <i class="pi pi-file-pdf" title="Anteprima PDF" (click)="$event.stopPropagation(); pdfPreview(row)"></i>
     </li>

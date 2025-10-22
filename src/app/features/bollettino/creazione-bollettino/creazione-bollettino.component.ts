@@ -139,7 +139,7 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
   newNumeroResource = rxResource({
     params: () => {
       const request = this.newNumeroRequest();
-      if (!request) return;
+      if (!request || !request.publishDate) return;
       return { request };
     },
     stream: ({ params }) => this.#httpService.getBollettinoNewNumero(params?.request),
@@ -338,7 +338,7 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
     const { publishDate, idType } = this.form()!.getRawValue();
     const getNewNumeroBollettinoRequest: GetNewNumeroBollettinoRequest = {
       idTipoBollettino: Number(idType),
-      publishDate: new Date(publishDate ?? '').toISOString(),
+      publishDate: publishDate ? new Date(publishDate).toISOString() : null,
       numberBollettinoParent: Number(selected) || null,
     };
 

@@ -10,6 +10,7 @@ import { ResetFieldComponent } from '@features/gestione-atto/shared/reset-field/
 import { selectCodice_fatturazione, selectEnte_utente, selectSottotipo, selectTipo_pagamento } from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { EnteAutocompleteComponent } from '@features/ricerca-atti/shared/ente-autocomplete/ente-autocomplete.component';
+import { StrutturaAutocompleteComponent } from '@features/ricerca-atti/shared/struttura-autocomplete/struttura-autocomplete.component';
 import { Roles } from '@models/roles';
 import { ListItem } from '@models/types/list-item.type';
 import { Store } from '@ngrx/store';
@@ -36,6 +37,7 @@ import { distinctUntilChanged, Observable } from 'rxjs';
     RequiredAsteriskDirective,
     AutoCompleteModule,
     EnteAutocompleteComponent,
+    StrutturaAutocompleteComponent,
   ],
   templateUrl: './form-appalti.component.html',
   styleUrl: './form-appalti.component.scss',
@@ -91,6 +93,10 @@ export class FormAppaltiComponent implements OnInit {
         .get('numero_telefono')
         ?.setValidators([Validators.required, Validators.pattern('^[0-9\\s+\\-]{7,15}$')]);
       this.form().get('indirizzo_email')?.setValidators([Validators.required, Validators.email]);
+    } else {
+      this.form().get('ufficio_referente')?.disable();
+      this.form().get('numero_telefono')?.disable();
+      this.form().get('indirizzo_email')?.disable();
     }
 
     if (this.#userSessionService.userHasFunctionality('Func_Solo_Un_Ente')) {
@@ -164,6 +170,38 @@ export class FormAppaltiComponent implements OnInit {
     this.form().get('tipo_pagamento')?.updateValueAndValidity();
   }
 
+  structSelected(selected: ListItem | null) {
+    this.form()
+      .get('oggetto')
+      ?.setValue(
+        this.upsertStructFragment(this.oggetto ?? '', selected?.description as string)
+          .toLowerCase()
+          .replace(/\b(\w)/g, (s) => s.toUpperCase()),
+      );
+  }
+
+  get oggetto(): string {
+    return this.form().get('oggetto')?.value;
+  }
+
+  private PLACEHOLDER_SEL = '[data-slot="struct"], [name="tagToReplace"]';
+  private upsertStructFragment(fragment: string, value: string): string {
+    const container = document.createElement('div');
+    container.innerHTML = fragment || '';
+
+    let node = container.querySelector(this.PLACEHOLDER_SEL) as HTMLElement | null;
+
+    if (!node) {
+      // Se non esiste, lo aggiungo in coda (o dove preferisci).
+      node = document.createElement('p');
+      node.setAttribute('data-slot', 'struct');
+      container.appendChild(node);
+    }
+
+    node.textContent = value ?? '';
+    return container.innerHTML; // restituisce di nuovo il FRAMMENTO
+  }
+
   manageFattExtraFields() {
     if (this.cod_fatt_deafult != this.codice_fatturazione) {
       this.form().get('cod_uni_ou')?.reset();
@@ -178,7 +216,7 @@ export class FormAppaltiComponent implements OnInit {
       case '0':
         if (this.selectedFatt?.fG_FIELD_CODDESTINATARIO || this.selectedFatt?.fG_FIELD_CODUFFICIO)
           this.form().get('cod_uni_ou')?.setValidators([Validators.required]);
-        if (this.isInserzionista == false) {
+        if (!this.form().get('cod_uni_ou')?.value && this.isInserzionista == false && this.ente_inserzionista_code !== '050') {
           this.form().get('cod_uni_ou')?.setValue('0000000');
         }
         break;
@@ -187,9 +225,9 @@ export class FormAppaltiComponent implements OnInit {
           this.form()
             .get('cod_uni_ou')
             ?.setValidators([atLeastOneSibling('note_ou')]);
-        if (this.isInserzionista == false) {
-          this.form().get('cod_uni_ou')?.setValue('0000000');
-        }
+        // if (this.isInserzionista == false) {
+        //   this.form().get('cod_uni_ou')?.setValue('0000000');
+        // }
         this.form()
           .get('note_ou')
           ?.setValidators([atLeastOneSibling('cod_uni_ou')]);

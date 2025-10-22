@@ -15,6 +15,7 @@ export class Nv34BozzaViewService {
     return [
       { propName: 'idAtto', label: 'codice interno', template: null },
       ...this.handleEnteInserzionistaColumn(),
+      { propName: 'enteInserzionistaName', label: 'ente inserzionista', template: null },
       { propName: 'dsTipoAtto', label: 'tipologia', template: null },
       { propName: 'dsOggettoTxt', label: 'oggetto', template: null, isClampable: true, bodyClass: 'w-500px' },
       { propName: 'numAtto', label: 'n. atto', template: null },
@@ -40,7 +41,8 @@ export class Nv34BozzaViewService {
       form.addControl('idEnteInserzionista', new FormControl<number | null>(null));
     } else {
       form.addControl('numAtto', new FormControl<number | null>(null));
-      form.addControl('dataAtto', new FormControl<Date | null>(null));
+      form.addControl('dataAttoDa', new FormControl<Date | null>(null));
+      form.addControl('dataAttoA', new FormControl<Date | null>(null));
     }
 
     return form;

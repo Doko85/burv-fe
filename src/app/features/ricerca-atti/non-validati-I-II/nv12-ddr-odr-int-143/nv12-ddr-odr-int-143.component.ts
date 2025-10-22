@@ -42,14 +42,15 @@ export default class Nv12DdrOdrInt143Component extends BaseRicercaComponent impl
   }
 
   override setRequest(): CercaAttoRequest {
-    const { idAtto, idStruttura, tipologia: attoType, oggetto, dataAtto, numAtto } = this.form.getRawValue();
+    const { idAtto, idStruttura, tipologia: attoType, oggetto, dataAttoDa, dataAttoA, numAtto } = this.form.getRawValue();
     this.attoRequest = {
       attoSearchType: this.attoSearchType,
       idAtto: idAtto ?? undefined,
       strutturaCode: idStruttura ?? undefined,
       attoType: attoType ?? undefined,
       oggetto: oggetto ?? undefined,
-      dataAtto: dataAtto ?? undefined,
+      dataAttoDa: dataAttoDa ?? undefined,
+      dataAttoA: dataAttoA ?? undefined,
       numAtto: numAtto ?? undefined,
       ...this.pagingFilter,
     };

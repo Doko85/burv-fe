@@ -153,7 +153,8 @@
       <article class="form-group">
         <h6 appRequiredAsterisk="oggetto">Oggetto</h6>
         <app-reset-field (changed)="resetField.emit($event)" fieldName="oggetto" [fieldsToReset]="fieldsToReset()" />
-        <app-ckeditor4-wrapper [form]="form()" fieldName="oggetto" [wordcountConfig]="wordcountConfigOggetto()" />
+        <app-ckeditor4-wrapper [form]="form()" fieldName="oggetto" />
+        <!-- [wordcountConfig]="wordcountConfigOggetto()" -->
       </article>
     </section>
     <section class="col-12">
@@ -188,52 +189,37 @@
       </article>
     </section>
 
-    @if (isInserzionista) {
-      <section class="col-3">
-        <article class="form-group">
-          <h6 appRequiredAsterisk="ufficio_referente">Ufficio Riferimento</h6>
-          <input type="text" class="form-control" formControlName="ufficio_referente" />
-        </article>
-      </section>
-      <section class="col-3">
-        <article class="form-group">
-          <h6 appRequiredAsterisk="numero_telefono">Numero Telefono</h6>
-          <input type="text" class="form-control" formControlName="numero_telefono" />
-          @if ((form().get('numero_telefono')?.dirty || form().get('numero_telefono')?.touched) && form().get('numero_telefono')?.invalid) {
-            <small class="text-danger">
-              @if (form().get('numero_telefono')?.errors?.['pattern']) {
-                Inserisci un numero di telefono valido
-              }
-            </small>
-          }
-        </article>
-      </section>
-
-      <section class="col-3">
-        <article class="form-group">
-          <h6 appRequiredAsterisk="indirizzo_email">Indirizzo Email</h6>
-          <input type="text" class="form-control" formControlName="indirizzo_email" />
-          @if (form().get('indirizzo_email')?.touched && form().get('indirizzo_email')?.invalid) {}
+    <section class="col-3">
+      <article class="form-group">
+        <h6 appRequiredAsterisk="ufficio_referente">Ufficio Riferimento</h6>
+        <input type="text" [disabled]="!isInserzionista" class="form-control" formControlName="ufficio_referente" />
+      </article>
+    </section>
+    <section class="col-3">
+      <article class="form-group">
+        <h6 appRequiredAsterisk="numero_telefono">Numero Telefono</h6>
+        <input type="text" [disabled]="!isInserzionista" class="form-control" formControlName="numero_telefono" />
+        @if ((form().get('numero_telefono')?.dirty || form().get('numero_telefono')?.touched) && form().get('numero_telefono')?.invalid) {
           <small class="text-danger">
-            @if (form().get('indirizzo_email')?.errors?.['email']) {
-              Inserisci un indirizzo email valido.
+            @if (form().get('numero_telefono')?.errors?.['pattern']) {
+              Inserisci un numero di telefono valido
             }
           </small>
-        </article>
-      </section>
-      <!--
-      <section class="col-3">
-        <article class="form-group">
-          <h6 appRequiredAsterisk="numero_telefono">Numero Telefono</h6>
-          <input type="text" class="form-control" formControlName="numero_telefono" />
-        </article>
-      </section>
-      <section class="col-3">
-        <article class="form-group">
-          <h6 appRequiredAsterisk="indirizzo_email">Indirizzo Email</h6>
-          <input type="text" class="form-control" formControlName="indirizzo_email" />
-        </article>
-      </section>-->
-    }
+        }
+      </article>
+    </section>
+
+    <section class="col-3">
+      <article class="form-group">
+        <h6 appRequiredAsterisk="indirizzo_email">Indirizzo Email</h6>
+        <input type="text" [disabled]="!isInserzionista" class="form-control" formControlName="indirizzo_email" />
+        @if (form().get('indirizzo_email')?.touched && form().get('indirizzo_email')?.invalid) {}
+        <small class="text-danger">
+          @if (form().get('indirizzo_email')?.errors?.['email']) {
+            Inserisci un indirizzo email valido.
+          }
+        </small>
+      </article>
+    </section>
   </form>
 }

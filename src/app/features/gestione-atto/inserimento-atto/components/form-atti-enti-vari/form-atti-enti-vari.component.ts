@@ -85,15 +85,17 @@ export class FormAttiEntiVariComponent implements OnInit {
     this.updateCodFatturazione();
     if (this.isInserzionista) {
       this.form().get('ufficio_referente')?.setValidators([Validators.required]);
-
       this.form()
         .get('numero_telefono')
         ?.setValidators([Validators.required, Validators.pattern('^[0-9\\s+\\-]{7,15}$')]);
-
       this.form().get('indirizzo_email')?.setValidators([Validators.required, Validators.email]);
 
       //this.form().get('numero_telefono')?.setValidators([Validators.required]);  aggiunti alti controlli
       //this.form().get('indirizzo_email')?.setValidators([Validators.required]);  aggiunti alti controlli
+    } else {
+      this.form().get('ufficio_referente')?.disable();
+      this.form().get('numero_telefono')?.disable();
+      this.form().get('indirizzo_email')?.disable();
     }
 
     if (this.#userSessionService.userHasFunctionality('Func_Solo_Un_Ente')) {
@@ -200,7 +202,7 @@ export class FormAttiEntiVariComponent implements OnInit {
       case '0':
         if (this.selectedFatt?.fG_FIELD_CODDESTINATARIO || this.selectedFatt?.fG_FIELD_CODUFFICIO)
           this.form().get('cod_uni_ou')?.setValidators([Validators.required]);
-        if (this.isInserzionista == false) {
+        if (!this.form().get('cod_uni_ou')?.value && this.isInserzionista == false && this.ente_inserzionista_code !== '050') {
           this.form().get('cod_uni_ou')?.setValue('0000000');
         }
         break;
@@ -209,9 +211,9 @@ export class FormAttiEntiVariComponent implements OnInit {
           this.form()
             .get('cod_uni_ou')
             ?.setValidators([atLeastOneSibling('note_ou')]);
-        if (this.isInserzionista == false) {
-          this.form().get('cod_uni_ou')?.setValue('0000000');
-        }
+        // if (this.isInserzionista == false) {
+        //   this.form().get('cod_uni_ou')?.setValue('0000000');
+        // }
         this.form()
           .get('note_ou')
           ?.setValidators([atLeastOneSibling('cod_uni_ou')]);

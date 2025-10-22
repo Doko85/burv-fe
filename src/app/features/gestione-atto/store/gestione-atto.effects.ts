@@ -8,7 +8,7 @@ import { AttoActions } from '@store/actions/atto.actions';
 import { inject, Injectable } from '@angular/core';
 
 import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
-import { catchError, exhaustMap, filter, iif, map, mergeMap, Observable, of, switchMap, withLatestFrom } from 'rxjs';
+import { catchError, exhaustMap, filter, iif, map, merge, mergeMap, Observable, of, switchMap, withLatestFrom } from 'rxjs';
 
 import { selectAtto_integrale, selectMateria, selectPrefisso_strutture, selectTipologie_enti, selectTypes } from '.';
 import { GestioneAttoActions } from './gestione-atto.actions';
@@ -179,7 +179,7 @@ export class GestioneAttoEffects {
                 return dialogRef!.onClose.pipe(
                   filter((value) => !!value),
                   mergeMap(() => {
-                    return of(AttoActions.setActionExecuted({ actionExecuted: true }));
+                    return of(AttoActions.setActionExecuted({ actionExecuted: { succeded: true } }));
                   }),
                 );
               } else {
@@ -196,7 +196,8 @@ export class GestioneAttoEffects {
                   mergeMap(() => {
                     switch (request.action) {
                       case 'validate':
-                        return of(AttoActions.setActionExecuted({ actionExecuted: true }));
+                        this.#notifService.addNotification('Atto validato con successo.', 'success', 5000);
+                        return merge(success$, of(AttoActions.setActionExecuted({ actionExecuted: { succeded: true } })));
                       case 'save':
                         return success$;
                       default:
@@ -209,7 +210,7 @@ export class GestioneAttoEffects {
               switch (request.action) {
                 case 'validate': {
                   this.#notifService.addNotification('Atto validato con successo.', 'success', 5000);
-                  return of(AttoActions.setActionExecuted({ actionExecuted: true }));
+                  return of(AttoActions.setActionExecuted({ actionExecuted: { succeded: true } }));
                 }
                 case 'send': {
                   this.#dialogService.open(ConfirmDialogComponent, {
@@ -225,7 +226,7 @@ export class GestioneAttoEffects {
                     modal: true,
                   });
                   // this.#notifService.addNotification('L’ atto [' + atto_id + '] inviato con successo', 'success', 5000);
-                  return of(AttoActions.setActionExecuted({ actionExecuted: true }));
+                  return of(AttoActions.setActionExecuted({ actionExecuted: { succeded: true } }));
                 }
                 case 'save': {
                   this.#notifService.addNotification('Atto salvato con successo e visibile all\'interno della sezione "Gestione Inserzioni"', 'success', 5000);

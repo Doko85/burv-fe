@@ -5,7 +5,9 @@ export type V12AssociatiForm = {
   tipologia: FormControl<number | null>;
   idStruttura: FormControl<number | null>;
   oggetto: FormControl<string | null>;
-  dataAtto: FormControl<Date | null>;
-  dataInvioAtto: FormControl<Date | null>;
+  dataAttoDa: FormControl<Date | null>;
+  dataAttoA: FormControl<Date | null>;
+  dataInvioAttoDa: FormControl<Date | null>;
+  dataInvioAttoA: FormControl<Date | null>;
   numAtto: FormControl<number | null>;
 };

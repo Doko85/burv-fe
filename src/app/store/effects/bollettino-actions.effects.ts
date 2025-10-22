@@ -89,7 +89,7 @@ export class BollettinoActionsEffects {
         this.#httpService.firmaBollettino(id, alias, pin).pipe(
           map(() => {
             this.#notificationService.addNotification('Firma eseguita con successo');
-            return AttoActions.setActionExecuted({ actionExecuted: true });
+            return AttoActions.setActionExecuted({ actionExecuted: { succeded: true } });
           }),
         ),
       ),

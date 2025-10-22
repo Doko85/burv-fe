@@ -4,9 +4,11 @@ import { ConfirmDialogComponent } from '@components/layout/confirm-dialog/confir
 import { ConfirmDialogConfig } from '@components/layout/confirm-dialog/types/confirm-dialog-config.type';
 import { MessageDialogComponent } from '@components/layout/message-dialog/message-dialog.component';
 import { AttoDetail } from '@features/gestione-atto/models/atto-detail.type';
+import { RifiutaAttoComponent } from '@features/ricerca-atti/components/rifiuta-atto/rifiuta-atto.component';
 import { SendActModalComponent } from '@features/ricerca-atti/components/send-act-modal/send-act-modal.component';
 import { ValidaAssociaComponent } from '@features/ricerca-atti/components/valida-associa/valida-associa.component';
 import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
+import { AttoUserActions, AttoUserActionsType } from '@features/ricerca-atti/models/atto-user-actions.type';
 import { Roles } from '@models/roles';
 import { ListItem } from '@models/types/list-item.type';
 import { TariffarioAtto } from '@models/types/tariffario-atto.type';
@@ -103,11 +105,12 @@ export default class InserimentoAttoComponent implements OnInit {
   readonly #ckEditorUtilsService = inject(CKEditorUtilsService);
   readonly #notifService = inject(NotifService);
 
+  actions: AttoUserActionsType[] = [];
+
   act_id?: number;
   current_status?: number;
 
   dialogRef: DynamicDialogRef | null = null;
-
   valida_associa_label = 'Valida/Associa';
 
   form: FormGroup<AttoForm> | undefined = undefined;
@@ -212,7 +215,7 @@ export default class InserimentoAttoComponent implements OnInit {
     this.current_status = this.attoDetail?.()?.fK_STATO;
     this.form = this.#viewService.initForm(this.data());
     this.tariffario_atto$ = this.#store.select(selectTariffario_atto);
-
+    this.actions = [...(this.#userSessionService.selectedRole()?.functionalities as AttoUserActionsType[])];
     const atto = this.attoDetail?.() ?? null;
 
     if (this.current_status === 5) {
@@ -266,47 +269,36 @@ export default class InserimentoAttoComponent implements OnInit {
       }
     }
 
-    if (this.act_id) {
+    if (this.act_id && this.hasTariffario()) {
       this.calcolaTariffario();
     }
 
     this.#store
       .select(selectActionExecuted)
       .pipe(
-        filter((actionExecuted) => !!actionExecuted),
+        filter((actionExecuted) => !!actionExecuted?.succeded),
         takeUntilDestroyed(this.#destroyRef),
       )
       .subscribe({
-        next: () => {
-          this.dialogRef?.close();
-          this.dialogRef = null;
-          // Verificare e migliorare il pezzo qua sotto, l ideale sarebbe dare a selectActionExecuted anche un enum con l azione eseguita, cosi in base
-          // a quello fai quello di cui ce bisogno
+        next: (actionExecuted) => {
+          if (actionExecuted?.succeded) {
+            this.dialogRef?.close();
+            this.dialogRef = null;
 
-          // if (this.isInserzionista) {
-          //   const data: ConfirmDialogConfig = {
-          //     message: 'Atto inviato con successo',
-          //     confirmLabel: 'Chiudi',
-          //     showReject: false,
-          //     confirm: () => {
-          //       window.location.href = '/';
-          //     },
-          //   };
-          //   this.#dialogService.open(ConfirmDialogComponent, {
-          //     data: data,
-          //     width: '30%',
-          //     modal: true,
-          //   });
-          // }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            this.#store.dispatch(AttoActions.setActionExecuted({ actionExecuted: { succeded: false } }));
 
-          this.current_status = this.isInserzionista ? 4 : 5;
-          if (this.current_status === 5) {
-            this.valida_associa_label = 'Associa';
-          } else {
-            this.valida_associa_label = 'Valida/Associa';
+            if (actionExecuted.action == AttoUserActions.Rifiuta) {
+              window.history.back();
+            } else {
+              this.current_status = this.isInserzionista ? 4 : 5;
+              if (this.current_status === 5) {
+                this.valida_associa_label = 'Associa';
+              } else {
+                this.valida_associa_label = 'Valida/Associa';
+              }
+            }
           }
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-          this.#store.dispatch(AttoActions.setActionExecuted({ actionExecuted: false }));
         },
       });
 
@@ -358,6 +350,21 @@ export default class InserimentoAttoComponent implements OnInit {
     this.logFormErrors(this.form);
   }
 
+  hasTariffario() {
+    return (
+      this.tipo_atto?.text &&
+      [
+        this.tipi_atto.PROCEDURA_ABILITATIVA_SEMPLIFICATA,
+        this.tipi_atto.PROCEDIMENTI_VIA,
+        this.tipi_atto.CONCORSI,
+        this.tipi_atto.APPALTI,
+        this.tipi_atto.ESITI_DI_GARA,
+        this.tipi_atto.AVVISI,
+        this.tipi_atto.ATTI_DI_ENTI_VARI,
+      ].indexOf(this.tipo_atto?.text) > -1
+    );
+  }
+
   getPopupValida(atto: AttoResponse, attoRequest: AttoRequest) {
     return this.#dialogService.open(ValidaAssociaComponent, {
       data: {
@@ -366,6 +373,12 @@ export default class InserimentoAttoComponent implements OnInit {
           // TO DO => passare bollettino al servizio per la validazione
           // atto.fk = numBollettino;
           console.log('Valida e Associa atto al bollettino', numBollettino);
+
+          //Salvo prima per seguire la logica corrretta
+          /*const atto = this.getAttoRequest() as AttoRequest;
+          this.#store.dispatch(GestioneAttoActions.saveAtto({ atto_request: atto as AttoRequest, attachments: this.fileItems, action: 'save' }));*/
+
+          //Salvo prima per seguire la logica corrretta
           this.#store.dispatch(GestioneAttoActions.saveAtto({ atto_request: attoRequest, attachments: this.fileItems, action: 'validate' }));
           this.dialogRef?.close();
         },
@@ -499,21 +512,26 @@ export default class InserimentoAttoComponent implements OnInit {
   }
 
   async openSendValidate(nextStatus: number) {
+    console.log('OpenSendValidate');
     this.#store.dispatch(GestioneAttoActions.checkActNumberIsValid({ act_number_valid: false }));
     if (!(await this.handlePartIII_IVDialogMessages())) {
       return;
     }
+
     const attoRequest = this.getAttoRequest(nextStatus) as AttoRequest;
     this.#store.dispatch(GestioneAttoActions.checkActNumber({ atto_request: attoRequest, attachments: this.fileItems }));
+    console.log('Fine OpenSendValidate');
   }
 
   async validate() {
+    console.log('Validate');
     this.#store.dispatch(GestioneAttoActions.checkActNumberIsValid({ act_number_valid: false }));
     if (!(await this.handlePartIII_IVDialogMessages())) {
       return;
     }
     const attoRequest = this.getAttoRequest(5) as AttoRequest;
     this.#store.dispatch(GestioneAttoActions.checkActNumber({ atto_request: attoRequest, attachments: this.fileItems }));
+    console.log('Fine Validate');
   }
 
   send(): void {
@@ -641,5 +659,16 @@ export default class InserimentoAttoComponent implements OnInit {
 
   private formHasFieldAndIsEmpty(fieldName: string): boolean {
     return (this.extra_fields_form?.contains(fieldName) && !this.extra_fields_form?.get(fieldName)?.value) || false;
+  }
+
+  rejectItem() {
+    if (this.actions.includes(AttoUserActions.Rifiuta)) {
+      this.dialogRef = this.#dialogService.open(RifiutaAttoComponent, {
+        inputValues: { id_atto: this.act_id },
+        header: `Rifiuta Atto`,
+        width: '80%',
+        modal: true,
+      });
+    }
   }
 }

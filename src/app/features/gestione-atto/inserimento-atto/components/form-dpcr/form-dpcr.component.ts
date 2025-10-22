@@ -64,10 +64,10 @@ export class FormDpcrComponent implements OnInit {
       ?.valueChanges.pipe(withLatestFrom(this.azione$), takeUntilDestroyed(this.#destroyRef))
       .subscribe({
         next: ([atto_integrale_value, azione]) => {
+          this.form().get('materia')?.setValidators([]);
           if (atto_integrale_value === 'S') {
             const soggetto_adottante = this.form().get('soggetto_adottante')?.value;
             const newSogg = this.prefisso_strutture.find((x) => x.value == soggetto_adottante)?.description;
-            this.form().addControl('materia', new FormControl<number | undefined>(undefined, { nonNullable: true, validators: [Validators.required] }));
             this.form().addControl('note_trasparenza', new FormControl<string | null>(null));
             this.form().addControl('art_23', new FormControl<boolean>(false));
             this.form().addControl('art_26', new FormControl<boolean>(false));
@@ -80,14 +80,14 @@ export class FormDpcrComponent implements OnInit {
             this.form().addControl('dispositivo', new FormControl<string | null>(null));
             this.form().addControl('dsSottoscrivente', new FormControl<number | null>(null, { nonNullable: true, validators: [Validators.required] }));
             this.form().addControl('ndr', new FormControl<string | null>(null));
+            this.form().get('materia')?.setValidators([Validators.required]);
           } else {
-            ['materia', 'note_trasparenza', 'art_23', 'art_26', 'dirigente', 'premessa', 'azione', 'dispositivo', 'dsSottoscrivente', 'ndr'].forEach((field) =>
+            ['note_trasparenza', 'art_23', 'art_26', 'dirigente', 'premessa', 'azione', 'dispositivo', 'dsSottoscrivente', 'ndr'].forEach((field) =>
               this.form().removeControl(field),
             );
-
-            this.form().addControl('materia', new FormControl<number | undefined>(undefined));
-            this.form().addControl('dsSottoscrivente', new FormControl<number | null>(null));
+            this.form().addControl('dsSottoscrivente', new FormControl<number | null>(null, { nonNullable: true, validators: [Validators.required] }));
           }
+          this.form().get('materia')?.updateValueAndValidity();
         },
       });
 

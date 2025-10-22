@@ -60,7 +60,7 @@ export default class Nv34BozzaComponent extends BaseRicercaComponent implements 
   }
 
   override setRequest(): CercaAttoRequest {
-    const { idEnteInserzionista, idAtto, tipologia: attoType, dataAtto, numAtto } = this.form.getRawValue();
+    const { idEnteInserzionista, idAtto, tipologia: attoType, dataAttoDa, dataAttoA, numAtto } = this.form.getRawValue();
 
     const request = {
       attoSearchType: this.attoSearchType,
@@ -70,7 +70,7 @@ export default class Nv34BozzaComponent extends BaseRicercaComponent implements 
     };
 
     if (this.isInserzionista) {
-      this.attoRequest = { ...request, numAtto: numAtto ?? undefined, dataAtto: dataAtto ?? undefined };
+      this.attoRequest = { ...request, numAtto: numAtto ?? undefined, dataAttoDa: dataAttoDa ?? undefined, dataAttoA: dataAttoA ?? undefined };
     } else if (this.isAdmin) {
       this.attoRequest = { ...request, enteInserzionistaCode: idEnteInserzionista ?? undefined };
     } else {

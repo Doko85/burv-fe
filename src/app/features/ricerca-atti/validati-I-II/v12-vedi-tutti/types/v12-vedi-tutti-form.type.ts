@@ -5,8 +5,10 @@ export type V12VediTuttiForm = {
   tipologia: FormControl<number | null>;
   stato: FormControl<number | null>;
   oggetto: FormControl<string | null>;
-  dataAtto: FormControl<Date | null>;
-  dataInvioAtto: FormControl<Date | null>;
-  idStruttura: FormControl<number | null>;
+  dataAttoDa: FormControl<Date | null>;
+  dataAttoA: FormControl<Date | null>;
+  dataInvioAttoDa: FormControl<Date | null>;
+  dataInvioAttoA: FormControl<Date | null>;
+  strutturaCode?: FormControl<number | null>;
   numAtto: FormControl<number | null>;
 };

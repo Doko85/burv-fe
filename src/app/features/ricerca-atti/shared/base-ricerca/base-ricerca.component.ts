@@ -59,13 +59,13 @@ export class BaseRicercaComponent {
   constructor() {
     this.store
       .select(selectActionExecuted)
-      .pipe(filter((actionExecuted) => !!actionExecuted))
+      .pipe(filter((actionExecuted) => !!actionExecuted?.succeded))
       .subscribe({
         next: () => {
           this.dialogRef?.close();
           this.dialogRef = null;
           this.search();
-          this.store.dispatch(AttoActions.setActionExecuted({ actionExecuted: false }));
+          this.store.dispatch(AttoActions.setActionExecuted({ actionExecuted: { succeded: false } }));
         },
         error: (error) => console.error('Error fetching action executed state:', error),
       });
@@ -127,6 +127,16 @@ export class BaseRicercaComponent {
     }
   }
 
+  rejectItem(atto: AttoResponse) {
+    if (this.actions.includes(AttoUserActions.Rifiuta)) {
+      this.dialogRef = this.dialogService.open(RifiutaAttoComponent, {
+        inputValues: { id_atto: atto.idAtto },
+        header: `Rifiuta Atto ${atto.numAtto}`,
+        width: '80%',
+        modal: true,
+      });
+    }
+  }
   // #region Massive Actions
   validateMany(atto?: AttoResponse): void {
     const atti: AttoResponse[] = atto ? [atto] : structuredClone(this.tableRef()?.getSelectedItems()) || [];
@@ -176,17 +186,6 @@ export class BaseRicercaComponent {
       this.dialogRef = this.dialogService.open(RifiutaAttoSimpleComponent, {
         inputValues: { acts_ids: atti.map((atto) => atto.idAtto) },
         header: message,
-        width: '80%',
-        modal: true,
-      });
-    }
-  }
-
-  rejectItem(atto: AttoResponse) {
-    if (this.actions.includes(AttoUserActions.Rifiuta)) {
-      this.dialogRef = this.dialogService.open(RifiutaAttoComponent, {
-        inputValues: { id_atto: atto.idAtto },
-        header: `Rifiuta Atto ${atto.numAtto}`,
         width: '80%',
         modal: true,
       });
@@ -250,24 +249,25 @@ export class BaseRicercaComponent {
   }
 
   pdfPreview(atto: AttoResponse) {
-    if (this.actions.includes(AttoUserActions.Anteprima)) {
-      const data: ConfirmDialogConfig = {
-        message: "Scaricare l'anteprima in PDF dell'atto selezionato?",
-        selectable: true,
-        selectionLabel: 'Scarica anche gli allegati',
-        confirmLabel: 'Conferma',
-        rejectLabel: 'Annulla',
-        confirm: (selected: boolean | undefined) => {
-          this.store.dispatch(AttoActions.pDFPreviewById({ id: atto.idAtto, attachments: selected ?? false }));
-        },
-      };
-      this.dialogRef = this.dialogService.open(ConfirmDialogComponent, {
-        data,
-        header: `Download anteprima PDF atto n°${atto.numAtto}`,
-        width: '30%',
-        modal: true,
-      });
-    }
+    this.store.dispatch(AttoActions.pDFPreviewById({ id: atto.idAtto, attachments: false }));
+    // if (this.actions.includes(AttoUserActions.Anteprima)) {
+    //   const data: ConfirmDialogConfig = {
+    //     message: "Scaricare l'anteprima in PDF dell'atto selezionato?",
+    //     selectable: true,
+    //     selectionLabel: 'Scarica anche gli allegati',
+    //     confirmLabel: 'Conferma',
+    //     rejectLabel: 'Annulla',
+    //     confirm: (selected: boolean | undefined) => {
+    //       this.store.dispatch(AttoActions.pDFPreviewById({ id: atto.idAtto, attachments: selected ?? false }));
+    //     },
+    //   };
+    //   this.dialogRef = this.dialogService.open(ConfirmDialogComponent, {
+    //     data,
+    //     header: `Download anteprima PDF atto n°${atto.numAtto}`,
+    //     width: '30%',
+    //     modal: true,
+    //   });
+    // }
   }
 
   htmlPreview(atto: AttoResponse) {

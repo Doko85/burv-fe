@@ -5,6 +5,7 @@ import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto
 import { AttoSearchType } from '@features/ricerca-atti/models/atto-search-type.enum';
 import { CercaAttoRequest } from '@features/ricerca-atti/models/cerca-atto-request.type';
 import { BaseRicercaComponent } from '@features/ricerca-atti/shared/base-ricerca/base-ricerca.component';
+import { StrutturaAutocompleteComponent } from '@features/ricerca-atti/shared/struttura-autocomplete/struttura-autocomplete.component';
 import { AttoStates } from '@models/enums/atto-states.enum';
 import { ListItem } from '@models/types/list-item.type';
 import { HasFunctionalityDirective } from '@providers/directives/has-functionality.directive';
@@ -22,7 +23,7 @@ import { V12VediTuttiForm } from './types/v12-vedi-tutti-form.type';
 
 @Component({
   selector: 'app-v12-vedi-tutti',
-  imports: [TableComponent, ReactiveFormsModule, DatePipe, CommonModule, HasFunctionalityDirective],
+  imports: [TableComponent, ReactiveFormsModule, DatePipe, CommonModule, HasFunctionalityDirective, StrutturaAutocompleteComponent],
   templateUrl: './v12-vedi-tutti.component.html',
   styleUrl: './v12-vedi-tutti.component.scss',
   providers: [V12VediTuttiViewService, DialogService],
@@ -62,15 +63,28 @@ export default class V12VediTuttiComponent extends BaseRicercaComponent implemen
   }
 
   override setRequest(): CercaAttoRequest {
-    const { idStruttura, idAtto, tipologia: attoType, dataAtto, dataInvioAtto, oggetto, numAtto, stato: idStato } = this.form.getRawValue();
+    const {
+      idAtto,
+      tipologia: attoType,
+      dataAttoDa,
+      dataAttoA,
+      dataInvioAttoDa,
+      dataInvioAttoA,
+      oggetto,
+      numAtto,
+      strutturaCode,
+      stato: idStato,
+    } = this.form.getRawValue();
     this.attoRequest = {
       attoSearchType: this.attoSearchType,
       attoType: attoType ?? undefined,
-      strutturaCode: idStruttura ?? undefined,
+      strutturaCode: strutturaCode ?? undefined,
       idAtto: idAtto ?? undefined,
       oggetto: oggetto ?? undefined,
-      dataAtto: dataAtto ?? undefined,
-      dataInvioAtto: dataInvioAtto ?? undefined,
+      dataAttoDa: dataAttoDa ?? undefined,
+      dataAttoA: dataAttoA ?? undefined,
+      dataInvioAttoDa: dataInvioAttoDa ?? undefined,
+      dataInvioAttoA: dataInvioAttoA ?? undefined,
       numAtto: numAtto ?? undefined,
       idStato: idStato ?? undefined,
       ...this.pagingFilter,
