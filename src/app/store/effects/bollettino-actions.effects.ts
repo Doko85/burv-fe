@@ -24,7 +24,12 @@ export class BollettinoActionsEffects {
   previewPdf$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(BollettinoActions.previewPdf),
-      switchMap(({ request }) => this.#httpService.saveBollettino(request).pipe(map(({ ret_value: id }) => BollettinoActions.previewPdfById({ id })))),
+      switchMap(({ request }) =>
+        this.#httpService.saveBollettino(request).pipe(
+          map(({ ret_value }) => request.idBurv ?? ret_value),
+          map((id) => BollettinoActions.previewPdfById({ id })),
+        ),
+      ),
     );
   });
 

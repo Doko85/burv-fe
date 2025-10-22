@@ -3,16 +3,19 @@ import { BaseAttiAssociabiliRequest } from '@features/bollettino/models/atti-ass
 import { AttiAssociabiliSearch } from '@features/bollettino/models/atti-associabili-search.enum';
 import { BollettinoDetailResponse } from '@features/ricerca-bollettini/types/bollettino-response.type';
 
-import { Injectable, TemplateRef } from '@angular/core';
+import { inject, Injectable, TemplateRef } from '@angular/core';
 import { AbstractControl, FormControl, FormGroup, Validators } from '@angular/forms';
 
 import { BollettinoFormControls, BollettinoFormGroup } from '../models/bollettino-form.type';
 import { GetCopertinaResponse } from '../models/get-copertina-models';
 import { RicercaAttiForm } from '../models/ricerca-atti-form.type';
 import { AttiAssociati, SaveBollettinoRequest } from '../models/save-bollettino-models';
+import { CreazioneBollettinoGestioneAttiService } from './creazione-bollettino-gestione-atti.service';
 
 @Injectable()
 export class CreazioneBollettinoViewService {
+  readonly #attiService = inject(CreazioneBollettinoGestioneAttiService);
+
   getColumnsPt1(dataAttoTpl: TemplateRef<unknown>, dataInvioAttoTpl: TemplateRef<unknown>): TableColumn[] {
     return [
       { propName: 'numAtto', label: 'Numero Atto', template: null },
@@ -187,5 +190,20 @@ export class CreazioneBollettinoViewService {
       }
     }
     return null;
+  }
+
+  getBollettinoRequest(form: BollettinoFormGroup, idStato: number, cover?: GetCopertinaResponse): SaveBollettinoRequest {
+    const allSelected = this.#attiService.atti()!.filter((item) => item.codInternoAtto !== undefined);
+
+    const tipo1 = allSelected.filter((item) => item.bollettinoAttiAssociablesSearchType === 1);
+    const tipo2 = allSelected.filter((item) => item.bollettinoAttiAssociablesSearchType === 2);
+
+    const attiAssociati: AttiAssociati[] = [...tipo1, ...tipo2].map((item, index) => ({
+      idAtto: item.codInternoAtto as number,
+      order: item.numOrdinamentoInBurv ?? index + 1,
+    }));
+
+    const saveBollettinoRequest: SaveBollettinoRequest = this.createSaveRequest(form, attiAssociati, idStato, cover);
+    return saveBollettinoRequest;
   }
 }
