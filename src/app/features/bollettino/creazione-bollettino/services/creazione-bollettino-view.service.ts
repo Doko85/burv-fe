@@ -3,19 +3,14 @@ import { BaseAttiAssociabiliRequest } from '@features/bollettino/models/atti-ass
 import { AttiAssociabiliSearch } from '@features/bollettino/models/atti-associabili-search.enum';
 import { BollettinoDetailResponse } from '@features/ricerca-bollettini/types/bollettino-response.type';
 
-import { inject, Injectable, TemplateRef } from '@angular/core';
+import { Injectable, TemplateRef } from '@angular/core';
 import { AbstractControl, FormControl, FormGroup, Validators } from '@angular/forms';
 
 import { BollettinoFormControls, BollettinoFormGroup } from '../models/bollettino-form.type';
-import { GetCopertinaResponse } from '../models/get-copertina-models';
 import { RicercaAttiForm } from '../models/ricerca-atti-form.type';
-import { AttiAssociati, SaveBollettinoRequest } from '../models/save-bollettino-models';
-import { CreazioneBollettinoGestioneAttiService } from './creazione-bollettino-gestione-atti.service';
 
 @Injectable()
 export class CreazioneBollettinoViewService {
-  readonly #attiService = inject(CreazioneBollettinoGestioneAttiService);
-
   getColumnsPt1(dataAttoTpl: TemplateRef<unknown>, dataInvioAttoTpl: TemplateRef<unknown>): TableColumn[] {
     return [
       { propName: 'numAtto', label: 'Numero Atto', template: null },
@@ -63,22 +58,6 @@ export class CreazioneBollettinoViewService {
       numVolume: new FormControl<number | null>(null),
     });
 
-    // if (bollettino?.id) {
-    //   if (bollettino?.tipoBollettinoId === 2) {
-    //     form.addControl('idSubType', new FormControl<number | null>(bollettino?.sottoTipoBollettinoId ?? null, { validators: [Validators.required] }));
-    //     form.addControl('numberBurvParent', new FormControl<string | null>(bollettino?.numeroBurvParent ?? null, { validators: [Validators.required] }));
-    //     form.addControl(
-    //       'trimestre',
-    //       new FormControl<string | null>(bollettino?.trimestre && bollettino?.anno ? `${bollettino.anno}_${bollettino?.trimestre}` : null, {
-    //         validators: [Validators.required],
-    //       }),
-    //     );
-    //   } else {
-    //     form.addControl('fgMultivolume', new FormControl<boolean | null>(bollettino?.isMultivolume ?? null));
-    //     form.addControl('numVolume', new FormControl<number | null>(bollettino?.numeroVolume ?? null));
-    //   }
-    // }
-
     return form;
   }
 
@@ -105,63 +84,6 @@ export class CreazioneBollettinoViewService {
     }
 
     return form;
-  }
-
-  createSaveRequest(
-    form: BollettinoFormGroup,
-    lst_AttiAssociati: AttiAssociati[],
-    idStato: number,
-    selectedCopertina?: GetCopertinaResponse,
-  ): SaveBollettinoRequest {
-    const {
-      publishDate,
-      numburv,
-      numberBurvParent,
-      fgMultivolume,
-      descrbollettino,
-      idType,
-      idSubType,
-      numVolume,
-      idTypeCopertina,
-      idImgCopertinaGallery,
-      trimestre,
-      idBurv,
-    } = form!.getRawValue();
-
-    const saveBollettinoRequest: Partial<SaveBollettinoRequest> = {
-      publishDate: new Date(publishDate ?? ''),
-      numburv: numburv ?? '',
-      idStato,
-      fgstoricizzato: false,
-      descrbollettino: descrbollettino ?? '',
-      codEnte: '0',
-      lst_AttiAssociati,
-      idBurv: idBurv,
-    };
-
-    if (idType) {
-      saveBollettinoRequest.idType = +idType;
-
-      if (+idType === 2) {
-        saveBollettinoRequest.idSubType = +idSubType!;
-        saveBollettinoRequest.numberBurvParent = numberBurvParent ?? undefined;
-        saveBollettinoRequest.trimestre = trimestre ?? undefined;
-      }
-    }
-
-    if (fgMultivolume !== undefined && fgMultivolume !== null) {
-      saveBollettinoRequest.fgMultivolume = fgMultivolume;
-      saveBollettinoRequest.numVolume = Number(numVolume) || 0;
-    }
-
-    if (idTypeCopertina) {
-      saveBollettinoRequest.idTypeCopertina = +idTypeCopertina;
-
-      if (selectedCopertina?.hasImage && idImgCopertinaGallery) {
-        saveBollettinoRequest.idImgCopertinaGallery = idImgCopertinaGallery;
-      }
-    }
-    return saveBollettinoRequest as SaveBollettinoRequest;
   }
 
   mapBollettinoToForm(bollettino: BollettinoDetailResponse): ReturnType<BollettinoFormGroup['getRawValue']> {
@@ -192,18 +114,15 @@ export class CreazioneBollettinoViewService {
     return null;
   }
 
-  getBollettinoRequest(form: BollettinoFormGroup, idStato: number, cover?: GetCopertinaResponse): SaveBollettinoRequest {
-    const allSelected = this.#attiService.atti()!.filter((item) => item.codInternoAtto !== undefined);
+  getQuarter(trimestre: string | null | undefined): { displayValue: string; year: number; month: number } | null {
+    if (!trimestre) return null;
+    let trimestreText = '';
+    const [year, month] = trimestre.split('_').map((n: string) => Number(n));
+    if (month === 1) trimestreText = `I Trimestre ${year}`;
+    else if (month === 4) trimestreText = `II Trimestre ${year}`;
+    else if (month === 7) trimestreText = `III Trimestre ${year}`;
+    else if (month === 10) trimestreText = `IV Trimestre ${year}`;
 
-    const tipo1 = allSelected.filter((item) => item.bollettinoAttiAssociablesSearchType === 1);
-    const tipo2 = allSelected.filter((item) => item.bollettinoAttiAssociablesSearchType === 2);
-
-    const attiAssociati: AttiAssociati[] = [...tipo1, ...tipo2].map((item, index) => ({
-      idAtto: item.codInternoAtto as number,
-      order: item.numOrdinamentoInBurv ?? index + 1,
-    }));
-
-    const saveBollettinoRequest: SaveBollettinoRequest = this.createSaveRequest(form, attiAssociati, idStato, cover);
-    return saveBollettinoRequest;
+    return { displayValue: trimestreText, year, month };
   }
 }

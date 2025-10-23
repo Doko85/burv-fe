@@ -3,7 +3,7 @@ import { AttoAssociabile } from '@features/bollettino/creazione-bollettino/model
 import { RicercaAttiForm } from '@features/bollettino/creazione-bollettino/models/ricerca-atti-form.type';
 import { AttiAssociabiliSearch } from '@features/bollettino/models/atti-associabili-search.enum';
 import { BaseRicercaBollettinoComponent } from '@features/bollettino/shared/base-ricerca-bollettino.component';
-import { selectAtto_integrale, selectEnti_inserzionista, selectMateria, selectStrutture } from '@features/gestione-atto/store';
+import { selectAtto_integrale, selectEnti_inserzionista, selectMateria } from '@features/gestione-atto/store';
 import { GestioneAttoActions } from '@features/gestione-atto/store/gestione-atto.actions';
 import { EnteInserzionistaAutocompleteComponent } from '@features/ricerca-atti/shared/ente-inserzionista-autocomplete/ente-inserzionista-autocomplete.component';
 import { StrutturaAutocompleteComponent } from '@features/ricerca-atti/shared/struttura-autocomplete/struttura-autocomplete.component';
@@ -39,7 +39,6 @@ export class RicercaAttiBollettinoComponent extends BaseRicercaBollettinoCompone
   readonly #viewService = inject(CreazioneBollettinoViewService);
 
   attoTypes$: Observable<ListItem[] | undefined>;
-  strutture$: Observable<ListItem[]>;
   entiInserzionista$: Observable<Record<string, ListItem[]>>;
   materia$: Observable<ListItem[]>;
   attoIntegrale$: Observable<ListItem[]>;
@@ -65,21 +64,10 @@ export class RicercaAttiBollettinoComponent extends BaseRicercaBollettinoCompone
   constructor() {
     super();
     this.attoTypes$ = this.store.select(selectTipologiaAtti);
-    this.strutture$ = this.store.select(selectStrutture);
     this.entiInserzionista$ = this.store.select(selectEnti_inserzionista);
     this.materia$ = this.store.select(selectMateria);
     this.attoIntegrale$ = this.store.select(selectAtto_integrale);
     this.results$ = this.store.select(selectAttiAssociabili);
-    // .pipe(
-    //   tap((data) => {
-    //     data?.values.forEach((item) => {
-    //       const existingItem = this.config.data?.selectedItems.find((selected) => selected.codInternoAtto === item.codInternoAtto);
-    //       if (existingItem) {
-    //         this.tableRef()?.selectedItems.push(existingItem);
-    //       }
-    //     });
-    //   }),
-    // );
   }
 
   ngOnInit() {

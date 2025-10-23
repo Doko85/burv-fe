@@ -48,3 +48,9 @@ export type UpdateBollettinoRequest = {
   request: BollettinoActionsRequest;
   action: BollettinoAction;
 };
+
+export type GenericBollettinoRequest = {
+  idBurv: number;
+  idType: number;
+  idSubType: number;
+};

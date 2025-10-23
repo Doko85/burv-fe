@@ -29,13 +29,16 @@
           <div class="mb-3">
             <label for="copertina" class="input-title">Tipologia di Copertina {{ bollettino()?.id ? '*' : '' }}</label>
             <select class="form-select burv-filter-select" id="copertina" formControlName="idTypeCopertina" name="copertina">
-              @for (copertina of covers(); track copertina.id) {
+              @for (copertina of coverTypes(); track copertina.id) {
                 <option [value]="copertina.id">{{ copertina.nomeCopertina }}</option>
               }
             </select>
-            @if (selectedCopertina()?.hasImage) {
-              <div style="margin: 5px">
+            @if (selectedCoverType()?.hasImage) {
+              <div class="d-flex align-items-center gap-3" style="margin: 5px">
                 <button class="btn btn-primary" (click)="openGallery()">Apri galleria</button>
+                @if (selectedCover()) {
+                  <span>Hai selezionato la copertina: {{ selectedCover()?.nomeCopertina }}</span>
+                }
               </div>
             }
           </div>
@@ -100,12 +103,6 @@
           @if (selectedSottoTipologiaBollettino()?.hasTrimestre) {
             <div class="mb-3">
               <label for="trimestre" class="input-title">Trimestre *</label>
-              <!-- <select class="form-select burv-filter-select" id="trimestre" formControlName="trimestre" name="trimestre">
-                @let trimestri = trimestri$ | async;
-                @for (trimestre of trimestri; track trimestre.value) {
-                  <option [value]="trimestre.value">{{ trimestre.text }}</option>
-                }
-              </select> -->
               <input
                 type="text"
                 class="form-control"
