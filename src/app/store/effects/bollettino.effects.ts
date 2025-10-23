@@ -1,18 +1,22 @@
+import { GetBollettiniAssociabiliResponse } from '@features/bollettino/creazione-bollettino/models/get-bollettini-associabili-models';
 import { SaveBollettinoRequest } from '@features/bollettino/creazione-bollettino/models/save-bollettino-models';
+import { CreazioneBollettinoRequestProviderService } from '@features/bollettino/creazione-bollettino/services/creazione-bollettino-request-provider.service';
+import { SottoTipologiaBollettino } from '@models/types/sotto-tipologia-bollettino';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { Store } from '@ngrx/store';
+import { Action, Store } from '@ngrx/store';
 import { BollettinoHttpService } from '@providers/services/http/bollettino-http.service';
 import { BollettinoActions } from '@store/actions/bollettino.actions';
 import { selectBollettino, selectStatiBollettino } from '@store/selectors/bollettino.selector';
 
 import { inject, Injectable } from '@angular/core';
 
-import { map, of, switchMap, withLatestFrom } from 'rxjs';
+import { forkJoin, map, Observable, of, switchMap, withLatestFrom } from 'rxjs';
 
 @Injectable()
 export class BollettinoEffects {
   readonly #actions = inject(Actions);
   readonly #httpService = inject(BollettinoHttpService);
+  readonly #requestService = inject(CreazioneBollettinoRequestProviderService);
   readonly #store = inject(Store);
 
   bollettiniDaFirmare$ = createEffect(() => {
@@ -142,7 +146,38 @@ export class BollettinoEffects {
     return this.#actions.pipe(
       ofType(BollettinoActions.getBollettinoDetails),
       switchMap(({ id }) =>
-        this.#httpService.getBollettinoDetails(id).pipe(map((bollettino) => BollettinoActions.getBollettinoDetailsSuccess({ bollettino }))),
+        this.#httpService.getBollettinoDetails(id).pipe(
+          switchMap((bollettino) => {
+            const { tipoBollettinoId, dataPubblicazione, sottoTipoBollettinoId } = bollettino;
+            const getCopertinaRequest = this.#requestService.getCoverRequest(tipoBollettinoId, sottoTipoBollettinoId);
+            const sources = {
+              bollettino: of(bollettino),
+              coverTypes: this.#httpService.getCopertinaBollettino(getCopertinaRequest),
+              subTypes: of(null) as Observable<SottoTipologiaBollettino[] | null>,
+              bollettiniAssociabili: of(null) as Observable<GetBollettiniAssociabiliResponse[] | null>,
+            };
+
+            if (tipoBollettinoId === 2) {
+              sources.subTypes = this.#httpService.getSottoTipoBollettino(tipoBollettinoId);
+              const bollettiniAssociabiliRequest = this.#requestService.getBollettiniAssociabiliRequest(dataPubblicazione.toString(), sottoTipoBollettinoId);
+              sources.bollettiniAssociabili = this.#httpService.getBollettiniAssociabili(bollettiniAssociabiliRequest);
+            }
+
+            return forkJoin(sources);
+          }),
+          switchMap(({ bollettino, coverTypes, subTypes, bollettiniAssociabili }) => {
+            const actions: Action[] = [
+              BollettinoActions.getBollettinoDetailsSuccess({ bollettino }),
+              BollettinoActions.getCopertinaBollettinoSuccess({ copertinaBollettino: coverTypes }),
+            ];
+
+            if (bollettino.tipoBollettinoId === 2 && subTypes && bollettiniAssociabili) {
+              actions.push(BollettinoActions.getSottoTipoBollettinoSuccess({ sottoTipoBollettino: subTypes }));
+              actions.push(BollettinoActions.getBollettiniAssociabiliSuccess({ bollettiniAssociabili }));
+            }
+            return actions;
+          }),
+        ),
       ),
     );
   });

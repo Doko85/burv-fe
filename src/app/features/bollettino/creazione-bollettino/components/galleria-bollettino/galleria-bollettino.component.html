@@ -1,17 +1,16 @@
 @if (data) {
   <div class="row">
-    @let gallery = gallery$ | async;
     <div class="col-12">
       <div class="row">
-        @for (item of gallery?.values; track $index) {
-          <div class="col-md-4 mb-4">
+        @for (item of gallery()?.values; track $index) {
+          <div class="col-md-3 mb-4">
             <app-gallery-item [item]="item" (selectedImage)="handleSelection($event)" />
           </div>
         }
       </div>
       <div class="row">
         <div class="col-12">
-          <app-paginator [paginatorInput]="{ totalCount: gallery?.totalCount ?? 0 }" (paginatorChange)="paginationChange($event)" />
+          <app-paginator [paginatorInput]="{ totalCount: gallery()?.totalCount ?? 0 }" (paginatorChange)="paginationChange($event)" />
         </div>
       </div>
     </div>

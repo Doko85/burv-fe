@@ -11,7 +11,6 @@ import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/
 import localeIt from '@angular/common/locales/it';
 import { ApplicationConfig, importProvidersFrom, LOCALE_ID } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { provideRouter, withComponentInputBinding, withInMemoryScrolling, withRouterConfig, withViewTransitions } from '@angular/router';
 
 import { provideAuth } from 'angular-auth-oidc-client';
@@ -26,7 +25,6 @@ registerLocaleData(localeIt);
 export const appConfig: ApplicationConfig = {
   providers: [
     importProvidersFrom(BrowserModule),
-    provideAnimationsAsync(),
     provideAuth(authConfig),
     provideHttpClient(withFetch(), withInterceptors([authCustomInterceptor, loaderInterceptor, operationResultInterceptor, roleInterceptor])),
     provideRouter(ROUTES, withInMemoryScrolling(), withComponentInputBinding(), withViewTransitions(), withRouterConfig({ onSameUrlNavigation: 'reload' })),
