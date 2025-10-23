@@ -131,7 +131,7 @@ export class BaseRicercaComponent {
     if (this.actions.includes(AttoUserActions.Rifiuta)) {
       this.dialogRef = this.dialogService.open(RifiutaAttoComponent, {
         inputValues: { id_atto: atto.idAtto },
-        header: `Rifiuta Atto ${atto.numAtto}`,
+        header: `Rifiuta Atto ${atto.numAtto ?? ''}`,
         width: '80%',
         modal: true,
       });

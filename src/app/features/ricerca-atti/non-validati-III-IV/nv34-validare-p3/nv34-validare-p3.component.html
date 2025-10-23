@@ -76,7 +76,7 @@
       </li>
     }
     <li class="p-1" *appHasFunctionality="'Azione_Atto_Valida'">
-      <i class="pi pi-file-check" [title]="row.fkStato !== 5 ? 'Valida' : 'Invia'" (click)="$event.stopPropagation(); validateMany(row)"></i>
+      <i class="pi pi-file-check" [title]="row.fkStato !== 5 ? 'Valida' : 'Associa'" (click)="$event.stopPropagation(); validateMany(row)"></i>
     </li>
     @if (row.canReject) {
       <li class="p-1" *appHasFunctionality="'Azione_Atto_Rifiuta'">
