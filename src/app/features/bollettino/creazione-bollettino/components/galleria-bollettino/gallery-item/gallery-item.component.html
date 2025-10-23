@@ -1,11 +1,10 @@
-<div class="card h-100 shadow-sm">
+<div class="card h-100 shadow-sm" [class.selected]="isSelected()">
   <img
     [src]="src()"
     class="card-img-top cursor-pointer"
-    [class.selected]="isSelected()"
     [alt]="item().descrDidascalia || 'Immagine'"
     onerror="this.src='/assets/img-placeholder.jpg'"
-    (click)="selectedImage.emit(item().idGallery)" />
+    (click)="selectedImage.emit(item())" />
   <div class="card-body">
     <h5 class="card-title">{{ item().descrSoggetto }}</h5>
     <p class="card-text">
@@ -14,5 +13,4 @@
       <strong>Archivio:</strong> {{ item().descrArchivio }}
     </p>
   </div>
-  <div class="card-footer text-muted small">Modificato il {{ item().dataModifica | date: 'dd/MM/yyyy HH:mm' }}</div>
 </div>

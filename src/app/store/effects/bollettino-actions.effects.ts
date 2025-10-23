@@ -2,6 +2,7 @@ import { UpdateBollettinoRequest } from '@features/bollettino/creazione-bolletti
 import { BollettinoAction } from '@features/ricerca-bollettini/types/bollettino-actions.enum';
 import { BollettinoHistoryResponse } from '@features/ricerca-bollettini/types/bollettino-response.type';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
+import { Action } from '@ngrx/store';
 import { DownloadService } from '@providers/services/download.service';
 import { BollettinoHttpService } from '@providers/services/http/bollettino-http.service';
 import { NotifService } from '@providers/services/notif.service';
@@ -12,7 +13,7 @@ import { SystemActions } from '@store/actions/system.actions';
 import { HttpResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 
-import { EMPTY, filter, iif, map, of, switchMap, tap } from 'rxjs';
+import { map, of, switchMap, tap } from 'rxjs';
 
 @Injectable()
 export class BollettinoActionsEffects {
@@ -86,6 +87,20 @@ export class BollettinoActionsEffects {
     },
     { dispatch: false },
   );
+
+  deleteBollettino$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(BollettinoActions.deleteBollettino),
+      switchMap(({ id, idType, idSubType }) =>
+        this.#httpService.deleteBollettino(id, idType, idSubType).pipe(
+          map(() => {
+            this.#notificationService.addNotification('Bollettino cancellato con successo');
+            return AttoActions.setActionExecuted({ actionExecuted: { succeded: true } });
+          }),
+        ),
+      ),
+    );
+  });
 
   firmaBollettino$ = createEffect(() => {
     return this.#actions.pipe(
@@ -196,15 +211,32 @@ export class BollettinoActionsEffects {
     return this.#actions.pipe(
       ofType(BollettinoActions.saveAndUpdateStatus),
       switchMap(({ saveRequest, request, action, id }) => {
-        return iif(() => !!saveRequest, this.#httpService.saveBollettino(saveRequest!), of({ request, action, id } as UpdateBollettinoRequest));
+        if (BollettinoAction.DaConfermare === action) {
+          return this.#httpService.saveBollettino(saveRequest!).pipe(
+            map(
+              () =>
+                ({
+                  id: saveRequest!.idBurv!,
+                  request: { typeId: saveRequest!.idType!, subTypeId: saveRequest?.idSubType },
+                  action: BollettinoAction.DaConfermare,
+                }) as UpdateBollettinoRequest,
+            ),
+          );
+        } else {
+          return of({ request, action, id } as UpdateBollettinoRequest);
+        }
       }),
-      filter((response): response is UpdateBollettinoRequest => 'id' in response),
-      switchMap(({ action, id, request }) => {
-        if (action === BollettinoAction.Conferma) {
-          return [BollettinoActions.updateStatus({ id, request, action }), SystemActions.redirect({ url: 'gestione-bollettini' })];
+      switchMap(({ id, request, action }) => {
+        const actions: Action[] = [BollettinoActions.updateStatus({ id, request, action })];
+        if (BollettinoAction.DaConfermare === action) {
+          actions.push(SystemActions.redirect({ url: 'Bollettino/Composizione/' + id }));
         }
 
-        return EMPTY;
+        if (BollettinoAction.Conferma === action) {
+          actions.push(SystemActions.redirect({ url: 'gestione-bollettini' }));
+        }
+
+        return actions;
       }),
     );
   });

@@ -37,7 +37,7 @@
               <div class="d-flex align-items-center gap-3" style="margin: 5px">
                 <button class="btn btn-primary" (click)="openGallery()">Apri galleria</button>
                 @if (selectedCover()) {
-                  <span>Hai selezionato la copertina: {{ selectedCover()?.nomeCopertina }}</span>
+                  <span>Hai selezionato la copertina: {{ selectedCover()?.fileName }}</span>
                 }
               </div>
             }

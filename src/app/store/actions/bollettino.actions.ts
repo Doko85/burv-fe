@@ -71,7 +71,7 @@ export const BollettinoActions = createActionGroup({
     UpdateStatus: props<{ id: number; request: BollettinoActionsRequest; action: BollettinoAction }>(),
     UpdateStatusSuccess: props<{ response: boolean }>(),
     ResetActionExecuted: emptyProps(),
-    DeleteBollettino: props<{ id: number; request: BollettinoActionsRequest }>(),
+    DeleteBollettino: props<{ id: number; idType: number; idSubType: number }>(),
     DeleteBollettinoSuccess: emptyProps(),
     GetBollettinoHistory: props<{ id: number; request: BollettinoHistoryRequest }>(),
     GetBollettinoHistorySuccess: props<{ history: BollettinoHistoryResponse[] }>(),

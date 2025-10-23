@@ -29,7 +29,6 @@ import {
   AfterViewInit,
   ChangeDetectionStrategy,
   Component,
-  computed,
   DestroyRef,
   effect,
   inject,
@@ -57,7 +56,7 @@ import { BollettinoFormGroup } from './models/bollettino-form.type';
 import { BollettinoStates } from './models/bollettino-states.enum';
 import { GetBollettiniAssociabiliResponse } from './models/get-bollettini-associabili-models';
 import { GetNewNumeroBollettinoRequest } from './models/get-bollettino-new-numero-models';
-import { GetCopertinaResponse } from './models/get-copertina-models';
+import { GetCopertinaResponse, GetGalleryResponse } from './models/get-copertina-models';
 import { CreazioneBollettinoGestioneAttiService } from './services/creazione-bollettino-gestione-atti.service';
 import { CreazioneBollettinoRequestProviderService } from './services/creazione-bollettino-request-provider.service';
 import { CreazioneBollettinoViewService } from './services/creazione-bollettino-view.service';
@@ -97,6 +96,7 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
   selectedBollettinoAssociato = signal<GetBollettiniAssociabiliResponse | undefined>(undefined);
   selectedCoverType = signal<GetCopertinaResponse | undefined>(undefined);
   selectedTrimestre = model<{ displayValue: string; year: number; month: number } | null>(null);
+  selectedCover = signal<GetGalleryResponse | null>(null);
 
   bollettinoRequest: AttiAssociabiliRequest = {
     attoAssociableSearchType: AttiAssociabiliSearch.VALIDATI_PARTE_I_II_TUTTI,
@@ -148,11 +148,14 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
     stream: ({ params }) => this.#httpService.getBollettinoNewNumero(params?.request),
   });
 
-  selectedCover = computed(() => {
-    const covers = this.coverTypes();
-    const coverId = this.form()?.get('idImgCopertinaGallery')?.value;
-
-    return covers?.find((cover) => cover.id === coverId);
+  coverResource = rxResource({
+    params: () => {
+      const bollettino = this.bollettino();
+      if (!bollettino || !bollettino.galleryImgId) return;
+      const { id, galleryImgId: coverId } = bollettino;
+      return { id, coverId } as { id: number; coverId: number };
+    },
+    stream: ({ params }) => this.#httpService.getCoverById(params.id, params.coverId),
   });
 
   constructor() {
@@ -171,6 +174,14 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
       if (this.newNumeroResource.hasValue()) {
         const newNumero = this.newNumeroResource.value();
         this.form()?.get('numburv')?.patchValue(newNumero);
+      }
+    });
+
+    effect(() => {
+      if (this.coverResource.hasValue()) {
+        const cover = this.coverResource.value();
+        this.form()?.get('idImgCopertinaGallery')?.patchValue(cover.idGallery);
+        this.selectedCover.set(cover);
       }
     });
 
@@ -588,17 +599,20 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
 
   openGallery(): void {
     const data: GalleriaBollettinoConfig = {
-      confirm: (idImgCopertinaGallery: number | null | undefined) => {
-        this.form()?.get('idImgCopertinaGallery')?.patchValue(idImgCopertinaGallery);
-        this.dialogRef?.close();
+      confirm: (image: GetGalleryResponse | null) => {
+        if (image) {
+          this.form()?.get('idImgCopertinaGallery')?.patchValue(image.idGallery);
+          this.selectedCover.set(image);
+          this.dialogRef?.close();
+        }
       },
     };
 
     this.dialogRef = this.#dialogService.open(GalleriaBollettinoComponent, {
       data,
       header: 'Galleria Bollettino',
-      width: '70%',
-      height: '70%',
+      width: '90%',
+      height: '90%',
       modal: true,
     });
   }
@@ -741,5 +755,11 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
     if (this.bollettino()?.statoId !== BollettinoStates.BOZZA) {
       this.form()?.disable();
     }
+
+    this.bollettinoRequest = {
+      ...this.bollettinoRequest,
+      tipoBollettinoid: tipoBollettinoId ?? undefined,
+      sottoTipoBollettinoid: sottoTipoBollettinoId ?? undefined,
+    };
   }
 }

@@ -89,6 +89,10 @@ export class BollettinoHttpService {
     return this.#http.post<GridData<GetGalleryResponse>>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/GetCopertineGallery`, req);
   }
 
+  getCoverById(id: number, coverId: number): Observable<GetGalleryResponse> {
+    return this.#http.get<GetGalleryResponse>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/${id}/covers/${coverId}`);
+  }
+
   getAttiAssociabili(request: AttiAssociabiliRequest): Observable<GridData<AttoAssociabile>> {
     return this.#http.post<GridData<AttoAssociabile>>(
       `${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/GetAttiAssociablesAsync`,
@@ -121,6 +125,14 @@ export class BollettinoHttpService {
       `${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/GetBollettiniSearchAsync`,
       request,
     );
+  }
+
+  deleteBollettino(id: number, idType: number, idSubType: number): Observable<unknown> {
+    let params = new HttpParams().set('idType', idType.toString());
+    if (idSubType) {
+      params = params.set('idSubType', idSubType?.toString());
+    }
+    return this.#http.delete(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/${id}`, { params });
   }
 
   previewPdfById(id: number): Observable<HttpResponse<Blob>> {
@@ -190,22 +202,34 @@ export class BollettinoHttpService {
   }
 
   associaAtti(idBurv: number, idType: number, idSubType: number, idsAtto: number[]): Observable<unknown> {
-    const params = new HttpParams().set('idType', idType.toString()).set('idSubType', idSubType.toString());
+    let params = new HttpParams().set('idType', idType.toString());
+    if (idSubType) {
+      params = params.set('idSubType', idSubType?.toString());
+    }
     return this.#http.post<unknown>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/${idBurv}/atti`, idsAtto, { params });
   }
 
   getAttiAssociati(idBurv: number, idType: number, idSubType: number): Observable<AttoAssociabile[]> {
-    const params = new HttpParams().set('idType', idType.toString()).set('idSubType', idSubType.toString());
+    let params = new HttpParams().set('idType', idType.toString());
+    if (idSubType) {
+      params = params.set('idSubType', idSubType?.toString());
+    }
     return this.#http.get<AttoAssociabile[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/${idBurv}/atti`, { params });
   }
 
   reorderAtti(idBurv: number, idType: number, idSubType: number, atti: AttoAssociato[]): Observable<unknown> {
-    const params = new HttpParams().set('idType', idType.toString()).set('idSubType', idSubType.toString());
+    let params = new HttpParams().set('idType', idType.toString());
+    if (idSubType) {
+      params = params.set('idSubType', idSubType?.toString());
+    }
     return this.#http.post<unknown>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/${idBurv}/atti/reorder`, atti, { params });
   }
 
   defaultOrder(idBurv: number, idType: number, idSubType: number): Observable<unknown> {
-    const params = new HttpParams().set('idType', idType.toString()).set('idSubType', idSubType.toString());
+    let params = new HttpParams().set('idType', idType.toString());
+    if (idSubType) {
+      params = params.set('idSubType', idSubType?.toString());
+    }
     return this.#http.put<unknown>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/${idBurv}/atti/default`, {}, { params });
   }
 }

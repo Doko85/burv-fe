@@ -270,7 +270,6 @@ export default class RicercaBollettiniComponent implements OnInit, AfterViewInit
 
       case 'Elimina': {
         const data = {
-          // bind property previousState when available
           message: `Sei sicuro di voler eliminare il Bollettino? Questa azione non è reversibile.`,
           confirmLabel: 'Elimina',
           rejectLabel: 'Annulla',
@@ -278,7 +277,8 @@ export default class RicercaBollettiniComponent implements OnInit, AfterViewInit
             this.#store.dispatch(
               BollettinoActions.deleteBollettino({
                 id: bollettino.id,
-                request: { typeId: bollettino.tipoBollettinoId, subTypeId: bollettino.sottoTipoBollettinoId },
+                idType: bollettino.tipoBollettinoId,
+                idSubType: bollettino.sottoTipoBollettinoId,
               }),
             );
           },
