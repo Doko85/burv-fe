@@ -10,8 +10,7 @@
     <h5 class="card-title">{{ item().descrSoggetto }}</h5>
     <p class="card-text">
       <strong>Luogo:</strong> {{ item().descrLuogo }}<br />
-      <strong>Didascalia:</strong> <span style="line-clamp: 2"> {{ item().descrDidascalia }}</span
-      ><br />
+      <span class="truncate-description"> <strong>Didascalia: </strong>{{ item().descrDidascalia }} </span>
       <strong>Archivio:</strong> {{ item().descrArchivio }}
     </p>
   </div>
