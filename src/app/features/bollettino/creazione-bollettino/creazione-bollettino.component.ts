@@ -120,12 +120,12 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
   quarterResource = rxResource({
     params: () => {
       const bollettino = this.selectedBollettinoAssociato();
+      const subType = this.selectedSottoTipologiaBollettino();
 
+      if (!subType?.hasTrimestre) return;
       // Se bollettino non valido, ritorna undefined
       // rxResource NON farà la chiamata HTTP
-      if (!bollettino?.text || bollettino.text.length < 10) {
-        return undefined;
-      }
+      if (!bollettino?.text || bollettino.text.length < 10) return;
 
       // Estraggo e valido la data
       const dateString = bollettino.text.slice(-10);
