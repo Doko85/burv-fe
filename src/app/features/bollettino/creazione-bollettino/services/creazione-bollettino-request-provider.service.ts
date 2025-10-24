@@ -85,8 +85,10 @@ export class CreazioneBollettinoRequestProviderService {
     return saveBollettinoRequest;
   }
 
-  getBollettiniAssociabiliRequest(publishDate: string, idSubType: number): GetBollettiniAssociabiliRequest {
-    return { idSubType, publishDate };
+  getBollettiniAssociabiliRequest(publishDate: string, idSubType: number, id?: number): GetBollettiniAssociabiliRequest {
+    const request: GetBollettiniAssociabiliRequest = { idSubType, publishDate };
+    if (id) request.idBurv = id;
+    return request;
   }
 
   getNewNumberRequest(

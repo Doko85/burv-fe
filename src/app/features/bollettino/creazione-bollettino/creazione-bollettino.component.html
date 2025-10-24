@@ -58,7 +58,7 @@
             <div class="mb-3">
               <label for="tipologiaSupplemento" class="input-title">Tipologia Supplemento *</label>
               <select class="form-select burv-filter-select" id="tipologiaSupplemento" formControlName="idSubType" name="tipologiaSupplemento">
-                @for (supplemento of subTypes(); track supplemento) {
+                @for (supplemento of subTypes(); track supplemento.id) {
                   <option [value]="supplemento.id">{{ supplemento.nomeSottoTipologia }}</option>
                 }
               </select>
@@ -179,7 +179,7 @@
                 </tr>
               </thead>
               <tbody cdkDropList [cdkDropListData]="attiService.filteredAtti()" (cdkDropListDropped)="onDrop($event)">
-                @for (item of attiService.filteredAtti(); track item; let idx = $index) {
+                @for (item of attiService.filteredAtti(); track item.codInternoAtto; let idx = $index) {
                   <tr cdkDrag>
                     <td>
                       <i class="pi pi-align-justify" cdkDragHandle title="Sposta riga"></i>

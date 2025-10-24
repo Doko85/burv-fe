@@ -1,16 +1,11 @@
 import { Roles } from '@models/roles';
-import { Store } from '@ngrx/store';
 import { authorizedRolesGuard } from '@providers/guards/authorized-roles.guard';
 import { dashboardBollettiniResolver, dashboardDataResolver, dashboardInserzioniResolver } from '@providers/resolvers/dashboard-data.resolver';
-import { BollettinoActions } from '@store/actions/bollettino.actions';
-import { selectBollettino } from '@store/selectors/bollettino.selector';
 
-import { inject } from '@angular/core';
-import { ActivatedRouteSnapshot, Routes } from '@angular/router';
+import { Routes } from '@angular/router';
 
 import { AutoLoginPartialRoutesGuard } from 'angular-auth-oidc-client';
 import { environment } from 'environments/environment';
-import { filter } from 'rxjs';
 
 export const DASHBOARD_ROUTES: Routes = [
   {
@@ -163,14 +158,6 @@ export const DASHBOARD_ROUTES: Routes = [
     title: `${environment.app.title} - Modifica Bollettino`,
     data: { authorizedRoles: [Roles.NEW_AMMINISTRATORE, Roles.NEW_SUPERUSER, Roles.NEW_AMM_FIRMA], filter: { firstLevelKey: null, secondLevelKey: null } },
     canActivate: [authorizedRolesGuard, AutoLoginPartialRoutesGuard],
-    resolve: {
-      bollettino: (route: ActivatedRouteSnapshot) => {
-        const store = inject(Store);
-        const id = Number(route.paramMap.get('id'));
-        store.dispatch(BollettinoActions.getBollettinoDetails({ id }));
-        return store.select(selectBollettino).pipe(filter((bollettino) => !!bollettino));
-      },
-    },
   },
   {
     path: 'cerca-bollettino',

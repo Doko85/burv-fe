@@ -159,7 +159,11 @@ export class BollettinoEffects {
 
             if (tipoBollettinoId === 2) {
               sources.subTypes = this.#httpService.getSottoTipoBollettino(tipoBollettinoId);
-              const bollettiniAssociabiliRequest = this.#requestService.getBollettiniAssociabiliRequest(dataPubblicazione.toString(), sottoTipoBollettinoId);
+              const bollettiniAssociabiliRequest = this.#requestService.getBollettiniAssociabiliRequest(
+                dataPubblicazione.toString(),
+                sottoTipoBollettinoId,
+                id,
+              );
               sources.bollettiniAssociabili = this.#httpService.getBollettiniAssociabili(bollettiniAssociabiliRequest);
             }
 

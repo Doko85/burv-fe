@@ -24,10 +24,10 @@ export class RicercaBollettiniViewService {
     return form;
   }
 
-  getColumns(dateTpl: TemplateRef<unknown>, invioConservazioneTpl: TemplateRef<unknown>, state: number | null): TableColumn[] {
+  getColumns(dateTpl: TemplateRef<unknown>, typeTpl: TemplateRef<unknown>, state: number | null): TableColumn[] {
     const columns = [
       { propName: 'numero', label: 'Numero', template: null },
-      { propName: 'tipoBollettinoDescr', label: 'Tipologia', template: null },
+      { propName: 'tipoBollettinoDescr', label: 'Tipologia', template: typeTpl },
       { propName: 'dataPubblicazione', label: 'Data di Pubblicazione', template: dateTpl },
       { propName: 'descrizioneBollettino', label: 'Descrizione', template: null },
     ];
@@ -51,7 +51,7 @@ export class RicercaBollettiniViewService {
         classList += 'pi pi-pen-to-square';
         break;
       case 'da confermare':
-        classList += 'pi pi-spinner';
+        classList += 'pi pi-forward';
         break;
       case 'anteprima':
         classList += 'pi pi-file';

@@ -57,7 +57,7 @@ import { BollettinoSearchForm } from './types/bollettino-search-form.type';
 export default class RicercaBollettiniComponent implements OnInit, AfterViewInit {
   state = input<number | null>(null);
   dataTpl = viewChild('dataTpl', { read: TemplateRef });
-  invioConservazioneTpl = viewChild('invioConservazioneTpl', { read: TemplateRef });
+  typeTpl = viewChild('typeTpl', { read: TemplateRef });
   tableRef = viewChild(TableComponent, { read: TableComponent });
   menuList = viewChildren(Menu);
 
@@ -108,7 +108,7 @@ export default class RicercaBollettiniComponent implements OnInit, AfterViewInit
           this.dialogRef?.close();
           this.dialogRef = null;
           this.search();
-          this.#store.dispatch(BollettinoActions.resetActionExecuted());
+          this.#store.dispatch(BollettinoActions.setActionExecuted({ actionExecuted: false }));
         },
       });
   }
@@ -120,7 +120,7 @@ export default class RicercaBollettiniComponent implements OnInit, AfterViewInit
   }
 
   ngAfterViewInit(): void {
-    this.columns = this.#viewService.getColumns(this.dataTpl()!, this.invioConservazioneTpl()!, this.state()!);
+    this.columns = this.#viewService.getColumns(this.dataTpl()!, this.typeTpl()!, this.state()!);
     this.bollettini$ = this.#store.select(selectRicercaBollettini);
   }
 
@@ -173,9 +173,13 @@ export default class RicercaBollettiniComponent implements OnInit, AfterViewInit
   handlePagingFilter() {
     if (!this.pagingFilter) {
       this.pagingFilter = createPaginator();
-    } else if (!this.pagingFilter.pageIndex) {
+    }
+
+    if (!this.pagingFilter.pageIndex) {
       this.pagingFilter.pageIndex = 0;
-    } else if (!this.pagingFilter.pageSize) {
+    }
+
+    if (!this.pagingFilter.pageSize) {
       this.pagingFilter.pageSize = 10;
     }
   }
@@ -393,7 +397,9 @@ export default class RicercaBollettiniComponent implements OnInit, AfterViewInit
     }
   }
 
-  onMenuShow(menu: Menu): void {
+  onMenuShow(menu: Menu, row: BollettinoResponse): void {
+    menu.model = this.getBollettinoMenuItems(row);
+
     this.menuList().forEach((m: Menu) => {
       if (m.id !== menu.id && m.overlayVisible) {
         m.hide();

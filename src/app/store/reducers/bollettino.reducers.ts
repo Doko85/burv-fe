@@ -33,8 +33,7 @@ export const bollettinoReducers = createReducer(
   on(BollettinoActions.getRicercaBollettiniSuccess, (state, { ricercaBollettini }) => ({ ...state, ricercaBollettini })),
   on(BollettinoActions.resetRicercaBollettini, (state) => ({ ...state, ricercaBollettini: undefined })),
   on(BollettinoActions.getStatiBollettinoSuccess, (state, { statiBollettino }) => ({ ...state, statiBollettino })),
-  on(BollettinoActions.updateStatusSuccess, (state) => ({ ...state, actionExecuted: true })),
-  on(BollettinoActions.resetActionExecuted, (state) => ({ ...state, actionExecuted: false })),
+  on(BollettinoActions.setActionExecuted, (state, { actionExecuted }) => ({ ...state, actionExecuted })),
   on(BollettinoActions.getBollettinoHistorySuccess, (state, { history }) => ({ ...state, history })),
   on(BollettinoActions.associaAttiSuccess, (state, { atti }) => ({ ...state, bollettino: { ...state.bollettino!, lst_atti: atti } })),
   on(BollettinoActions.disassociaAttiSuccess, (state, { attiToRemove }) => ({
@@ -44,4 +43,12 @@ export const bollettinoReducers = createReducer(
       lst_atti: state.bollettino!.lst_atti.filter((a) => !attiToRemove.includes(a.codInternoAtto!)) ?? [],
     } as BollettinoDetailResponse,
   })),
+  on(BollettinoActions.saveAndUpdateStatusSuccess, (state, { id, statusId }) => {
+    const retValue = structuredClone(state);
+    if (retValue.bollettino?.id === id) {
+      retValue.bollettino.statoId = statusId;
+    }
+
+    return retValue;
+  }),
 );

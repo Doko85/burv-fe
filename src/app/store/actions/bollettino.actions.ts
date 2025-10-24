@@ -70,7 +70,7 @@ export const BollettinoActions = createActionGroup({
     DisassociaAttiSuccess: props<{ attiToRemove: number[] }>(),
     UpdateStatus: props<{ id: number; request: BollettinoActionsRequest; action: BollettinoAction }>(),
     UpdateStatusSuccess: props<{ response: boolean }>(),
-    ResetActionExecuted: emptyProps(),
+    SetActionExecuted: props<{ actionExecuted: boolean }>(),
     DeleteBollettino: props<{ id: number; idType: number; idSubType: number }>(),
     DeleteBollettinoSuccess: emptyProps(),
     GetBollettinoHistory: props<{ id: number; request: BollettinoHistoryRequest }>(),
@@ -82,6 +82,6 @@ export const BollettinoActions = createActionGroup({
     ResetDefaultOrder: props<{ idBurv: number; idType: number; idSubType: number }>(),
     ResetDefaultOrderSuccess: emptyProps(),
     SaveAndUpdateStatus: props<{ saveRequest?: SaveBollettinoRequest; id: number; request: BollettinoActionsRequest; action: BollettinoAction }>(),
-    SaveAndUpdateStatusSuccess: emptyProps(),
+    SaveAndUpdateStatusSuccess: props<{ id: number; statusId: number }>(),
   },
 });
