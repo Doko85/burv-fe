@@ -1,4 +1,5 @@
 import { UpdateBollettinoRequest } from '@features/bollettino/creazione-bollettino/models/bollettino-request.type';
+import { BollettinoStates } from '@features/bollettino/creazione-bollettino/models/bollettino-states.enum';
 import { BollettinoAction } from '@features/ricerca-bollettini/types/bollettino-actions.enum';
 import { BollettinoHistoryResponse } from '@features/ricerca-bollettini/types/bollettino-response.type';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
@@ -6,7 +7,6 @@ import { Action } from '@ngrx/store';
 import { DownloadService } from '@providers/services/download.service';
 import { BollettinoHttpService } from '@providers/services/http/bollettino-http.service';
 import { NotifService } from '@providers/services/notif.service';
-import { AttoActions } from '@store/actions/atto.actions';
 import { BollettinoActions } from '@store/actions/bollettino.actions';
 import { SystemActions } from '@store/actions/system.actions';
 
@@ -95,7 +95,7 @@ export class BollettinoActionsEffects {
         this.#httpService.deleteBollettino(id, idType, idSubType).pipe(
           map(() => {
             this.#notificationService.addNotification('Bollettino cancellato con successo');
-            return AttoActions.setActionExecuted({ actionExecuted: { succeded: true } });
+            return BollettinoActions.setActionExecuted({ actionExecuted: true });
           }),
         ),
       ),
@@ -109,7 +109,7 @@ export class BollettinoActionsEffects {
         this.#httpService.firmaBollettino(id, alias, pin).pipe(
           map(() => {
             this.#notificationService.addNotification('Firma eseguita con successo');
-            return AttoActions.setActionExecuted({ actionExecuted: { succeded: true } });
+            return BollettinoActions.setActionExecuted({ actionExecuted: true });
           }),
         ),
       ),
@@ -135,9 +135,9 @@ export class BollettinoActionsEffects {
       ofType(BollettinoActions.updateStatus),
       switchMap(({ id, request, action }) =>
         this.#httpService.updateStatus(id, request, action).pipe(
-          map((response: boolean) => {
+          switchMap((response: boolean) => {
             this.#notificationService.addNotification('Stato bollettino aggiornato con successo');
-            return BollettinoActions.updateStatusSuccess({ response });
+            return [BollettinoActions.updateStatusSuccess({ response }), BollettinoActions.setActionExecuted({ actionExecuted: true })];
           }),
         ),
       ),
@@ -230,10 +230,12 @@ export class BollettinoActionsEffects {
         const actions: Action[] = [BollettinoActions.updateStatus({ id, request, action })];
         if (BollettinoAction.DaConfermare === action) {
           actions.push(SystemActions.redirect({ url: 'Bollettino/Composizione/' + id }));
+          actions.push(BollettinoActions.saveAndUpdateStatusSuccess({ id, statusId: BollettinoStates.DA_CONFERMARE }));
         }
 
         if (BollettinoAction.Conferma === action) {
           actions.push(SystemActions.redirect({ url: 'gestione-bollettini' }));
+          actions.push(BollettinoActions.saveAndUpdateStatusSuccess({ id, statusId: BollettinoStates.DISPONIBILE_FIRMA }));
         }
 
         return actions;

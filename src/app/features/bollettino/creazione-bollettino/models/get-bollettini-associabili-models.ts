@@ -12,4 +12,5 @@ export type GetBollettiniAssociabiliResponse = {
 export type GetBollettiniAssociabiliRequest = {
   publishDate: string;
   idSubType: number;
+  idBurv?: number;
 };

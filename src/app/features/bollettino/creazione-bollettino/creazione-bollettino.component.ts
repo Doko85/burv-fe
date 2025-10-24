@@ -18,6 +18,7 @@ import {
   SaveBollettino,
   selectAttiAssociatiBollettino,
   selectBollettiniAssociabili,
+  selectBollettino,
   selectCopertinaBollettino,
   selectsottoTipoBollettino,
   selectTipologiaBollettino,
@@ -70,8 +71,7 @@ import { CreazioneBollettinoViewService } from './services/creazione-bollettino-
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class CreazioneBollettinoComponent implements OnInit, AfterViewInit {
-  // id = input<number>();
-  bollettino = input<BollettinoDetailResponse | undefined>();
+  id = input<number>();
 
   readonly #dialogService = inject(DialogService);
   readonly #destroyRef = inject(DestroyRef);
@@ -109,6 +109,7 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
   subTypes = toSignal(this.#store.select(selectsottoTipoBollettino).pipe(filter((types) => !!types && !!types.length)), { initialValue: [] });
   coverTypes = toSignal(this.#store.select(selectCopertinaBollettino).pipe(filter((covers) => !!covers && !!covers.length)), { initialValue: [] });
   bollettiniAssociabili = toSignal(this.#store.select(selectBollettiniAssociabili), { initialValue: [] });
+  bollettino = toSignal(this.#store.select(selectBollettino).pipe(filter((bollettino) => !!bollettino)));
 
   attiAssociati = toSignal(this.#store.select(selectAttiAssociatiBollettino).pipe(filter((atti): atti is AttoAssociabile[] => !!atti && !!atti.length)), {
     initialValue: [],
@@ -190,6 +191,13 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
       this.attiService.atti.set(attiAssociati);
     });
 
+    effect(() => {
+      const bollettino = this.bollettino();
+      if (bollettino) {
+        this.initEditMode(bollettino);
+      }
+    });
+
     this.#store
       .select(SaveBollettino)
       .pipe(takeUntilDestroyed())
@@ -245,9 +253,12 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
         },
       });
 
-    const bollettino = this.bollettino();
-    if (bollettino) {
-      this.initEditMode(bollettino);
+    // const bollettino = this.bollettino();
+    // if (bollettino) {
+    //   this.initEditMode(bollettino);
+    // }
+    if (this.id()) {
+      this.#store.dispatch(BollettinoActions.getBollettinoDetails({ id: this.id()! }));
     }
 
     this.#store.dispatch(BollettinoActions.getTipologiaBollettino({ idtypebollettino: null }));
@@ -468,7 +479,7 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
       confirmLabel: 'Conferma',
       rejectLabel: 'Annulla',
       confirm: () => {
-        const saveRequest = this.#requestService.getBollettinoRequest(this.form()!, BollettinoStates.DA_CONFERMARE);
+        const saveRequest = this.#requestService.getBollettinoRequest(this.form()!, this.bollettino()!.statoId);
         this.#store.dispatch(
           BollettinoActions.saveAndUpdateStatus({
             saveRequest,
@@ -599,6 +610,7 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
 
   openGallery(): void {
     const data: GalleriaBollettinoConfig = {
+      currentImage: this.selectedCover() ?? undefined,
       confirm: (image: GetGalleryResponse | null) => {
         if (image) {
           this.form()?.get('idImgCopertinaGallery')?.patchValue(image.idGallery);

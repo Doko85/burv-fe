@@ -62,6 +62,16 @@
 </section>
 
 <!-- #region templates -->
+<ng-template #typeTpl let-row>
+  <span>
+    {{ row.tipoBollettinoDescr }}
+    @if (row.tipoBollettinoId === 2) {
+      <!-- Supplemento -->
+      <br />
+      {{ row.sottoTipoBollettinoDescr }}
+    }
+  </span>
+</ng-template>
 <ng-template #dataTpl let-row>
   {{ row.dataPubblicazione | customDate }}
 </ng-template>
@@ -97,23 +107,15 @@
     }
 
     @if (row.azioniStatoDdl.length) {
-      <p-menu #menu [model]="getBollettinoMenuItems(row)" [popup]="true" appendTo="body" title="Altre azioni" (onShow)="onMenuShow(menu)" />
+      <p-menu #menu [popup]="true" appendTo="body" title="Altre azioni" (onShow)="onMenuShow(menu, row)" />
       <p-button
-        (click)="menu.toggle($event)"
+        (click)="$event.preventDefault(); menu.toggle($event)"
         icon="pi pi-ellipsis-v"
         class="bollettino-actions-button"
         severity="secondary"
         [rounded]="true"
         [outlined]="true" />
     }
-    <!-- <select class="form-select burv-filter-select" (change)="$event.stopPropagation(); handleChangeAction($event, row)">
-      <option disabled selected>Altre azioni</option>
-      @for (azione of row.azioniStatoDdl; track azione.ordine) {
-        <option [value]="azione.azioneDescr" [title]="azione.helpLabelAzione">{{ azione.azioneDescr }}</option>
-      } @empty {
-        <option disabled>Nessuno stato disponibile</option>
-      }
-    </select> -->
   </ul>
 </ng-template>
 <!-- #endregion templates -->
