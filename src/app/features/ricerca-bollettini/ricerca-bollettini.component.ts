@@ -3,6 +3,7 @@ import { ConfirmDialogConfig } from '@components/layout/confirm-dialog/types/con
 import { createPaginator, Paginator } from '@components/layout/paginator/models/paginator.view';
 import { TableColumn } from '@components/layout/table/models/table-column.type';
 import { TableComponent } from '@components/layout/table/table.component';
+import { BollettinoStates } from '@features/bollettino/creazione-bollettino/models/bollettino-states.enum';
 import { AttoResponse } from '@features/ricerca-atti/models/atto-response';
 import { AttoUserActionsType } from '@features/ricerca-atti/models/atto-user-actions.type';
 import { GridData } from '@models/types/grid-data.type';
@@ -94,6 +95,8 @@ export default class RicercaBollettiniComponent implements OnInit, AfterViewInit
     return state ?? { text: '' };
   });
 
+  forceSearch = computed(() => !this.state() || Number(this.state()) !== BollettinoStates.PUBBLICATO);
+
   constructor() {
     this.types$ = this.#store.select(selectTipologiaBollettino);
 
@@ -117,6 +120,12 @@ export default class RicercaBollettiniComponent implements OnInit, AfterViewInit
     this.form = this.#viewService.getForm(this.state());
     this.#store.dispatch(BollettinoActions.getTipologiaBollettino({ idtypebollettino: null }));
     this.#store.dispatch(BollettinoActions.getStatiBollettino());
+    // reset store cached data
+    this.#store.dispatch(BollettinoActions.getRicercaBollettiniSuccess({ ricercaBollettini: { values: [], totalCount: 0 } }));
+
+    if (this.forceSearch()) {
+      this.search();
+    }
   }
 
   ngAfterViewInit(): void {
@@ -157,9 +166,9 @@ export default class RicercaBollettiniComponent implements OnInit, AfterViewInit
   getRequest(): BollettinoRequest {
     this.handlePagingFilter();
     const { lst_idsState, lst_idsTipology, datePublish, descrizione, numBurv } = this.form.getRawValue();
-
+    const inputState = Number(this.state());
     const request = {
-      lst_idsState: lst_idsState ? [lst_idsState] : undefined,
+      lst_idsState: lst_idsState ? [lst_idsState] : inputState ? [inputState] : undefined,
       lst_idsTipology: lst_idsTipology ? [lst_idsTipology] : undefined,
       datePublish: datePublish || undefined,
       descrizione: descrizione || undefined,

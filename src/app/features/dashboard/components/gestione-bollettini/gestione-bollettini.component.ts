@@ -30,8 +30,8 @@ export default class GestioneBollettiniComponent implements AfterViewInit {
   }
 
   handleClick(key: DashboardDataItemKey | string) {
-    const state = key === 'BOZZA' ? 9 : key === 'DA_CONFERMARE' ? 14 : key === 'DA_FIRMARE' ? 15 : key === 'FIRMATI' ? 16 : key === 'PUBBLICATI' ? 11 : null;
     if (key === 'BOZZA' || key === 'DA_CONFERMARE' || key === 'DA_FIRMARE' || key === 'FIRMATI' || key === 'PUBBLICATI' || key === 'cerca-bollettino') {
+      const state = key === 'BOZZA' ? 9 : key === 'DA_CONFERMARE' ? 14 : key === 'DA_FIRMARE' ? 15 : key === 'FIRMATI' ? 16 : key === 'PUBBLICATI' ? 11 : null;
       this.#router.navigate(['/cerca-bollettino'], { queryParams: { state } });
     }
     if (key === 'inserimento-bollettino') {
