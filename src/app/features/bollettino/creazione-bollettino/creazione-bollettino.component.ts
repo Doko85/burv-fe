@@ -259,9 +259,9 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
     // }
     if (this.id()) {
       this.#store.dispatch(BollettinoActions.getBollettinoDetails({ id: this.id()! }));
+    } else {
+      this.#store.dispatch(BollettinoActions.getTipologiaBollettino({ idtypebollettino: null }));
     }
-
-    this.#store.dispatch(BollettinoActions.getTipologiaBollettino({ idtypebollettino: null }));
   }
 
   ngAfterViewInit(): void {
