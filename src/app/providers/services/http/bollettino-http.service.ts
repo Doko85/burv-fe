@@ -46,28 +46,34 @@ export class BollettinoHttpService {
     return of(BOLLETTINI_DA_FIRMARE);
   }
 
-  getTipologiaBollettino(idtypebollettino: number | null): Observable<TipologiaBollettino[]> {
-    const formData = new FormData();
-    if (idtypebollettino) {
-      formData.append('idtypebollettino', idtypebollettino.toString());
+  getTipologiaBollettino(idType: number | null): Observable<TipologiaBollettino[]> {
+    let params = new HttpParams();
+    if (idType) {
+      params = params.append('idType', idType.toString());
     }
-    return this.#http.post<TipologiaBollettino[]>(
-      `${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/GetTipologiaBollettinoDDL`,
-      formData,
-    );
+
+    return this.#http.get<TipologiaBollettino[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/annex/types`, { params });
   }
 
-  getSottoTipoBollettino(idTypeBollettino: number): Observable<SottoTipologiaBollettino[]> {
-    const formData = new FormData();
-    formData.append('idTypeBollettino', idTypeBollettino.toString());
-    return this.#http.post<SottoTipologiaBollettino[]>(
-      `${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/GetSottoTipologiaBollettinoDDL`,
-      formData,
-    );
+  getSottoTipoBollettino(idType: number, idSubType?: number): Observable<SottoTipologiaBollettino[]> {
+    let params = new HttpParams().set('idType', idType.toString());
+    if (idSubType) {
+      params = params.append('idSubType', idSubType.toString());
+    }
+
+    return this.#http.get<SottoTipologiaBollettino[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/annex/subTypes`, { params });
   }
 
   getCopertinaBollettino(req: GetCopertinaRequest): Observable<GetCopertinaResponse[]> {
-    return this.#http.post<GetCopertinaResponse[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/GetCopertinaDDL`, req);
+    let params = new HttpParams();
+    if (req.idTipoBollettino) {
+      params = params.append('idType', req.idTipoBollettino.toString());
+    }
+    if (req.idSottoTipoBollettino) {
+      params = params.append('idSubType', req.idSottoTipoBollettino.toString());
+    }
+
+    return this.#http.get<GetCopertinaResponse[]>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/annex/coverTypes`, { params });
   }
 
   getBollettiniAssociabili(req: GetBollettiniAssociabiliRequest): Observable<GetBollettiniAssociabiliResponse[]> {

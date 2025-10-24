@@ -153,12 +153,13 @@ export class BollettinoEffects {
             const sources = {
               bollettino: of(bollettino),
               coverTypes: this.#httpService.getCopertinaBollettino(getCopertinaRequest),
+              types: this.#httpService.getTipologiaBollettino(tipoBollettinoId),
               subTypes: of(null) as Observable<SottoTipologiaBollettino[] | null>,
               bollettiniAssociabili: of(null) as Observable<GetBollettiniAssociabiliResponse[] | null>,
             };
 
             if (tipoBollettinoId === 2) {
-              sources.subTypes = this.#httpService.getSottoTipoBollettino(tipoBollettinoId);
+              sources.subTypes = this.#httpService.getSottoTipoBollettino(tipoBollettinoId, sottoTipoBollettinoId);
               const bollettiniAssociabiliRequest = this.#requestService.getBollettiniAssociabiliRequest(
                 dataPubblicazione.toString(),
                 sottoTipoBollettinoId,
@@ -169,10 +170,11 @@ export class BollettinoEffects {
 
             return forkJoin(sources);
           }),
-          switchMap(({ bollettino, coverTypes, subTypes, bollettiniAssociabili }) => {
+          switchMap(({ bollettino, coverTypes, types, subTypes, bollettiniAssociabili }) => {
             const actions: Action[] = [
               BollettinoActions.getBollettinoDetailsSuccess({ bollettino }),
               BollettinoActions.getCopertinaBollettinoSuccess({ copertinaBollettino: coverTypes }),
+              BollettinoActions.getTipologiaBollettinoSuccess({ tipologiaBollettino: types }),
             ];
 
             if (bollettino.tipoBollettinoId === 2 && subTypes && bollettiniAssociabili) {
