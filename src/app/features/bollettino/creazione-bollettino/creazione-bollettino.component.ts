@@ -762,7 +762,13 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
 
     this.setTrimestre(trimestre && anno ? `${anno}_${trimestre}` : null);
 
+    const coverOrdinario = bollettino.tipoCopertinaId === 1;
     this.form()?.get('idTypeCopertina')?.setValidators([Validators.required]);
+    this.form()?.get('idTypeCopertina')?.updateValueAndValidity();
+    if (coverOrdinario) {
+      this.form()?.get('idImgCopertinaGallery')?.setValidators([Validators.required]);
+      this.form()?.get('idImgCopertinaGallery')?.updateValueAndValidity();
+    }
 
     if (this.bollettino()?.statoId !== BollettinoStates.BOZZA) {
       this.form()?.disable();
