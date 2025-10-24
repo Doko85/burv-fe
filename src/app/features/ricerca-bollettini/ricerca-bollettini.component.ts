@@ -157,9 +157,9 @@ export default class RicercaBollettiniComponent implements OnInit, AfterViewInit
   getRequest(): BollettinoRequest {
     this.handlePagingFilter();
     const { lst_idsState, lst_idsTipology, datePublish, descrizione, numBurv } = this.form.getRawValue();
-
+    const inputState = Number(this.state());
     const request = {
-      lst_idsState: lst_idsState ? [lst_idsState] : undefined,
+      lst_idsState: lst_idsState ? [lst_idsState] : inputState ? [inputState] : undefined,
       lst_idsTipology: lst_idsTipology ? [lst_idsTipology] : undefined,
       datePublish: datePublish || undefined,
       descrizione: descrizione || undefined,
