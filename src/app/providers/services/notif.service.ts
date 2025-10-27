@@ -10,7 +10,7 @@ export class NotifService {
   private notificationsSubject = new BehaviorSubject<Notif[]>([]);
   notifications$ = this.notificationsSubject.asObservable();
 
-  addNotification(message: string, type: 'success' | 'info' | 'warning' | 'danger' = 'success', duration = 0) {
+  addNotification(message: string, type: 'success' | 'info' | 'warning' | 'danger' = 'success', duration = 60000) {
     const newNotification: Notif = {
       id: Date.now(),
       message,
