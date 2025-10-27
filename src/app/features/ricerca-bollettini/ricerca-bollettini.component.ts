@@ -95,7 +95,7 @@ export default class RicercaBollettiniComponent implements OnInit, AfterViewInit
     return state ?? { text: '' };
   });
 
-  forceSearch = computed(() => !this.state() || Number(this.state()) !== BollettinoStates.PUBBLICATO);
+  forceSearch = computed(() => !!this.state() && Number(this.state()) !== BollettinoStates.PUBBLICATO);
 
   constructor() {
     this.types$ = this.#store.select(selectTipologiaBollettino);
