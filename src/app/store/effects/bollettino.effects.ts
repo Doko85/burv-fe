@@ -6,7 +6,7 @@ import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { Action, Store } from '@ngrx/store';
 import { BollettinoHttpService } from '@providers/services/http/bollettino-http.service';
 import { BollettinoActions } from '@store/actions/bollettino.actions';
-import { selectBollettino, selectStatiBollettino } from '@store/selectors/bollettino.selector';
+import { selectBollettino, selectRicercaBollettini, selectStatiBollettino } from '@store/selectors/bollettino.selector';
 
 import { inject, Injectable } from '@angular/core';
 
@@ -145,8 +145,10 @@ export class BollettinoEffects {
   bollettinoDetails$ = createEffect(() => {
     return this.#actions.pipe(
       ofType(BollettinoActions.getBollettinoDetails),
-      switchMap(({ id }) =>
-        this.#httpService.getBollettinoDetails(id).pipe(
+      withLatestFrom(this.#store.select(selectRicercaBollettini)),
+      map(([{ id }, bollettini]) => ({ id, bollettino: bollettini?.values.find((b) => b.id === Number(id)) })),
+      switchMap(({ id, bollettino }) =>
+        this.#httpService.getBollettinoDetails(id, bollettino).pipe(
           switchMap((bollettino) => {
             const { tipoBollettinoId, dataPubblicazione, sottoTipoBollettinoId } = bollettino;
             const getCopertinaRequest = this.#requestService.getCoverRequest(tipoBollettinoId, sottoTipoBollettinoId);
@@ -159,6 +161,7 @@ export class BollettinoEffects {
             };
 
             if (tipoBollettinoId === 2) {
+              // Supplemento
               sources.subTypes = this.#httpService.getSottoTipoBollettino(tipoBollettinoId, sottoTipoBollettinoId);
               const bollettiniAssociabiliRequest = this.#requestService.getBollettiniAssociabiliRequest(
                 dataPubblicazione.toString(),

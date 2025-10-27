@@ -35,10 +35,16 @@ import { Observable, of } from 'rxjs';
 export class BollettinoHttpService {
   readonly #http: HttpClient = inject(HttpClient);
 
-  getBollettinoDetails(id: number): Observable<BollettinoDetailResponse> {
-    return this.#http.post<BollettinoDetailResponse>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/GetBollettinoDetailAsync`, {
-      id,
-    });
+  getBollettinoDetails(id: number, bollettino: BollettinoResponse | undefined): Observable<BollettinoDetailResponse> {
+    let params = new HttpParams();
+
+    if (bollettino) {
+      params = params.set('idType', bollettino.tipoBollettinoId.toString());
+      if (bollettino.sottoTipoBollettinoId) {
+        params = params.append('idSubType', bollettino.sottoTipoBollettinoId.toString());
+      }
+    }
+    return this.#http.get<BollettinoDetailResponse>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/${id}`, { params });
   }
 
   getBollettiniDaFirmare(request: BollettinoDaFirmareRequest): Observable<GridData<BollettinoDaFirmare>> {
@@ -88,7 +94,7 @@ export class BollettinoHttpService {
   }
 
   saveBollettino(req: SaveBollettinoRequest): Observable<SaveBollettinoResponse> {
-    return this.#http.post<SaveBollettinoResponse>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini/SaveBollettinoAsync`, req);
+    return this.#http.post<SaveBollettinoResponse>(`${environment.api.api_url}6f28b4ad-7a25-4113-b5a2-4b9335d7a585/Bollettini`, req);
   }
 
   getGallery(req: GetGalleryRequest): Observable<GridData<GetGalleryResponse>> {
