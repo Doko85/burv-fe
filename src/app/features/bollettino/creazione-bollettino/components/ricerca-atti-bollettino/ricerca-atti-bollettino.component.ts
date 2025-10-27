@@ -95,7 +95,7 @@ export class RicercaAttiBollettinoComponent extends BaseRicercaBollettinoCompone
 
     if (this.config.data)
       this.request = {
-        attoAssociableSearchType: this.config.data?.request.attoAssociableSearchType,
+        ...this.config.data.request,
         attoType: attoType ? Number(attoType) : undefined,
         numAtto: numAtto ? Number(numAtto) : undefined,
         dataInvioAtto: dataInvioAtto ? new Date(dataInvioAtto) : undefined,
@@ -103,7 +103,6 @@ export class RicercaAttiBollettinoComponent extends BaseRicercaBollettinoCompone
         enteInserzionistaCode: enteInserzionistaCode ? Number(enteInserzionistaCode) : undefined,
         oggetto: oggetto || undefined,
         materiaId: materiaId ? Number(materiaId) : undefined,
-        lstIdsAttiToExclude: this.config.data?.request.lstIdsAttiToExclude || undefined,
       };
 
     if (this.request) {
