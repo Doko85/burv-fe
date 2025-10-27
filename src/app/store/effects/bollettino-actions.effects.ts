@@ -242,4 +242,11 @@ export class BollettinoActionsEffects {
       }),
     );
   });
+
+  saveAndUpdateSuccess$ = createEffect(() => {
+    return this.#actions.pipe(
+      ofType(BollettinoActions.saveAndUpdateStatusSuccess),
+      map(({ id }) => BollettinoActions.getBollettinoDetails({ id })),
+    );
+  });
 }

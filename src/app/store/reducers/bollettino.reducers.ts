@@ -43,12 +43,4 @@ export const bollettinoReducers = createReducer(
       lst_atti: state.bollettino!.lst_atti.filter((a) => !attiToRemove.includes(a.codInternoAtto!)) ?? [],
     } as BollettinoDetailResponse,
   })),
-  on(BollettinoActions.saveAndUpdateStatusSuccess, (state, { id, statusId }) => {
-    const retValue = structuredClone(state);
-    if (retValue.bollettino?.id === id) {
-      retValue.bollettino.statoId = statusId;
-    }
-
-    return retValue;
-  }),
 );
