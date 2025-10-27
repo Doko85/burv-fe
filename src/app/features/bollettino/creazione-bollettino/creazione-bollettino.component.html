@@ -238,13 +238,13 @@
       </div>
       <div class="col-6 d-flex justify-content-end gap-2">
         <button class="btn btn-secondary" (click)="handleDiscard()">Annulla</button>
-        @if (!bollettino()?.id || bollettino()?.statoId === 9) {
+        @if (!bollettino()?.id || isDraft()) {
           <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#confermaSalvataggioModal" [disabled]="saveDisabled()">Salva</button>
         }
-        @if (bollettino()?.id && attiAssociati().length && bollettino()?.statoId === 9) {
+        @if (bollettino()?.id && attiAssociati().length && isDraft()) {
           <button class="btn btn-success" (click)="toConfirm()" [disabled]="form()?.invalid">Da confermare</button>
         }
-        @if (bollettino()?.statoId === 14) {
+        @if (readyToConfirm()) {
           <button class="btn btn-success" (click)="confirm()">Conferma</button>
         }
       </div>

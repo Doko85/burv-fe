@@ -30,6 +30,7 @@ import {
   AfterViewInit,
   ChangeDetectionStrategy,
   Component,
+  computed,
   DestroyRef,
   effect,
   inject,
@@ -117,6 +118,9 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
 
   newNumeroRequest = signal<GetNewNumeroBollettinoRequest | null>(null);
   showResetDefaultOrderBtn = signal<boolean>(false);
+
+  isDraft = computed(() => !!this.bollettino() && this.bollettino()?.statoId === BollettinoStates.BOZZA);
+  readyToConfirm = computed(() => !!this.bollettino() && this.bollettino()?.statoId === BollettinoStates.DA_CONFERMARE);
 
   quarterResource = rxResource({
     params: () => {
@@ -479,7 +483,7 @@ export default class CreazioneBollettinoComponent implements OnInit, AfterViewIn
       confirmLabel: 'Conferma',
       rejectLabel: 'Annulla',
       confirm: () => {
-        const saveRequest = this.#requestService.getBollettinoRequest(this.form()!, this.bollettino()!.statoId);
+        const saveRequest = this.#requestService.getBollettinoRequest(this.form()!, this.bollettino()!.statoId, this.selectedCoverType());
         this.#store.dispatch(
           BollettinoActions.saveAndUpdateStatus({
             saveRequest,
